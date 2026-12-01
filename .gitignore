@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+data/
+runs/
+*.pt
+*.pth
+*.npz
+*.xlsx
+*.zip
+.DS_Store
