@@ -82,6 +82,58 @@ def station_weather_comparison(root):
     return comparisons
 
 
+def verify_ndfd_sources(root, frozen):
+    weather = root / "inputs/weather/NDFD"
+    native = root / "references/ndfd"
+    receipt = json.loads((weather / "source.json").read_text())
+    signed = frozen["inputs"]
+    if (digest(weather / "stanford_ndfd.npz") != receipt["archive_sha256"]
+            or receipt["archive_sha256"] != signed["ndfd_raw"]
+            or digest(weather / "inventory.json") != receipt["inventory_sha256"]
+            or digest(weather / "source.json") != signed["ndfd_source"]
+            or digest(root / "inputs/registrations/ndfd.md") != signed["ndfd_registration"]
+            or digest(root / "source/ndfd/ndfd.py") != receipt["code_sha256"]):
+        raise ValueError("Issued sky grids differ from the frozen forecast inputs")
+    checks = json.loads((native / "independent_checks.json").read_text())
+    series = checks["checks"]
+    originals = {row["file"] for row in series}
+    study_sites = ("roof", "halfmoon", "foothills", "moffett", "sfo", "sanjose", "hayward")
+    if (len(originals) != checks["original_bulletins"] or len(originals) != 5
+            or len(series) != 35 or {(r["file"], r["site"]) for r in series} !=
+            {(f, site) for f in originals for site in study_sites}
+            or any(r["matched_times"] < 12 or r["maximum_difference_percentage_points"] > .001 for r in series)
+            or sum(r["matched_times"] for r in series) != checks["matched_cloud_values"]):
+        raise ValueError("Incomplete comparison with NOAA's independent grid-point series")
+    for row in series:
+        point = native / (row["file"] + "_" + row["site"] + ".csv")
+        if (digest(point) != row["point_csv_sha256"]
+                or digest(native / "native" / row["file"]) != row["native_source_sha256"]):
+            raise ValueError(f"NOAA point series or original WMO bulletin changed for {point.name}")
+
+
+def polar_source_hashes(root):
+    weather = root / "inputs/weather/AURA"
+    native = root / "references/radar"
+    receipt = json.loads((weather / "source.json").read_text())
+    checks = json.loads((native / "native_checks.json").read_text())
+    transport = json.loads((native / "transport_check.json").read_text())
+    data_hash = digest(weather / "canberra_echo.npz")
+    records = receipt["archives"]
+    sampled = [records[i * (len(records) - 1) // 26] for i in range(27)]
+    expected_dates = {row["date"] for row in sampled if row["scans"]}
+    if (data_hash != receipt["processed_sha256"] or checks["checked_zip_files"] != len(records)
+            or checks["observed_scans"] != receipt["scans"] or checks["sampled_native_volumes"] != len(expected_dates)
+            or {r["date"] for r in checks["checks"]} != expected_dates
+            or checks["max_echo_fraction_difference"] > 2e-6
+            or not transport["full_and_range_native_bytes_equal"] or not transport["all_twenty_features_equal"]):
+        raise ValueError("Original radar gates or downloaded source members differ from the acquisition record")
+    for name, checksum in receipt["acquisition_code_sha256"].items():
+        if digest(root / "source/radar" / name) != checksum:
+            raise ValueError(f"Polar radar extraction code differs for {name}")
+    return {"radar_sha256": data_hash, "source.json": digest(weather / "source.json"),
+            "radar_registration": digest(root / "inputs/registrations/radar.md")}
+
+
 def main(root,public=None):
     details, monthly, files, groups = [], [], {}, {}
     order={"near":"1", "4h":"2", "d1":"3"}
@@ -164,6 +216,8 @@ def main(root,public=None):
         if not freeze.is_file():
             continue
         saved=json.loads(freeze.read_text())
+        if method == "ndfd":
+            verify_ndfd_sources(root, saved)
         if (saved["validation_sha256"]!=digest(freeze.parent/"validation_candidates.csv") or
                 any(digest(freeze.parent/f)!=h for f,h in saved["models"].items())):
             raise ValueError(f"Changed Stanford validation selection {method}")
@@ -295,9 +349,12 @@ def main(root,public=None):
         if set(matrix)!=expected:
             raise ValueError("Incomplete radar choice matrix")
         seal=digest(radar/"selection.json")
+        native_hashes = polar_source_hashes(root) if method == "radar" else {}
         for key,h in matrix.items():
             freeze=radar/key
             cfg=json.loads(freeze.read_text())
+            if any(cfg["inputs"].get(k) != h for k, h in native_hashes.items()):
+                raise ValueError(f"Frozen radar model does not match the native sources in {key}")
             if (digest(freeze)!=h or cfg["validation_sha256"]!=digest(freeze.parent/"validation_candidates.csv") or
                     any(digest(freeze.parent/k)!=v for k,v in cfg["models"].items())):
                 raise ValueError(f"Changed radar validation choice {key}")

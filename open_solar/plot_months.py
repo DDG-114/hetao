@@ -36,7 +36,8 @@ def draw(tables, path, font=None):
     fig, (left,right) = plt.subplots(1,2,figsize=(13.3,5.45),gridspec_kw={"width_ratios":[.95,1.52]})
     fig.subplots_adjust(left=.115,right=.975,bottom=.23,top=.72,wspace=.36)
     fig.text(.055,.93,label("公开光伏预测的逐月准确率","Monthly solar forecast accuracy"),fontsize=23,weight="bold",color="#143643")
-    fig.text(.055,.855,label("按有实测的目标月评分","Scored on target months with metered observations"),fontsize=11,color="#456873")
+    fig.text(.055,.855,label("Stanford 按 30.1 kW-DC 装机评分，GEFCom 使用原始小时电表",
+                           "Stanford uses the 30.1 kW-DC nameplate. GEFCom uses the original hourly meters."),fontsize=11,color="#456873")
     blue,orange,green = "#156082","#c05625","#16796c"
     items = [("主实验","15 分钟","MAE",97.),("主实验","15 分钟","RMSE",96.),
              ("主实验","第 4 小时","RMSE",95.),("海岸至内陆云况和辐射","日前 D+1","RMSE",95.)]

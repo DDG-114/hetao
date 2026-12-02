@@ -4,7 +4,7 @@
 
 ## 当前复核结果
 
-Stanford 按数据作者的 30.1 kW-DC 额定装机计算，15 分钟月均 MAE / RMSE 准确率为 **99.18% / 97.41%**，第 4 小时为 **95.55%**，两项均在 9 月和 10 月分别达标。日前用七地辐射和前一晚的天气讨论得到 9 月 **94.37%**、10 月 **95.84%**。9 月仍差 0.63 个百分点，达到门槛需要当月平方误差减少 21.16%。正文历史实验保留原先 30.0 kW 的比较口径。[逐月装机容量复核](results/Stanford按额定容量逐月.csv) · [逐站逐月误差缺口](results/逐站逐月达标还需降低的误差.csv) · [数据作者论文，第 5 页](https://arxiv.org/pdf/2207.00913)
+Stanford 按数据作者的 30.1 kW-DC 额定装机计算，15 分钟月均 MAE / RMSE 准确率为 **99.18% / 97.41%**，第 4 小时为 **95.55%**，两项均在 9 月和 10 月分别达标。日前用七地辐射和前一晚的天气讨论得到 9 月 **94.37%**、10 月 **95.84%**。9 月仍差 0.63 个百分点，达到门槛需要当月平方误差减少 21.16%。两个月等权的日前准确率为 **95.11%**。按 PPT 数据介绍表的 30.0 kW 复算，15 分钟 MAE / RMSE 为 **99.17% / 97.40%**，第 4 小时为 **95.54%**，日前为 **95.09%**（9 月 **94.35%**、10 月 **95.83%**）。[逐月装机容量复核](results/Stanford按额定容量逐月.csv) · [逐站逐月误差缺口](results/逐站逐月达标还需降低的误差.csv) · [数据作者论文，第 5 页](https://arxiv.org/pdf/2207.00913)
 
 GEFCom 三个匿名区域的原始电表按小时记录。在 15 个互不重叠的原赛月，加入每 6 小时更新的天气预报后，第 4 小时为 **91.94%**，UTC 日前为 **91.58%**。按东澳当地零点回放，日前从最初的 89.31% 提高到 **91.28%**，距离 95% 还差 3.72 个百分点。[逐站逐月结果](results/GEFCom原赛逐站逐月.csv)
 
@@ -17,7 +17,7 @@ GEFCom 三个匿名区域的原始电表按小时记录。在 15 个互不重叠
 | SKIPP’D | 额定 30.1 kW-DC，原模型训练按 30.0 kW 归一化。当地功率分钟记录表示从该分钟开始的平均值，连续 15 条生成一个标签 | 输出 1 点 | 输出 16 点，评第 13–16 点 | 当地前日 23:45 起报，次日零时开始输出 288 点，评前 96 点 |
 | GEFCom2014 Solar | 三个匿名区域的归一化功率，小时记录按区间结束时刻处理。15 个逐渐延长的任务各自按时间切分 | 按原始分辨率输出 1 小时 | 输出 4 个小时值，评第 4 个 | 前日 23:00 UTC 起报，次日 00:00 UTC 开始输出 72 个小时值，评前 24 个 |
 
-在每站每个目标月计算 `100 × (1 − MAE / 装机容量)` 和 `100 × (1 − RMSE / 装机容量)`，先对有观测的月份等权，再对站点等权。GEFCom 各任务分别评分，报告另列 15 个任务的均值。短临门槛为 MAE 准确率 97% 且 RMSE 准确率 96%，第 4 小时和日前的 RMSE 准确率门槛均为 95%。GEFCom 附报小时 MAE 97% 对照。其逐小时功率不能验证 15 分钟误差。
+在每站每个目标月计算 `100 × (1 − MAE / 装机容量)` 和 `100 × (1 − RMSE / 装机容量)`，先对有观测的月份等权，再对站点等权。GEFCom 各任务分别评分，报告另列 15 个任务的均值。短临门槛为 MAE 准确率 97% 且 RMSE 准确率 96%，第 4 小时和日前的 RMSE 准确率门槛均为 95%。PPT 第 2 页使用“月平均准确率”的表述。报告同时给出有实测月份的等权均值和各月是否达标，并把最低月作为追加优化目标。GEFCom 附报小时 MAE 97% 对照。其逐小时功率不能验证 15 分钟误差。
 
 每个任务使用时间顺序 60% / 10% / 30%。SKIPP’D 主实验以 2019 自然年确定切分边界，实测最后一个完整区间从当地 10 月 27 日 08:45 开始。缺少真值的时段仍出预测，逐月列明计划和有效评分点。另做只在实际观测区间划分的敏感性实验。晴空曲线的电站参数在训练段校准，模型和混合权重在验证段选定，独立命令导出测试预测。
 
@@ -347,14 +347,14 @@ done
 
 ~~~bash
 python -m open_solar.discussion --output "$WEATHER/AFD"
-common=(--data "$DATA" --weather "$WEATHER/GFS" --regional "$WEATHER/HRRR_2019/stanford_hrrr.csv.gz"
+stanford_wx=(--data "$DATA" --weather "$WEATHER/GFS" --regional "$WEATHER/HRRR_2019/stanford_hrrr.csv.gz"
   --flux "$WEATHER/HRRR_shortwave/stanford_shortwave.csv" --hourly "$WEATHER/HRRR_hourly/stanford_hourly_shortwave.csv"
   --incumbent "$RUN/regional/skippd_2019/d1" --previous "$RUN/shortwave/skippd_2019/d1"
   --calibrated "$RUN/hourly/skippd_2019/d1" --guidance "$WEATHER/MOS")
 for phase in fit test delay; do
-  python -m open_solar.cloud_bounds --phase "$phase" "${common[@]}" \
+  python -m open_solar.cloud_bounds --phase "$phase" "${stanford_wx[@]}" \
     --registration docs/protocols/skippd_cloud_bounds.md --output "$RUN/bounds"
-  python -m open_solar.discussion_model --phase "$phase" "${common[@]}" --discussions "$WEATHER/AFD" \
+  python -m open_solar.discussion_model --phase "$phase" "${stanford_wx[@]}" --discussions "$WEATHER/AFD" \
     --registration docs/protocols/skippd_regional_discussion.md --output "$RUN/discussion"
 done
 ~~~
@@ -374,13 +374,13 @@ done
 ~~~bash
 python -m pip install h5py==3.12.1
 python -m open_solar.radar_area --output "$WEATHER/AURA_area"
-common=(--data "$DATA" --archive "$WEATHER/CFS/australia_cfs.npz" --airport "$WEATHER/METAR/australia_metar.csv"
+gefcom_radar=(--data "$DATA" --archive "$WEATHER/CFS/australia_cfs.npz" --airport "$WEATHER/METAR/australia_metar.csv"
   --regional "$RUN/regional" --cfs "$RUN/cfs" --panel "$RUN/panel" --panel-registration docs/protocols/gefcom_panel_metar.md
   --jma "$WEATHER/JMA/australia_jma.npz" --prior-jma "$RUN/jma" --jma-registration docs/protocols/gefcom_japan_forecast.md
   --motion "$WEATHER/MTSAT/australia_motion.npz" --raw-images "$WEATHER/MTSAT/australia_ir1.npz"
   --previous-sat "$RUN/satellite" --sat-registration docs/protocols/gefcom_satellite.md)
 for phase in fit seal test official delay; do
-  python -m open_solar.radar_model --phase "$phase" "${common[@]}" --source-kind area \
+  python -m open_solar.radar_model --phase "$phase" "${gefcom_radar[@]}" --source-kind area \
     --echo "$WEATHER/AURA_area/echo_area.npz" --provenance "$WEATHER/AURA_area/source.json" \
     --registration docs/protocols/gefcom_radar_area.md --output "$RUN/radar_area"
 done
@@ -438,14 +438,14 @@ done
 python -m open_solar.point_matrix --folder "$WEATHER/PFM"
 python -m open_solar.point_matrix_check --folder "$WEATHER/PFM" --output "$RUN/point_original_checks.json"
 for phase in fit test delay; do
-  python -m open_solar.point_model "${common[@]}" --phase "$phase" --points "$WEATHER/PFM" --discussions "$WEATHER/AFD" \
+  python -m open_solar.point_model "${stanford_wx[@]}" --phase "$phase" --points "$WEATHER/PFM" --discussions "$WEATHER/AFD" \
     --discussion-fit "$RUN/discussion/skippd_2019/d1" --discussion-registration docs/protocols/skippd_regional_discussion.md \
     --registration docs/protocols/skippd_point_matrix.md --output "$RUN/point"
 done
 python -m open_solar.nameplate --root "$DELIVERY" --meter "$DATA/skippd/raw_pv/2019_pv_raw.csv" --output "$RUN/nameplate"
 ~~~
 
-逐点云况命令的 `common` 参数采用「Stanford 前一晚的天气讨论和历年同类云况」一节的 Stanford 路径。容量复核的 `DELIVERY` 指包含 `selection_calendar.json` 与 `evidence` 的交付目录。
+逐点云况命令的 `stanford_wx` 参数采用「Stanford 前一晚的天气讨论和历年同类云况」一节的 Stanford 路径。容量复核的 `DELIVERY` 指包含 `selection_calendar.json` 与 `evidence` 的交付目录。
 
 ## GEFCom 每六小时更新一次天气的结果
 
@@ -490,7 +490,7 @@ python -m open_solar.coastal_weather --folder "$WEATHER/HRRR_coastal"
 python -m open_solar.coastal_flux --folder "$WEATHER/HRRR_coastal_flux" --hourly "$WEATHER/HRRR_hourly/stanford_hourly_shortwave.csv"
 python -m open_solar.coastal_check --folder "$WEATHER/HRRR_coastal" --output "$RUN/native_cloud_checks.json"
 for phase in fit test delay; do
-  python -m open_solar.coastal_model "${common[@]}" --phase "$phase" --discussions "$WEATHER/AFD" \
+  python -m open_solar.coastal_model "${stanford_wx[@]}" --phase "$phase" --discussions "$WEATHER/AFD" \
     --discussion-fit "$RUN/discussion/skippd_2019/d1" --discussion-registration docs/protocols/skippd_regional_discussion.md \
     --coastal "$WEATHER/HRRR_coastal" --native-flux "$WEATHER/HRRR_coastal_flux" \
     --registration docs/protocols/skippd_coastal_cloud.md --output "$RUN/coastal"
@@ -521,4 +521,33 @@ python -m open_solar.contest_clock_pair --run "$RUN/station_clock" --output "$RU
 
 ~~~bash
 python -m open_solar.plot_months --tables docs/results --output monthly_solar_scores.png
+~~~
+
+## Stanford 屋顶网格的人工订正云量预报
+
+美国国家气象局的 NDFD 保存了预报员发布的分区域网格云量。2018 年 8 月至 2019 年 12 月共核查 518 天，其中 462 天在选定的起报窗口有有效原报文，1,247 份原报文共提供 28,190 幅带时刻的云量场。屋顶对应的最近格点距离 2.07 公里。读取时按原报文标记处理相邻行相反的扫描次序。用 NOAA 独立提供的点序列核对 5 份原报文、7 个地点和 812 个云量值，最大差异为 0.000003 个百分点。2018 年 9 月 1 日的目录没有起报前合格报文，抽查采用当月最近的 9 月 2 日。[方法登记](protocols/skippd_ndfd_roof.md) · [NOAA 原始数据](https://www.ncei.noaa.gov/products/weather-climate-models/national-digital-forecast-database) · [GRIB2 扫描次序](https://www.nco.ncep.noaa.gov/pmb/docs/grib2/grib2_doc/grib2_table3-4.shtml)
+
+验证段选出用网格云量修正区域辐射的物理模型，在原 30.0 kW 口径下月均 RMSE 准确率为 95.6465%，最低验证月为 95.2997%。测试段的 4,164 个首日实测点全部有起报前的云量预报。按数据论文的 30.1 kW-DC 容量评分如下。
+
+| 日前 RMSE 准确率 | 9 月，17 个实测日 | 10 月，27 个实测日 | 两个月等权均值 |
+|---|---:|---:|---:|
+| 七地辐射和前夜天气讨论 | 94.3687% | 95.8431% | 95.1059% |
+| 屋顶周边七地的数字网格云量修正 | 93.9005% | 95.6396% | 94.7701% |
+
+网格云量方案较上一轮低 0.3359 个百分点，按连续三天分块得到的差值 95% 区间为 −0.7158 至 +0.2211。将预报送达时间从 30 分钟延长至 90 分钟，9 月和 10 月分别仍为 93.9005% 和 95.6396%。按 PPT 的 30.0 kW 复算分别为 93.8802% 和 95.6251%。当前日前方案继续采用七地辐射和前夜天气讨论。[逐月原表](results/Stanford按额定容量逐月.csv) · [配对区间](results/Stanford屋顶网格天气配对区间.csv)
+
+下列命令使用前文的 `stanford_wx` 参数，包括原始功率、历史天气和已冻结的逐小时预测路径。
+
+~~~bash
+python -m pip install eccodes
+python -m open_solar.ndfd --folder "$WEATHER/NDFD"
+python -m open_solar.ndfd_check --folder "$WEATHER/NDFD" --evidence "$RUN/ndfd_native_checks"
+for phase in fit test delay; do
+  python -m open_solar.ndfd_model "${stanford_wx[@]}" --phase "$phase" \
+    --discussions "$WEATHER/AFD" --discussion-fit "$RUN/discussion/skippd_2019/d1" \
+    --discussion-registration docs/protocols/skippd_regional_discussion.md \
+    --coastal "$WEATHER/HRRR_coastal" --native-flux "$WEATHER/HRRR_coastal_flux" \
+    --coastal-fit "$RUN/coastal/skippd_2019/d1" --coastal-registration docs/protocols/skippd_coastal_cloud.md \
+    --ndfd "$WEATHER/NDFD" --registration docs/protocols/skippd_ndfd_roof.md --output "$RUN/ndfd"
+done
 ~~~

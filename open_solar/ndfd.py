@@ -25,6 +25,7 @@ COLLECTION = "model-ndfd-file_kwbn-old"
 DAILY_NAME = re.compile(r"YAQZ98_KWBN_(\d{12})$")
 HEADER = re.compile(rb"(YAQ[A-Z]\d\d) KWBN (\d{6})(?: [A-Z]{3})?[\r\n]+$")
 PACIFIC = ZoneInfo("America/Los_Angeles")
+EXTRACTOR_SHA256 = file_hash(Path(__file__))
 HTTP = requests.Session()
 GRID = {}
 GRID_KEYS = ("gridType", "Nx", "Ny", "latitudeOfFirstGridPointInDegrees", "longitudeOfFirstGridPointInDegrees",
@@ -172,7 +173,9 @@ def daily(job):
     ymd = day.strftime("%Y%m%d")
     cache = folder/"days"/(ymd+".json")
     if cache.is_file() and not reparse:
-        return cache
+        cached = json.loads(cache.read_text())
+        if cached.get("extractor_sha256") == EXTRACTOR_SHA256:
+            return cache
     cutoff = datetime.combine(day, clock_time(0), tzinfo=PACIFIC).timestamp() - 900
     rel = f"{COLLECTION}/{day:%Y%m}/{ymd}"
     catalog = folder/"catalog"/(ymd+".xml.gz")
@@ -202,7 +205,8 @@ def daily(job):
         grids.update(positions)
         rows.extend(extracted)
         receipts.append(dict(url=key, sha256=file_hash(path), bytes=path.stat().st_size, **stats))
-    result = dict(date=str(day), catalog_sha256=file_hash(catalog) if catalog.exists() else None,
+    result = dict(date=str(day), extractor_sha256=EXTRACTOR_SHA256,
+                  catalog_sha256=file_hash(catalog) if catalog.exists() else None,
                   listed=len(listed), files=receipts, fields=rows, grids=grids)
     tmp = cache.with_suffix(".tmp")
     save_json(tmp, result)
@@ -224,6 +228,8 @@ def build(folder, start, end, jobs, reparse=False):
     for day in days:
         cache = folder/"days"/(day.strftime("%Y%m%d")+".json")
         item = json.loads(cache.read_text())
+        if item["date"] != str(day) or item["extractor_sha256"] != EXTRACTOR_SHA256:
+            raise ValueError(f"Cached forecast date or extractor changed for {day}")
         grids.update(item.pop("grids"))
         fields.extend(item.pop("fields"))
         sources.append(item)
@@ -240,7 +246,7 @@ def build(folder, start, end, jobs, reparse=False):
     save_json(inv, sources)
     files = [f for s in sources for f in s["files"] if "sha256" in f]
     save_json(folder/"source.json", dict(source=SERVER, collection=COLLECTION, header="YAQZ98 KWBN",
-              archive_sha256=file_hash(output), inventory_sha256=file_hash(inv), code_sha256=file_hash(Path(__file__)),
+              archive_sha256=file_hash(output), inventory_sha256=file_hash(inv), code_sha256=EXTRACTOR_SHA256,
               days=len(days), days_with_native_files=sum(any("sha256" in f for f in s["files"]) for s in sources),
               original_files=len(files), native_fields=len(fields), grids=grids,
               duplicate_native_messages=sum(f["duplicate_messages"] for f in files),

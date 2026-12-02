@@ -1,6 +1,6 @@
 # 国网光伏功率预测 12 卡实验
 
-GEFCom2014 光伏和 Stanford SKIPP’D 的数据、训练方法和完整时域定义见[公开数据回测手册](docs/OPEN_BENCHMARKS.md)。按火花奖口径核查最新成绩可查看[验收汇总](docs/results/验收汇总.csv)、[GEFCom 原赛逐站逐月成绩](docs/results/GEFCom原赛逐站逐月.csv)和 [Stanford 日前逐月成绩](docs/results/Stanford日前逐月.csv)。
+GEFCom2014 光伏与 Stanford SKIPP’D 的方法、数据和火花奖评分时域见公开数据回测手册。Stanford 的逐月表保留数据论文的 30.1 kW-DC 额定容量与模型训练时的 30.0 kW 两种口径。两套数据均可按月查看与门槛的差距。[回测手册](docs/OPEN_BENCHMARKS.md) · [逐月精度图](docs/results/光伏月度精度.png) · [Stanford 逐月成绩](docs/results/Stanford按额定容量逐月.csv) · [GEFCom 原赛逐站逐月成绩](docs/results/GEFCom原赛逐站逐月.csv)
 
 面向第 4 小时与 D+1 的精度优化。默认队列包含 **13 类模型、9,050 个唯一训练配置**。12 张卡各跑独立任务，第一批覆盖 6 个较大模型和两个主要时域，后续做输入、损失、残差基准、历史长度、容量裁剪、模型规模和分站消融。
 

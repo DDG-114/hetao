@@ -1,4 +1,6 @@
+import json
 import unittest
+from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import Mock, patch
@@ -11,6 +13,23 @@ from open_solar.ndfd_inputs import GridSky
 
 
 class GridSkyTests(unittest.TestCase):
+    def test_cache_from_older_reader_is_rebuilt_before_reuse(self):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / "days").mkdir()
+            cached = folder / "days/20180901.json"
+            cached.write_text('{"date":"2018-09-01", "fields":[{"old_grid":true}]}')
+            job = (folder, date(2018, 9, 1), False)
+            with patch.object(ndfd, "fetch", return_value=None) as fetch:
+                self.assertEqual(ndfd.daily(job), cached)
+                fetch.assert_called_once()
+            receipt = json.loads(cached.read_text())
+            self.assertEqual(receipt["fields"], [])
+            self.assertEqual(receipt["extractor_sha256"], ndfd.EXTRACTOR_SHA256)
+            with patch.object(ndfd, "fetch") as fetch:
+                self.assertEqual(ndfd.daily(job), cached)
+                fetch.assert_not_called()
+
     def test_native_packed_index_on_alternating_rows(self):
         self.assertEqual(ndfd.packed_point_index(54342, 312, True), 54342)  # Stanford roof, row 174
         self.assertEqual(ndfd.packed_point_index(53410, 312, True), 171 * 312 + 253)  # San Jose, row 171
