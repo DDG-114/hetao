@@ -554,3 +554,28 @@ for phase in fit test delay; do
 done
 python -m open_solar.ndfd_errors --root "$DELIVERY" --output stanford_daily_errors.csv
 ~~~
+
+## GEFCom 原始半小时雷达回波
+
+从澳大利亚气象局 Captains Flat 的单次扫描中，读取第二仰角的水平反射率，分别计算 20–70 公里和 70–140 公里环带的回波面积。模型区分四个方向、两种反射率门槛和过去一至三小时的变化。起报时仅取已经结束至少 30 分钟的扫描，另用 60 分钟延迟回放。用训练段确定的东澳代理区域对应三座匿名电站。[方法登记](protocols/gefcom_radar.md) · [澳大利亚气象局 AURA 原始数据](https://doi.org/10.25914/508x-9a12)
+
+沿用双雷达逐扫描面积一节的 `gefcom_radar` 参数，从原始档案重建天气并训练各任务的模型。
+
+~~~bash
+python -m open_solar.radar_subset --folder "$WEATHER/AURA"
+python -m open_solar.radar_check --archive "$WEATHER/AURA" --output "$RUN/native_radar_checks.json"
+for phase in fit seal test official delay; do
+  python -m open_solar.radar_model "${gefcom_radar[@]}" --phase "$phase" --source-kind polar \
+    --echo "$WEATHER/AURA/canberra_echo.npz" --provenance "$WEATHER/AURA/source.json" \
+    --registration docs/protocols/gefcom_radar.md --output "$RUN/radar"
+done
+~~~
+
+下载连接中断时，可指定缺少的日期，按已经收到的字节续传。程序保存每份扫描所在的原始字节范围，按 ZIP 目录记录的长度和 CRC 验证每份 HDF5 扫描，再交给同一个回波提取程序。以下为补齐 2014 年 6 月的示例。
+
+~~~bash
+python -m open_solar.radar_download_cache --archive "$WEATHER/AURA" --staging "$WEATHER/AURA_resume" \
+  --start 2014-06-01 --end 2014-06-30
+python -m open_solar.radar_download_cache --archive "$WEATHER/AURA" --staging "$WEATHER/AURA_resume" --install-only
+python -m open_solar.radar_subset --folder "$WEATHER/AURA"
+~~~
