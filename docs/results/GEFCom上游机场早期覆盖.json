@@ -1,0 +1,280 @@
+{
+  "scope": "earliest Task 1 training only; no generated forecasts or held-out labels read",
+  "training_cutoff_utc": "2012-11-06T00:00:00Z",
+  "earliest_eligible_issue_utc": "2012-04-08T01:00:00+00:00",
+  "original_pv_daylight_mask_rows": 6929,
+  "selection_plan_sha256": "b7745167046a936a3e25e6e17ea0685243840a0bccd17e23c4c7d338e38bd2b3",
+  "canberra_cloud_rows": {
+    "60": 6740,
+    "180": 6761
+  },
+  "pilot_stations": {
+    "YSWG": {
+      "airport": "Wagga Wagga",
+      "sector": "west_northwest",
+      "reason": "West of Canberra on the inland approach of eastward frontal cloud",
+      "distance_km": 158.00055372075713,
+      "bearing_from_canberra_deg": 275.3702417510651,
+      "digest": "2b609888fa5841c65691ee686d1172da4cdb4606e8695ed85e2b8e0a0b737b9d",
+      "bytes": 341,
+      "unique_release_clocks": 1,
+      "unique_usable": 1,
+      "unique_conflicts": 0,
+      "rows": 2,
+      "decoded_rows": 2,
+      "decode_errors": {},
+      "raw_issue_label_discrepancies": 0,
+      "raw_issues_first_utc": "2012-04-17T08:36:00+00:00",
+      "raw_issues_last_utc": "2012-04-17T08:36:00+00:00",
+      "native_original_examples": [
+        {
+          "archive": 1334651760,
+          "issue": 1334651760,
+          "release": 1334651760,
+          "start": 1334649600,
+          "end": 1334692800,
+          "message_sha256": "8fa7bbc08d297e1b9bff4b952966b86e7e39486e6c7cabdbd5497dbce6fb9095"
+        },
+        {
+          "archive": 1334651760,
+          "issue": 1334651760,
+          "release": 1334651760,
+          "start": 1334649600,
+          "end": 1334692800,
+          "message_sha256": "8fa7bbc08d297e1b9bff4b952966b86e7e39486e6c7cabdbd5497dbce6fb9095"
+        }
+      ],
+      "coverage": {
+        "60": {
+          "qualified_daylight_cloud": 0,
+          "qualified_in_nominal_sector": 0,
+          "qualified_bearing_constrained": 0,
+          "daylight_sector_population": 3830,
+          "daylight_bearing_population": 3251,
+          "daylight_cloud_extra_beyond_canberra": 0,
+          "qualified_distinct_utc_days": 0
+        },
+        "180": {
+          "qualified_daylight_cloud": 0,
+          "qualified_in_nominal_sector": 0,
+          "qualified_bearing_constrained": 0,
+          "daylight_sector_population": 3923,
+          "daylight_bearing_population": 3359,
+          "daylight_cloud_extra_beyond_canberra": 0,
+          "qualified_distinct_utc_days": 0
+        }
+      }
+    },
+    "YYNG": {
+      "airport": "Young",
+      "sector": "west_northwest",
+      "reason": "Nearer northwest approach for northwesterly wind and cloud bands",
+      "distance_km": 146.2467041282162,
+      "bearing_from_canberra_deg": 323.4736037002693,
+      "digest": "258af0db173d05e3c9d8941089721a28e71fdb4dfe8792a2734a8b6961f79168",
+      "bytes": 39,
+      "unique_release_clocks": 0,
+      "unique_usable": 0,
+      "unique_conflicts": 0,
+      "rows": 0,
+      "decoded_rows": 0,
+      "decode_errors": {},
+      "raw_issue_label_discrepancies": 0,
+      "raw_issues_first_utc": null,
+      "raw_issues_last_utc": null,
+      "coverage": {
+        "60": {
+          "qualified_daylight_cloud": 0,
+          "qualified_in_nominal_sector": 0,
+          "qualified_bearing_constrained": 0,
+          "daylight_sector_population": 3830,
+          "daylight_bearing_population": 3611,
+          "daylight_cloud_extra_beyond_canberra": 0,
+          "qualified_distinct_utc_days": 0
+        },
+        "180": {
+          "qualified_daylight_cloud": 0,
+          "qualified_in_nominal_sector": 0,
+          "qualified_bearing_constrained": 0,
+          "daylight_sector_population": 3923,
+          "daylight_bearing_population": 3617,
+          "daylight_cloud_extra_beyond_canberra": 0,
+          "qualified_distinct_utc_days": 0
+        }
+      }
+    },
+    "YCOM": {
+      "airport": "Cooma",
+      "sector": "south",
+      "reason": "Southern approach for cold and unstable southerly post-frontal cloud",
+      "distance_km": 111.21586913664274,
+      "bearing_from_canberra_deg": 190.44681059953396,
+      "digest": "258af0db173d05e3c9d8941089721a28e71fdb4dfe8792a2734a8b6961f79168",
+      "bytes": 39,
+      "unique_release_clocks": 0,
+      "unique_usable": 0,
+      "unique_conflicts": 0,
+      "rows": 0,
+      "decoded_rows": 0,
+      "decode_errors": {},
+      "raw_issue_label_discrepancies": 0,
+      "raw_issues_first_utc": null,
+      "raw_issues_last_utc": null,
+      "coverage": {
+        "60": {
+          "qualified_daylight_cloud": 0,
+          "qualified_in_nominal_sector": 0,
+          "qualified_bearing_constrained": 0,
+          "daylight_sector_population": 801,
+          "daylight_bearing_population": 801,
+          "daylight_cloud_extra_beyond_canberra": 0,
+          "qualified_distinct_utc_days": 0
+        },
+        "180": {
+          "qualified_daylight_cloud": 0,
+          "qualified_in_nominal_sector": 0,
+          "qualified_bearing_constrained": 0,
+          "daylight_sector_population": 792,
+          "daylight_bearing_population": 792,
+          "daylight_cloud_extra_beyond_canberra": 0,
+          "qualified_distinct_utc_days": 0
+        }
+      }
+    },
+    "YGLB": {
+      "airport": "Goulburn",
+      "sector": "east",
+      "reason": "Inland northeastern approach for east to northeast onshore flow behind the coastal escarpment",
+      "distance_km": 73.5984911814026,
+      "bearing_from_canberra_deg": 41.048206223892834,
+      "digest": "258af0db173d05e3c9d8941089721a28e71fdb4dfe8792a2734a8b6961f79168",
+      "bytes": 39,
+      "unique_release_clocks": 0,
+      "unique_usable": 0,
+      "unique_conflicts": 0,
+      "rows": 0,
+      "decoded_rows": 0,
+      "decode_errors": {},
+      "raw_issue_label_discrepancies": 0,
+      "raw_issues_first_utc": null,
+      "raw_issues_last_utc": null,
+      "coverage": {
+        "60": {
+          "qualified_daylight_cloud": 0,
+          "qualified_in_nominal_sector": 0,
+          "qualified_bearing_constrained": 0,
+          "daylight_sector_population": 753,
+          "daylight_bearing_population": 276,
+          "daylight_cloud_extra_beyond_canberra": 0,
+          "qualified_distinct_utc_days": 0
+        },
+        "180": {
+          "qualified_daylight_cloud": 0,
+          "qualified_in_nominal_sector": 0,
+          "qualified_bearing_constrained": 0,
+          "daylight_sector_population": 798,
+          "daylight_bearing_population": 261,
+          "daylight_cloud_extra_beyond_canberra": 0,
+          "qualified_distinct_utc_days": 0
+        }
+      }
+    },
+    "YMRY": {
+      "airport": "Moruya",
+      "sector": "east",
+      "reason": "East-southeast coastal observing point for onshore moist flow and windward low cloud",
+      "distance_km": 107.76365540724746,
+      "bearing_from_canberra_deg": 127.54880947413601,
+      "digest": "258af0db173d05e3c9d8941089721a28e71fdb4dfe8792a2734a8b6961f79168",
+      "bytes": 39,
+      "unique_release_clocks": 0,
+      "unique_usable": 0,
+      "unique_conflicts": 0,
+      "rows": 0,
+      "decoded_rows": 0,
+      "decode_errors": {},
+      "raw_issue_label_discrepancies": 0,
+      "raw_issues_first_utc": null,
+      "raw_issues_last_utc": null,
+      "coverage": {
+        "60": {
+          "qualified_daylight_cloud": 0,
+          "qualified_in_nominal_sector": 0,
+          "qualified_bearing_constrained": 0,
+          "daylight_sector_population": 753,
+          "daylight_bearing_population": 477,
+          "daylight_cloud_extra_beyond_canberra": 0,
+          "qualified_distinct_utc_days": 0
+        },
+        "180": {
+          "qualified_daylight_cloud": 0,
+          "qualified_in_nominal_sector": 0,
+          "qualified_bearing_constrained": 0,
+          "daylight_sector_population": 798,
+          "daylight_bearing_population": 537,
+          "daylight_cloud_extra_beyond_canberra": 0,
+          "qualified_distinct_utc_days": 0
+        }
+      }
+    },
+    "YSSY": {
+      "airport": "Sydney",
+      "sector": "east_coastal_contingency",
+      "distance_km": 236.30493596481188,
+      "bearing_from_canberra_deg": 50.617891088703985,
+      "digest": "1c8f7083c3686c79094ec7713965dca6ff6b0d9b766ed4257aa3f39f0b4cc830",
+      "bytes": 190397,
+      "unique_release_clocks": 1031,
+      "unique_usable": 995,
+      "unique_conflicts": 16,
+      "rows": 1061,
+      "decoded_rows": 1055,
+      "decode_errors": {
+        "Invalid encoded clock": 6
+      },
+      "raw_issue_label_discrepancies": 24,
+      "raw_issues_first_utc": "2012-03-26T04:29:00+00:00",
+      "raw_issues_last_utc": "2012-11-05T23:07:00+00:00",
+      "native_original_examples": [
+        {
+          "archive": 1332736140,
+          "issue": 1332736140,
+          "release": 1332736140,
+          "start": 1332741600,
+          "end": 1332849600,
+          "message_sha256": "b95eab367a5f57e5d8676fc26a4d011bdd4706f98213bea8bd0a3b881f60e970"
+        },
+        {
+          "archive": 1352156820,
+          "issue": 1352156820,
+          "release": 1352156820,
+          "start": 1352160000,
+          "end": 1352268000,
+          "message_sha256": "8d0095f847371e574f9718e11218101cbea46c6ae2d5a29401b0967f065148f1"
+        }
+      ],
+      "coverage": {
+        "60": {
+          "qualified_daylight_cloud": 6896,
+          "qualified_in_nominal_sector": 549,
+          "qualified_bearing_constrained": 309,
+          "daylight_sector_population": 549,
+          "daylight_bearing_population": 309,
+          "daylight_cloud_extra_beyond_canberra": 186,
+          "qualified_distinct_utc_days": 212
+        },
+        "180": {
+          "qualified_daylight_cloud": 6908,
+          "qualified_in_nominal_sector": 528,
+          "qualified_bearing_constrained": 288,
+          "daylight_sector_population": 528,
+          "daylight_bearing_population": 288,
+          "daylight_cloud_extra_beyond_canberra": 165,
+          "qualified_distinct_utc_days": 212
+        }
+      }
+    }
+  },
+  "primary_shortlist_selected": {},
+  "sydney_source_role": "Optional geography-defined eastern maritime contingency; not part of the preregistered five-station choice."
+}

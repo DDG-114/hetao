@@ -40,7 +40,7 @@ def draw(tables, path, font=None):
                            "Stanford uses the award's 30.0 kW rating. GEFCom uses the original hourly meters."),fontsize=11,color="#456873")
     blue,orange,green = "#156082","#c05625","#16796c"
     items = [("主实验","15 分钟","MAE",97.),("主实验","15 分钟","RMSE",96.),
-             ("主实验","第 4 小时","RMSE",95.),("西侧云图和GEFS时次订正","日前 D+1","RMSE",95.)]
+             ("主实验","第 4 小时","RMSE",95.),("低辐照幅度订正","日前 D+1","RMSE",95.)]
     labels=[]
     months = ("2019-09","2019-10")
     for index,(model,horizon,metric,threshold) in enumerate(items):
@@ -68,13 +68,9 @@ def draw(tables, path, font=None):
     left.axvline(0,color="#41535a",linestyle=(0,(4,3)),linewidth=1.1)
     left.set_xlabel(label("相对门槛的差值（百分点）","Difference from threshold (percentage points)"),labelpad=8)
     left.legend(loc="upper left",bbox_to_anchor=(-.02,-.28),ncol=2,frameon=False,handletextpad=.3)
-    cases = {row["切分或复核"] for row in gefcom}
-    fourth = "CFS短波窗口第4小时原赛逐月" if "CFS短波窗口第4小时原赛逐月" in cases else "近红外云图第4小时原赛逐月"
-    local_case = next(case for case in ("CFS短波窗口当地日前原赛逐月", "可见光云图当地日前原赛逐月",
-                                       "近红外云图当地日前原赛逐月") if case in cases)
-    series=[(fourth,"第 4 小时",label("第 4 小时","4th hour"),blue,"-","o"),
-            ("近红外云图UTC日前原赛逐月","日前 D+1",label("UTC 日前","UTC day ahead"),orange,"--","s"),
-            (local_case,"日前 D+1",label("东澳当地日前","Local day ahead"),green,"-.","^")]
+    series=[("堪培拉机场预报第4小时原赛逐月","第 4 小时",label("第 4 小时","4th hour"),blue,"-","o"),
+            ("堪培拉机场预报UTC日前原赛逐月","日前 D+1",label("UTC 日前","UTC day ahead"),orange,"--","s"),
+            ("堪培拉机场预报当地日前原赛逐月","日前 D+1",label("东澳当地日前","Local day ahead"),green,"-.","^")]
     shared=None
     for model,horizon,title,color,line,marker in series:
         by_month={}

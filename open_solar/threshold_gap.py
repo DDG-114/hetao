@@ -56,6 +56,7 @@ def write(root, output):
     for variant, label, capacity in (
         ("ndfd", "屋顶所在网格的数字云量预报", CAPACITY),
         ("revision_west", "西侧云图和GEFS时次订正", 30.0),
+        ("gefs_amplitude_gate", "低辐照幅度订正", 30.0),
     ):
         if (forecasts / variant / "skippd_2019/d1/audit_monthly.csv").is_file():
             methods.append((variant, label, capacity))

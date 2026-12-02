@@ -103,7 +103,7 @@ def ranged(cycle, field, initial_size):
     raise RuntimeError(f"Could not retrieve {cycle} {field}: {errors[-4:]}")
 
 
-def decode(messages, cycle, field):
+def decode(messages, cycle, field, units="W m**-2", level="surface", lower=-2., upper=1600.):
     if len(messages) != len(LEADS):
         raise ValueError("Incomplete flux messages")
     north, south, west, east = BOUNDS[1], BOUNDS[0], BOUNDS[2], BOUNDS[3]
@@ -115,7 +115,7 @@ def decode(messages, cycle, field):
             valid = cycle + timedelta(hours=int(expected_lead))
             keys = ("shortName", "typeOfLevel", "units", "dataDate", "dataTime",
                     "stepUnits", "stepType", "startStep", "endStep", "validityDate", "validityTime")
-            expected = (field, "surface", "W m**-2", int(cycle.strftime("%Y%m%d")), cycle.hour*100,
+            expected = (field, level, units, int(cycle.strftime("%Y%m%d")), cycle.hour*100,
                         1, "instant", int(expected_lead), int(expected_lead),
                         int(valid.strftime("%Y%m%d")), valid.hour*100)
             actual = tuple(ec.codes_get(msg, key) for key in keys)
@@ -133,7 +133,7 @@ def decode(messages, cycle, field):
             if grid != this_grid:
                 raise ValueError("Inconsistent Gaussian grid or scanning order")
             field_values = np.asarray(ec.codes_get_elements(msg, "values", indexes), np.float32)
-            if not np.isfinite(field_values).all() or np.any((field_values < -2) | (field_values > 1600)):
+            if not np.isfinite(field_values).all() or np.any((field_values < lower) | (field_values > upper)):
                 raise ValueError("Unexpected shortwave radiation values")
             values.append(np.maximum(field_values, 0))
         finally:

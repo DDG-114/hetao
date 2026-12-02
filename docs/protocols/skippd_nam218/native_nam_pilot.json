@@ -1,0 +1,1278 @@
+[
+  {
+    "name": "nam_218_20190815_0000_021.grb2",
+    "url": "https://www.ncei.noaa.gov/thredds/fileServer/model-nam218-old/201908/20190815/nam_218_20190815_0000_021.grb2",
+    "actual_url": "https://www.ncei.noaa.gov/thredds/fileServer/model-nam218-old/201908/20190815/nam_218_20190815_0000_021.grb2",
+    "sha256": "5fe9892ace72d75b679c5a4925635c7b185fa7890c5e7e53bd84b7b09aad589b",
+    "byte_count": 66481736,
+    "message_count": 404,
+    "last_modified": "Thu, 22 Aug 2019 15:03:57 GMT",
+    "etag": null,
+    "cycle_utc": 1565827200,
+    "forecast_hour": 21,
+    "records": [
+      {
+        "meta": {
+          "shortName": "r",
+          "name": "Relative humidity",
+          "units": "%",
+          "discipline": 0,
+          "parameterCategory": 1,
+          "parameterNumber": 1,
+          "typeOfLevel": "isobaricInhPa",
+          "level": 925,
+          "stepType": "instant",
+          "forecastTime": 21,
+          "startStep": 21,
+          "endStep": 21,
+          "stepUnits": 1,
+          "dataDate": 20190815,
+          "dataTime": 0,
+          "validityDate": 20190815,
+          "validityTime": 2100,
+          "generatingProcessIdentifier": 84,
+          "typeOfGeneratingProcess": 2,
+          "significanceOfReferenceTime": 1,
+          "gridType": "lambert",
+          "Nx": 614,
+          "Ny": 428,
+          "DxInMetres": 12191.0,
+          "DyInMetres": 12191.0,
+          "alternativeRowScanning": 0
+        },
+        "message_sha256": "5229ebe68a7311c3606f0871114f0b7f84c07b0d56eacedf47167d03c6dff54f",
+        "byte_offset": 41642197,
+        "byte_count": 119176,
+        "samples": {
+          "roof": {
+            "value": 11.0,
+            "distance_km": 4.534870464807042,
+            "lat": 37.44953817977553,
+            "lon": -122.21680530601293
+          },
+          "halfmoon": {
+            "value": 14.0,
+            "distance_km": 2.769088973836878,
+            "lat": 37.51143677870664,
+            "lon": -122.50788439224635
+          },
+          "foothills": {
+            "value": 12.0,
+            "distance_km": 4.954513459926012,
+            "lat": 37.323333502012076,
+            "lon": -122.32183905723184
+          },
+          "moffett": {
+            "value": 12.0,
+            "distance_km": 6.050225519992015,
+            "lat": 37.36596721924044,
+            "lon": -122.05803985360035
+          },
+          "sfo": {
+            "value": 17.0,
+            "distance_km": 2.8138798626815817,
+            "lat": 37.63765876964156,
+            "lon": -122.40288529964022
+          },
+          "sanjose": {
+            "value": 14.0,
+            "distance_km": 3.0638315912584324,
+            "lat": 37.38712825922697,
+            "lon": -121.92606220968878
+          },
+          "hayward": {
+            "value": 20.0,
+            "distance_km": 2.781082603553597,
+            "lat": 37.68036226122504,
+            "lon": -122.13834598934625
+          }
+        }
+      },
+      {
+        "meta": {
+          "shortName": "r",
+          "name": "Relative humidity",
+          "units": "%",
+          "discipline": 0,
+          "parameterCategory": 1,
+          "parameterNumber": 1,
+          "typeOfLevel": "isobaricInhPa",
+          "level": 950,
+          "stepType": "instant",
+          "forecastTime": 21,
+          "startStep": 21,
+          "endStep": 21,
+          "stepUnits": 1,
+          "dataDate": 20190815,
+          "dataTime": 0,
+          "validityDate": 20190815,
+          "validityTime": 2100,
+          "generatingProcessIdentifier": 84,
+          "typeOfGeneratingProcess": 2,
+          "significanceOfReferenceTime": 1,
+          "gridType": "lambert",
+          "Nx": 614,
+          "Ny": 428,
+          "DxInMetres": 12191.0,
+          "DyInMetres": 12191.0,
+          "alternativeRowScanning": 0
+        },
+        "message_sha256": "2c42cda262547157ebffd573e3d522c8137470af38f22f3b7ec3ba4ebed79f24",
+        "byte_offset": 43035092,
+        "byte_count": 121653,
+        "samples": {
+          "roof": {
+            "value": 15.0,
+            "distance_km": 4.534870464807042,
+            "lat": 37.44953817977553,
+            "lon": -122.21680530601293
+          },
+          "halfmoon": {
+            "value": 10.0,
+            "distance_km": 2.769088973836878,
+            "lat": 37.51143677870664,
+            "lon": -122.50788439224635
+          },
+          "foothills": {
+            "value": 21.0,
+            "distance_km": 4.954513459926012,
+            "lat": 37.323333502012076,
+            "lon": -122.32183905723184
+          },
+          "moffett": {
+            "value": 26.0,
+            "distance_km": 6.050225519992015,
+            "lat": 37.36596721924044,
+            "lon": -122.05803985360035
+          },
+          "sfo": {
+            "value": 9.0,
+            "distance_km": 2.8138798626815817,
+            "lat": 37.63765876964156,
+            "lon": -122.40288529964022
+          },
+          "sanjose": {
+            "value": 23.0,
+            "distance_km": 3.0638315912584324,
+            "lat": 37.38712825922697,
+            "lon": -121.92606220968878
+          },
+          "hayward": {
+            "value": 14.0,
+            "distance_km": 2.781082603553597,
+            "lat": 37.68036226122504,
+            "lon": -122.13834598934625
+          }
+        }
+      },
+      {
+        "meta": {
+          "shortName": "2r",
+          "name": "2 metre relative humidity",
+          "units": "%",
+          "discipline": 0,
+          "parameterCategory": 1,
+          "parameterNumber": 1,
+          "typeOfLevel": "heightAboveGround",
+          "level": 2,
+          "stepType": "instant",
+          "forecastTime": 21,
+          "startStep": 21,
+          "endStep": 21,
+          "stepUnits": 1,
+          "dataDate": 20190815,
+          "dataTime": 0,
+          "validityDate": 20190815,
+          "validityTime": 2100,
+          "generatingProcessIdentifier": 84,
+          "typeOfGeneratingProcess": 2,
+          "significanceOfReferenceTime": 1,
+          "gridType": "lambert",
+          "Nx": 614,
+          "Ny": 428,
+          "DxInMetres": 12191.0,
+          "DyInMetres": 12191.0,
+          "alternativeRowScanning": 0
+        },
+        "message_sha256": "c37040964c1d85f45ef8bb495fdec6e643a0f6c5b5a4fbf3bd13914340ae04bd",
+        "byte_offset": 51643714,
+        "byte_count": 216280,
+        "samples": {
+          "roof": {
+            "value": 33.62848434448242,
+            "distance_km": 4.534870464807042,
+            "lat": 37.44953817977553,
+            "lon": -122.21680530601293
+          },
+          "halfmoon": {
+            "value": 80.52848434448242,
+            "distance_km": 2.769088973836878,
+            "lat": 37.51143677870664,
+            "lon": -122.50788439224635
+          },
+          "foothills": {
+            "value": 43.228484344482425,
+            "distance_km": 4.954513459926012,
+            "lat": 37.323333502012076,
+            "lon": -122.32183905723184
+          },
+          "moffett": {
+            "value": 20.228484344482425,
+            "distance_km": 6.050225519992015,
+            "lat": 37.36596721924044,
+            "lon": -122.05803985360035
+          },
+          "sfo": {
+            "value": 68.12848434448243,
+            "distance_km": 2.8138798626815817,
+            "lat": 37.63765876964156,
+            "lon": -122.40288529964022
+          },
+          "sanjose": {
+            "value": 17.628484344482423,
+            "distance_km": 3.0638315912584324,
+            "lat": 37.38712825922697,
+            "lon": -121.92606220968878
+          },
+          "hayward": {
+            "value": 37.02848434448242,
+            "distance_km": 2.781082603553597,
+            "lat": 37.68036226122504,
+            "lon": -122.13834598934625
+          }
+        }
+      },
+      {
+        "meta": {
+          "shortName": "tp",
+          "name": "Total Precipitation",
+          "units": "kg m**-2",
+          "discipline": 0,
+          "parameterCategory": 1,
+          "parameterNumber": 8,
+          "typeOfLevel": "surface",
+          "level": 0,
+          "stepType": "accum",
+          "forecastTime": 12,
+          "startStep": 12,
+          "endStep": 21,
+          "stepUnits": 1,
+          "numberOfTimeRange": 1,
+          "indicatorOfUnitForTimeRange": 1,
+          "lengthOfTimeRange": 9,
+          "typeOfStatisticalProcessing": 1,
+          "dataDate": 20190815,
+          "dataTime": 0,
+          "validityDate": 20190815,
+          "validityTime": 2100,
+          "generatingProcessIdentifier": 84,
+          "typeOfGeneratingProcess": 2,
+          "significanceOfReferenceTime": 1,
+          "gridType": "lambert",
+          "Nx": 614,
+          "Ny": 428,
+          "DxInMetres": 12191.0,
+          "DyInMetres": 12191.0,
+          "alternativeRowScanning": 0
+        },
+        "message_sha256": "5341f5df175a81820045a0172c42f6b6984cac5f6b3b0f3b9b3d5a1ae22e58f3",
+        "byte_offset": 53386678,
+        "byte_count": 107611,
+        "samples": {
+          "roof": {
+            "value": 0.0,
+            "distance_km": 4.534870464807042,
+            "lat": 37.44953817977553,
+            "lon": -122.21680530601293
+          },
+          "halfmoon": {
+            "value": 0.4375,
+            "distance_km": 2.769088973836878,
+            "lat": 37.51143677870664,
+            "lon": -122.50788439224635
+          },
+          "foothills": {
+            "value": 0.0,
+            "distance_km": 4.954513459926012,
+            "lat": 37.323333502012076,
+            "lon": -122.32183905723184
+          },
+          "moffett": {
+            "value": 0.0,
+            "distance_km": 6.050225519992015,
+            "lat": 37.36596721924044,
+            "lon": -122.05803985360035
+          },
+          "sfo": {
+            "value": 0.0625,
+            "distance_km": 2.8138798626815817,
+            "lat": 37.63765876964156,
+            "lon": -122.40288529964022
+          },
+          "sanjose": {
+            "value": 0.0,
+            "distance_km": 3.0638315912584324,
+            "lat": 37.38712825922697,
+            "lon": -121.92606220968878
+          },
+          "hayward": {
+            "value": 0.0,
+            "distance_km": 2.781082603553597,
+            "lat": 37.68036226122504,
+            "lon": -122.13834598934625
+          }
+        }
+      },
+      {
+        "meta": {
+          "shortName": "tcc",
+          "name": "Total Cloud Cover",
+          "units": "%",
+          "discipline": 0,
+          "parameterCategory": 6,
+          "parameterNumber": 1,
+          "typeOfLevel": "atmosphereSingleLayer",
+          "level": 0,
+          "stepType": "instant",
+          "forecastTime": 21,
+          "startStep": 21,
+          "endStep": 21,
+          "stepUnits": 1,
+          "dataDate": 20190815,
+          "dataTime": 0,
+          "validityDate": 20190815,
+          "validityTime": 2100,
+          "generatingProcessIdentifier": 84,
+          "typeOfGeneratingProcess": 2,
+          "significanceOfReferenceTime": 1,
+          "gridType": "lambert",
+          "Nx": 614,
+          "Ny": 428,
+          "DxInMetres": 12191.0,
+          "DyInMetres": 12191.0,
+          "alternativeRowScanning": 0
+        },
+        "message_sha256": "52778faf47085f4b9f0cee86751d053d20e162b8de0ac11cbea43e6d5fa6b169",
+        "byte_offset": 65028424,
+        "byte_count": 141612,
+        "samples": {
+          "roof": {
+            "value": 4.0,
+            "distance_km": 4.534870464807042,
+            "lat": 37.44953817977553,
+            "lon": -122.21680530601293
+          },
+          "halfmoon": {
+            "value": 57.0,
+            "distance_km": 2.769088973836878,
+            "lat": 37.51143677870664,
+            "lon": -122.50788439224635
+          },
+          "foothills": {
+            "value": 29.0,
+            "distance_km": 4.954513459926012,
+            "lat": 37.323333502012076,
+            "lon": -122.32183905723184
+          },
+          "moffett": {
+            "value": 0.0,
+            "distance_km": 6.050225519992015,
+            "lat": 37.36596721924044,
+            "lon": -122.05803985360035
+          },
+          "sfo": {
+            "value": 37.0,
+            "distance_km": 2.8138798626815817,
+            "lat": 37.63765876964156,
+            "lon": -122.40288529964022
+          },
+          "sanjose": {
+            "value": 0.0,
+            "distance_km": 3.0638315912584324,
+            "lat": 37.38712825922697,
+            "lon": -121.92606220968878
+          },
+          "hayward": {
+            "value": 8.0,
+            "distance_km": 2.781082603553597,
+            "lat": 37.68036226122504,
+            "lon": -122.13834598934625
+          }
+        }
+      },
+      {
+        "meta": {
+          "shortName": "sdswrf",
+          "name": "Surface downward short-wave radiation flux",
+          "units": "W m**-2",
+          "discipline": 0,
+          "parameterCategory": 4,
+          "parameterNumber": 192,
+          "typeOfLevel": "surface",
+          "level": 0,
+          "stepType": "instant",
+          "forecastTime": 21,
+          "startStep": 21,
+          "endStep": 21,
+          "stepUnits": 1,
+          "dataDate": 20190815,
+          "dataTime": 0,
+          "validityDate": 20190815,
+          "validityTime": 2100,
+          "generatingProcessIdentifier": 84,
+          "typeOfGeneratingProcess": 2,
+          "significanceOfReferenceTime": 1,
+          "gridType": "lambert",
+          "Nx": 614,
+          "Ny": 428,
+          "DxInMetres": 12191.0,
+          "DyInMetres": 12191.0,
+          "alternativeRowScanning": 0
+        },
+        "message_sha256": "83f5ce53c622338e284be58aee3cce5d762eece57847f5646040ba36c184592a",
+        "byte_offset": 65170036,
+        "byte_count": 280006,
+        "samples": {
+          "roof": {
+            "value": 970.3712981939316,
+            "distance_km": 4.534870464807042,
+            "lat": 37.44953817977553,
+            "lon": -122.21680530601293
+          },
+          "halfmoon": {
+            "value": 582.3712981939316,
+            "distance_km": 2.769088973836878,
+            "lat": 37.51143677870664,
+            "lon": -122.50788439224635
+          },
+          "foothills": {
+            "value": 970.3712981939316,
+            "distance_km": 4.954513459926012,
+            "lat": 37.323333502012076,
+            "lon": -122.32183905723184
+          },
+          "moffett": {
+            "value": 973.3712981939316,
+            "distance_km": 6.050225519992015,
+            "lat": 37.36596721924044,
+            "lon": -122.05803985360035
+          },
+          "sfo": {
+            "value": 948.3712981939316,
+            "distance_km": 2.8138798626815817,
+            "lat": 37.63765876964156,
+            "lon": -122.40288529964022
+          },
+          "sanjose": {
+            "value": 971.3712981939316,
+            "distance_km": 3.0638315912584324,
+            "lat": 37.38712825922697,
+            "lon": -121.92606220968878
+          },
+          "hayward": {
+            "value": 957.3712981939316,
+            "distance_km": 2.781082603553597,
+            "lat": 37.68036226122504,
+            "lon": -122.13834598934625
+          }
+        }
+      },
+      {
+        "meta": {
+          "shortName": "suswrf",
+          "name": "Surface upward short-wave radiation flux",
+          "units": "W m**-2",
+          "discipline": 0,
+          "parameterCategory": 4,
+          "parameterNumber": 193,
+          "typeOfLevel": "surface",
+          "level": 0,
+          "stepType": "instant",
+          "forecastTime": 21,
+          "startStep": 21,
+          "endStep": 21,
+          "stepUnits": 1,
+          "dataDate": 20190815,
+          "dataTime": 0,
+          "validityDate": 20190815,
+          "validityTime": 2100,
+          "generatingProcessIdentifier": 84,
+          "typeOfGeneratingProcess": 2,
+          "significanceOfReferenceTime": 1,
+          "gridType": "lambert",
+          "Nx": 614,
+          "Ny": 428,
+          "DxInMetres": 12191.0,
+          "DyInMetres": 12191.0,
+          "alternativeRowScanning": 0
+        },
+        "message_sha256": "76e2d0878882cec3a0df4b8c575f8b496a5fdb936f81744a74bdeb81bf91d746",
+        "byte_offset": 65743830,
+        "byte_count": 291885,
+        "samples": {
+          "roof": {
+            "value": 190.83752152919772,
+            "distance_km": 4.534870464807042,
+            "lat": 37.44953817977553,
+            "lon": -122.21680530601293
+          },
+          "halfmoon": {
+            "value": 82.0375215291977,
+            "distance_km": 2.769088973836878,
+            "lat": 37.51143677870664,
+            "lon": -122.50788439224635
+          },
+          "foothills": {
+            "value": 190.7375215291977,
+            "distance_km": 4.954513459926012,
+            "lat": 37.323333502012076,
+            "lon": -122.32183905723184
+          },
+          "moffett": {
+            "value": 191.1375215291977,
+            "distance_km": 6.050225519992015,
+            "lat": 37.36596721924044,
+            "lon": -122.05803985360035
+          },
+          "sfo": {
+            "value": 126.8375215291977,
+            "distance_km": 2.8138798626815817,
+            "lat": 37.63765876964156,
+            "lon": -122.40288529964022
+          },
+          "sanjose": {
+            "value": 185.0375215291977,
+            "distance_km": 3.0638315912584324,
+            "lat": 37.38712825922697,
+            "lon": -121.92606220968878
+          },
+          "hayward": {
+            "value": 179.33752152919772,
+            "distance_km": 2.781082603553597,
+            "lat": 37.68036226122504,
+            "lon": -122.13834598934625
+          }
+        }
+      },
+      {
+        "meta": {
+          "shortName": "tp",
+          "name": "Total Precipitation",
+          "units": "kg m**-2",
+          "discipline": 0,
+          "parameterCategory": 1,
+          "parameterNumber": 8,
+          "typeOfLevel": "surface",
+          "level": 0,
+          "stepType": "accum",
+          "forecastTime": 18,
+          "startStep": 18,
+          "endStep": 21,
+          "stepUnits": 1,
+          "numberOfTimeRange": 1,
+          "indicatorOfUnitForTimeRange": 1,
+          "lengthOfTimeRange": 3,
+          "typeOfStatisticalProcessing": 1,
+          "dataDate": 20190815,
+          "dataTime": 0,
+          "validityDate": 20190815,
+          "validityTime": 2100,
+          "generatingProcessIdentifier": 84,
+          "typeOfGeneratingProcess": 2,
+          "significanceOfReferenceTime": 1,
+          "gridType": "lambert",
+          "Nx": 614,
+          "Ny": 428,
+          "DxInMetres": 12191.0,
+          "DyInMetres": 12191.0,
+          "alternativeRowScanning": 0
+        },
+        "message_sha256": "251868c471e042f975a04e60a6821847036da011b1328f38bfe12c8ec12c6fd5",
+        "byte_offset": 66297580,
+        "byte_count": 117846,
+        "samples": {
+          "roof": {
+            "value": 0.0,
+            "distance_km": 4.534870464807042,
+            "lat": 37.44953817977553,
+            "lon": -122.21680530601293
+          },
+          "halfmoon": {
+            "value": 0.13,
+            "distance_km": 2.769088973836878,
+            "lat": 37.51143677870664,
+            "lon": -122.50788439224635
+          },
+          "foothills": {
+            "value": 0.0,
+            "distance_km": 4.954513459926012,
+            "lat": 37.323333502012076,
+            "lon": -122.32183905723184
+          },
+          "moffett": {
+            "value": 0.0,
+            "distance_km": 6.050225519992015,
+            "lat": 37.36596721924044,
+            "lon": -122.05803985360035
+          },
+          "sfo": {
+            "value": 0.0,
+            "distance_km": 2.8138798626815817,
+            "lat": 37.63765876964156,
+            "lon": -122.40288529964022
+          },
+          "sanjose": {
+            "value": 0.0,
+            "distance_km": 3.0638315912584324,
+            "lat": 37.38712825922697,
+            "lon": -121.92606220968878
+          },
+          "hayward": {
+            "value": 0.0,
+            "distance_km": 2.781082603553597,
+            "lat": 37.68036226122504,
+            "lon": -122.13834598934625
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "nam_218_20190815_0000_024.grb2",
+    "url": "https://www.ncei.noaa.gov/thredds/fileServer/model-nam218-old/201908/20190815/nam_218_20190815_0000_024.grb2",
+    "actual_url": "https://www.ncei.noaa.gov/thredds/fileServer/model-nam218-old/201908/20190815/nam_218_20190815_0000_024.grb2",
+    "sha256": "c3e8c673e5045b8eaf63570670b55112ebbf0d8e6559341d451e4d69897c381e",
+    "byte_count": 66857152,
+    "message_count": 404,
+    "last_modified": "Thu, 22 Aug 2019 15:03:47 GMT",
+    "etag": null,
+    "cycle_utc": 1565827200,
+    "forecast_hour": 24,
+    "records": [
+      {
+        "meta": {
+          "shortName": "r",
+          "name": "Relative humidity",
+          "units": "%",
+          "discipline": 0,
+          "parameterCategory": 1,
+          "parameterNumber": 1,
+          "typeOfLevel": "isobaricInhPa",
+          "level": 925,
+          "stepType": "instant",
+          "forecastTime": 24,
+          "startStep": 24,
+          "endStep": 24,
+          "stepUnits": 1,
+          "dataDate": 20190815,
+          "dataTime": 0,
+          "validityDate": 20190816,
+          "validityTime": 0,
+          "generatingProcessIdentifier": 84,
+          "typeOfGeneratingProcess": 2,
+          "significanceOfReferenceTime": 1,
+          "gridType": "lambert",
+          "Nx": 614,
+          "Ny": 428,
+          "DxInMetres": 12191.0,
+          "DyInMetres": 12191.0,
+          "alternativeRowScanning": 0
+        },
+        "message_sha256": "454faab618011c04991b4bdac681dc833f8c5771508e6b2ae7e9d74440f56689",
+        "byte_offset": 42264909,
+        "byte_count": 119767,
+        "samples": {
+          "roof": {
+            "value": 7.103515863418579,
+            "distance_km": 4.534870464807042,
+            "lat": 37.44953817977553,
+            "lon": -122.21680530601293
+          },
+          "halfmoon": {
+            "value": 13.103515863418579,
+            "distance_km": 2.769088973836878,
+            "lat": 37.51143677870664,
+            "lon": -122.50788439224635
+          },
+          "foothills": {
+            "value": 10.103515863418579,
+            "distance_km": 4.954513459926012,
+            "lat": 37.323333502012076,
+            "lon": -122.32183905723184
+          },
+          "moffett": {
+            "value": 10.103515863418579,
+            "distance_km": 6.050225519992015,
+            "lat": 37.36596721924044,
+            "lon": -122.05803985360035
+          },
+          "sfo": {
+            "value": 17.10351586341858,
+            "distance_km": 2.8138798626815817,
+            "lat": 37.63765876964156,
+            "lon": -122.40288529964022
+          },
+          "sanjose": {
+            "value": 10.103515863418579,
+            "distance_km": 3.0638315912584324,
+            "lat": 37.38712825922697,
+            "lon": -121.92606220968878
+          },
+          "hayward": {
+            "value": 18.10351586341858,
+            "distance_km": 2.781082603553597,
+            "lat": 37.68036226122504,
+            "lon": -122.13834598934625
+          }
+        }
+      },
+      {
+        "meta": {
+          "shortName": "r",
+          "name": "Relative humidity",
+          "units": "%",
+          "discipline": 0,
+          "parameterCategory": 1,
+          "parameterNumber": 1,
+          "typeOfLevel": "isobaricInhPa",
+          "level": 950,
+          "stepType": "instant",
+          "forecastTime": 24,
+          "startStep": 24,
+          "endStep": 24,
+          "stepUnits": 1,
+          "dataDate": 20190815,
+          "dataTime": 0,
+          "validityDate": 20190816,
+          "validityTime": 0,
+          "generatingProcessIdentifier": 84,
+          "typeOfGeneratingProcess": 2,
+          "significanceOfReferenceTime": 1,
+          "gridType": "lambert",
+          "Nx": 614,
+          "Ny": 428,
+          "DxInMetres": 12191.0,
+          "DyInMetres": 12191.0,
+          "alternativeRowScanning": 0
+        },
+        "message_sha256": "09e830cb83320acba72882ca13424c95f3633c80a63c63e37235a4ff85118e54",
+        "byte_offset": 43639122,
+        "byte_count": 121872,
+        "samples": {
+          "roof": {
+            "value": 9.999999523162842,
+            "distance_km": 4.534870464807042,
+            "lat": 37.44953817977553,
+            "lon": -122.21680530601293
+          },
+          "halfmoon": {
+            "value": 8.999999523162842,
+            "distance_km": 2.769088973836878,
+            "lat": 37.51143677870664,
+            "lon": -122.50788439224635
+          },
+          "foothills": {
+            "value": 15.999999523162842,
+            "distance_km": 4.954513459926012,
+            "lat": 37.323333502012076,
+            "lon": -122.32183905723184
+          },
+          "moffett": {
+            "value": 20.999999523162842,
+            "distance_km": 6.050225519992015,
+            "lat": 37.36596721924044,
+            "lon": -122.05803985360035
+          },
+          "sfo": {
+            "value": 9.999999523162842,
+            "distance_km": 2.8138798626815817,
+            "lat": 37.63765876964156,
+            "lon": -122.40288529964022
+          },
+          "sanjose": {
+            "value": 25.999999523162842,
+            "distance_km": 3.0638315912584324,
+            "lat": 37.38712825922697,
+            "lon": -121.92606220968878
+          },
+          "hayward": {
+            "value": 12.999999523162842,
+            "distance_km": 2.781082603553597,
+            "lat": 37.68036226122504,
+            "lon": -122.13834598934625
+          }
+        }
+      },
+      {
+        "meta": {
+          "shortName": "2r",
+          "name": "2 metre relative humidity",
+          "units": "%",
+          "discipline": 0,
+          "parameterCategory": 1,
+          "parameterNumber": 1,
+          "typeOfLevel": "heightAboveGround",
+          "level": 2,
+          "stepType": "instant",
+          "forecastTime": 24,
+          "startStep": 24,
+          "endStep": 24,
+          "stepUnits": 1,
+          "dataDate": 20190815,
+          "dataTime": 0,
+          "validityDate": 20190816,
+          "validityTime": 0,
+          "generatingProcessIdentifier": 84,
+          "typeOfGeneratingProcess": 2,
+          "significanceOfReferenceTime": 1,
+          "gridType": "lambert",
+          "Nx": 614,
+          "Ny": 428,
+          "DxInMetres": 12191.0,
+          "DyInMetres": 12191.0,
+          "alternativeRowScanning": 0
+        },
+        "message_sha256": "ffff2282086bd23f0455ef493f90c9ec33dddc1b40060ef204c1b960820d2e8b",
+        "byte_offset": 52117486,
+        "byte_count": 218080,
+        "samples": {
+          "roof": {
+            "value": 43.44515457153321,
+            "distance_km": 4.534870464807042,
+            "lat": 37.44953817977553,
+            "lon": -122.21680530601293
+          },
+          "halfmoon": {
+            "value": 83.7451545715332,
+            "distance_km": 2.769088973836878,
+            "lat": 37.51143677870664,
+            "lon": -122.50788439224635
+          },
+          "foothills": {
+            "value": 54.94515457153321,
+            "distance_km": 4.954513459926012,
+            "lat": 37.323333502012076,
+            "lon": -122.32183905723184
+          },
+          "moffett": {
+            "value": 27.645154571533205,
+            "distance_km": 6.050225519992015,
+            "lat": 37.36596721924044,
+            "lon": -122.05803985360035
+          },
+          "sfo": {
+            "value": 72.2451545715332,
+            "distance_km": 2.8138798626815817,
+            "lat": 37.63765876964156,
+            "lon": -122.40288529964022
+          },
+          "sanjose": {
+            "value": 21.745154571533206,
+            "distance_km": 3.0638315912584324,
+            "lat": 37.38712825922697,
+            "lon": -121.92606220968878
+          },
+          "hayward": {
+            "value": 46.5451545715332,
+            "distance_km": 2.781082603553597,
+            "lat": 37.68036226122504,
+            "lon": -122.13834598934625
+          }
+        }
+      },
+      {
+        "meta": {
+          "shortName": "tp",
+          "name": "Total Precipitation",
+          "units": "kg m**-2",
+          "discipline": 0,
+          "parameterCategory": 1,
+          "parameterNumber": 8,
+          "typeOfLevel": "surface",
+          "level": 0,
+          "stepType": "accum",
+          "forecastTime": 12,
+          "startStep": 12,
+          "endStep": 24,
+          "stepUnits": 1,
+          "numberOfTimeRange": 1,
+          "indicatorOfUnitForTimeRange": 1,
+          "lengthOfTimeRange": 12,
+          "typeOfStatisticalProcessing": 1,
+          "dataDate": 20190815,
+          "dataTime": 0,
+          "validityDate": 20190816,
+          "validityTime": 0,
+          "generatingProcessIdentifier": 84,
+          "typeOfGeneratingProcess": 2,
+          "significanceOfReferenceTime": 1,
+          "gridType": "lambert",
+          "Nx": 614,
+          "Ny": 428,
+          "DxInMetres": 12191.0,
+          "DyInMetres": 12191.0,
+          "alternativeRowScanning": 0
+        },
+        "message_sha256": "1e0d2fef8bc0c33cb12116a48454a9c6111cca63036d253950116d3c070119a1",
+        "byte_offset": 53859643,
+        "byte_count": 121501,
+        "samples": {
+          "roof": {
+            "value": 0.0,
+            "distance_km": 4.534870464807042,
+            "lat": 37.44953817977553,
+            "lon": -122.21680530601293
+          },
+          "halfmoon": {
+            "value": 0.5625,
+            "distance_km": 2.769088973836878,
+            "lat": 37.51143677870664,
+            "lon": -122.50788439224635
+          },
+          "foothills": {
+            "value": 0.0,
+            "distance_km": 4.954513459926012,
+            "lat": 37.323333502012076,
+            "lon": -122.32183905723184
+          },
+          "moffett": {
+            "value": 0.0,
+            "distance_km": 6.050225519992015,
+            "lat": 37.36596721924044,
+            "lon": -122.05803985360035
+          },
+          "sfo": {
+            "value": 0.0625,
+            "distance_km": 2.8138798626815817,
+            "lat": 37.63765876964156,
+            "lon": -122.40288529964022
+          },
+          "sanjose": {
+            "value": 0.0,
+            "distance_km": 3.0638315912584324,
+            "lat": 37.38712825922697,
+            "lon": -121.92606220968878
+          },
+          "hayward": {
+            "value": 0.0,
+            "distance_km": 2.781082603553597,
+            "lat": 37.68036226122504,
+            "lon": -122.13834598934625
+          }
+        }
+      },
+      {
+        "meta": {
+          "shortName": "tcc",
+          "name": "Total Cloud Cover",
+          "units": "%",
+          "discipline": 0,
+          "parameterCategory": 6,
+          "parameterNumber": 1,
+          "typeOfLevel": "atmosphereSingleLayer",
+          "level": 0,
+          "stepType": "instant",
+          "forecastTime": 24,
+          "startStep": 24,
+          "endStep": 24,
+          "stepUnits": 1,
+          "dataDate": 20190815,
+          "dataTime": 0,
+          "validityDate": 20190816,
+          "validityTime": 0,
+          "generatingProcessIdentifier": 84,
+          "typeOfGeneratingProcess": 2,
+          "significanceOfReferenceTime": 1,
+          "gridType": "lambert",
+          "Nx": 614,
+          "Ny": 428,
+          "DxInMetres": 12191.0,
+          "DyInMetres": 12191.0,
+          "alternativeRowScanning": 0
+        },
+        "message_sha256": "04483bee9e64aad41ca819f4646994afccb380699cf5c44cf280c86d5337255e",
+        "byte_offset": 65584697,
+        "byte_count": 143239,
+        "samples": {
+          "roof": {
+            "value": 6.0,
+            "distance_km": 4.534870464807042,
+            "lat": 37.44953817977553,
+            "lon": -122.21680530601293
+          },
+          "halfmoon": {
+            "value": 59.0,
+            "distance_km": 2.769088973836878,
+            "lat": 37.51143677870664,
+            "lon": -122.50788439224635
+          },
+          "foothills": {
+            "value": 31.0,
+            "distance_km": 4.954513459926012,
+            "lat": 37.323333502012076,
+            "lon": -122.32183905723184
+          },
+          "moffett": {
+            "value": 0.0,
+            "distance_km": 6.050225519992015,
+            "lat": 37.36596721924044,
+            "lon": -122.05803985360035
+          },
+          "sfo": {
+            "value": 39.0,
+            "distance_km": 2.8138798626815817,
+            "lat": 37.63765876964156,
+            "lon": -122.40288529964022
+          },
+          "sanjose": {
+            "value": 0.0,
+            "distance_km": 3.0638315912584324,
+            "lat": 37.38712825922697,
+            "lon": -121.92606220968878
+          },
+          "hayward": {
+            "value": 8.0,
+            "distance_km": 2.781082603553597,
+            "lat": 37.68036226122504,
+            "lon": -122.13834598934625
+          }
+        }
+      },
+      {
+        "meta": {
+          "shortName": "sdswrf",
+          "name": "Surface downward short-wave radiation flux",
+          "units": "W m**-2",
+          "discipline": 0,
+          "parameterCategory": 4,
+          "parameterNumber": 192,
+          "typeOfLevel": "surface",
+          "level": 0,
+          "stepType": "instant",
+          "forecastTime": 24,
+          "startStep": 24,
+          "endStep": 24,
+          "stepUnits": 1,
+          "dataDate": 20190815,
+          "dataTime": 0,
+          "validityDate": 20190816,
+          "validityTime": 0,
+          "generatingProcessIdentifier": 84,
+          "typeOfGeneratingProcess": 2,
+          "significanceOfReferenceTime": 1,
+          "gridType": "lambert",
+          "Nx": 614,
+          "Ny": 428,
+          "DxInMetres": 12191.0,
+          "DyInMetres": 12191.0,
+          "alternativeRowScanning": 0
+        },
+        "message_sha256": "26e059c6b52d329317afbc7afd2df1f6306b4af08f840cade8e5dd0eb861cc65",
+        "byte_offset": 65727936,
+        "byte_count": 187465,
+        "samples": {
+          "roof": {
+            "value": 572.0,
+            "distance_km": 4.534870464807042,
+            "lat": 37.44953817977553,
+            "lon": -122.21680530601293
+          },
+          "halfmoon": {
+            "value": 343.0,
+            "distance_km": 2.769088973836878,
+            "lat": 37.51143677870664,
+            "lon": -122.50788439224635
+          },
+          "foothills": {
+            "value": 569.0,
+            "distance_km": 4.954513459926012,
+            "lat": 37.323333502012076,
+            "lon": -122.32183905723184
+          },
+          "moffett": {
+            "value": 570.0,
+            "distance_km": 6.050225519992015,
+            "lat": 37.36596721924044,
+            "lon": -122.05803985360035
+          },
+          "sfo": {
+            "value": 555.0,
+            "distance_km": 2.8138798626815817,
+            "lat": 37.63765876964156,
+            "lon": -122.40288529964022
+          },
+          "sanjose": {
+            "value": 568.0,
+            "distance_km": 3.0638315912584324,
+            "lat": 37.38712825922697,
+            "lon": -121.92606220968878
+          },
+          "hayward": {
+            "value": 563.0,
+            "distance_km": 2.781082603553597,
+            "lat": 37.68036226122504,
+            "lon": -122.13834598934625
+          }
+        }
+      },
+      {
+        "meta": {
+          "shortName": "suswrf",
+          "name": "Surface upward short-wave radiation flux",
+          "units": "W m**-2",
+          "discipline": 0,
+          "parameterCategory": 4,
+          "parameterNumber": 193,
+          "typeOfLevel": "surface",
+          "level": 0,
+          "stepType": "instant",
+          "forecastTime": 24,
+          "startStep": 24,
+          "endStep": 24,
+          "stepUnits": 1,
+          "dataDate": 20190815,
+          "dataTime": 0,
+          "validityDate": 20190816,
+          "validityTime": 0,
+          "generatingProcessIdentifier": 84,
+          "typeOfGeneratingProcess": 2,
+          "significanceOfReferenceTime": 1,
+          "gridType": "lambert",
+          "Nx": 614,
+          "Ny": 428,
+          "DxInMetres": 12191.0,
+          "DyInMetres": 12191.0,
+          "alternativeRowScanning": 0
+        },
+        "message_sha256": "1c02080c190dda41a062d7cdca06587f90ec88d1626b275aefcc6e9e7e55698d",
+        "byte_offset": 66211407,
+        "byte_count": 204737,
+        "samples": {
+          "roof": {
+            "value": 112.4,
+            "distance_km": 4.534870464807042,
+            "lat": 37.44953817977553,
+            "lon": -122.21680530601293
+          },
+          "halfmoon": {
+            "value": 50.2,
+            "distance_km": 2.769088973836878,
+            "lat": 37.51143677870664,
+            "lon": -122.50788439224635
+          },
+          "foothills": {
+            "value": 111.9,
+            "distance_km": 4.954513459926012,
+            "lat": 37.323333502012076,
+            "lon": -122.32183905723184
+          },
+          "moffett": {
+            "value": 112.0,
+            "distance_km": 6.050225519992015,
+            "lat": 37.36596721924044,
+            "lon": -122.05803985360035
+          },
+          "sfo": {
+            "value": 78.2,
+            "distance_km": 2.8138798626815817,
+            "lat": 37.63765876964156,
+            "lon": -122.40288529964022
+          },
+          "sanjose": {
+            "value": 108.2,
+            "distance_km": 3.0638315912584324,
+            "lat": 37.38712825922697,
+            "lon": -121.92606220968878
+          },
+          "hayward": {
+            "value": 105.4,
+            "distance_km": 2.781082603553597,
+            "lat": 37.68036226122504,
+            "lon": -122.13834598934625
+          }
+        }
+      },
+      {
+        "meta": {
+          "shortName": "tp",
+          "name": "Total Precipitation",
+          "units": "kg m**-2",
+          "discipline": 0,
+          "parameterCategory": 1,
+          "parameterNumber": 8,
+          "typeOfLevel": "surface",
+          "level": 0,
+          "stepType": "accum",
+          "forecastTime": 21,
+          "startStep": 21,
+          "endStep": 24,
+          "stepUnits": 1,
+          "numberOfTimeRange": 1,
+          "indicatorOfUnitForTimeRange": 1,
+          "lengthOfTimeRange": 3,
+          "typeOfStatisticalProcessing": 1,
+          "dataDate": 20190815,
+          "dataTime": 0,
+          "validityDate": 20190816,
+          "validityTime": 0,
+          "generatingProcessIdentifier": 84,
+          "typeOfGeneratingProcess": 2,
+          "significanceOfReferenceTime": 1,
+          "gridType": "lambert",
+          "Nx": 614,
+          "Ny": 428,
+          "DxInMetres": 12191.0,
+          "DyInMetres": 12191.0,
+          "alternativeRowScanning": 0
+        },
+        "message_sha256": "4749960b07d5803b621a330ed76e2d008870172f429eb7225980a0dcfe9cf2e5",
+        "byte_offset": 66664822,
+        "byte_count": 120170,
+        "samples": {
+          "roof": {
+            "value": 0.0,
+            "distance_km": 4.534870464807042,
+            "lat": 37.44953817977553,
+            "lon": -122.21680530601293
+          },
+          "halfmoon": {
+            "value": 0.13,
+            "distance_km": 2.769088973836878,
+            "lat": 37.51143677870664,
+            "lon": -122.50788439224635
+          },
+          "foothills": {
+            "value": 0.0,
+            "distance_km": 4.954513459926012,
+            "lat": 37.323333502012076,
+            "lon": -122.32183905723184
+          },
+          "moffett": {
+            "value": 0.0,
+            "distance_km": 6.050225519992015,
+            "lat": 37.36596721924044,
+            "lon": -122.05803985360035
+          },
+          "sfo": {
+            "value": 0.0,
+            "distance_km": 2.8138798626815817,
+            "lat": 37.63765876964156,
+            "lon": -122.40288529964022
+          },
+          "sanjose": {
+            "value": 0.0,
+            "distance_km": 3.0638315912584324,
+            "lat": 37.38712825922697,
+            "lon": -121.92606220968878
+          },
+          "hayward": {
+            "value": 0.0,
+            "distance_km": 2.781082603553597,
+            "lat": 37.68036226122504,
+            "lon": -122.13834598934625
+          }
+        }
+      }
+    ]
+  }
+]

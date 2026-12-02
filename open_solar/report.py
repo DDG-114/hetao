@@ -447,6 +447,54 @@ def main(root,public=None):
                     or audit_info["ensemble_receipt_buffer_minutes"] != minutes or status["selection_sha256"] != digest(freeze)):
                 raise ValueError(f"Changed GOES or GEFS availability check in {out}")
             record(label+desc,"SKIPP’D",2019,"d1",out,cfg["candidate"],(cfg["mae_accuracy"],cfg["rmse_accuracy"]))
+    gate = root/"evidence/gefs_amplitude_gate"
+    gate_receipts = root/"references/gefs_amplitude_gate"
+    freeze = gate_receipts/"freeze.json"
+    if freeze.is_file():
+        cfg = json.loads(freeze.read_text())
+        pretest = json.loads((gate_receipts/"pretest_receipt.json").read_text())
+        independent = json.loads((gate_receipts/"independent_receipt.json").read_text())
+        stability = json.loads((gate_receipts/"delay_sensitivity.json").read_text())
+        incumbent = root/"evidence/revision_west"
+        gefs = root/"inputs/weather/GEFS_front"
+        signed_files = {
+            "training": gate_receipts/"development_daily_features.csv",
+            "training_receipt": gate_receipts/"receipt.json",
+            "incumbent_freeze": incumbent/"skippd_2019/d1/frozen.json",
+            "gefs": gefs/"stanford_gefs_front.npz",
+            "gefs_source": gefs/"source.json",
+            "meter": root/"inputs/skippd/raw_pv/2019_pv_raw.csv",
+            "pretest": gate_receipts/"pretest.csv.gz",
+            "script": root/"source/gefs_amplitude_gate/scripts/official_tail.py",
+        }
+        seal = digest(freeze)
+        if (cfg["file_sha256"] != {key: digest(path) for key, path in signed_files.items()}
+                or cfg["pretest_receipt_sha256"] != digest(gate_receipts/"pretest_receipt.json")
+                or not pretest["replay_allowed"]
+                or not independent["extra_60_minute_buffer_exact_match"]
+                or stability["different_prediction_rows"] != 0):
+            raise ValueError("Changed calibration inputs or Stanford validation and delay replay")
+        validation = tuple(mean(row["candidate"][key] for row in pretest["monthly"])
+                           for key in ("mae_accuracy_pct", "rmse_accuracy_pct"))
+        for branch, old_branch, label, minutes, receipt_name in (
+            ("", "", "低辐照幅度订正", 0, "primary"),
+            ("delay60", "delay6", "低辐照幅度订正延迟对照", 60, "delay60"),
+        ):
+            out = gate/branch/"skippd_2019/d1"
+            prior = incumbent/old_branch/"skippd_2019/d1"
+            published = json.loads((out/"official_receipt.json").read_text())
+            checked = independent[receipt_name]
+            if (published["frozen_model_sha256"] != seal
+                    or json.loads((out/"test.json").read_text())["selection_sha256"] != seal
+                    or published["source_predictions_sha256"] != digest(prior/"test_predictions.csv.gz")
+                    or published["output_predictions_sha256"] != digest(out/"test_predictions.csv.gz")
+                    or published["trigger_days_sha256"] != digest(out/"trigger_days.csv")
+                    or published["first_quarter_receipt_sha256"] != digest(out/"first_quarter_receipt.csv.gz")
+                    or published["product_rows"] != checked["frozen_product_rows"]
+                    or published["buffer_minutes"] != minutes or not published["original_mask_and_rows_preserved"]
+                    or not checked["off_gate_and_night_unchanged"] or not checked["later_two_days_unchanged"]):
+                raise ValueError(f"Changed Stanford amplitude forecast or original measurement coverage in {out}")
+            record(label,"SKIPP’D",2019,"d1",out,"GEFS第10百分位门控及50%幅度订正",validation)
     adaptive = root/"evidence/adaptive_day/skippd_2019/d1"
     freeze = adaptive/"frozen.json"
     if freeze.is_file():
@@ -710,6 +758,10 @@ def main(root,public=None):
          "gefcom_ir4.py", "gefcom_ir4_inputs.py"),
         ("cfs_interval", "CFS_four", "interval", "CFS短波窗口", "shortwave_cycles.npz",
          "gefcom_ir4.py", "gefcom_interval_inputs.py"),
+        ("cfs_atmosphere", "CFS_atmosphere", "atmosphere", "CFS长波水汽", "cfs_atmosphere.npz",
+         "gefcom_ir4.py", "gefcom_atmosphere_inputs.py"),
+        ("canberra_taf", "YSCB_TAF", "taf", "堪培拉机场预报", "canberra_taf.npz",
+         "gefcom_ir4.py", "gefcom_aus_taf_inputs.py"),
     ):
         band = root/"evidence"/variant
         stamp = band/"selection.json"
@@ -717,19 +769,33 @@ def main(root,public=None):
             continue
         sources = root/"inputs/weather"/weather
         checks = root/"references"/variant
-        uses_interval = channel == "interval"
-        manifest = sources/("shortwave_source.json" if uses_interval else "source.json")
+        uses_interval = channel in ("interval", "atmosphere", "taf")
+        manifest = sources/("shortwave_source.json" if channel == "interval" else "source.json")
         band_source = json.loads(manifest.read_text())
+        proof = sources/"taf_source_rows.jsonl" if channel == "taf" else checks/"native_checks.json"
         native = json.loads((checks/"native_checks.json").read_text())
         band_inputs = {f"{channel}_data": digest(sources/filename),
                        f"{channel}_manifest": digest(manifest),
-                       f"{channel}_native_checks": digest(checks/"native_checks.json"),
+                       f"{channel}_native_checks": digest(proof),
                        f"{channel}_registration": digest(root/"inputs/registrations"/(variant+".md")),
                        f"{channel}_code": digest(root/"source"/variant/driver),
                        f"{channel}_inputs": digest(root/"source"/variant/reader)}
         if uses_interval:
             band_inputs.update(interval_main_delay_hours=12, interval_sensitivity_delay_hours=30)
-            valid_source = native["compact_sha256"] == band_inputs["interval_data"] and len(native["files"]) >= 12
+            if channel == "interval":
+                valid_source = native["compact_sha256"] == band_inputs["interval_data"] and len(native["files"]) >= 12
+            else:
+                band_inputs["interval_clock_proof"] = digest(root/"references/cfs_interval/native_checks.json")
+                if channel == "atmosphere":
+                    reduced = root/"inputs/weather/CFS_four/shortwave_cycles.npz"
+                    valid_source = (native["compact_sha256"] == band_inputs["atmosphere_data"]
+                                    and native["compared_cells"] >= 500
+                                    and band_source["shortwave_reference_sha256"] == digest(reduced))
+                else:
+                    band_inputs.update(taf_main_delay_minutes=60, taf_sensitivity_delay_minutes=180)
+                    valid_source = (bool(native) and band_source["ledger_sha256"] == digest(proof)
+                                    and band_source["raw_sha256"] == digest(sources/band_source["raw_file"])
+                                    and band_source["parser_sha256"] == digest(root/"source/canberra_taf/aus_taf.py"))
         else:
             band_inputs[f"{channel}_latency_minutes"] = 90
             valid_source = band_source["matching_scans"] > 0 and bool(native)
@@ -739,7 +805,8 @@ def main(root,public=None):
             extra = json.loads((checks/"additional_clock_checks.json").read_text())
             if band_source["previous_archive_sha256"] != digest(raw) or band_source["carried_scans"] != prior["matching_scans"] or not extra:
                 raise ValueError("The expanded visible archive does not match its retained source and added scan receipts")
-        if band_source["sha256"] != band_inputs[f"{channel}_data"] or not valid_source:
+        archive_sha = band_source["npz_sha256"] if channel == "taf" else band_source["sha256"]
+        if archive_sha != band_inputs[f"{channel}_data"] or not valid_source:
             raise ValueError("The extra forecast feature archive differs from its recorded source")
         table = json.loads(stamp.read_text())
         seal = digest(stamp)
@@ -764,10 +831,17 @@ def main(root,public=None):
                 coverage = json.loads((folder/"band_audit.json").read_text())
                 result = json.loads((folder/"test.json").read_text())
                 if uses_interval:
-                    lag = 30 if delay_test else 12
+                    lag = 30 if delay_test and channel != "taf" else 12
                     correct_timing = (coverage["interval_receipt_delay_hours"] == lag
                                       and coverage["same_cycle_native_window_verified"])
-                    name += "30小时" if delay_test else ""
+                    if channel == "atmosphere":
+                        correct_timing &= coverage["atmosphere_receipt_delay_hours"] == lag
+                    if channel == "taf":
+                        minutes = 180 if delay_test else 60
+                        correct_timing &= (coverage["taf_buffer_minutes"] == minutes and coverage["taf_sources_replayed"]
+                                           and coverage["taf_archive_sha256"] == archive_sha)
+                    if delay_test:
+                        name += "180分钟" if channel == "taf" else "30小时"
                 else:
                     lag = 180 if delay_test else 90
                     correct_timing = (coverage[f"{channel}_buffer_minutes"] == lag
@@ -879,7 +953,7 @@ def main(root,public=None):
         if clocks:
             write_csv(public/"GEFCom原赛天气发布时间对照.csv",clocks)
         write_csv(public/"验收汇总.csv",summary)
-        by_contest=[r for r in monthly if r["数据集"]=="GEFCom2014" and (r["切分或复核"].startswith(("NOAA多周期短波","近红外云图","可见光云图","扩展可见光云图","CFS短波窗口","日本月集合","日本周集合"))
+        by_contest=[r for r in monthly if r["数据集"]=="GEFCom2014" and (r["切分或复核"].startswith(("NOAA多周期短波","近红外云图","可见光云图","扩展可见光云图","CFS短波窗口","CFS长波水汽","堪培拉机场预报","日本月集合","日本周集合"))
                     and "原赛逐月" in r["切分或复核"] or r["切分或复核"] in
                     ("原赛逐月外推","公开站点坐标第4小时原赛逐月","公开站点坐标UTC日前原赛逐月","公开站点坐标当地日前原赛逐月","日本业务预报原赛逐月","卫星云图原赛逐月","PPT历史窗口原赛逐月","原始雷达回波原赛逐月","双雷达逐扫描面积原赛逐月","东澳当地零点原赛逐月","东澳当地零点多周期原赛逐月","UTC六小时更新业务预报原赛逐月","东澳当地六小时更新预报原赛逐月"))]
         by_stanford=[r for r in monthly if r["数据集"]=="SKIPP’D" and r["任务或年份"]==2019 and

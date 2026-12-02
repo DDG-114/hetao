@@ -1,0 +1,107 @@
+{
+  "rule": "native clear-sky ratio for instantaneous DSWRF >=35 W/m2 denominator, clip to [0,1.25], linearly interpolate only between consecutive daylight native slots, multiply roof envelope then one least-squares gain; fallback on unsupported quarters",
+  "nam_sha256": "46da44bbec8703bb4f9710908b52808c9ec2fc860633e181998f1f5554a63d1c",
+  "baseline_sha256": "5d5c9e680e710044b42f13a94e7420070506e2192bf0addd4363dbdaed01bf9d",
+  "frozen_sha256": "ed658fecedd5ff972a9e89687411a92a3a7e3c5a6880d331791e5174be8bb939",
+  "timing_status": "schedule-based assumption from clock + 6 hours; archive ingest headers do not record historical issue",
+  "native_roof_coordinates": [
+    37.44953817977553,
+    -122.21680530601293
+  ],
+  "gain": 1.0516495570549658,
+  "training_days": 38,
+  "training_quarters": 1368,
+  "train_start": "2019-06-18 00:00:00-07:00",
+  "training_stop_exclusive": "2019-08-08 00:00:00-07:00",
+  "validation_days": 35,
+  "validation_observed_quarters": 3360,
+  "validation_days_complete_native": 29,
+  "validation_days_blended": 29,
+  "validation_supported_quarters": 1044,
+  "validation_curve_sha256": "fb6ad0a5bf87a6bc3d40369dacb9b068cde84e7017980e731b570fd14cea1385",
+  "passed_criterion": "each calendar month improves and paired three-day circular block bootstrap 95% lower bound for aggregate accuracy gain is above zero",
+  "robust_improving_weights": [],
+  "scores": [
+    {
+      "nam_share": 0.0,
+      "mae_accuracy": 98.35118105193746,
+      "rmse_accuracy": 95.62698698694867,
+      "month_scores": [
+        {
+          "zone": 1,
+          "month": 201908,
+          "points": 2208,
+          "mae_accuracy": 98.49068213337273,
+          "rmse_accuracy": 96.22703858098934
+        },
+        {
+          "zone": 1,
+          "month": 201909,
+          "points": 1152,
+          "mae_accuracy": 98.2116799705022,
+          "rmse_accuracy": 95.02693539290799
+        }
+      ],
+      "block_bootstrap_95pct_avg_rmse_accuracy_delta": [
+        0.0,
+        0.0
+      ],
+      "days_improved": 0,
+      "delta_rmse_accuracy": 0.0
+    },
+    {
+      "nam_share": 0.25,
+      "mae_accuracy": 98.06074686622024,
+      "rmse_accuracy": 95.59400130375568,
+      "month_scores": [
+        {
+          "zone": 1,
+          "month": 201908,
+          "points": 2208,
+          "mae_accuracy": 98.31327978285526,
+          "rmse_accuracy": 96.13543674468151
+        },
+        {
+          "zone": 1,
+          "month": 201909,
+          "points": 1152,
+          "mae_accuracy": 97.80821394958522,
+          "rmse_accuracy": 95.05256586282982
+        }
+      ],
+      "block_bootstrap_95pct_avg_rmse_accuracy_delta": [
+        -0.7122347794551673,
+        0.35125571574001085
+      ],
+      "days_improved": 6,
+      "delta_rmse_accuracy": -0.03298568319299022
+    },
+    {
+      "nam_share": 0.5,
+      "mae_accuracy": 97.44244710921456,
+      "rmse_accuracy": 94.61725412861244,
+      "month_scores": [
+        {
+          "zone": 1,
+          "month": 201908,
+          "points": 2208,
+          "mae_accuracy": 97.92494331535865,
+          "rmse_accuracy": 95.50178948407189
+        },
+        {
+          "zone": 1,
+          "month": 201909,
+          "points": 1152,
+          "mae_accuracy": 96.95995090307048,
+          "rmse_accuracy": 93.73271877315301
+        }
+      ],
+      "block_bootstrap_95pct_avg_rmse_accuracy_delta": [
+        -2.568869707833776,
+        -0.02678385406454617
+      ],
+      "days_improved": 5,
+      "delta_rmse_accuracy": -1.0097328583362213
+    }
+  ]
+}

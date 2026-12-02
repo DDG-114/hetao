@@ -39,7 +39,7 @@ def check(root,meter,out):
                       ("gefs_member_west_four","GOES西侧与GEFS四成员"),("gefs_member_west_all","GOES西侧与GEFS全成员"),
                       ("phase_east","东侧云掩膜加相态"),("phase_west","西侧云掩膜加相态"),
                       ("revision_east","GEFS前后时次订正"),("revision_west","西侧云图和GEFS时次订正"),
-                      ("transmission_mean","连续日照透过率校准")):
+                      ("transmission_mean","连续日照透过率校准"),("gefs_amplitude_gate","低辐照幅度订正")):
         folder = root/"evidence"/key/"skippd_2019/d1"
         if (folder/"test_predictions.csv.gz").is_file():experiments.append((label,"d1",folder))
     original = pd.read_csv(meter,parse_dates=["Date"]).set_index("Date")
