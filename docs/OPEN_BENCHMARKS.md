@@ -60,7 +60,9 @@ python -m open_solar.release score --manifest "$RUN/selection_calendar.json" --v
   --regional "$WEATHER/HRRR/stanford_hrrr.csv.gz" --jobs 3 --threads 3
 ~~~
 
-复现同时比较两轮的实验时，在冻结之前加跑经典版本。用 `git worktree add --detach ../hetao-classic f190283` 取出经典版，复制本版的 `open_solar/release.py` 和 `open_solar/audit.py` 到其同名目录。在该工作目录下用 `--phase fit --extended` 分别训练两数据集，名称设为 `classic`，SKIPP’D 传入 `--weather`。经典版模型输入为其对应版本的三个核心源文件。将两个 catalog 路径同时传给 freeze（经典版在前），再各自在训练时的代码目录用相同 manifest 和对应 variant 执行 score。评分会校验输入、特征代码和模型权重的摘要。复算既可在增强模型运行内自动完成，也可通过 `python -m open_solar.audit --data "$DATA" --run "$RUN/regional" --dataset skippd --product d1` 单独运行。
+复现同时比较两轮的实验时，在冻结之前加跑经典版本。用 `git worktree add --detach ../hetao-classic f190283` 取出经典版，复制本版的 `open_solar/release.py` 和 `open_solar/audit.py` 到其同名目录。在该工作目录下用 `--phase fit --extended` 分别训练两数据集，名称设为 `classic`，SKIPP’D 传入 `--weather`。将两个 catalog 路径同时传给 freeze（经典版在前），再各自在训练时的代码目录用相同 manifest 和对应 variant 执行 score。评分会校验输入、特征代码和模型权重的摘要。复算既可在增强模型运行内自动完成，也可通过 `python -m open_solar.audit --data "$DATA" --run "$RUN/regional" --dataset skippd --product d1` 单独运行。
+
+复核已封存的首次运行时，增强版的 `data.py`、`features.py` 和 `run.py` 固定在 `aeb2665`，经典版固定在 `f190283`。在单独的复核工作树里可用 `git restore --source=aeb2665 -- open_solar/data.py open_solar/features.py open_solar/run.py` 还原增强版的三个源文件。全新训练使用同一份代码依次完成训练和评分即可。
 
 `--phase baseline` 输出持续性、上一日曲线、最近功率和晴空修正等验证基准。`--coverage available` 在 SKIPP’D 上独立按有观测的时间跨度重做训练、验证和测试。其 catalog 单独用 `--coverage available` 冻结。每个 `frozen.json` 记录训练版本、候选得分、最终权重及文件摘要。
 
@@ -108,3 +110,19 @@ done
 ~~~
 
 附加试验占用同一 2019 测试时期，报告保留首轮冻结结果与追加实验的时间顺序。
+
+## 澳大利亚业务天气追加回测
+
+竞赛 `VAR178` 的原始定义为大气层顶**净**太阳辐射。早期程序用它拟合训练段的太阳时钟，估计位置只作区域先验。追加模型从 NOAA 2012–2014 年实际运行的 CFSv2 天气预报中，提取澳大利亚东部的辐射、晴空辐射、总云量、低云及气温。每日选择前一日 12 UTC 的同一个周期，保留 F12、F18、F24、F30 和 F36 的瞬时值，留出 6 小时发布延迟。每个站和任务只凭训练段决定 5 个天气格点，模型记录里给出与匿名电站配对的预报格点坐标。[NOAA 业务预报来源](https://www.ncei.noaa.gov/products/weather-climate-models/climate-forecast-system) · [逐日历史文件目录](https://www.ncei.noaa.gov/thredds/catalog/model-cfs_v2_for_6h_flxf/catalog.html)
+
+~~~bash
+python -m pip install eccodes
+python -m open_solar.cfs --output "$WEATHER/CFS" --jobs 5
+printf '%s\n' '15 个任务各自按训练段选择天气网格，冻结全部验证选择，再打开测试和六月复核。' > "$RUN/cfs-registration.md"
+for phase in fit seal test june; do
+  python -m open_solar.cfs_model --phase "$phase" --data "$DATA" --archive "$WEATHER/CFS/australia_cfs.npz" \
+    --prior "$RUN/regional" --output "$RUN/cfs" --registration "$RUN/cfs-registration.md" --jobs 3 --threads 3
+done
+~~~
+
+每次下载仅把选定区域的数值、起报周期、预报时效和原始文件摘要写入逐日缓存。三个时域的追加测试使用同一轮登记的模型和独立评分程序。每个预测文件的 `cfs_cycle_utc` 可复核天气在预测发布时是否已经可用。

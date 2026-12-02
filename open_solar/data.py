@@ -121,7 +121,7 @@ def geometry(index, step, power, train_end, weather):
     if weather is None:
         lat, lon, tilt, azimuth = 37.427, -122.174, 22.5, 195.
     else:
-        # Fit the solar clock to *training-period* extraterrestrial radiation.
+        # Fit the solar clock to training-period ECMWF top-of-atmosphere net shortwave radiation.
         # The returned parameters are proxies for anonymised stations.
         locs = np.arange(0, train_end, 3)
         toa = weather[locs, ECMWF_COLS.index("VAR178")]

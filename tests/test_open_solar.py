@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 
 from open_solar.data import GFS, Site
+from open_solar.cfs_model import RegionalForecast
 from open_solar.features import Inputs, product, windows
 from open_solar.flux_model import FluxArchive
 from open_solar.multiyear import analog_features, measured_year
@@ -67,6 +68,18 @@ class ForecastContract(unittest.TestCase):
                         np.array([13*hour,13*hour,33*hour,86400+13*hour]))
             np.testing.assert_equal(value[:,0],[np.nan,13.,np.nan,13.])
             np.testing.assert_array_equal(cycle,[-1,0,-1,86400])
+
+    def test_australian_day_ahead_does_not_read_the_next_forecast_cycle(self):
+        hour=3600
+        f=RegionalForecast.__new__(RegionalForecast)
+        f.cycles=np.array([12,36])*hour
+        values=np.full((2,5,1,5),60.,dtype=float)
+        values[1]=90.
+        issue=np.array([17,23,23,42])*hour
+        target=np.array([27,27,51,51])*hour
+        actual,_,stamp=f.lookup(issue,target,values)
+        np.testing.assert_equal(actual[:,0,0],[np.nan,60.,np.nan,90.])
+        np.testing.assert_array_equal(stamp,[-1,12*hour,-1,36*hour])
 
     def test_months_get_equal_weight_and_missing_labels_have_no_score(self):
         meta = pd.DataFrame({"zone":[1]*5,"month":[1,1,1,2,3],"truth":[0.,0.,0.,1.,np.nan]})

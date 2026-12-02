@@ -82,6 +82,17 @@ def main(root):
         saved=json.loads((flux/"frozen.json").read_text())
         record("区域辐射追加 2019","SKIPP’D",2019,"d1",flux,saved["candidate"],
                (saved["mae_accuracy"],saved["rmse_accuracy"]))
+    cfs=root/"evidence/cfs"
+    for folder in sorted(cfs.glob("gefcom_task_*/*")):
+        if (folder/"audit.json").is_file():
+            saved=json.loads((folder/"frozen.json").read_text())
+            task=int(folder.parent.name.split("_")[-1])
+            record("业务天气追加","GEFCom2014",task,folder.name,folder,saved["candidate"],
+                   (saved["mae_accuracy"],saved["rmse_accuracy"]))
+    for name in order:
+        folder=cfs/"official_june/gefcom_task_15"/name
+        if (folder/"audit.json").is_file():
+            record("业务天气六月外推","GEFCom2014",15,name,folder,"沿用业务天气追加任务 15",("",""))
     summary=[]
     for (protocol,ds,_,name),rows in sorted(groups.items()):
         threshold=96 if name=="near" else 95
@@ -99,7 +110,7 @@ def main(root):
     write_csv(root/"验收汇总.csv",summary)
     write_csv(root/"逐任务成绩.csv",details)
     write_csv(root/"逐站逐月成绩.csv",monthly)
-    for folder in (root/"evidence",root/"inputs"):
+    for folder in (root/"evidence",root/"inputs",root/"references",root/"source"):
         for path in folder.rglob("*"):
             if path.is_file() and not path.name.startswith("."):
                 files[path]=digest(path)

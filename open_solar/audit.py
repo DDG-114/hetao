@@ -13,7 +13,7 @@ def audit(root, data, dataset, task, name, *, truth_csv=None, group=None):
     group = group or ("skippd_2019" if dataset=="skippd" else f"gefcom_task_{task:02d}")
     source = root/group/name
     frame = pd.read_csv(source/"test_predictions.csv.gz", low_memory=False)
-    for col in ("issue_utc","target_start_utc","target_end_utc","history_end_utc","weather_cycle_utc","regional_cycle_utc","shortwave_cycle_utc"):
+    for col in ("issue_utc","target_start_utc","target_end_utc","history_end_utc","weather_cycle_utc","regional_cycle_utc","shortwave_cycle_utc","cfs_cycle_utc"):
         if col in frame:
             frame[col] = pd.to_datetime(frame[col], utc=True, format="mixed")
     if frame.duplicated(["zone","issue_utc","step"]).any() or not np.isfinite(frame.prediction).all():
@@ -31,7 +31,7 @@ def audit(root, data, dataset, task, name, *, truth_csv=None, group=None):
         raise ValueError("Invalid output chronology")
     if (frame.history_end_utc>frame.issue_utc).any():
         raise ValueError("History after issue")
-    for col,delay in (("weather_cycle_utc",6 if dataset=="skippd" else 0),("regional_cycle_utc",4),("shortwave_cycle_utc",4)):
+    for col,delay in (("weather_cycle_utc",6 if dataset=="skippd" else 0),("regional_cycle_utc",4),("shortwave_cycle_utc",4),("cfs_cycle_utc",6)):
         if col in frame and (frame[col]+pd.Timedelta(hours=delay)>frame.issue_utc).any():
             raise ValueError("Weather cycle after issue")
     if dataset=="skippd":
