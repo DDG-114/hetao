@@ -25,7 +25,8 @@ def check(root,meter,out):
             if file_hash(freeze)!=item["candidate_sha256"]:raise ValueError("Original validation choice differs")
             experiments.append(("主实验",item["product"],freeze.parent))
     for key,label in (("hourly","逐小时辐射与偏差校正"),("mos","邻近机场数值云量预报"),
-                      ("bounds","历史云况条件功率范围"),("discussion","湾区预报员天气讨论"),("point","湾区逐点云况矩阵")):
+                      ("bounds","历史云况条件功率范围"),("discussion","湾区预报员天气讨论"),("point","湾区逐点云况矩阵"),
+                      ("coastal","海岸至内陆云况和辐射")):
         folder = root/"evidence"/key/"skippd_2019/d1"
         if (folder/"test_predictions.csv.gz").is_file():experiments.append((label,"d1",folder))
     original = pd.read_csv(meter,parse_dates=["Date"]).set_index("Date")
