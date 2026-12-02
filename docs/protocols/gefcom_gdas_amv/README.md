@@ -51,7 +51,8 @@ receipt = json.loads(Path(sys.argv[1]).read_text())
 for case in receipt["outcomes"]:
     path = Path(sys.argv[2]) / case["file"]
     assert sha256(path.read_bytes()).hexdigest() == case["source"]["original_sha256"], path
-    assert check_coverage(path, case["date"]) == case["observations"], path
+    observations = json.loads(json.dumps(check_coverage(path, case["date"])))
+    assert observations == case["observations"], path
     print(path.name, case["observations"]["wqm_le2_by_radius_km_and_channel"])
 PY
 ~~~
