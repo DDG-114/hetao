@@ -6,7 +6,7 @@
 
 Stanford 按数据作者的 30.1 kW-DC 额定装机计算，15 分钟月均 MAE / RMSE 准确率为 **99.18% / 97.41%**，第 4 小时为 **95.55%**，两项均在 9 月和 10 月分别达标。日前用前一晚的天气讨论与逐时辐射得到 9 月 **94.36%**、10 月 **95.81%**。9 月仍差 0.64 个百分点。正文历史实验保留原先 30.0 kW 的比较口径。[逐月装机容量复核](results/Stanford按额定容量逐月.csv) · [数据作者论文，第 5 页](https://arxiv.org/pdf/2207.00913)
 
-GEFCom 三个匿名区域的原始电表按小时记录。在 15 个相互独立的原赛月，第 4 小时为 **91.92%**，UTC 日前为 **91.57%**。按东澳当地零点独立起报，补齐天气预报后的日前为 **91.18%**，较同一当地时钟的原模型提升 **1.87** 个百分点。[逐站逐月结果](results/GEFCom原赛逐站逐月.csv)
+GEFCom 三个匿名区域的原始电表按小时记录。在 15 个互不重叠的原赛月，加入每 6 小时更新的天气预报后，第 4 小时为 **91.94%**，UTC 日前为 **91.58%**。按东澳当地零点回放，日前从最初的 89.31% 提高到 **91.28%**，距离 95% 还差 3.72 个百分点。[逐站逐月结果](results/GEFCom原赛逐站逐月.csv)
 
 ## 数据与评分
 
@@ -444,3 +444,31 @@ python -m open_solar.nameplate --root "$DELIVERY" --meter "$DATA/skippd/raw_pv/2
 ~~~
 
 逐点云况命令的 `common` 参数采用「Stanford 前一晚的天气讨论和历年同类云况」一节的 Stanford 路径。容量复核的 `DELIVERY` 指包含 `selection_calendar.json` 与 `evidence` 的交付目录。
+
+## GEFCom 每六小时更新一次天气的结果
+
+日本气象厅在 824 天内发布了 3,296 个天气预报周期。对同一目标时刻，模型同时读取起报时已发布的最新版本和 6 小时前可以取得的版本，以云量变化修正出力。每份预报均检查历史归档时间，并从模式初始化时起预留 6 小时。另用 ecCodes 独立解码 4 份完整原始 GRIB，在每份文件的 899 个格点、7 个字段上比对，最大数值差为 0.00001526。60 组模型均在测试前用验证段选定。[预登记](protocols/gefcom_sixhour_cycle.md) · [日本气象厅原始预报档案](https://database.rish.kyoto-u.ac.jp/arch/jmadata/data/gpv/original/)
+
+| RMSE 准确率 | 新模型在任务测试段的均值 | 上一轮的 15 个原赛月 | 新模型的 15 个原赛月 | 同月配对差值的 95% 区间，百分点 |
+|---|---:|---:|---:|---:|
+| 1 小时 | 94.0964% | 94.2328% | 94.2230% | −0.0195 至 −0.0023 |
+| 第 4 小时 | 91.9016% | 91.9158% | 91.9415% | +0.0003 至 +0.0613 |
+| UTC 日前 | 91.5217% | 91.5693% | 91.5753% | −0.0123 至 +0.0232 |
+| 东澳当地零点日前 | 91.2695% | 91.1785% | 91.2774% | +0.0523 至 +0.1610 |
+
+当地日前的 31,752 个实测小时均取得更近的 06 UTC 周期，前轮对应 00 UTC。15 个原赛月中有 12 个月改善。第 4 小时与两种日前起报口径各有 0 个月达到 95%。UTC 日前功率比前一天同时刻变化至少 20% 容量的样本占 11.21%，仍贡献 49.37% 的平方误差。[UTC 配对区间](results/GEFCom六小时UTC配对区间.csv) · [当地配对区间](results/GEFCom六小时当地配对区间.csv) · [波动时段误差](results/GEFCom六小时更新波动误差.csv)
+
+下列命令沿用前文 `civil` 中的场站、天气和上游模型路径。
+
+~~~bash
+python -m open_solar.sixhour_weather --previous "$WEATHER/JMA_cycles" --folder "$WEATHER/JMA_operational"
+python -m open_solar.jma_cycle_check --folder "$WEATHER/JMA_operational" --four
+cycle_inputs=("${civil[@]/#--provenance/--area-source}")
+for phase in fit seal test official; do
+  python -m open_solar.operational_model "${cycle_inputs[@]}" --phase "$phase" \
+    --two-fit "$RUN/civil_weather" --two-weather "$WEATHER/JMA_cycles/australia_jma_cycles.npz" \
+    --two-source "$WEATHER/JMA_cycles/source.json" --two-registration docs/protocols/gefcom_civil_weather.md \
+    --four-weather "$WEATHER/JMA_operational/australia_six_hourly.npz" --four-source "$WEATHER/JMA_operational/source.json" \
+    --registration docs/protocols/gefcom_sixhour_cycle.md --output "$RUN/operational"
+done
+~~~

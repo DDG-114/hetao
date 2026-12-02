@@ -80,15 +80,26 @@ def gefcom(old,new,rng,runs,products=("near","4h","d1")):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    for name in ("stanford-old","stanford-new","gefcom-old","gefcom-new","output"):
-        p.add_argument("--"+name,type=Path,required=True)
+    for name in ("stanford-old","stanford-new","gefcom-old","gefcom-new"):
+        p.add_argument("--"+name,type=Path)
+    p.add_argument("--output",type=Path,required=True)
     p.add_argument("--stanford-labels",nargs=2,default=("上一轮","本轮"))
     p.add_argument("--gefcom-labels",nargs=2,default=("上一轮","本轮"))
     p.add_argument("--gefcom-products",nargs="+",choices=("near","4h","d1"),default=("near","4h","d1"))
     p.add_argument("--stanford-capacity",type=float,choices=(30.,30.1),default=30.)
     a=p.parse_args()
+    for dataset,before,after in (("stanford",a.stanford_old,a.stanford_new),
+                                 ("gefcom",a.gefcom_old,a.gefcom_new)):
+        if (before is None)!=(after is None):
+            p.error(f"Pass both --{dataset}-old and --{dataset}-new to compare {dataset}")
+    if a.stanford_old is None and a.gefcom_old is None:
+        p.error("Supply at least one pair of forecast archives")
     rng=np.random.default_rng(114)
-    rows=stanford(a.stanford_old,a.stanford_new,rng,5000,a.stanford_capacity)+gefcom(a.gefcom_old,a.gefcom_new,rng,5000,a.gefcom_products)
+    rows=[]
+    if a.stanford_old is not None:
+        rows.extend(stanford(a.stanford_old,a.stanford_new,rng,5000,a.stanford_capacity))
+    if a.gefcom_old is not None:
+        rows.extend(gefcom(a.gefcom_old,a.gefcom_new,rng,5000,a.gefcom_products))
     for row in rows:
         old,new=a.stanford_labels if row["数据集"]=="SKIPP’D" else a.gefcom_labels
         row["方案"]={"上一轮":old,"本轮":new,"本轮减上一轮":new+" 减 "+old}[row["方案"]]

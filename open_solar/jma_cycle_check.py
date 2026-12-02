@@ -15,19 +15,20 @@ from . import jma, jma_cycles
 from .run import file_hash, save_json
 
 CASES = (("2013043000",12),("2013050100",42),("2013050100",84),("2013050112",54),("2014060100",78),("2014060100",90))
+ADDITIONAL_CASES = (("2013043006",6),("2013050118",24),("2014060106",48),("2013050100",6))
 
 
-def run(folder):
+def run(folder,four=False):
     output = folder/"verification_raw"
     output.mkdir(parents=True,exist_ok=True)
     ec.codes_grib_multi_support_on()
     checks, absent = [], []
-    for ymd,lead in CASES:
+    for ymd,lead in (ADDITIONAL_CASES if four else CASES):
         cycle = datetime.strptime(ymd,"%Y%m%d%H").replace(tzinfo=timezone.utc)
-        source = folder/"cycles"/(ymd+".npz")
+        source = folder/("additions" if four else "cycles")/(ymd+".npz")
         if not source.is_file(): raise FileNotFoundError(source)
         with np.load(source) as small:
-            idx = jma_cycles.LEADS.index(lead)
+            idx = list(small["leads"]).index(lead) if four else jma_cycles.LEADS.index(lead)
             regional,received,subset = small["weather"][idx],int(small["available"][idx]),small["hashes"][idx].item()
         url = jma.file_url(cycle,lead)
         if received<0:
@@ -89,4 +90,6 @@ def run(folder):
 if __name__=="__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--folder",type=Path,required=True)
-    run(p.parse_args().folder)
+    p.add_argument("--four",action="store_true",help="Check the extra 06/18 cycles and F06 inputs")
+    args=p.parse_args()
+    run(args.folder,args.four)
