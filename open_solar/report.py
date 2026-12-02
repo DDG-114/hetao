@@ -293,6 +293,70 @@ def main(root,public=None):
             title = label + ("延迟九十分钟" if branch else "")
             record(title, "SKIPP’D", 2019, "d1", folder, saved["candidate"],
                    (saved["mae_accuracy"], saved["rmse_accuracy"]))
+    for method, title in (("front_text","锋面低出力风险"), ("front_hrrr","HRRR锋面低出力风险"),
+                          ("front_gefs","GEFS低出力风险"), ("front_combined","HRRR与GEFS低出力风险"),
+                          ("front_gefs_calibrated","GEFS风险强度校准"),
+                          ("front_combined_calibrated","HRRR与GEFS风险强度校准")):
+        parent = root/"evidence"/method
+        freeze = parent/"skippd_2019/d1/frozen.json"
+        if not freeze.is_file():
+            continue
+        cfg = json.loads(freeze.read_text())
+        signed = cfg["inputs"]
+        source = root/"source/front_risk"
+        inputs = root/"inputs/weather"
+        if (cfg["validation_sha256"] != digest(freeze.parent/"validation_candidates.csv")
+                or any(digest(freeze.parent/key) != h for key,h in cfg["models"].items())
+                or signed["roof_frontal_code"] != digest(source/"front_risk.py")
+                or signed["gefs_reader"] != digest(source/"gefs_risk_inputs.py")
+                or signed["front_registration"] != digest(root/"inputs/registrations/front_risk.md")
+                or signed["satellite_file"] != digest(inputs/"GOES16/stanford_goes16_daily.json")
+                or signed["authoritative_coastal_export"] != digest(root/"evidence/coastal/skippd_2019/d1/test_predictions.csv.gz")):
+            raise ValueError(f"Forecast sources changed in {parent}")
+        uses_hrrr = method in ("front_hrrr","front_combined","front_combined_calibrated")
+        uses_gefs = method not in ("front_text","front_hrrr")
+        if signed["calibrate_risk_effect"] != method.endswith("_calibrated"):
+            raise ValueError(f"Calibration switch differs in {parent}")
+        for enabled, archive_key, receipt_key, path in (
+            (uses_hrrr, "front_weather","front_weather_source",inputs/"HRRR_front/stanford_hrrr_front.npz"),
+            (uses_gefs, "gefs_weather","gefs_source",inputs/"GEFS_front/stanford_gefs_front.npz"),
+        ):
+            if enabled:
+                receipt = path.with_name("source.json")
+                if (signed[archive_key] != digest(path) or signed[receipt_key] != digest(receipt)
+                        or json.loads(receipt.read_text())["sha256"] != signed[archive_key]):
+                    raise ValueError(f"HRRR or GEFS archive receipt is inconsistent in {parent}")
+            elif signed[archive_key] is not None or signed[receipt_key] is not None:
+                raise ValueError(f"An extra weather input appeared in {parent}")
+        for branch, linger, wait in (("",4,0),("delay6",6,60)):
+            folder = parent/branch/"skippd_2019/d1"
+            clock_audit = json.loads((folder/"risk_audit.json").read_text())
+            spec = json.loads((folder/"test.json").read_text())
+            if (clock_audit["weather_delay_hours"] != linger or clock_audit["ensemble_receipt_buffer_minutes"] != wait
+                    or clock_audit["used_weather"] != uses_hrrr or clock_audit["used_gefs"] != uses_gefs
+                    or (uses_hrrr and clock_audit["points_with_new_weather"] <= 0)
+                    or (uses_gefs and clock_audit["points_with_gefs"] <= 0)
+                    or not clock_audit["reproduced_coastal_reference"] or not clock_audit["assumptions_checked"]
+                    or spec["selection_sha256"] != digest(freeze)):
+                raise ValueError(f"Weather availability or selection differs in {folder}")
+            record(title+("延迟对照" if branch else ""),"SKIPP’D",2019,"d1",folder,cfg["candidate"],
+                   (cfg["mae_accuracy"],cfg["rmse_accuracy"]))
+    adaptive = root/"evidence/adaptive_day/skippd_2019/d1"
+    freeze = adaptive/"frozen.json"
+    if freeze.is_file():
+        cfg = json.loads(freeze.read_text())
+        signed = cfg["inputs"]
+        clock_audit = json.loads((adaptive/"adaptive_audit.json").read_text())
+        if (cfg["validation_sha256"] != digest(adaptive/"validation_candidates.csv")
+                or signed["adaptive_registration"] != digest(root/"inputs/registrations/adaptive_day.md")
+                or signed["adaptive_code"] != digest(root/"source/adaptive_day/adaptive_day.py")
+                or any(h != digest(root/"evidence"/m/"skippd_2019/d1/test_predictions.csv.gz")
+                       for m,h in signed["predecessor_exports"].items())
+                or json.loads((adaptive/"test.json").read_text())["selection_sha256"] != digest(freeze)
+                or not clock_audit["all_predecessors_reproduced"] or not clock_audit["online_history_time_verified"]):
+            raise ValueError("Changed validation selection or historical updates in Stanford ensemble")
+        record("历史误差动态组合","SKIPP’D",2019,"d1",adaptive,cfg["candidate"],
+               (cfg["mae_accuracy"],cfg["rmse_accuracy"]))
     cfs=root/"evidence/cfs"
     for folder in sorted(cfs.glob("gefcom_task_*/*")):
         if (folder/"audit.json").is_file():
@@ -533,6 +597,51 @@ def main(root,public=None):
                 record(name + titles[clock,horizon] + protocol, "GEFCom2014",
                        int(group.rsplit("_", 1)[1]), horizon, folder, cfg["candidate"],
                        (cfg["mae_accuracy"], cfg["rmse_accuracy"]))
+    band = root/"evidence/mtsat_ir4"
+    stamp = band/"selection.json"
+    if stamp.is_file():
+        sources = root/"inputs/weather/MTSAT_IR4"
+        checks = root/"references/mtsat_ir4"
+        band_source = json.loads((sources/"source.json").read_text())
+        native = json.loads((checks/"native_checks.json").read_text())
+        band_inputs = {"ir4_data": digest(sources/"canberra_brightness.npz"),
+                       "ir4_manifest": digest(sources/"source.json"),
+                       "ir4_native_checks": digest(checks/"native_checks.json"),
+                       "ir4_registration": digest(root/"inputs/registrations/mtsat_ir4.md"),
+                       "ir4_code": digest(root/"source/mtsat_ir4/ir4_experiment.py"),
+                       "ir4_inputs": digest(root/"source/mtsat_ir4/ir4_inputs.py"),
+                       "ir4_latency_minutes": 90}
+        if (band_source["sha256"] != band_inputs["ir4_data"] or band_source["matching_scans"] <= 0
+                or not native):
+            raise ValueError("Original second-channel archive and source are inconsistent")
+        table = json.loads(stamp.read_text())
+        seal = digest(stamp)
+        expected = {f"{clock}/gefcom_task_{task:02d}/{product}/frozen.json"
+                    for clock, product in titles for task in range(1,16)}
+        if set(table) != expected:
+            raise ValueError("Incomplete IR4 validation choices")
+        for path, checksum in table.items():
+            freeze = band/path
+            clock,group,horizon,_ = path.split("/")
+            cfs = root/"evidence/cfs_shortwave"/clock
+            cfg = json.loads(freeze.read_text())
+            if (digest(freeze) != checksum or cfg["validation_sha256"] != digest(freeze.parent/"validation_candidates.csv")
+                    or any(cfg["inputs"][k] != v for k,v in band_inputs.items())
+                    or cfg["inputs"]["cfs_baseline"] != digest(cfs/group/horizon/"frozen.json")
+                    or any(digest(freeze.parent/k) != v for k,v in cfg["models"].items())):
+                raise ValueError(f"Changed IR4 prediction inputs in {freeze.parent}")
+            for replays,name,lag in (("","任务测试段",90),("official_rolling","原赛逐月",90),
+                                     ("delay_sensitivity","原赛逐月延迟180分钟",180)):
+                folder = band/clock/replays/group/horizon
+                predecessor = cfs/(replays if lag==90 else "official_rolling")/group/horizon/"test_predictions.csv.gz"
+                coverage = json.loads((folder/"band_audit.json").read_text())
+                result = json.loads((folder/"test.json").read_text())
+                if (not coverage["paused_cfs_baseline_exact_match"] or coverage["cfs_baseline_sha256"] != digest(predecessor)
+                        or coverage["ir4_buffer_minutes"] != lag or coverage["minimum_available_scan_age_minutes"] < lag
+                        or coverage["ir4_scored"] <= 0 or result["selection_sha256"] != seal):
+                    raise ValueError(f"IR4 coverage or paired times are invalid in {folder}")
+                record("近红外云图"+titles[clock,horizon]+name,"GEFCom2014",int(group.rsplit("_",1)[1]),horizon,
+                       folder,cfg["candidate"],(cfg["mae_accuracy"],cfg["rmse_accuracy"]))
     sequence = root/"evidence/sequence"
     if (sequence/"selection.json").is_file():
         matrix = json.loads((sequence/"selection.json").read_text())
@@ -585,7 +694,7 @@ def main(root,public=None):
         if clocks:
             write_csv(public/"GEFCom原赛天气发布时间对照.csv",clocks)
         write_csv(public/"验收汇总.csv",summary)
-        by_contest=[r for r in monthly if r["数据集"]=="GEFCom2014" and (r["切分或复核"].startswith("NOAA多周期短波")
+        by_contest=[r for r in monthly if r["数据集"]=="GEFCom2014" and (r["切分或复核"].startswith(("NOAA多周期短波","近红外云图"))
                     and "原赛逐月" in r["切分或复核"] or r["切分或复核"] in
                     ("原赛逐月外推","公开站点坐标第4小时原赛逐月","公开站点坐标UTC日前原赛逐月","公开站点坐标当地日前原赛逐月","日本业务预报原赛逐月","卫星云图原赛逐月","PPT历史窗口原赛逐月","原始雷达回波原赛逐月","双雷达逐扫描面积原赛逐月","东澳当地零点原赛逐月","东澳当地零点多周期原赛逐月","UTC六小时更新业务预报原赛逐月","东澳当地六小时更新预报原赛逐月"))]
         by_stanford=[r for r in monthly if r["数据集"]=="SKIPP’D" and r["任务或年份"]==2019 and

@@ -1,0 +1,56 @@
+{
+  "utc main 4h": {
+    "ir4_scored": 187233,
+    "ir4_changes_scored": 139968,
+    "total_scored": 187239,
+    "minimum_nominal_scan_age_minutes": 90.0
+  },
+  "utc official_rolling 4h": {
+    "ir4_scored": 32691,
+    "ir4_changes_scored": 24420,
+    "total_scored": 32697,
+    "minimum_nominal_scan_age_minutes": 90.0
+  },
+  "utc delay_sensitivity 4h": {
+    "ir4_scored": 32691,
+    "ir4_changes_scored": 24465,
+    "total_scored": 32697,
+    "minimum_nominal_scan_age_minutes": 208.0
+  },
+  "utc main d1": {
+    "ir4_scored": 186912,
+    "ir4_changes_scored": 184248,
+    "total_scored": 186912,
+    "minimum_nominal_scan_age_minutes": 90.0
+  },
+  "utc official_rolling d1": {
+    "ir4_scored": 32832,
+    "ir4_changes_scored": 32472,
+    "total_scored": 32832,
+    "minimum_nominal_scan_age_minutes": 90.0
+  },
+  "utc delay_sensitivity d1": {
+    "ir4_scored": 32832,
+    "ir4_changes_scored": 32688,
+    "total_scored": 32832,
+    "minimum_nominal_scan_age_minutes": 208.0
+  },
+  "local main d1": {
+    "ir4_scored": 186408,
+    "ir4_changes_scored": 66528,
+    "total_scored": 186408,
+    "minimum_nominal_scan_age_minutes": 148.0
+  },
+  "local official_rolling d1": {
+    "ir4_scored": 31752,
+    "ir4_changes_scored": 9072,
+    "total_scored": 31752,
+    "minimum_nominal_scan_age_minutes": 148.0
+  },
+  "local delay_sensitivity d1": {
+    "ir4_scored": 31752,
+    "ir4_changes_scored": 31752,
+    "total_scored": 31752,
+    "minimum_nominal_scan_age_minutes": 208.0
+  }
+}

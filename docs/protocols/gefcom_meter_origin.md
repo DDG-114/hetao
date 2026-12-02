@@ -29,3 +29,5 @@ CSIRO 的公开目录保存了采集间隔和首期信息。原域名 weru.csiro
 - [CSIRO 当前研究数据支持](https://research.csiro.au/dap/wp-content/uploads/sites/523/2024/02/1617372771.pdf#page=3)
 
 申请资料的准确范围为 BMSOLx、NAMPVx、WOMPVx，从 2012 年 4 月至 2014 年 6 月（UTC 时区对齐时保留边界数据），精度 15 分钟或更高的实测 PV 功率、标识和单位、原记录时间的时区及夏令时、时间点与区间定义、坏值标记、逆变器与阵列变动记录及使用条件。取得数据后优先在较早训练期资料上核对逐点容量归一化与整点区间聚合，再在保留月份对照。
+
+澳国立大学研究曾从 WERU 取得同站半小时平均功率。核查该论文公开附件，原件清单只有论文 PDF，提交附件为同一 PDF 和元数据。Research Data Australia 对三站标识、WERU 和项目名均返回零条。CSIRO 另有公开分钟级光伏资料，覆盖 2019–2020 年。[ANU 公开附件清单](https://openresearch-repository.anu.edu.au/server/api/core/bundles/cb35e320-1712-4508-9cba-049b437b41d0/bitstreams) · [CSIRO 对照数据](https://doi.org/10.25919/Y25Q-WT34)

@@ -27,7 +27,12 @@ def check(root,meter,out):
     for key,label in (("hourly","逐小时辐射与偏差校正"),("mos","邻近机场数值云量预报"),
                       ("bounds","历史云况条件功率范围"),("discussion","湾区预报员天气讨论"),("point","湾区逐点云况矩阵"),
                       ("coastal","海岸至内陆云况和辐射"),("ndfd","屋顶所在网格的数字云量预报"),
-                      ("analogue","日内云况相似日"),("goes_day","起报前卫星云场")):
+                      ("analogue","日内云况相似日"),("goes_day","起报前卫星云场"),
+                      ("adaptive_day","历史误差动态组合"),("front_text","锋面低出力风险"),
+                      ("front_hrrr","HRRR锋面低出力风险"),("front_gefs","GEFS低出力风险"),
+                      ("front_combined","HRRR与GEFS低出力风险"),
+                      ("front_gefs_calibrated","GEFS风险强度校准"),
+                      ("front_combined_calibrated","HRRR与GEFS风险强度校准")):
         folder = root/"evidence"/key/"skippd_2019/d1"
         if (folder/"test_predictions.csv.gz").is_file():experiments.append((label,"d1",folder))
     original = pd.read_csv(meter,parse_dates=["Date"]).set_index("Date")
