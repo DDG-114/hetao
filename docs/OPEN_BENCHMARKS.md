@@ -162,3 +162,22 @@ done
 ~~~
 
 补全后的 365 天共 7,665 个预报时效均有数据。验证集选用了按相似时段校正历史预测偏差的候选。2019 年有实测的两个月等权，日前 RMSE 为 95.0353%，9 月为 94.3720%，10 月为 95.6985%。此前双小时辐射模型的相同三项结果分别为 95.0253%、94.4827%、95.5678%。逐日校正后，9 月的差距由 0.52 个百分点扩大到 0.63 个百分点，10 月提高了 0.13 个百分点。两次开发的测试日期相同。
+
+## GEFCom 日本气象厅全球预报
+
+京都大学的学术档案保留了日本气象厅当时发布的全球预报及每个文件的历史时间戳。采集器读取东澳 899 个半度格点，提取低、中、高云量及地面风、气温、湿度。每个文件逐项核对预报周期、有效时刻、格点位置和单位。预测读取前一日 12 UTC 周期，相邻的两个预报时效都需在起报前已存档，并给天气系统留出至少 6 小时发布窗口。训练期的光伏出力决定各站使用的五个格点。[京都大学档案](https://database.rish.kyoto-u.ac.jp/arch/jmadata/) · [日本气象厅全球模式](https://www.wis-jma.go.jp/cms/gsm/) · [实验登记](protocols/gefcom_japan_forecast.md)
+
+~~~bash
+python -m open_solar.jma --output "$WEATHER/JMA" --jobs 3
+for phase in fit seal test official; do
+  python -m open_solar.jma_model --phase "$phase" --data "$DATA" \
+    --archive "$WEATHER/CFS/australia_cfs.npz" --airport "$WEATHER/METAR/australia_metar.csv" \
+    --regional "$RUN/regional" --cfs "$RUN/cfs" --panel "$RUN/panel" \
+    --panel-registration docs/protocols/gefcom_panel_metar.md --jma "$WEATHER/JMA/australia_jma.npz" \
+    --registration docs/protocols/gefcom_japan_forecast.md --output "$RUN/jma"
+done
+python -m open_solar.contest_errors --data "$DATA" --before "$RUN/panel/official_rolling" \
+  --after "$RUN/jma/official_rolling" --output "$RUN/contest_cloud_errors.csv"
+~~~
+
+实际取得 821 天共 4,105 份文件。15 个任务的小时短临 MAE / RMSE 为 97.35% / 94.07%，第 4 小时和日前的 RMSE 为 91.76% 和 91.36%。连续 15 个原赛月的对应 RMSE 为 94.20%、91.79%、91.44%。其中约 11.21% 的日前时点相较前一天同小时的实测功率变化至少达装机容量的 20%，贡献 50.33% 的日前平方误差。这项事后分组只用于分析预测误差。

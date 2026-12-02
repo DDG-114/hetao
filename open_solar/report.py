@@ -128,6 +128,25 @@ def main(root):
                 if timing["min_observation_age_minutes"]<timing["buffer_minutes"]:
                     raise ValueError(f"Invalid archived airport timing for {folder}")
                 record(label,"GEFCom2014",task,name,folder,selected["candidate"],validation)
+    japan = root/"evidence/jma"
+    if (japan/"selection.json").is_file():
+        matrix = json.loads((japan/"selection.json").read_text())
+        if len(matrix)!=45:
+            raise ValueError("Incomplete set of Japanese operational-weather fits")
+        for key,h in matrix.items():
+            freeze = japan/key
+            selected = json.loads(freeze.read_text())
+            if (digest(freeze)!=h or digest(freeze.parent/"validation_candidates.csv")!=selected["validation_sha256"] or
+                any(digest(freeze.parent/f)!=v for f,v in selected["models"].items())):
+                raise ValueError(f"Changed JMA fit or validation record {freeze}")
+            group,name = freeze.parent.parent.name,freeze.parent.name
+            validation = selected["mae_accuracy"],selected["rmse_accuracy"]
+            for label, base in (("日本业务预报追加",japan),("日本业务预报原赛逐月",japan/"official_rolling")):
+                folder = base/group/name
+                when = json.loads((folder/"jma_audit.json").read_text())
+                if when["earliest_hours_from_archive_to_issue"]<0 or when["checked_cycle_delay_hours"]!=6:
+                    raise ValueError(f"JMA archive availability failed in {folder}")
+                record(label,"GEFCom2014",int(group.split("_")[-1]),name,folder,selected["candidate"],validation)
     summary=[]
     for (protocol,ds,_,name),rows in sorted(groups.items()):
         threshold=96 if name=="near" else 95
