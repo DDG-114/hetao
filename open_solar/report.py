@@ -82,6 +82,15 @@ def main(root):
         saved=json.loads((flux/"frozen.json").read_text())
         record("区域辐射追加 2019","SKIPP’D",2019,"d1",flux,saved["candidate"],
                (saved["mae_accuracy"],saved["rmse_accuracy"]))
+    hourly = root/"evidence/hourly/skippd_2019/d1"
+    if (hourly/"audit.json").is_file():
+        saved = json.loads((hourly/"frozen.json").read_text())
+        timing = json.loads((hourly/"timing_audit.json").read_text())
+        if (not timing["reproduced_original_forecast"] or timing["max_history_cutoff_lead_seconds"]>0 or
+                any(digest(hourly/f)!=h for f,h in saved["models"].items())):
+            raise ValueError("Stanford hourly irradiance or correction timing does not match its freeze")
+        record("逐小时辐射与偏差校正","SKIPP’D",2019,"d1",hourly,saved["candidate"],
+               (saved["mae_accuracy"],saved["rmse_accuracy"]))
     cfs=root/"evidence/cfs"
     for folder in sorted(cfs.glob("gefcom_task_*/*")):
         if (folder/"audit.json").is_file():
@@ -93,6 +102,32 @@ def main(root):
         folder=cfs/"official_june/gefcom_task_15"/name
         if (folder/"audit.json").is_file():
             record("业务天气六月外推","GEFCom2014",15,name,folder,"沿用业务天气追加任务 15",("",""))
+    panel = root/"evidence/panel"
+    if (panel/"selection.json").exists():
+        choices = json.loads((panel/"selection.json").read_text())
+        if len(choices)!=45:
+            raise ValueError("Incomplete set of frozen panel models")
+        for relative, checksum in choices.items():
+            frozen = panel/relative
+            if digest(frozen)!=checksum:
+                raise ValueError(f"Changed panel selection {frozen}")
+            selected = json.loads(frozen.read_text())
+            for file, expected in selected["models"].items():
+                if digest(frozen.parent/file)!=expected:
+                    raise ValueError(f"Changed panel estimator {file}")
+            group, name = frozen.parent.parent.name, frozen.parent.name
+            task = int(group.split("_")[-1])
+            validation = selected["mae_accuracy"], selected["rmse_accuracy"]
+            replays = [("场站与机场云况追加",panel),("机场观测延迟三小时",panel/"delay180"),
+                       ("原赛逐月外推",panel/"official_rolling")]
+            if task==15:
+                replays.append(("场站云况六月外推",panel/"official_june"))
+            for label, base in replays:
+                folder = base/group/name
+                timing = json.loads((folder/"airport_audit.json").read_text())
+                if timing["min_observation_age_minutes"]<timing["buffer_minutes"]:
+                    raise ValueError(f"Invalid archived airport timing for {folder}")
+                record(label,"GEFCom2014",task,name,folder,selected["candidate"],validation)
     summary=[]
     for (protocol,ds,_,name),rows in sorted(groups.items()):
         threshold=96 if name=="near" else 95

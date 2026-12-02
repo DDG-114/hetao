@@ -126,3 +126,39 @@ done
 ~~~
 
 每次下载仅把选定区域的数值、起报周期、预报时效和原始文件摘要写入逐日缓存。三个时域的追加测试使用同一轮登记的模型和独立评分程序。每个预测文件的 `cfs_cycle_utc` 可复核天气在预测发布时是否已经可用。
+
+## GEFCom 三站朝向与机场云况
+
+三个区的公开面板方位角分别为 38°、327°、31°，倾角分别为 36°、35°、21°。按站计算直射、散射和地面反射辐射，并用训练段拟合各站晴天出力。模型另用堪培拉、沃加沃加、悉尼发布的 106,294 条机场原始气象报文作区域天气参考，剔除订正和同一时刻相互冲突的记录。历史档案记录观测时刻，实际到站时刻缺失。主实验给气象报留出 60 分钟传输时间，另用相同模型检验 180 分钟延迟。[面板参数原表](https://github.com/greenlytics/mqe-forecast/blob/master/data/gefcom2014/README.md) · [气象报来源](https://mesonet.agron.iastate.edu/request/download.phtml?network=AU__ASOS) · [辐射分解公式](https://pvlib-python.readthedocs.io/en/stable/reference/generated/pvlib.irradiance.erbs.html)
+
+~~~bash
+python -m open_solar.airport "$WEATHER/METAR"
+common=(--data "$DATA" --archive "$WEATHER/CFS/australia_cfs.npz"
+  --airport "$WEATHER/METAR/australia_metar.csv" --regional "$RUN/regional"
+  --cfs "$RUN/cfs" --registration docs/protocols/gefcom_panel_metar.md)
+for phase in fit seal test june delay; do
+  python -m open_solar.panel_model --phase "$phase" "${common[@]}" --output "$RUN/panel"
+done
+python -m open_solar.contest_replay "${common[@]}" --frozen "$RUN/panel" \
+  --rolling-registration docs/protocols/gefcom_contest_months.md --output "$RUN/panel/official_rolling"
+~~~
+
+15 个时间切分任务等权后，1 小时 MAE / RMSE 为 97.34% / 94.06%，第 4 小时 RMSE 为 91.54%，日前 RMSE 为 90.91%。另外逐月回放 2013 年 4 月至 2014 年 6 月的 15 个不重叠月份，三个时域的 RMSE 分别为 94.19%、91.62%、91.05%。每个模型仅访问当期的气象预测文件与届时已观测的电量。任务 1–14 的计分真值取自下一次公布的实测，任务 15 取自官方最终答案。历史开发中部分日期已用于其他回测。[模型登记](protocols/gefcom_panel_metar.md) · [逐月复核登记](protocols/gefcom_contest_months.md)
+
+## Stanford 日前逐小时辐射与逐日校正
+
+沿用上节 Stanford 辐射实验的冻结模型，将相同 HRRR 00 UTC 周期的地面短波辐射补到每小时。采集器复用此前的偶数时效，逐日补全第 13、15 至 31 小时；可从已完成的日期接续。逐日校正按当地时刻和天气相似程度，从最近 35 天中选取起报前已经测完的功率区间。比较旧模型、纯物理预测、两种校正强度和两种树模型，先看表现最弱验证月的 RMSE，再看验证月均值。[实验登记](protocols/skippd_hourly_irradiance.md) · [NOAA HRRR 档案](https://registry.opendata.aws/noaa-hrrr-pds/)
+
+~~~bash
+python -m open_solar.hourly_flux --even "$WEATHER/HRRR_shortwave/stanford_shortwave.csv" \
+  --output "$WEATHER/hourly_shortwave" --jobs 5
+for phase in fit test; do
+  python -m open_solar.stanford_hourly --phase "$phase" --data "$DATA" --weather "$WEATHER/GFS" \
+    --regional "$WEATHER/HRRR/stanford_hrrr.csv.gz" --flux "$WEATHER/HRRR_shortwave/stanford_shortwave.csv" \
+    --hourly "$WEATHER/hourly_shortwave/stanford_hourly_shortwave.csv" --incumbent "$RUN/regional/skippd_2019/d1" \
+    --previous "$RUN/shortwave/skippd_2019/d1" --registration docs/protocols/skippd_hourly_irradiance.md \
+    --output "$RUN/hourly"
+done
+~~~
+
+补全后的 365 天共 7,665 个预报时效均有数据。验证集选用了按相似时段校正历史预测偏差的候选。2019 年有实测的两个月等权，日前 RMSE 为 95.0353%，9 月为 94.3720%，10 月为 95.6985%。此前双小时辐射模型的相同三项结果分别为 95.0253%、94.4827%、95.5678%。逐日校正后，9 月的差距由 0.52 个百分点扩大到 0.63 个百分点，10 月提高了 0.13 个百分点。两次开发的测试日期相同。
