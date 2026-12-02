@@ -1,0 +1,97 @@
+{
+  "chronological_results": [
+    {
+      "start": "2019-01-01",
+      "end": "2019-02-28",
+      "training_days": 151,
+      "validation_days": 59,
+      "wet_forecast_days": 32,
+      "wet_eligible": {
+        "observed_quarters": 1048,
+        "control_sse_kw2": 23382.438778758868,
+        "rain_sse_kw2": 23309.85320112264,
+        "control_rmse_kw": 4.723503719095804,
+        "rain_rmse_kw": 4.71616648740787
+      },
+      "all_daylight": {
+        "observed_quarters": 2155,
+        "control_sse_kw2": 38223.91398838834,
+        "rain_sse_kw2": 38151.32841075212,
+        "control_rmse_kw": 4.211569193996254,
+        "rain_rmse_kw": 4.207568498931757
+      }
+    },
+    {
+      "start": "2019-03-01",
+      "end": "2019-04-30",
+      "training_days": 210,
+      "validation_days": 61,
+      "wet_forecast_days": 22,
+      "wet_eligible": {
+        "observed_quarters": 766,
+        "control_sse_kw2": 20991.411659796155,
+        "rain_sse_kw2": 21199.070368066143,
+        "control_rmse_kw": 5.234876471393777,
+        "rain_rmse_kw": 5.260705902268694
+      },
+      "all_daylight": {
+        "observed_quarters": 2661,
+        "control_sse_kw2": 37840.039949890255,
+        "rain_sse_kw2": 38047.69865816024,
+        "control_rmse_kw": 3.7709724178629904,
+        "rain_rmse_kw": 3.781305438906978
+      }
+    },
+    {
+      "start": "2019-05-01",
+      "end": "2019-06-30",
+      "training_days": 271,
+      "validation_days": 61,
+      "wet_forecast_days": 8,
+      "wet_eligible": {
+        "observed_quarters": 321,
+        "control_sse_kw2": 7129.953923398848,
+        "rain_sse_kw2": 7036.017623923342,
+        "control_rmse_kw": 4.71292843839337,
+        "rain_rmse_kw": 4.681779364563519
+      },
+      "all_daylight": {
+        "observed_quarters": 2932,
+        "control_sse_kw2": 24674.3103954606,
+        "rain_sse_kw2": 24580.3740959851,
+        "control_rmse_kw": 2.9009519063543787,
+        "rain_rmse_kw": 2.895424608180864
+      }
+    },
+    {
+      "start": "2019-07-01",
+      "end": "2019-08-07",
+      "training_days": 332,
+      "validation_days": 38,
+      "wet_forecast_days": 0,
+      "wet_eligible": {
+        "observed_quarters": 0
+      },
+      "all_daylight": {
+        "observed_quarters": 1822,
+        "control_sse_kw2": 7906.741971702813,
+        "rain_sse_kw2": 7906.741971702813,
+        "control_rmse_kw": 2.08316944463788,
+        "rain_rmse_kw": 2.08316944463788
+      }
+    }
+  ],
+  "pooled_wet": {
+    "observed_quarters": 2135,
+    "control_sse_kw2": 51503.804361953866,
+    "rain_sse_kw2": 51544.94119311213,
+    "control_rmse_kw": 4.911574265145472,
+    "rain_rmse_kw": 4.9135353462295726
+  },
+  "wet_definition": "midpoint solar amplitude >0.065 and issued roof PoP >=20 percent or QPF >=1 mm",
+  "rain_source_sha256": "cf9d331bf835217056f99b14c1d0253d2f56b3c2487407013585d124ae3aa755",
+  "code_sha256": "652aeee2cb89f8008d082a5ab5a34581b8f95ddbabe003f63e546d51f5964cc0",
+  "latest_used_target_day": "2019-08-07",
+  "paired_original_model_structure": true,
+  "official_test_scored": false
+}

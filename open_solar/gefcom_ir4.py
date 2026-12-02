@@ -1,4 +1,4 @@
-"""Backtest site-level MTSAT-2 infrared or visible imagery for GEFCom."""
+"""Backtest site-level MTSAT-2 imagery or interval-aligned fluxes for GEFCom."""
 from __future__ import annotations
 
 import argparse
@@ -17,6 +17,7 @@ from . import gefcom_point_cfs as parent
 from .gefcom_flux_inputs import FluxInputs, ShortwaveArchive, verify_flux
 from . import gefcom_ir4_inputs
 from .gefcom_ir4_inputs import BandArchive, BandInputs
+from . import gefcom_interval_inputs as interval
 
 from open_solar import civil_day, civil_weather_model, jma_cycles, operational_model, radar_area, radar_model, sixhour_weather
 from open_solar.airport import AirportReports
@@ -77,7 +78,7 @@ def predict(args, sites, sources, mode, rel, meter, task, zone, name, frozen, re
     meta, x, r = combine(sources,name,"test","export")
     references(x,r)
     new = civil_weather_model.ensemble(folder,frozen,x,r)
-    channel = args.band.lower()
+    channel = "interval" if args.flux_interval else args.band.lower()
     for label, feature in (("proxy_prediction",f"comparable_without_{channel}"),
                            ("point_prediction",f"{channel}_at_station")):
         meta[label] = model_prediction(joblib.load(folder/(feature+".joblib")),x,r)
@@ -99,17 +100,23 @@ def predict(args, sites, sources, mode, rel, meter, task, zone, name, frozen, re
     operational_model.check_times(out,old)
     frame = pd.read_csv(out/"test_predictions.csv.gz",low_memory=False)
     clock = lambda key:pd.to_datetime(frame[key],format="mixed",utc=True)
-    issue, last, prev = clock("issue_utc"),clock(f"{channel}_scene_utc"),clock(f"{channel}_previous_scene_utc")
-    minutes = args.sensitivity_band_minutes if mode=="delay" else args.band_minutes
-    if ((last+pd.Timedelta(minutes=minutes)>issue).any() or
-        (prev+pd.Timedelta(minutes=minutes+60)>issue).any() or (prev>=last).any()):
-        raise ValueError("The MTSAT scan was not available by forecast issue")
-    retain = frame.scored & frame.observed.notna()
+    issue = clock("issue_utc")
     known = verify_flux(frame,issue,args.delay_hours)
-    save_json(out/"band_audit.json",{**known,f"{channel}_scored":int((retain&last.notna()).sum()),
-       f"{channel}_changes_scored":int((retain&prev.notna()).sum()),
-       f"{channel}_buffer_minutes":minutes,"minimum_available_scan_age_minutes":float((issue-last).dt.total_seconds().min()/60.),
-       "paused_cfs_baseline_exact_match":True,"cfs_baseline_sha256":file_hash(old)})
+    if args.flux_interval:
+        extra = interval.verify_intervals(frame, issue, args.interval_delay_hours if mode=="delay" else args.delay_hours)
+    else:
+        last, prev = clock(f"{channel}_scene_utc"), clock(f"{channel}_previous_scene_utc")
+        minutes = args.sensitivity_band_minutes if mode=="delay" else args.band_minutes
+        if ((last+pd.Timedelta(minutes=minutes)>issue).any() or
+            (prev+pd.Timedelta(minutes=minutes+60)>issue).any() or (prev>=last).any()):
+            raise ValueError("The MTSAT scan was not available by forecast issue")
+        retain = frame.scored & frame.observed.notna()
+        extra = {f"{channel}_scored": int((retain&last.notna()).sum()),
+                 f"{channel}_changes_scored": int((retain&prev.notna()).sum()),
+                 f"{channel}_buffer_minutes": minutes,
+                 "minimum_available_scan_age_minutes": float((issue-last).dt.total_seconds().min()/60.)}
+    save_json(out/"band_audit.json", {
+        **known, **extra, "paused_cfs_baseline_exact_match":True,"cfs_baseline_sha256":file_hash(old)})
     print(task,zone,name,mode,verified["rmse_accuracy"],flush=True)
 
 
@@ -150,9 +157,16 @@ def task_run(job):
     with np.load(args.four_weather) as source:
         grid=source["lat"],source["lon"]
     flux=ShortwaveArchive(args.flux_dataset,args.flux_manifest)
-    band = BandArchive(args.band_dataset, args.band_manifest, cloud, args.band)
-    channel = args.band.lower()
-    check_native_band(args, band)
+    if args.flux_interval:
+        interval.check_native_flux(args.native_checks, flux)
+        channel, feature_archive, manifest, reader = "interval", flux.digest, args.flux_manifest, interval
+        lag_signature = {"interval_main_delay_hours":args.delay_hours,
+                         "interval_sensitivity_delay_hours":args.interval_delay_hours}
+    else:
+        band = BandArchive(args.band_dataset, args.band_manifest, cloud, args.band)
+        check_native_band(args, band)
+        channel, feature_archive, manifest, reader = args.band.lower(), band.hash, args.band_manifest, gefcom_ir4_inputs
+        lag_signature = {f"{channel}_latency_minutes":args.band_minutes}
     group=f"gefcom_task_{task:02d}"
     with threadpool_limits(limits=args.threads):
         for zone,name in parent.CASES:
@@ -163,10 +177,11 @@ def task_run(job):
             cfs=operational_model.spec_check(args.cfs_model,f"{zone}/{rel}/frozen.json",45)
             if cfs["inputs"]["flux_archive"]!=flux.digest or cfs["inputs"]["point_freeze"]!=file_hash(point_folder/"frozen.json"):
                 raise ValueError("The sealed CFS forecast and inputs no longer match")
-            signed = {**cfs["inputs"], f"{channel}_data":band.hash, f"{channel}_manifest":file_hash(args.band_manifest),
+            signed = {**cfs["inputs"], **lag_signature, f"{channel}_data":feature_archive,
+                f"{channel}_manifest":file_hash(manifest),
                 f"{channel}_native_checks":file_hash(args.native_checks), f"{channel}_registration":file_hash(args.band_registration),
-                f"{channel}_code":file_hash(Path(__file__)), f"{channel}_inputs":file_hash(Path(gefcom_ir4_inputs.__file__)),
-                "cfs_baseline":file_hash(cfs_folder/"frozen.json"), f"{channel}_latency_minutes":args.band_minutes}
+                f"{channel}_code":file_hash(Path(__file__)), f"{channel}_inputs":file_hash(Path(reader.__file__)),
+                "cfs_baseline":file_hash(cfs_folder/"frozen.json")}
             sources=[]
             for site, cf, jma, ir in zip(sites,spec[2]["grid_indices"],spec[0]["cells"],sat["cells"]):
                 image=SatelliteInputs(site,sites,co,cf,air,jp,jma,cloud,ir,90)
@@ -176,8 +191,12 @@ def task_run(job):
                 issued=operational_model.OperationalInputs(area,four,jma)
                 precise=parent.PointInputs(issued,four,grid,cloud)
                 shortwave=FluxInputs(precise,flux,parent.LOCATION,args.delay_hours)
-                minutes=args.sensitivity_band_minutes if args.phase=="delay" else args.band_minutes
-                sources.append(BandInputs(shortwave,band,parent.LOCATION[site.zone],minutes))
+                if args.flux_interval:
+                    hours = args.interval_delay_hours if args.phase=="delay" else args.delay_hours
+                    sources.append(interval.IntervalInputs(shortwave, hours))
+                else:
+                    minutes = args.sensitivity_band_minutes if args.phase=="delay" else args.band_minutes
+                    sources.append(BandInputs(shortwave,band,parent.LOCATION[site.zone],minutes))
 
             def references(x, refs):
                 refs["previous_satellite"]=preceding(args,group,name,x,refs,spec,sat)
@@ -213,9 +232,13 @@ if __name__=="__main__":
                 "prior-jma","jma-registration","motion","raw-images","previous-sat","area","area-registration",
                 "echo","area-source","two-fit","two-weather","two-source","two-registration","four-weather","four-source",
                 "registration","ops-registration","original","point-model","flux-dataset","flux-manifest","cfs-model",
-                "band-dataset","band-manifest","band-registration","native-checks","output"):
+                "band-registration","native-checks","output"):
         p.add_argument("--"+key,type=Path,required=True)
+    p.add_argument("--band-dataset",type=Path)
+    p.add_argument("--band-manifest",type=Path)
     p.add_argument("--band", choices=("IR4", "VIS"), default="IR4")
+    p.add_argument("--flux-interval",action="store_true")
+    p.add_argument("--interval-delay-hours",type=int,default=30)
     p.add_argument("--phase",choices=("fit","seal","test","official","delay"),required=True)
     p.add_argument("--delay-hours",type=int,default=12)
     p.add_argument("--band-minutes",type=int,default=90)
@@ -224,6 +247,8 @@ if __name__=="__main__":
     p.add_argument("--jobs",type=int,default=7)
     p.add_argument("--tasks",nargs="+",type=int,default=list(range(1,16)))
     args=p.parse_args()
+    if not args.flux_interval and (args.band_dataset is None or args.band_manifest is None):
+        p.error("Specify the archived MTSAT data and source manifest")
     if args.phase=="seal":
         files=[f"{zone}/gefcom_task_{task:02d}/{name}/frozen.json" for task in range(1,16) for zone,name in parent.CASES]
         save_json(args.output/"selection.json",{key:file_hash(args.output/key) for key in files})

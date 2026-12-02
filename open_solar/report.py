@@ -706,6 +706,10 @@ def main(root,public=None):
     for variant, weather, channel, label, filename, driver, reader in (
         ("mtsat_ir4", "MTSAT_IR4", "ir4", "近红外云图", "canberra_brightness.npz", "ir4_experiment.py", "ir4_inputs.py"),
         ("mtsat_visible", "MTSAT_VISIBLE", "vis", "可见光云图", "canberra_visible.npz", "gefcom_ir4.py", "gefcom_ir4_inputs.py"),
+        ("mtsat_visible_extended", "MTSAT_VISIBLE_EXTENDED", "vis", "扩展可见光云图", "canberra_visible.npz",
+         "gefcom_ir4.py", "gefcom_ir4_inputs.py"),
+        ("cfs_interval", "CFS_four", "interval", "CFS短波窗口", "shortwave_cycles.npz",
+         "gefcom_ir4.py", "gefcom_interval_inputs.py"),
     ):
         band = root/"evidence"/variant
         stamp = band/"selection.json"
@@ -713,24 +717,36 @@ def main(root,public=None):
             continue
         sources = root/"inputs/weather"/weather
         checks = root/"references"/variant
-        band_source = json.loads((sources/"source.json").read_text())
+        uses_interval = channel == "interval"
+        manifest = sources/("shortwave_source.json" if uses_interval else "source.json")
+        band_source = json.loads(manifest.read_text())
         native = json.loads((checks/"native_checks.json").read_text())
         band_inputs = {f"{channel}_data": digest(sources/filename),
-                       f"{channel}_manifest": digest(sources/"source.json"),
+                       f"{channel}_manifest": digest(manifest),
                        f"{channel}_native_checks": digest(checks/"native_checks.json"),
                        f"{channel}_registration": digest(root/"inputs/registrations"/(variant+".md")),
                        f"{channel}_code": digest(root/"source"/variant/driver),
-                       f"{channel}_inputs": digest(root/"source"/variant/reader),
-                       f"{channel}_latency_minutes": 90}
-        if (band_source["sha256"] != band_inputs[f"{channel}_data"] or band_source["matching_scans"] <= 0
-                or not native):
-            raise ValueError("Original second-channel archive and source are inconsistent")
+                       f"{channel}_inputs": digest(root/"source"/variant/reader)}
+        if uses_interval:
+            band_inputs.update(interval_main_delay_hours=12, interval_sensitivity_delay_hours=30)
+            valid_source = native["compact_sha256"] == band_inputs["interval_data"] and len(native["files"]) >= 12
+        else:
+            band_inputs[f"{channel}_latency_minutes"] = 90
+            valid_source = band_source["matching_scans"] > 0 and bool(native)
+        if variant == "mtsat_visible_extended":
+            raw = root/"inputs/weather/MTSAT_VISIBLE/canberra_visible.npz"
+            prior = json.loads(raw.with_name("source.json").read_text())
+            extra = json.loads((checks/"additional_clock_checks.json").read_text())
+            if band_source["previous_archive_sha256"] != digest(raw) or band_source["carried_scans"] != prior["matching_scans"] or not extra:
+                raise ValueError("The expanded visible archive does not match its retained source and added scan receipts")
+        if band_source["sha256"] != band_inputs[f"{channel}_data"] or not valid_source:
+            raise ValueError("The extra forecast feature archive differs from its recorded source")
         table = json.loads(stamp.read_text())
         seal = digest(stamp)
         expected = {f"{clock}/gefcom_task_{task:02d}/{product}/frozen.json"
                     for clock, product in titles for task in range(1,16)}
         if set(table) != expected:
-            raise ValueError("Incomplete MTSAT validation choices")
+            raise ValueError("Incomplete forecast validation choices")
         for path, checksum in table.items():
             freeze = band/path
             clock,group,horizon,_ = path.split("/")
@@ -740,17 +756,26 @@ def main(root,public=None):
                     or any(cfg["inputs"][k] != v for k,v in band_inputs.items())
                     or cfg["inputs"]["cfs_baseline"] != digest(cfs/group/horizon/"frozen.json")
                     or any(digest(freeze.parent/k) != v for k,v in cfg["models"].items())):
-                raise ValueError(f"Changed MTSAT prediction inputs in {freeze.parent}")
-            for replays,name,lag in (("","任务测试段",90),("official_rolling","原赛逐月",90),
-                                     ("delay_sensitivity","原赛逐月延迟180分钟",180)):
+                raise ValueError(f"Changed forecast inputs in {freeze.parent}")
+            for replays,name in (("","任务测试段"),("official_rolling","原赛逐月"),("delay_sensitivity","原赛逐月延迟")):
+                delay_test = replays == "delay_sensitivity"
                 folder = band/clock/replays/group/horizon
-                predecessor = cfs/(replays if lag==90 else "official_rolling")/group/horizon/"test_predictions.csv.gz"
+                predecessor = cfs/("official_rolling" if delay_test else replays)/group/horizon/"test_predictions.csv.gz"
                 coverage = json.loads((folder/"band_audit.json").read_text())
                 result = json.loads((folder/"test.json").read_text())
+                if uses_interval:
+                    lag = 30 if delay_test else 12
+                    correct_timing = (coverage["interval_receipt_delay_hours"] == lag
+                                      and coverage["same_cycle_native_window_verified"])
+                    name += "30小时" if delay_test else ""
+                else:
+                    lag = 180 if delay_test else 90
+                    correct_timing = (coverage[f"{channel}_buffer_minutes"] == lag
+                                      and coverage["minimum_available_scan_age_minutes"] >= lag)
+                    name += "180分钟" if delay_test else ""
                 if (not coverage["paused_cfs_baseline_exact_match"] or coverage["cfs_baseline_sha256"] != digest(predecessor)
-                        or coverage[f"{channel}_buffer_minutes"] != lag or coverage["minimum_available_scan_age_minutes"] < lag
-                        or coverage[f"{channel}_scored"] <= 0 or result["selection_sha256"] != seal):
-                    raise ValueError(f"MTSAT coverage or paired times are invalid in {folder}")
+                        or not correct_timing or coverage[f"{channel}_scored"] <= 0 or result["selection_sha256"] != seal):
+                    raise ValueError(f"Forecast coverage or paired times are invalid in {folder}")
                 record(label+titles[clock,horizon]+name,"GEFCom2014",int(group.rsplit("_",1)[1]),horizon,
                        folder,cfg["candidate"],(cfg["mae_accuracy"],cfg["rmse_accuracy"]))
     for variant, label, archive_name, prefix, member_key, member_count in (
@@ -854,7 +879,7 @@ def main(root,public=None):
         if clocks:
             write_csv(public/"GEFCom原赛天气发布时间对照.csv",clocks)
         write_csv(public/"验收汇总.csv",summary)
-        by_contest=[r for r in monthly if r["数据集"]=="GEFCom2014" and (r["切分或复核"].startswith(("NOAA多周期短波","近红外云图","可见光云图","日本月集合","日本周集合"))
+        by_contest=[r for r in monthly if r["数据集"]=="GEFCom2014" and (r["切分或复核"].startswith(("NOAA多周期短波","近红外云图","可见光云图","扩展可见光云图","CFS短波窗口","日本月集合","日本周集合"))
                     and "原赛逐月" in r["切分或复核"] or r["切分或复核"] in
                     ("原赛逐月外推","公开站点坐标第4小时原赛逐月","公开站点坐标UTC日前原赛逐月","公开站点坐标当地日前原赛逐月","日本业务预报原赛逐月","卫星云图原赛逐月","PPT历史窗口原赛逐月","原始雷达回波原赛逐月","双雷达逐扫描面积原赛逐月","东澳当地零点原赛逐月","东澳当地零点多周期原赛逐月","UTC六小时更新业务预报原赛逐月","东澳当地六小时更新预报原赛逐月"))]
         by_stanford=[r for r in monthly if r["数据集"]=="SKIPP’D" and r["任务或年份"]==2019 and

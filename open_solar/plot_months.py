@@ -68,10 +68,11 @@ def draw(tables, path, font=None):
     left.axvline(0,color="#41535a",linestyle=(0,(4,3)),linewidth=1.1)
     left.set_xlabel(label("相对门槛的差值（百分点）","Difference from threshold (percentage points)"),labelpad=8)
     left.legend(loc="upper left",bbox_to_anchor=(-.02,-.28),ncol=2,frameon=False,handletextpad=.3)
-    local_case = "可见光云图当地日前原赛逐月"
-    if not any(row["切分或复核"] == local_case for row in gefcom):
-        local_case = "近红外云图当地日前原赛逐月"
-    series=[("近红外云图第4小时原赛逐月","第 4 小时",label("第 4 小时","4th hour"),blue,"-","o"),
+    cases = {row["切分或复核"] for row in gefcom}
+    fourth = "CFS短波窗口第4小时原赛逐月" if "CFS短波窗口第4小时原赛逐月" in cases else "近红外云图第4小时原赛逐月"
+    local_case = next(case for case in ("CFS短波窗口当地日前原赛逐月", "可见光云图当地日前原赛逐月",
+                                       "近红外云图当地日前原赛逐月") if case in cases)
+    series=[(fourth,"第 4 小时",label("第 4 小时","4th hour"),blue,"-","o"),
             ("近红外云图UTC日前原赛逐月","日前 D+1",label("UTC 日前","UTC day ahead"),orange,"--","s"),
             (local_case,"日前 D+1",label("东澳当地日前","Local day ahead"),green,"-.","^")]
     shared=None

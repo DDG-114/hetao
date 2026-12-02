@@ -84,22 +84,33 @@ def collect_day(job):
     return path
 
 
-def collect(reference, output, start, end, jobs):
+def collect(reference, output, start, end, jobs, hours=UTC_HOURS, previous=None):
     with np.load(reference, allow_pickle=False) as data:
         scans = data['scan']
     clocks = pd.to_datetime(scans, unit='s', utc=True)
     date_strings = clocks.strftime('%Y-%m-%d')
     planned = ((date_strings >= start.isoformat()) & (date_strings <= end.isoformat())
-               & clocks.hour.isin(UTC_HOURS) & (sun_position(clocks, 0, -35.39, 149.10)[2] >= .08))
-    days = output / 'days'
-    days.mkdir(parents=True, exist_ok=True)
-    daily = [(days/(stamp + '.npz'), scans[planned & (date_strings == stamp)])
-             for stamp in sorted(set(date_strings[planned]))]
-    if not daily:
-        raise ValueError('No complete daylight IR1 scan times in the requested period')
+               & clocks.hour.isin(hours) & (sun_position(clocks, 0, -35.39, 149.10)[2] >= .08))
     image = np.full((len(scans), len(LAT), len(LON)), 255, dtype=np.uint8)
     known_hashes = np.full(len(scans), '', dtype='U64')
     known_lengths = np.zeros(len(scans), dtype=np.int64)
+    if previous is not None:
+        with np.load(previous, allow_pickle=False) as seed:
+            if (str(seed["band"]) != "VIS" or not np.array_equal(seed["scan"], scans)
+                    or not np.array_equal(seed["lat"], LAT) or not np.array_equal(seed["lon"], LON)):
+                raise ValueError("The earlier VIS archive has a different band, time axis or grid")
+            carried = planned & (seed["lengths"] > 0)
+            image[carried], known_hashes[carried], known_lengths[carried] = (
+                seed["image"][carried], seed["sha256"][carried], seed["lengths"][carried])
+    initial_count = int((known_lengths > 0).sum())
+    initial_bytes = int(known_lengths.sum())
+    requested = planned & (known_lengths == 0)
+    days = output / 'days'
+    days.mkdir(parents=True, exist_ok=True)
+    daily = [(days/(stamp + '.npz'), scans[requested & (date_strings == stamp)])
+             for stamp in sorted(set(date_strings[requested]))]
+    if not daily and initial_count == 0:
+        raise ValueError('No complete daylight IR1 scan times in the requested period')
     with ThreadPoolExecutor(max_workers=jobs) as pool:
         for index, cache in enumerate(pool.map(collect_day, daily), 1):
             with np.load(cache, allow_pickle=False) as values:
@@ -121,10 +132,13 @@ def collect(reference, output, start, end, jobs):
         'source': f'ftp://{HOST}/{ROOT}', 'first_requested_date': str(start), 'last_requested_date': str(end),
         'planned_daylight_scans': int(planned.sum()), 'matching_scans': int(valid.sum()),
         'missing_planned_scans': clocks[planned & ~valid].astype(str).tolist(),
-        'full_disk_utc_hours': list(UTC_HOURS), 'min_sine_solar_elevation': .08,
+        'full_disk_utc_hours': list(hours), 'min_sine_solar_elevation': .08,
         'display_pixels': [3731, 3992], 'spatial_grid_degrees': .075,
-        'values': 'visible display brightness; not a calibrated reflectance coefficient',
+        'values': 'visible display brightness on the documented 8-bit scale',
         'downloaded_bytes': int(known_lengths.sum()),
+        'additional_downloaded_bytes': int(known_lengths.sum()) - initial_bytes,
+        'carried_scans': initial_count,
+        'previous_archive_sha256': file_hash(previous) if previous else None,
     })
 
 
@@ -135,7 +149,10 @@ if __name__ == '__main__':
     parser.add_argument('--start', type=date.fromisoformat, default='2012-03-30')
     parser.add_argument('--end', type=date.fromisoformat, default='2014-06-30')
     parser.add_argument('--jobs', type=int, default=8)
+    parser.add_argument('--utc-hours', type=int, choices=range(24), nargs='+', default=UTC_HOURS)
+    parser.add_argument('--previous', type=Path)
     args = parser.parse_args()
     if args.jobs < 1 or args.start > args.end:
         parser.error('Choose a positive reader count and chronological dates')
-    collect(args.reference, args.output, args.start, args.end, args.jobs)
+    collect(args.reference, args.output, args.start, args.end, args.jobs,
+            tuple(sorted(set(args.utc_hours))), args.previous)
