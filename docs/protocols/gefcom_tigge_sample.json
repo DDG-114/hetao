@@ -1,0 +1,23 @@
+{
+  "origin": "ecmwf",
+  "year": "2013",
+  "month": "04",
+  "day": "01",
+  "time": "12:00",
+  "level_type": "single_level",
+  "variable": [
+    "total_cloud_cover",
+    "surface_net_solar_radiation"
+  ],
+  "forecast_type": "control_forecast",
+  "leadtime_hour": [
+    "54"
+  ],
+  "data_format": "grib",
+  "area": [
+    -33,
+    148,
+    -36,
+    151
+  ]
+}
