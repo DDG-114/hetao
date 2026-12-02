@@ -1,0 +1,59 @@
+[
+  {
+    "name": "ukmo_legit_original_range",
+    "url": "https://dap.ceda.ac.uk/badc/ukmo-nwp/data/global/25km70lev/r2013_04/2013/11/14/prods_op_gl-mn_20131114_06_024.pp",
+    "status": 401,
+    "error": "Browser not supported",
+    "final": "https://dap.ceda.ac.uk/login/?r=https://dap.ceda.ac.uk%2Fbadc%2Fukmo-nwp%2Fdata%2Fglobal%2F25km70lev%2Fr2013_04%2F2013%2F11%2F14%2Fprods_op_gl-mn_20131114_06_024.pp"
+  },
+  {
+    "name": "ukmo_original_12z_range",
+    "url": "https://dap.ceda.ac.uk/badc/ukmo-nwp/data/global/25km70lev/r2013_04/2013/11/14/prods_op_gl-mn_20131114_12_024.pp",
+    "status": 401,
+    "error": "Browser not supported",
+    "final": "https://dap.ceda.ac.uk/login/?r=https://dap.ceda.ac.uk%2Fbadc%2Fukmo-nwp%2Fdata%2Fglobal%2F25km70lev%2Fr2013_04%2F2013%2F11%2F14%2Fprods_op_gl-mn_20131114_12_024.pp"
+  },
+  {
+    "name": "ukmo_same_reader_document",
+    "url": "https://dap.ceda.ac.uk/badc/ukmo-nwp/data/global/25km70lev/r2013_04/recovery_readme_nov2025.txt",
+    "status": 401,
+    "error": "Browser not supported",
+    "final": "https://dap.ceda.ac.uk/login/?r=https://dap.ceda.ac.uk%2Fbadc%2Fukmo-nwp%2Fdata%2Fglobal%2F25km70lev%2Fr2013_04%2Frecovery_readme_nov2025.txt"
+  },
+  {
+    "name": "ukmo_readme.txt",
+    "url": "https://dap.ceda.ac.uk/badc/ukmo-nwp/data/global/25km70lev/r2013_04/00README_catalogue_and_licence.txt",
+    "status": 401,
+    "error": "Browser not supported",
+    "final": "https://dap.ceda.ac.uk/login/?r=https://dap.ceda.ac.uk%2Fbadc%2Fukmo-nwp%2Fdata%2Fglobal%2F25km70lev%2Fr2013_04%2F00README_catalogue_and_licence.txt"
+  },
+  {
+    "name": "ukmo_item_info.html",
+    "url": "https://data.ceda.ac.uk/item_info?path=/badc/ukmo-nwp/data/global/25km70lev/r2013_04/2013/11/14/prods_op_gl-mn_20131114_06_024.pp",
+    "status": 200,
+    "final": "https://data.ceda.ac.uk/item_info?path=/badc/ukmo-nwp/data/global/25km70lev/r2013_04/2013/11/14/prods_op_gl-mn_20131114_06_024.pp",
+    "len": 32000,
+    "sig": "0a0a0a0a0a0a0a3c21444f43545950452068746d",
+    "range": null,
+    "lm": null,
+    "sha256": "89c57b24f3a1197271a36af1abe851989b835851c07f5b222a49e82d57a1eea3"
+  },
+  {
+    "name": "prepbufr_osdf",
+    "url": "https://osdf-director.osg-htc.org/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013111406.nr",
+    "status": 206,
+    "final": "https://ncar-cache.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013111406.nr",
+    "len": 8192,
+    "sig": "425546520026c80300001200030700000b010d01",
+    "range": "bytes 0-8191/29187728",
+    "lm": null,
+    "sha256": "e2883e6f4dd0e8cc460d3c75ac6270e303fe18d050d572f5b6de32a5d0e13636"
+  },
+  {
+    "name": "prepbufr_gdex",
+    "url": "https://data.gdex.ucar.edu/datasets/d337000/prepnr/2013/prepbufr.gdas.2013111406.nr",
+    "status": 404,
+    "error": "GlobusError: v=1 c=PATH_NOT_FOUND\nGridFTP-Errno: 2\nGridFTP-Reason: System error in stat\nGridFTP-Error-String: No such file or directory\n\n",
+    "final": "https://data.gdex.ucar.edu/datasets/d337000/prepnr/2013/prepbufr.gdas.2013111406.nr"
+  }
+]

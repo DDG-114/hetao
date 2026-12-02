@@ -1,0 +1,2317 @@
+{
+  "registration_sha256": "4e6c8408d37b1bf578784cf1bac61f407b68b564301c90b74dda05c65e01a70f",
+  "regional_selection_sha256": "4880222e1f962a23b126c24d433d67113557d4fe93d48af4bc6fecd09bab979c",
+  "canberra_selection_sha256": "860e807efa795965513e0052d669786bc8cabc61447fcdc9e36aa5089e35021a",
+  "validated_fits": 45,
+  "validated_cases": 135,
+  "frozen_choices": {
+    "utc/4h": {
+      "canberra 0.5 + normalized_local 0.5": 1,
+      "shared_plus_local 0.5 + canberra 0.5": 1,
+      "canberra 0.75 + shared_plus_local 0.25": 3,
+      "shared_plus_local 0.75 + normalized_local 0.25": 1,
+      "canberra 0.5 + ranked_shared_plus_local 0.5": 1,
+      "ranked_shared_plus_local": 2,
+      "canberra 0.75 + normalized_local 0.25": 3,
+      "normalized_local 0.75 + shared_plus_local 0.25": 1,
+      "canberra": 1,
+      "normalized_local": 1
+    },
+    "utc/d1": {
+      "canberra": 8,
+      "canberra 0.75 + ranked_shared_plus_local 0.25": 1,
+      "ranked_shared_plus_local 0.75 + normalized_local 0.25": 1,
+      "canberra 0.5 + ranked_shared_plus_local 0.5": 1,
+      "canberra 0.75 + shared_plus_local 0.25": 1,
+      "canberra 0.5 + shared_plus_local 0.5": 1,
+      "shared_plus_local 0.75 + canberra 0.25": 1,
+      "normalized_local 0.5 + shared_plus_local 0.5": 1
+    },
+    "local/d1": {
+      "ranked_shared_plus_local": 1,
+      "normalized_local": 2,
+      "ranked_shared_plus_local 0.75 + normalized_local 0.25": 1,
+      "canberra": 3,
+      "normalized_local 0.5 + canberra 0.5": 2,
+      "canberra 0.5 + ranked_shared_plus_local 0.5": 1,
+      "canberra 0.75 + ranked_shared_plus_local 0.25": 1,
+      "canberra 0.75 + shared_plus_local 0.25": 1,
+      "ranked_shared_plus_local 0.5 + normalized_local 0.5": 1,
+      "canberra 0.75 + normalized_local 0.25": 1,
+      "normalized_local 0.75 + ranked_shared_plus_local 0.25": 1
+    }
+  },
+  "signed_station_month_csv": "b44c8a08fa731bcfc92e24d86bd891f6c033f4b3c617f68f89f1490d5b07c56e",
+  "cases": {
+    "original_test/utc/4h/1": {
+      "regional_prediction_sha256": "16e6a9dcd47217b05b140f9e6c77318e2c5576805b974c961110038d07c0e5d2",
+      "matched_canberra_prediction_sha256": "466b2ef7e5a0cf4eccbcb55610380e5db539eccc184010a1b317012aebe072d5",
+      "weather_context_sha256": "aaa01b1020117a45b7d78fe2c53a2dc9c63015c7685c8b7e84085bf83d7ada5c",
+      "registered_context_groups": 10500,
+      "observed_scored": 7875,
+      "daylight_scored": 4046,
+      "matched_original_taf_rows": 7122,
+      "changed_forecasts": 4046
+    },
+    "original_test/utc/4h/2": {
+      "regional_prediction_sha256": "8120ca6113bd69a3d56a495de012ba2116645dde06a29e7d43a2032ca4f36161",
+      "matched_canberra_prediction_sha256": "f6e9be17ce40b0e80d3c73a0dc3f34d530d190066dd36247c7f6381a920fc5ae",
+      "weather_context_sha256": "e6e6281863042d2a36200a48d26fedbb49cb72fa88406bf17ddfa003ff47986c",
+      "registered_context_groups": 11364,
+      "observed_scored": 8523,
+      "daylight_scored": 4090,
+      "matched_original_taf_rows": 7653,
+      "changed_forecasts": 4090
+    },
+    "original_test/utc/4h/3": {
+      "regional_prediction_sha256": "fa63127fca8e408796b7c54c35ceb740e291c90379947df3bccdda6cfaf76863",
+      "matched_canberra_prediction_sha256": "91ba30bcba5894b6dec895ac49dc65f9de93a5b210d62dc120da55ca4c158b13",
+      "weather_context_sha256": "cb9be9f0ee20e1ec44ab00eae26e0f1bb487fc3a2da99f833f6c70bc7de03df7",
+      "registered_context_groups": 12260,
+      "observed_scored": 9195,
+      "daylight_scored": 4055,
+      "matched_original_taf_rows": 8199,
+      "changed_forecasts": 4055
+    },
+    "original_test/utc/4h/4": {
+      "regional_prediction_sha256": "006433fc910d0e4575bb81731ca641f767cd9fedf35a75c3cf0a5c60a78c0da6",
+      "matched_canberra_prediction_sha256": "345386cc4a7c21971c678b23b3a4b42a7c6a4d3b539c4b48c66db2b335036aaf",
+      "weather_context_sha256": "f774633ade14b5fcfb499611a691e72815e423eeaf9283a8b9b4d283585621ef",
+      "registered_context_groups": 13124,
+      "observed_scored": 9843,
+      "daylight_scored": 3978,
+      "matched_original_taf_rows": 8739,
+      "changed_forecasts": 3978
+    },
+    "original_test/utc/4h/5": {
+      "regional_prediction_sha256": "8265b7b6d7328257a99db1cdee9e2a7daa94ad6c056bf35fefea188663cb7710",
+      "matched_canberra_prediction_sha256": "dd91e6de854d66fda502702a667f1abc0374dcd1c4c92f8859d08264bf851138",
+      "weather_context_sha256": "731e828004dade0ab018174e58783a754fcd5d6a920e9e1aed6d0e0dc12abd64",
+      "registered_context_groups": 14016,
+      "observed_scored": 10512,
+      "daylight_scored": 3992,
+      "matched_original_taf_rows": 9255,
+      "changed_forecasts": 3991
+    },
+    "original_test/utc/4h/6": {
+      "regional_prediction_sha256": "ada56cc4a15bb915eaae3f51dc2e970e5e94b145e2abdee61cbe149a9d545e55",
+      "matched_canberra_prediction_sha256": "0cb56fc890a72dc2704d985f47018808bd19bd2ca66c6ebf7b88b433380d2051",
+      "weather_context_sha256": "3ef138f734b5963f897ca5fe735e166ad9489b43308b83f28073acb1e3bf6fea",
+      "registered_context_groups": 14908,
+      "observed_scored": 11181,
+      "daylight_scored": 4181,
+      "matched_original_taf_rows": 9879,
+      "changed_forecasts": 4181
+    },
+    "original_test/utc/4h/7": {
+      "regional_prediction_sha256": "ceffc3853974b1c090e7481b7e01c319612ca36420d42e8ebd980bc1f82a3978",
+      "matched_canberra_prediction_sha256": "95fdd3269006bf2465a2a1dbde4ac1b5c02c79dee84dc8827c760832e487b72e",
+      "weather_context_sha256": "b0062d214f9040d1898060480fc92c21c4cece5ca9faaa613759ea01446b4357",
+      "registered_context_groups": 15772,
+      "observed_scored": 11829,
+      "daylight_scored": 4476,
+      "matched_original_taf_rows": 10389,
+      "changed_forecasts": 4476
+    },
+    "original_test/utc/4h/8": {
+      "regional_prediction_sha256": "bc42fe2bd3528d6886a7bb9a02e711ebd6a842ec4ac71fb99a476436fa6d6102",
+      "matched_canberra_prediction_sha256": "e31c9dff6598c286c85d812d9e090fe0e24fdd3b54d65dd8081fe3e563dd916b",
+      "weather_context_sha256": "4e99852ff05a77618205216599f9957adbdb3337cfff607da242bea49c8961e9",
+      "registered_context_groups": 16664,
+      "observed_scored": 12498,
+      "daylight_scored": 4926,
+      "matched_original_taf_rows": 10893,
+      "changed_forecasts": 4926
+    },
+    "original_test/utc/4h/9": {
+      "regional_prediction_sha256": "8596b93effa9ad221e6e6cc2182ed4e0316c9b047e0e3d22eaf542e8c696fa3c",
+      "matched_canberra_prediction_sha256": "b301406126b8645e0dce57703b3f89f22821ac7d3c84f3306f5332b8156a4837",
+      "weather_context_sha256": "fe7c80ccefe1aeee7a52a14ca257f0a556537cbcbfe60985b8a57b9fe8d5cc07",
+      "registered_context_groups": 17528,
+      "observed_scored": 13146,
+      "daylight_scored": 5561,
+      "matched_original_taf_rows": 11424,
+      "changed_forecasts": 5561
+    },
+    "original_test/utc/4h/10": {
+      "regional_prediction_sha256": "f0be3fea18fb2bf5c70c2ac2e8448c4953bfd60710a7ac849fbfbc58f60b945b",
+      "matched_canberra_prediction_sha256": "e3ca39416e915eb299d915bb1ab03b9aeec697f6904e9f8d133f9dd794949024",
+      "weather_context_sha256": "f9d5f969cbcdf944a8679b513c53ad18d7bf48320cf403973ed7d759d345af21",
+      "registered_context_groups": 18420,
+      "observed_scored": 13815,
+      "daylight_scored": 6295,
+      "matched_original_taf_rows": 12003,
+      "changed_forecasts": 6295
+    },
+    "original_test/utc/4h/11": {
+      "regional_prediction_sha256": "f29bf0da2a2c2723f51ecbb53b05bf2693d34a30627a670ed033bcde44737f46",
+      "matched_canberra_prediction_sha256": "e34bfbb1ebf2bf32d7414fe4d8d56c348756a5d7a42986b50f2469ea25d93165",
+      "weather_context_sha256": "4258103877699e310b6acdbe5ffb1e43411aea6b2a86812900cd28e6d6e630bf",
+      "registered_context_groups": 19316,
+      "observed_scored": 14487,
+      "daylight_scored": 7021,
+      "matched_original_taf_rows": 12594,
+      "changed_forecasts": 7021
+    },
+    "original_test/utc/4h/12": {
+      "regional_prediction_sha256": "aa3f402ca6745966547974c564d18db4b2084efbaac3356ed4b3579eb6892293",
+      "matched_canberra_prediction_sha256": "e18fe8fc78ff2172fe5eac3d468549a14ee4ac9782e5dcae2198ea6baae64960",
+      "weather_context_sha256": "8933c282dbad1c516622bdb728312b20d1369d5ee3fbf623a5aa3f54a8eacb8d",
+      "registered_context_groups": 20120,
+      "observed_scored": 15090,
+      "daylight_scored": 7530,
+      "matched_original_taf_rows": 13149,
+      "changed_forecasts": 0
+    },
+    "original_test/utc/4h/13": {
+      "regional_prediction_sha256": "3d4e0f51d6e34719bbc9d0899701ec4d9799486c24e8a9eeb994ed85ab9b6318",
+      "matched_canberra_prediction_sha256": "d5da6d6149750b33113397768cc47f2f850c23922f89f95773a084cb3ca06b14",
+      "weather_context_sha256": "d0df9e9613c35d8959267a9fed4f2a3a3164d418c729e4af27398e02b2089470",
+      "registered_context_groups": 21012,
+      "observed_scored": 15759,
+      "daylight_scored": 7928,
+      "matched_original_taf_rows": 13638,
+      "changed_forecasts": 7928
+    },
+    "original_test/utc/4h/14": {
+      "regional_prediction_sha256": "3f9f6d8fcc0a37e945fc1cf01dc584e12eb6d75b67993d6686ef5cf01e42e602",
+      "matched_canberra_prediction_sha256": "f13a0391b4a9f0fd80eac53e81fadb7c3001c7e5588412048c12f962019be8e3",
+      "weather_context_sha256": "39f1a43cc0ff31a619c9029967b4ed6a96aec906e967667948060896f536d68e",
+      "registered_context_groups": 21876,
+      "observed_scored": 16407,
+      "daylight_scored": 8203,
+      "matched_original_taf_rows": 14256,
+      "changed_forecasts": 8203
+    },
+    "original_test/utc/4h/15": {
+      "regional_prediction_sha256": "c299f2a604718a4c54767c2d70d4cf7fe1b2f65ddd32bdf9a57cfe0b06d4bdf1",
+      "matched_canberra_prediction_sha256": "8218815ad94f55c040e6d70bfe644b42b9501c0299e89b9cb2385af3ef98ae44",
+      "weather_context_sha256": "0a7476b8c5d8e032489960862816526a146f8b73b7ff66dab378550754e0d42b",
+      "registered_context_groups": 22772,
+      "observed_scored": 17079,
+      "daylight_scored": 8335,
+      "matched_original_taf_rows": 14934,
+      "changed_forecasts": 8335
+    },
+    "original_test/utc/d1/1": {
+      "regional_prediction_sha256": "c14eba5d8d8ccc60d68c1d2b565b95bb6d9e18e8eed23a736fbca0085555db86",
+      "matched_canberra_prediction_sha256": "3eb8db732318f78d3b5465876b113b05d7128436c912ce8e02409f53612c62cb",
+      "weather_context_sha256": "84e0e447b10f9d5749c0f7d3edbedc94af911950a47e015e65bb17c9b68a1644",
+      "registered_context_groups": 7848,
+      "observed_scored": 7848,
+      "daylight_scored": 4031,
+      "matched_original_taf_rows": 5778,
+      "changed_forecasts": 0
+    },
+    "original_test/utc/d1/2": {
+      "regional_prediction_sha256": "a22f8c0770f4bfe2a9a08736b612a50b25ec2a9b8e3354e9e9b6a377d008b1d2",
+      "matched_canberra_prediction_sha256": "c686a40b5cc5119977038e217cacd45ede70e56ca91c5a9ccbafbe36a40bfb70",
+      "weather_context_sha256": "cf16bdf2811fa32b85c99710253fb1ee0fbab12e71a7806763d87a8d77aebfbd",
+      "registered_context_groups": 8496,
+      "observed_scored": 8496,
+      "daylight_scored": 4077,
+      "matched_original_taf_rows": 6282,
+      "changed_forecasts": 0
+    },
+    "original_test/utc/d1/3": {
+      "regional_prediction_sha256": "5e9ed196bd0cb18fff90169a883b5847f6a5ad64f2b299462bb640a6a2b9eb26",
+      "matched_canberra_prediction_sha256": "4fe3d0d48db8f0aee9da193ee65d7bba803e32acd0640cdc6cc507a567369f92",
+      "weather_context_sha256": "9ffaf9136d14e606b631df32f972273ac076ef45ebe2660d9d83b1422bc4b447",
+      "registered_context_groups": 9144,
+      "observed_scored": 9144,
+      "daylight_scored": 4037,
+      "matched_original_taf_rows": 6804,
+      "changed_forecasts": 4037
+    },
+    "original_test/utc/d1/4": {
+      "regional_prediction_sha256": "45172cc584b5327ac4f477327f842613907a0c6d38d803aad5380bcbf7e53516",
+      "matched_canberra_prediction_sha256": "f6d14d1a346568194adabec234a46bc702a04b203e61abeee8e9a4f20a37c1b8",
+      "weather_context_sha256": "89a902fdc5dcde18c087b91cd35bcd28c4ad1ad238ad9148d84890cafdad0176",
+      "registered_context_groups": 9792,
+      "observed_scored": 9792,
+      "daylight_scored": 3963,
+      "matched_original_taf_rows": 7290,
+      "changed_forecasts": 0
+    },
+    "original_test/utc/d1/5": {
+      "regional_prediction_sha256": "3feba2635d0da7a0856a0522c6b34a3b8cdd4f9ae2e5e971934e5c6cf855b9fc",
+      "matched_canberra_prediction_sha256": "92c85ffac762c97abbd5fa7c61f5baaeeffabbd969fe4d418932f8ceaeece243",
+      "weather_context_sha256": "8216843aa17a8349b6e47041c72f26307e20f604b9a812d229216a6a36d775b5",
+      "registered_context_groups": 10512,
+      "observed_scored": 10512,
+      "daylight_scored": 3992,
+      "matched_original_taf_rows": 7848,
+      "changed_forecasts": 3992
+    },
+    "original_test/utc/d1/6": {
+      "regional_prediction_sha256": "35d3a8a8821e9212bfafa2784aa5fc4126179f9d39a3ff452b9951db50d4f79b",
+      "matched_canberra_prediction_sha256": "d087cca487dd429bb6467ebfead85123ad708378f5e3c0540b677664c40cf0d2",
+      "weather_context_sha256": "b9fa393bbca8848ec2888d15fb8fb1c1ec383a6c83511f79ddcef1bc6263b11c",
+      "registered_context_groups": 11160,
+      "observed_scored": 11160,
+      "daylight_scored": 4172,
+      "matched_original_taf_rows": 8334,
+      "changed_forecasts": 4172
+    },
+    "original_test/utc/d1/7": {
+      "regional_prediction_sha256": "0bc93aef30f3b2bd023f5ea2bdda679d5842d8fd05f357b425340b3a99b509ab",
+      "matched_canberra_prediction_sha256": "8e10099abf9d5a6ffaf9809ff36cc43816d7266d0f5f8fa0d47867477d58b7d2",
+      "weather_context_sha256": "f5107a5e86af636c02ca78dc2f5a61a6f95824b997b6148e90e9ba14a6f5af99",
+      "registered_context_groups": 11808,
+      "observed_scored": 11808,
+      "daylight_scored": 4467,
+      "matched_original_taf_rows": 8820,
+      "changed_forecasts": 4467
+    },
+    "original_test/utc/d1/8": {
+      "regional_prediction_sha256": "126f93ebdd6c2ef077a0e668d8c9ea81c7883a7080ba628823952b261bfefbc3",
+      "matched_canberra_prediction_sha256": "52257900b9b8ad2eb17761e4f0ab67393ec6012128687824b3dcfa0be57dac1e",
+      "weather_context_sha256": "8cd4b372fc79fac0b41e7e430a255c1b829720ad87fb4c2c4310689ec04c791b",
+      "registered_context_groups": 12456,
+      "observed_scored": 12456,
+      "daylight_scored": 4918,
+      "matched_original_taf_rows": 9306,
+      "changed_forecasts": 0
+    },
+    "original_test/utc/d1/9": {
+      "regional_prediction_sha256": "e1dfc934266c1e99269aa1d1b9e3d3624eacad75ed959afb365ce609eac2e97b",
+      "matched_canberra_prediction_sha256": "b7cf9d172e326419c16fb9e9ee95bf7a8b94b90739d5720850a2081548ca5c75",
+      "weather_context_sha256": "c1744a8bce0b671cc381d09af3a2ebba7f25bd4b4632850fafbfcd414d285888",
+      "registered_context_groups": 13104,
+      "observed_scored": 13104,
+      "daylight_scored": 5555,
+      "matched_original_taf_rows": 9792,
+      "changed_forecasts": 0
+    },
+    "original_test/utc/d1/10": {
+      "regional_prediction_sha256": "9fbc424fd15f3db5a954ad330338ab906592140550fcea736fa960fe0c34a8ca",
+      "matched_canberra_prediction_sha256": "7f3a463e5d836b12666f4e1c7baf369931057a4c45338b0bbdd41ba92142656c",
+      "weather_context_sha256": "bca946067e98c3892c084520473972e07e22cbbe17efbc76f649510322603ed9",
+      "registered_context_groups": 13824,
+      "observed_scored": 13824,
+      "daylight_scored": 6304,
+      "matched_original_taf_rows": 10350,
+      "changed_forecasts": 0
+    },
+    "original_test/utc/d1/11": {
+      "regional_prediction_sha256": "1a85224da3a843a3fab9205861f419bcc98dd5c190b1a32f2ec7cc444b6e7734",
+      "matched_canberra_prediction_sha256": "7b6e958ee835b46d4bab1dff2e74bb7a9770c5c8a8e8bb35d89a88334f7ed385",
+      "weather_context_sha256": "a4dc2275c82c0876d9bc063c90c365c8fd3075b68b9de212ce0f557d78f11d6b",
+      "registered_context_groups": 14472,
+      "observed_scored": 14472,
+      "daylight_scored": 7015,
+      "matched_original_taf_rows": 10818,
+      "changed_forecasts": 7015
+    },
+    "original_test/utc/d1/12": {
+      "regional_prediction_sha256": "c324d7e1eac2ef5f6c7493a07318ced4fe829248821275c8c79307bda459f36c",
+      "matched_canberra_prediction_sha256": "078cfc88f530ab3d8e7ca9462e60c403d0b951d9d019414e80b3c4f21aabbf30",
+      "weather_context_sha256": "d1b38bba8828569628ae8453d72f823320994af1d34246c9ad2c569af5f6f8e2",
+      "registered_context_groups": 15048,
+      "observed_scored": 15048,
+      "daylight_scored": 7524,
+      "matched_original_taf_rows": 11268,
+      "changed_forecasts": 7524
+    },
+    "original_test/utc/d1/13": {
+      "regional_prediction_sha256": "f0bb6e224dc294b36e1df386a44b6f80b59f7ce1bd10dc59ba7deb4189d01ff8",
+      "matched_canberra_prediction_sha256": "ed5699bce02ed1f2335b2a53a6aa7402229f2bb60b787a2c17a591b9b21e735a",
+      "weather_context_sha256": "f34239195e2bd2b6826303cf157462e6744df9815f1c66033da67b44cca6ee0c",
+      "registered_context_groups": 15768,
+      "observed_scored": 15768,
+      "daylight_scored": 7937,
+      "matched_original_taf_rows": 11844,
+      "changed_forecasts": 7937
+    },
+    "original_test/utc/d1/14": {
+      "regional_prediction_sha256": "274ba2f75924653c3a2f3b76b9c0bf4ef8ff631fca787422c90ea3e848032417",
+      "matched_canberra_prediction_sha256": "34e716b97d89d45f3a30025ac935ca87bda2fc1c91bc946aac8d2a0f338e4758",
+      "weather_context_sha256": "4acfcb6413bc934882a726167167926661d1dd4bb5bdfc012f699dd4f62959f4",
+      "registered_context_groups": 16416,
+      "observed_scored": 16416,
+      "daylight_scored": 8212,
+      "matched_original_taf_rows": 12330,
+      "changed_forecasts": 0
+    },
+    "original_test/utc/d1/15": {
+      "regional_prediction_sha256": "ddf020bc5e2b8233b46c4bcf3b367abdb819162c866592ec06a617af9db320d0",
+      "matched_canberra_prediction_sha256": "eb5129e326173e93228a837fa3202abd5cac07c4fc702dbac59f71d461d1e5ca",
+      "weather_context_sha256": "9bbb30f4950604050aefcd4b8edcd194eba2808a506b90cd9e6b143b6b216864",
+      "registered_context_groups": 17064,
+      "observed_scored": 17064,
+      "daylight_scored": 8323,
+      "matched_original_taf_rows": 12762,
+      "changed_forecasts": 0
+    },
+    "original_test/local/d1/1": {
+      "regional_prediction_sha256": "447279c0f244d5f62f37d5d256d5b2bfef22a2985c4d9a59e99ebedffafc800a",
+      "matched_canberra_prediction_sha256": "180289c0b5473622eb0bfa99f5a9d66f3d454b26827cad63af701864cb4a4912",
+      "weather_context_sha256": "14f562cf1ac318936621c69878036b90c1eec847ab3127c8a708a6821e62f183",
+      "registered_context_groups": 7848,
+      "observed_scored": 7848,
+      "daylight_scored": 4037,
+      "matched_original_taf_rows": 2610,
+      "changed_forecasts": 4037
+    },
+    "original_test/local/d1/2": {
+      "regional_prediction_sha256": "26b4a45ef8dee4c549ec620c18f5973d25d853fb3a1722aeb2b2ef42d46996d2",
+      "matched_canberra_prediction_sha256": "e6c1c3cc8470179c160126b51f9a0e4be0a365b023360ef4435e1db5acc88242",
+      "weather_context_sha256": "493c35790eb48cf7c053fda8d7dba95573ce1bc0ec68f73653d186d4affcc87f",
+      "registered_context_groups": 8496,
+      "observed_scored": 8496,
+      "daylight_scored": 4081,
+      "matched_original_taf_rows": 3753,
+      "changed_forecasts": 4081
+    },
+    "original_test/local/d1/3": {
+      "regional_prediction_sha256": "fec9291764c70d3e74fa49911eddacb3e5790eae282cfaf789c0a536a1bed858",
+      "matched_canberra_prediction_sha256": "2de7c5fb4fb4d34b0708042da22c63f2b5118d0ad7c7d5decf97191850e7ea89",
+      "weather_context_sha256": "2ad9a63aa8a831640c8e93f5ec0f63199bb5fbef2aac3e2767af9a456960102f",
+      "registered_context_groups": 9144,
+      "observed_scored": 9144,
+      "daylight_scored": 4043,
+      "matched_original_taf_rows": 5217,
+      "changed_forecasts": 4043
+    },
+    "original_test/local/d1/4": {
+      "regional_prediction_sha256": "4d621d435d2582930f6e6250f9e8068937f49ec7c252478a878cb6654dba0270",
+      "matched_canberra_prediction_sha256": "0f5bdc9e36eef6902f21e982bb18f2f216c5fcf6591f342d889c9d33a0f43bf8",
+      "weather_context_sha256": "cffc9e73dad1c3e127ebf7c8c0a7cb36cc8a11af15fd1fd37afae9f2431d1980",
+      "registered_context_groups": 9792,
+      "observed_scored": 9792,
+      "daylight_scored": 3969,
+      "matched_original_taf_rows": 6633,
+      "changed_forecasts": 0
+    },
+    "original_test/local/d1/5": {
+      "regional_prediction_sha256": "cace184e4559ca1bcd3217d367569100e8f2d56495e94e0aaa3d686d0f5593f3",
+      "matched_canberra_prediction_sha256": "c08446eb0d4aaa48f7267325fc42580a08d2d811fa2fe234b290c483fbd22897",
+      "weather_context_sha256": "f1e8dd47667e2e141051a567628b3a2e1a93daed05b1d46c322a40872f6a3619",
+      "registered_context_groups": 10440,
+      "observed_scored": 10440,
+      "daylight_scored": 3962,
+      "matched_original_taf_rows": 8001,
+      "changed_forecasts": 3961
+    },
+    "original_test/local/d1/6": {
+      "regional_prediction_sha256": "4847522f281e1ed827204edcb3564d29bf7d8e2d4a6c8ddde4d279f4896eb459",
+      "matched_canberra_prediction_sha256": "652ce01b20eb68175635172ae2385cb485438c27941490d2e294ffdee59af261",
+      "weather_context_sha256": "e30f1bfe515c34044ab79877353f18325b24073cd474805cda640077c5e429c8",
+      "registered_context_groups": 11088,
+      "observed_scored": 11088,
+      "daylight_scored": 4142,
+      "matched_original_taf_rows": 9636,
+      "changed_forecasts": 4142
+    },
+    "original_test/local/d1/7": {
+      "regional_prediction_sha256": "95fc0044d1d9e03dbd9628f46b1a1df2fb7d55d2b9a5b97b1bc246421fca4caa",
+      "matched_canberra_prediction_sha256": "7693847a67de2d8a2a1d2ae5953b99a104f68f0fc3a1e43cc2bc9d77f73bcc98",
+      "weather_context_sha256": "186ee7716c5c6b8abe2b4692ead882299f3bc444fba0b22aa8a4ec71648d221f",
+      "registered_context_groups": 11808,
+      "observed_scored": 11808,
+      "daylight_scored": 4464,
+      "matched_original_taf_rows": 10470,
+      "changed_forecasts": 4464
+    },
+    "original_test/local/d1/8": {
+      "regional_prediction_sha256": "cb90c051a1cde1daa0f688a8c5b398bc72d12ad92581819f9d597ee59474e91b",
+      "matched_canberra_prediction_sha256": "d8c93df8bc42a30f7f4c370c603721bb58e47e1fa61606e703719fec06fdcd75",
+      "weather_context_sha256": "a6b7fa14c3f0240408ef095d76119bc387372c5cb984d21b53a14ef127b0ad6e",
+      "registered_context_groups": 12456,
+      "observed_scored": 12456,
+      "daylight_scored": 4914,
+      "matched_original_taf_rows": 9912,
+      "changed_forecasts": 0
+    },
+    "original_test/local/d1/9": {
+      "regional_prediction_sha256": "e6b963c82e8864bfe2be3aa1534d45dbe3b9da17d436a7b3141eb040592a0487",
+      "matched_canberra_prediction_sha256": "1bdff3a8acd1c732a9e728da900824d68bb1ededa2c20ae74caaf017421f5ff5",
+      "weather_context_sha256": "2165a0d6c784ceb398f080873c6187f7c7399b2e86f32b4dcc7cc5b95952ea00",
+      "registered_context_groups": 13104,
+      "observed_scored": 13104,
+      "daylight_scored": 5546,
+      "matched_original_taf_rows": 9366,
+      "changed_forecasts": 5546
+    },
+    "original_test/local/d1/10": {
+      "regional_prediction_sha256": "02ca96ea0d3cdae854c6925c393c1f455d34d40aa5e1de7175711baef061d81e",
+      "matched_canberra_prediction_sha256": "58a276ab3a2489970e856decbc0b739554b536c907e1665a01e03acbdd830d81",
+      "weather_context_sha256": "2124675e8628ca23b0512ca7da4ed42b16b6bb5e3ba36c3593efebb237102b22",
+      "registered_context_groups": 13752,
+      "observed_scored": 13752,
+      "daylight_scored": 6273,
+      "matched_original_taf_rows": 8718,
+      "changed_forecasts": 6273
+    },
+    "original_test/local/d1/11": {
+      "regional_prediction_sha256": "1a2a0fe46a37c64e8ef633a65eb737798c1e1c247464d8455b107b39c8ad16b8",
+      "matched_canberra_prediction_sha256": "922ba5f1b55252df49b9344884c52cae4e9bf6c7116df84d1b434a2666e67e2b",
+      "weather_context_sha256": "097ff0d9300d53acad402c51f3a2388140945013ce2a140d5a8a6cc7b203833b",
+      "registered_context_groups": 14400,
+      "observed_scored": 14400,
+      "daylight_scored": 6984,
+      "matched_original_taf_rows": 8013,
+      "changed_forecasts": 6984
+    },
+    "original_test/local/d1/12": {
+      "regional_prediction_sha256": "566f00e811d8f6734d3c2c355d732189619acd314cc6e978ff1f00a7f129400e",
+      "matched_canberra_prediction_sha256": "4386ec5eb51c5afb7eeb79bd5c8c40eb66affe7855f70aa410edb2b89fef423b",
+      "weather_context_sha256": "a436cb986d0e83a20b2fe57c58931e246a44970e9c7445182d9f2f934e7a5dc8",
+      "registered_context_groups": 15048,
+      "observed_scored": 15048,
+      "daylight_scored": 7518,
+      "matched_original_taf_rows": 7563,
+      "changed_forecasts": 7518
+    },
+    "original_test/local/d1/13": {
+      "regional_prediction_sha256": "2bffbbcb30a2f341139d2a6f9a8790b2ac92f8161dd8ff4bb5894202f9a87746",
+      "matched_canberra_prediction_sha256": "a2470ded9c9ecb55e4bc219fd39ce8018de8a12a9af1b4b519ed518b4a799b3c",
+      "weather_context_sha256": "80e5135618c9d3d134c6c4cfe37c87552bc89fdb15a5b60ccecc5b87487290e2",
+      "registered_context_groups": 15696,
+      "observed_scored": 15696,
+      "daylight_scored": 7907,
+      "matched_original_taf_rows": 6813,
+      "changed_forecasts": 7907
+    },
+    "original_test/local/d1/14": {
+      "regional_prediction_sha256": "a5b79386f9ba4e2eb9d37b5f75d21f7e5359cd359da4dc03afc87fe68492abd8",
+      "matched_canberra_prediction_sha256": "079012a3dc75cfe40f86ceca06eb62b72a9799f6fbe76231f2acba90b65d669f",
+      "weather_context_sha256": "2f59b8e7422f72979a4eafd35cc9033d2e83a3545a838354ddda1e057d1906bb",
+      "registered_context_groups": 16344,
+      "observed_scored": 16344,
+      "daylight_scored": 8182,
+      "matched_original_taf_rows": 7299,
+      "changed_forecasts": 0
+    },
+    "original_test/local/d1/15": {
+      "regional_prediction_sha256": "558ce7a3cda60ca7d4377af204740a3a2098c88449c2ead212363d711aca3a8e",
+      "matched_canberra_prediction_sha256": "c740467e3ec8b24bd3c3c9110e3f215be04e7e84694b685fc2c760e36ddc37ad",
+      "weather_context_sha256": "179e43add49a6433d3689d7b5321d352cb7839bb805f726a8c7475ae7a9ba4a2",
+      "registered_context_groups": 16992,
+      "observed_scored": 16992,
+      "daylight_scored": 8294,
+      "matched_original_taf_rows": 8040,
+      "changed_forecasts": 8294
+    },
+    "official_rolling/utc/4h/1": {
+      "regional_prediction_sha256": "fa870c483b6403b12dcda12c59e4aedc094887bd7a8b8da7dc5d8070b5e3b3cd",
+      "matched_canberra_prediction_sha256": "801014c5c2ddc4156e086f1fe77f3d53755951c3d5d24a90febe64e9b506dbfd",
+      "weather_context_sha256": "a38767c3ea3672e77c213de3f96c3214e10f2aee32181121c662c905e2c4f3a3",
+      "registered_context_groups": 2868,
+      "observed_scored": 2151,
+      "daylight_scored": 891,
+      "matched_original_taf_rows": 1908,
+      "changed_forecasts": 891
+    },
+    "official_rolling/utc/4h/2": {
+      "regional_prediction_sha256": "a9f61ac17120049c82ce90620b0563e69b3d265b0231ccf683e6ac0926b1cd7e",
+      "matched_canberra_prediction_sha256": "04e93332952453bc4d65db3c65e5ca2584e8ed43c93c20359dca185fb6492cd6",
+      "weather_context_sha256": "53b46aba841de9a716f7bad806391ed97460f30a828557f5556c2ef1271db971",
+      "registered_context_groups": 2964,
+      "observed_scored": 2223,
+      "daylight_scored": 810,
+      "matched_original_taf_rows": 1965,
+      "changed_forecasts": 810
+    },
+    "official_rolling/utc/4h/3": {
+      "regional_prediction_sha256": "8b9190068d8d721e49bc2e6de65338f9f2b1f5452fbc0dc0709082df92907401",
+      "matched_canberra_prediction_sha256": "56d3fe241bc500a1aa51e89dc272240c5f8704e06d8cb77a6c90cf344536c612",
+      "weather_context_sha256": "19e9017906e357d4e74f03a1ecb0893baeca07d3dd07b9368c7f838332c74288",
+      "registered_context_groups": 2868,
+      "observed_scored": 2151,
+      "daylight_scored": 711,
+      "matched_original_taf_rows": 1908,
+      "changed_forecasts": 711
+    },
+    "official_rolling/utc/4h/4": {
+      "regional_prediction_sha256": "343b31b7547b3e1e423cbe72ab8d5adfdbad8757627fb0826094906b9af4b1c4",
+      "matched_canberra_prediction_sha256": "1f0f47b82dd538b17eb3778cc5d025585f9d5f744484daee1e77f54de9bad9b8",
+      "weather_context_sha256": "f160eb936fa5a3e75566efa2abf523bcc680c34ec3633ed30bce321bad6cb8e9",
+      "registered_context_groups": 2964,
+      "observed_scored": 2223,
+      "daylight_scored": 767,
+      "matched_original_taf_rows": 1932,
+      "changed_forecasts": 767
+    },
+    "official_rolling/utc/4h/5": {
+      "regional_prediction_sha256": "45205e13af45164dc9e31c60b68107f977e3b1dfad1757b359c7c0df1c397a64",
+      "matched_canberra_prediction_sha256": "39633be49eaceac68487c1811a0b5e777fa9039a9d5f828ee2f4dfc6e0dbe024",
+      "weather_context_sha256": "230ff23559dae61dd8051bdb12cc019cb108b3f75eaa6b3a089b9623305c0fe9",
+      "registered_context_groups": 2964,
+      "observed_scored": 2223,
+      "daylight_scored": 892,
+      "matched_original_taf_rows": 1971,
+      "changed_forecasts": 892
+    },
+    "official_rolling/utc/4h/6": {
+      "regional_prediction_sha256": "afa0c3c9b5d5851fb48ba07904d7154345bbbbd1cc4ac12eb74b0f8ed7b6fd69",
+      "matched_canberra_prediction_sha256": "753dc70fc9a39f09f8b43c1a728bc163ca1f0a68f6c242e41818c529023d5882",
+      "weather_context_sha256": "93d87df33d1222faeda0a1e8959463c375fb8982e12720b48864e3b857ba0f12",
+      "registered_context_groups": 2868,
+      "observed_scored": 2151,
+      "daylight_scored": 916,
+      "matched_original_taf_rows": 1863,
+      "changed_forecasts": 916
+    },
+    "official_rolling/utc/4h/7": {
+      "regional_prediction_sha256": "19a1c9aabc2e3dfa7a391740967386303d1f5d47ac8f2f0bebed772ca40f0f20",
+      "matched_canberra_prediction_sha256": "f0d6827229a61cd8364dedabac9c7516908e26ca698afcae5609a1d378cd4ee9",
+      "weather_context_sha256": "c1d43e163f91d9bbe7925a1ad43c7cfc3219a192a412aab9961f5fa1231f6708",
+      "registered_context_groups": 2964,
+      "observed_scored": 2223,
+      "daylight_scored": 1097,
+      "matched_original_taf_rows": 1863,
+      "changed_forecasts": 1097
+    },
+    "official_rolling/utc/4h/8": {
+      "regional_prediction_sha256": "a1f7cadff63ace06adf195227740e0548ef66497aee142dc46dad034e3c5d7d1",
+      "matched_canberra_prediction_sha256": "216a2a15ad19f6bcaac43e897cccc24bf66bb55ab2c99eaeafab974490addef0",
+      "weather_context_sha256": "5c487d0b3b7078ba6d9fa9ff24fd6e478e0e1609d01e894846008390a7d86a36",
+      "registered_context_groups": 2868,
+      "observed_scored": 2151,
+      "daylight_scored": 1117,
+      "matched_original_taf_rows": 1851,
+      "changed_forecasts": 1117
+    },
+    "official_rolling/utc/4h/9": {
+      "regional_prediction_sha256": "52fb155e70f2547d1bf262786bd0e0aaa9f5b83ecce33bf603efd0a43804accb",
+      "matched_canberra_prediction_sha256": "05b84e5b3aa0808bc3bfc1ac41f9475fa8767c26d64a128129616d711723340a",
+      "weather_context_sha256": "c826dfa267cb09205848cffa5d24024be0071ac95964825b4ddc9bcf6439b411",
+      "registered_context_groups": 2964,
+      "observed_scored": 2223,
+      "daylight_scored": 1246,
+      "matched_original_taf_rows": 1956,
+      "changed_forecasts": 1246
+    },
+    "official_rolling/utc/4h/10": {
+      "regional_prediction_sha256": "07a127ad84c15ad7045adc18f7a21f4d288d28ec332b01027cfea13dd40b9d2b",
+      "matched_canberra_prediction_sha256": "cda6e3a8a173455fe55c8379549506ce02976861c127da5c9e6fb342dcba9663",
+      "weather_context_sha256": "3f7d3fb27681cb701233a16c887524295f65a1b93d457560e940e233b2ec4186",
+      "registered_context_groups": 2964,
+      "observed_scored": 2223,
+      "daylight_scored": 1203,
+      "matched_original_taf_rows": 1947,
+      "changed_forecasts": 1203
+    },
+    "official_rolling/utc/4h/11": {
+      "regional_prediction_sha256": "fd7f55f0653aa1960f396faa46b00425104934d7348a8677c201931f259e031b",
+      "matched_canberra_prediction_sha256": "146053a0d5011eef680be807a5fe34dd914621d35156f642350678d188929ab2",
+      "weather_context_sha256": "526faf40f2f237ae30d7e915a7691a829f35db86af10ce125eaaf983fdeec6c8",
+      "registered_context_groups": 2676,
+      "observed_scored": 2007,
+      "daylight_scored": 1022,
+      "matched_original_taf_rows": 1788,
+      "changed_forecasts": 1022
+    },
+    "official_rolling/utc/4h/12": {
+      "regional_prediction_sha256": "26c9ca65f9788b0b0b9e730bcde501c08e0fd3be5026280e3f689b6e9d2917ca",
+      "matched_canberra_prediction_sha256": "4aba355bfcb59d0b77587f8d3c3cff8c265ea9bcaf8fde73eb45efbd2bb18fab",
+      "weather_context_sha256": "7fa66e19251aa853592796a90f616dd68e696e65d49dd9230601c0d8c277b170",
+      "registered_context_groups": 2964,
+      "observed_scored": 2223,
+      "daylight_scored": 1019,
+      "matched_original_taf_rows": 1881,
+      "changed_forecasts": 0
+    },
+    "official_rolling/utc/4h/13": {
+      "regional_prediction_sha256": "d4fa32b3750f4eb2b13c0fd6f101d072bd05834e30219b6f15d8d002920dc2bd",
+      "matched_canberra_prediction_sha256": "287911f7ed7434dd5296c4bddd491354eac61265ceb3d14cbd640f6b81cdb46c",
+      "weather_context_sha256": "208c0dfd323d08caba1489e0fd85401fc857c68b1d45c4d004d2d383c123da73",
+      "registered_context_groups": 2868,
+      "observed_scored": 2151,
+      "daylight_scored": 894,
+      "matched_original_taf_rows": 1911,
+      "changed_forecasts": 894
+    },
+    "official_rolling/utc/4h/14": {
+      "regional_prediction_sha256": "4a70b82a231170240f1fc7b570f4cb06d640ea790b042e5cf5a8d47a10bbc5c7",
+      "matched_canberra_prediction_sha256": "167bbb9d4ccd7f210e4fc1832751c963c2cfeaf79665dc062e86b6f8859d33cc",
+      "weather_context_sha256": "93cfc372d0f23050fe9454466e8828c5a3bde7dcf0a9765fb19e1c6277a4fa62",
+      "registered_context_groups": 2964,
+      "observed_scored": 2223,
+      "daylight_scored": 826,
+      "matched_original_taf_rows": 2001,
+      "changed_forecasts": 826
+    },
+    "official_rolling/utc/4h/15": {
+      "regional_prediction_sha256": "bbca4b74bb1155759dc400680d4c1d5a1a174b2a611594867564c32fce7cc0b7",
+      "matched_canberra_prediction_sha256": "ea33f394e8d57872cae9ae9b1a6c967861f5093cb48a08ffc175e63cea59d02e",
+      "weather_context_sha256": "2ac754a5ddd73cf61b23a135627f0a2a9dc3798d2f9b86316aaf4160bd429803",
+      "registered_context_groups": 2868,
+      "observed_scored": 2151,
+      "daylight_scored": 711,
+      "matched_original_taf_rows": 1893,
+      "changed_forecasts": 711
+    },
+    "official_rolling/utc/d1/1": {
+      "regional_prediction_sha256": "2cff50f635093e9451eef795193adfbd40ddbe4ce031bdb3ea4eeec30cfba0e2",
+      "matched_canberra_prediction_sha256": "9ebb53769a7eeaebcad418c3385aeac1d0796b457f98232be12d39ddbeb32767",
+      "weather_context_sha256": "119606696f225af72a99b2b3b74bc6164de28edf607310bd58885d60cb870232",
+      "registered_context_groups": 2160,
+      "observed_scored": 2160,
+      "daylight_scored": 900,
+      "matched_original_taf_rows": 1620,
+      "changed_forecasts": 0
+    },
+    "official_rolling/utc/d1/2": {
+      "regional_prediction_sha256": "94d1ee3ef368b97b5de3942dfc29ba40428aedb80373fa4e5d03feb0eb3dd0d8",
+      "matched_canberra_prediction_sha256": "6de6ac6c657076074a8b2f9929be7f001c3863b495b41f416c6b110da0514871",
+      "weather_context_sha256": "067f05f42884a8c8e707b8a979f19796b0a17004e1905d1e9344e3e482f8ee88",
+      "registered_context_groups": 2232,
+      "observed_scored": 2232,
+      "daylight_scored": 819,
+      "matched_original_taf_rows": 1674,
+      "changed_forecasts": 0
+    },
+    "official_rolling/utc/d1/3": {
+      "regional_prediction_sha256": "eb488ffde0e81eb3d449cfe61f21739a98768dae8743f6c1b30a874b07d8e75d",
+      "matched_canberra_prediction_sha256": "cff07e9252a379bfad438dc429e5c3f18f3993a4d8b73b8ee0342e20f88bb833",
+      "weather_context_sha256": "95ba8e341094fb658ccbad193a5852984cfd746e82991c4a274c52ad6c0979ca",
+      "registered_context_groups": 2160,
+      "observed_scored": 2160,
+      "daylight_scored": 720,
+      "matched_original_taf_rows": 1602,
+      "changed_forecasts": 720
+    },
+    "official_rolling/utc/d1/4": {
+      "regional_prediction_sha256": "18198c4d8cca531332ea041d4257ea9cdf843a7ca0d06621b74e9cc56ff41773",
+      "matched_canberra_prediction_sha256": "1c6eb07f80f3d640739f60008184c87a28dce97c91e9b5f1eefca5cafa6ed906",
+      "weather_context_sha256": "93e38c9630f4a67afc645ce760947f7929a94d3f93d7ce02f9e9dc2d0c82db8e",
+      "registered_context_groups": 2232,
+      "observed_scored": 2232,
+      "daylight_scored": 776,
+      "matched_original_taf_rows": 1656,
+      "changed_forecasts": 0
+    },
+    "official_rolling/utc/d1/5": {
+      "regional_prediction_sha256": "766d7de6b457391040647c11c99b31414406ad5a7efc0949af3931b6f567e9b7",
+      "matched_canberra_prediction_sha256": "411b8ba216f1fd6edff77a37d74190a32fe2c9f7decb7bad9221781a578f8c45",
+      "weather_context_sha256": "38fe31665ac7171cbbcb9d349d0c75054440517a6202afe6e090f20cedb885f9",
+      "registered_context_groups": 2232,
+      "observed_scored": 2232,
+      "daylight_scored": 901,
+      "matched_original_taf_rows": 1674,
+      "changed_forecasts": 901
+    },
+    "official_rolling/utc/d1/6": {
+      "regional_prediction_sha256": "c5bed262dacaa97d218fd34b7c57e73a0ade0d54ab3f2c46d05bba06c9493f8c",
+      "matched_canberra_prediction_sha256": "8f566323042d60ca2e1f935371a7e4c0df5a29ff71588b482513a221e1b65730",
+      "weather_context_sha256": "b9ad9323acadea1663329deb151826bf7f29c628ff1c7102dc143d07ae988e7e",
+      "registered_context_groups": 2160,
+      "observed_scored": 2160,
+      "daylight_scored": 925,
+      "matched_original_taf_rows": 1620,
+      "changed_forecasts": 925
+    },
+    "official_rolling/utc/d1/7": {
+      "regional_prediction_sha256": "93013f2644fe4773c0c7b53226043085e1fb92464b96fb967e46fe4e4def1ec8",
+      "matched_canberra_prediction_sha256": "2ecf075f2bafd796d055774d43c3d389e4c4f2796eafcbae99a46ab7d504a0fe",
+      "weather_context_sha256": "74cc75f03842a9e2f7144300c3c931f823855f362860d1cfdc787b941473e7e9",
+      "registered_context_groups": 2232,
+      "observed_scored": 2232,
+      "daylight_scored": 1106,
+      "matched_original_taf_rows": 1674,
+      "changed_forecasts": 1106
+    },
+    "official_rolling/utc/d1/8": {
+      "regional_prediction_sha256": "d96528f2e1ac1c2ba47fd21bfc8444805a0aab2c4c9ba51b9fcff8fd753ef904",
+      "matched_canberra_prediction_sha256": "41ee615c7ca4d007b134d21dfe251e1cd5f567e3ebbf6efa9120bea7d1c639af",
+      "weather_context_sha256": "b0095079303156e382a02808b9eabaee5f9c35ef134c95ceba2a7dfc83c15e74",
+      "registered_context_groups": 2160,
+      "observed_scored": 2160,
+      "daylight_scored": 1126,
+      "matched_original_taf_rows": 1620,
+      "changed_forecasts": 0
+    },
+    "official_rolling/utc/d1/9": {
+      "regional_prediction_sha256": "40c855008d40a2291e2e3d0dfa3ac6513b9713ca9800297a02ee9e7602a2578d",
+      "matched_canberra_prediction_sha256": "115574e3d9c817e44a8f9efe805f77f4d1663cfba78a1283c8ca082494ec7600",
+      "weather_context_sha256": "30df8fb676beb1bb4fa378903324c6a3721a57962d9b58ff9b1d5f9e55135626",
+      "registered_context_groups": 2232,
+      "observed_scored": 2232,
+      "daylight_scored": 1255,
+      "matched_original_taf_rows": 1674,
+      "changed_forecasts": 0
+    },
+    "official_rolling/utc/d1/10": {
+      "regional_prediction_sha256": "c710f9e84a2f982066e0df949aa8ef0c8ee1cf2e2dd475dba79f3dfdbd4a7ff1",
+      "matched_canberra_prediction_sha256": "9dea8ca1049a23e9ff079f076b87f207c6ddc3d9df8877763c015c0a8cbada98",
+      "weather_context_sha256": "99d762744b7b32e13c30e53e20e1fb356552884fadd4f331f584e1b1437c0b94",
+      "registered_context_groups": 2232,
+      "observed_scored": 2232,
+      "daylight_scored": 1212,
+      "matched_original_taf_rows": 1656,
+      "changed_forecasts": 0
+    },
+    "official_rolling/utc/d1/11": {
+      "regional_prediction_sha256": "71a4906d7b9b984cb317959ee4e9fb6fc798217dd65d9ebb87cd5b35c91060cc",
+      "matched_canberra_prediction_sha256": "b4832687a9d9c63c9c59f406c45154dff24948864c6fcfea33d52510066f032b",
+      "weather_context_sha256": "6ad27bc8322e6e9123f9a60a049930a78ffd8b87377695907d9e1d2ab76038dd",
+      "registered_context_groups": 2016,
+      "observed_scored": 2016,
+      "daylight_scored": 1031,
+      "matched_original_taf_rows": 1512,
+      "changed_forecasts": 1031
+    },
+    "official_rolling/utc/d1/12": {
+      "regional_prediction_sha256": "58d237f37702ba5af8f900528f1a3a84806c7474c331b0a8671168c595224cb2",
+      "matched_canberra_prediction_sha256": "a484e02ad440d46e01c4f2fe94f4bcf7930c2366dc1629e95d2e517d792518ed",
+      "weather_context_sha256": "e85420016fbb121203eccad1334ced5f5122037797a35b395158b09e7d76cefa",
+      "registered_context_groups": 2232,
+      "observed_scored": 2232,
+      "daylight_scored": 1028,
+      "matched_original_taf_rows": 1710,
+      "changed_forecasts": 1028
+    },
+    "official_rolling/utc/d1/13": {
+      "regional_prediction_sha256": "5c98bbeb9a625973df07cc8e89d183b817d75dd9bd880e8f3bf71504cabba0c4",
+      "matched_canberra_prediction_sha256": "e5a99e6e7a5f7d9b602bf8ffab9c0e0c0034ba7b68bf0a7b442ddce71b799295",
+      "weather_context_sha256": "0fad2ae30a576b85868ca0d7b5f6d9c3f5443ed14c0cdad3665a7812ebceab28",
+      "registered_context_groups": 2160,
+      "observed_scored": 2160,
+      "daylight_scored": 903,
+      "matched_original_taf_rows": 1620,
+      "changed_forecasts": 903
+    },
+    "official_rolling/utc/d1/14": {
+      "regional_prediction_sha256": "81f6018997ab65eb18ddb7bf61cce9fa674de37f71b628df33fcc6b804d1fe32",
+      "matched_canberra_prediction_sha256": "0b1a25bc8999c70d926c3eaec5c97e69182b148536622cbe766b0607ba1ae1d1",
+      "weather_context_sha256": "31ca4e2e4c9e13b9b25e0f66262fb34d9a63cc4bd68d62143fb23f88a52a6a9b",
+      "registered_context_groups": 2232,
+      "observed_scored": 2232,
+      "daylight_scored": 835,
+      "matched_original_taf_rows": 1620,
+      "changed_forecasts": 0
+    },
+    "official_rolling/utc/d1/15": {
+      "regional_prediction_sha256": "adf9e22bd61e372ba5ef0145200b39a861909edb8b6112d65bc95b8c636dc8d7",
+      "matched_canberra_prediction_sha256": "64d965281e6c439708ba81dbcde5fd751a20218a3931b7e15152601208f89da5",
+      "weather_context_sha256": "29de31b16654535d02d380b5c23046bc99cdd2e65e2a1215350f88c50064e495",
+      "registered_context_groups": 2160,
+      "observed_scored": 2160,
+      "daylight_scored": 720,
+      "matched_original_taf_rows": 1620,
+      "changed_forecasts": 0
+    },
+    "official_rolling/local/d1/1": {
+      "regional_prediction_sha256": "de0cc6213ebea2f9fca4f6cf17b8c5885f53e0b3392a4def0ffe62edc05afcd1",
+      "matched_canberra_prediction_sha256": "1484b5f449de8efcbb35763396d5b4a586992984c47ca9e3ac116987190558d8",
+      "weather_context_sha256": "bb25896a5d2c038ec0d999854f313391032ea9a50438f9fffbfa14e7b0d52deb",
+      "registered_context_groups": 2088,
+      "observed_scored": 2088,
+      "daylight_scored": 870,
+      "matched_original_taf_rows": 1689,
+      "changed_forecasts": 870
+    },
+    "official_rolling/local/d1/2": {
+      "regional_prediction_sha256": "787e90dc8f0c3b0b4b73f18628bcb8e9932d87a725495697bf75c30f68c5d4fe",
+      "matched_canberra_prediction_sha256": "2837e0ac6288d2fdaa3a52e763a130a13d1ca9538a4c8d2430624b039c42166b",
+      "weather_context_sha256": "de9b217a597711bbb36e3c54dbee662f1e7f7c8cf791d4ef79a0dfca220a0a00",
+      "registered_context_groups": 2160,
+      "observed_scored": 2160,
+      "daylight_scored": 792,
+      "matched_original_taf_rows": 1962,
+      "changed_forecasts": 792
+    },
+    "official_rolling/local/d1/3": {
+      "regional_prediction_sha256": "650922ba691b1b36f7811c2b6a7c02df686fe270fee6c446818839d05e76a169",
+      "matched_canberra_prediction_sha256": "d6fae7c972df52862045d8bc25fc84301f919d6c8aa3669ffdab7c073bbf0dad",
+      "weather_context_sha256": "cec3a2d2b8b1024af5d1cefd95f0143a1917f116ce06b53107c380fd5f48ba69",
+      "registered_context_groups": 2088,
+      "observed_scored": 2088,
+      "daylight_scored": 696,
+      "matched_original_taf_rows": 1896,
+      "changed_forecasts": 696
+    },
+    "official_rolling/local/d1/4": {
+      "regional_prediction_sha256": "f48e8d6e62377a142496e83fa9e528e4cbe6e9259ffd9e9928f39b4c37be05cb",
+      "matched_canberra_prediction_sha256": "568d684310b352aa9372b5ffdf0a8483080d04bc0133f11c5541286f2449f8de",
+      "weather_context_sha256": "3bcc123a6c565411dbbc0a28e2e27ae3b2e3214d654c553ec4792be29d68f249",
+      "registered_context_groups": 2160,
+      "observed_scored": 2160,
+      "daylight_scored": 752,
+      "matched_original_taf_rows": 1812,
+      "changed_forecasts": 0
+    },
+    "official_rolling/local/d1/5": {
+      "regional_prediction_sha256": "8bb9019938f1ca899f72dae3a4a52a508c88706a537516b0575538af06877a98",
+      "matched_canberra_prediction_sha256": "45afce88c4dd83f2ff3839ac79af3c199645f9e98c3dc262dcf12164e3c38373",
+      "weather_context_sha256": "a3ffdf7a659d98baaf2d7c5fc9e6f53d8c723254792dd5595a1ab7103582bed6",
+      "registered_context_groups": 2160,
+      "observed_scored": 2160,
+      "daylight_scored": 871,
+      "matched_original_taf_rows": 1962,
+      "changed_forecasts": 871
+    },
+    "official_rolling/local/d1/6": {
+      "regional_prediction_sha256": "b6303d71bf858702d583445f960e8c51d9dbdd654602d63da2ab7e188006223a",
+      "matched_canberra_prediction_sha256": "34a640b721fd3978037ae6389920540dfc3fef8dfc9020c8f529696be117bbd7",
+      "weather_context_sha256": "f056d560412d82303ce66abcf43e242f9cb7b675f00bbcbbd4764607ff9e3a06",
+      "registered_context_groups": 2088,
+      "observed_scored": 2088,
+      "daylight_scored": 892,
+      "matched_original_taf_rows": 1782,
+      "changed_forecasts": 892
+    },
+    "official_rolling/local/d1/7": {
+      "regional_prediction_sha256": "ff88f1dc8db7b4462db09e85ab3c945e4878193d2f64612e4da3bffe2ea23f5e",
+      "matched_canberra_prediction_sha256": "429be79bcdaa3abb491ba9ea3a17da39aaca0bd1a798a11789ecf65a59109d64",
+      "weather_context_sha256": "4626bf81e80632045c8a657e362554e94ea61aefcb940b344bf41e19276a548e",
+      "registered_context_groups": 2160,
+      "observed_scored": 2160,
+      "daylight_scored": 1072,
+      "matched_original_taf_rows": 828,
+      "changed_forecasts": 1072
+    },
+    "official_rolling/local/d1/8": {
+      "regional_prediction_sha256": "8936805deaa3cbedaee39f91dd83cc29e11074fa28f7dceba1e49b3087c50aab",
+      "matched_canberra_prediction_sha256": "03b66c2b84366fd61560e219caf127c8493fb577ebbc79da18c272a65d1b9c5d",
+      "weather_context_sha256": "613bb8a333ed0cc380473fc54ad43911ca541ca7e1205be5a06daabc9882a803",
+      "registered_context_groups": 2088,
+      "observed_scored": 2088,
+      "daylight_scored": 1087,
+      "matched_original_taf_rows": 822,
+      "changed_forecasts": 0
+    },
+    "official_rolling/local/d1/9": {
+      "regional_prediction_sha256": "cf09659fd818dd12ca477b13b120a3ada8d6b62ab5cfdd7c8ea4f8aacbb698ff",
+      "matched_canberra_prediction_sha256": "a3cb76b0ed47d0a4bef97cd46761f34b6285c7dbae09c77419173fc7020c4ebc",
+      "weather_context_sha256": "706f5d936c52ffcdb0052f57cdddc5b2915cca10f174d9aec991ebe17196322e",
+      "registered_context_groups": 2160,
+      "observed_scored": 2160,
+      "daylight_scored": 1217,
+      "matched_original_taf_rows": 786,
+      "changed_forecasts": 1217
+    },
+    "official_rolling/local/d1/10": {
+      "regional_prediction_sha256": "4552d8317cbe037fc0c6513a1298d711d71f3b8cddd66a336a7f911696340836",
+      "matched_canberra_prediction_sha256": "4fa89c3ac400fa2de974a38f5a3f650b0f4a13f916ae3f017e8d527ca40a71b5",
+      "weather_context_sha256": "ecedab64f115c5b790bfb708e95409ea2beddecef5e3600f39a6b49efc10722d",
+      "registered_context_groups": 2160,
+      "observed_scored": 2160,
+      "daylight_scored": 1173,
+      "matched_original_taf_rows": 546,
+      "changed_forecasts": 1173
+    },
+    "official_rolling/local/d1/11": {
+      "regional_prediction_sha256": "b510b241300b0c36f65f8b848cc2d174170fe01728779e5f9e7fc162f66b587b",
+      "matched_canberra_prediction_sha256": "6108b9656a0ccc8b88f7fcfc2b96c43fbe56397c3021ac1d6fcac066857c9414",
+      "weather_context_sha256": "8c36222f274aa2ad97b97c379a01c3c8302448cfce7d719d95f513022d23c2b5",
+      "registered_context_groups": 1944,
+      "observed_scored": 1944,
+      "daylight_scored": 992,
+      "matched_original_taf_rows": 735,
+      "changed_forecasts": 992
+    },
+    "official_rolling/local/d1/12": {
+      "regional_prediction_sha256": "cb47e74afe11276cfe6eed5099b3ab5b022465981e2f0db52458aa368241c3da",
+      "matched_canberra_prediction_sha256": "7c2820043def82b7651fb519399adc930101401bddb5ce50bdd6c323a973ebdd",
+      "weather_context_sha256": "792ed9b9b0c359a465361562b1b5e01ed3792909d7d5e80d9b37592c19a03125",
+      "registered_context_groups": 2160,
+      "observed_scored": 2160,
+      "daylight_scored": 995,
+      "matched_original_taf_rows": 633,
+      "changed_forecasts": 995
+    },
+    "official_rolling/local/d1/13": {
+      "regional_prediction_sha256": "ecad7d0fa581f16edec91f660e14600a8f7181a52022f853f92a3655ec8689c7",
+      "matched_canberra_prediction_sha256": "30ed808804b07c9810cbe7566013e4bd689ad7095a3e06c1737fb10f55a736c9",
+      "weather_context_sha256": "1f80b6e4677a08be71829076d0998cff279239590c7d990bc07d040fae353dd7",
+      "registered_context_groups": 2088,
+      "observed_scored": 2088,
+      "daylight_scored": 872,
+      "matched_original_taf_rows": 1806,
+      "changed_forecasts": 872
+    },
+    "official_rolling/local/d1/14": {
+      "regional_prediction_sha256": "3e44c7f7d908bfbbeb8dfa95eeb027af38d283bea5849a3790a3c78da768654b",
+      "matched_canberra_prediction_sha256": "596f78c13baccfee848a1dac8c6b6200bab303f5740fd113ab323652f7c4a5b0",
+      "weather_context_sha256": "961fd28cc24e4ef3e8a8195d6459bfe90a354a01771dfbab515b425c704e0b3a",
+      "registered_context_groups": 2160,
+      "observed_scored": 2160,
+      "daylight_scored": 808,
+      "matched_original_taf_rows": 1980,
+      "changed_forecasts": 0
+    },
+    "official_rolling/local/d1/15": {
+      "regional_prediction_sha256": "850ad9c910b6e8722341180bb2115f2ef100e95b8d9db4019cb69b5a98b327ed",
+      "matched_canberra_prediction_sha256": "0f52d723c12fffc473259ae9594598c903ca9717ad12f45d277d65282d2b14f6",
+      "weather_context_sha256": "f85eebaf92b3b66cfa9be3142fd3315e051cb45357ec317fee3b1e304e5ea1d2",
+      "registered_context_groups": 2088,
+      "observed_scored": 2088,
+      "daylight_scored": 696,
+      "matched_original_taf_rows": 1848,
+      "changed_forecasts": 696
+    },
+    "delay_sensitivity/utc/4h/1": {
+      "regional_prediction_sha256": "e577ea127de66b7f382a7769f6284ce464f598c6b9588887657e21cd77c90080",
+      "matched_canberra_prediction_sha256": "04b68d228502672b51f267749d6e7049a35896cc51c6834650550d0951330499",
+      "weather_context_sha256": "82d88fb8a87e9bf9e5596ad7db16460da3b885a15abe05b8ca3f144062913962",
+      "registered_context_groups": 2868,
+      "observed_scored": 2151,
+      "daylight_scored": 891,
+      "matched_original_taf_rows": 1908,
+      "changed_forecasts": 891
+    },
+    "delay_sensitivity/utc/4h/2": {
+      "regional_prediction_sha256": "53d345d2617eac28f70bb5c0973d83d39e68020d42fcc8daeda4cc67b8fa6a71",
+      "matched_canberra_prediction_sha256": "f6adb2da1799666d3296b59042be72b5c1fb03801d87545cae9081496d54e804",
+      "weather_context_sha256": "95e76d9aeb9da3fc3560043c79032c3289ad5b73f7fbae014beebe7af424eacd",
+      "registered_context_groups": 2964,
+      "observed_scored": 2223,
+      "daylight_scored": 810,
+      "matched_original_taf_rows": 1965,
+      "changed_forecasts": 810
+    },
+    "delay_sensitivity/utc/4h/3": {
+      "regional_prediction_sha256": "b87edd5c287d6e890fc86960cf389789c16823c7d021bf7f0f73d45e436971ed",
+      "matched_canberra_prediction_sha256": "a1813c4935ed6650ac59ea1b2340be1e923a201bcc1c1a842892d27abb01134a",
+      "weather_context_sha256": "f79767a271d64e440c76aabbee5ffcefbefa29d2feea8cd001017b61849ab38e",
+      "registered_context_groups": 2868,
+      "observed_scored": 2151,
+      "daylight_scored": 711,
+      "matched_original_taf_rows": 1908,
+      "changed_forecasts": 711
+    },
+    "delay_sensitivity/utc/4h/4": {
+      "regional_prediction_sha256": "9ff0e44681a6c85184d2f07c036b1d1efea30f171633e25441a4f3403ceba5c6",
+      "matched_canberra_prediction_sha256": "7210ae63082c0967425cac6baa9ec9b6127cbc898c021b6c3d928d1872d1f80e",
+      "weather_context_sha256": "7a8d87fb8424a28b05f6a69d780ddf1c1cddf4101000f4853920b2e9ad5fbbbc",
+      "registered_context_groups": 2964,
+      "observed_scored": 2223,
+      "daylight_scored": 767,
+      "matched_original_taf_rows": 1932,
+      "changed_forecasts": 767
+    },
+    "delay_sensitivity/utc/4h/5": {
+      "regional_prediction_sha256": "49f861cfd551c683e5146a3680b5a45394d83e4aa5516b7546b50d58f307fb8c",
+      "matched_canberra_prediction_sha256": "e1095cf95651b0b9d46e275eebdc11d8e1dc14dd5293b9fc9bff7f32932f0e9c",
+      "weather_context_sha256": "078d20c403cf0115a5747e19b00e03acdc8dc9ee43fff3202557421466d9026d",
+      "registered_context_groups": 2964,
+      "observed_scored": 2223,
+      "daylight_scored": 892,
+      "matched_original_taf_rows": 1971,
+      "changed_forecasts": 892
+    },
+    "delay_sensitivity/utc/4h/6": {
+      "regional_prediction_sha256": "eb4a0f44e86e9147b279d85c3a962e49406ccf17912172397599e6d278f6bd24",
+      "matched_canberra_prediction_sha256": "67752102c2a9163908c9449c7dacede8a6c134bb98a809404e9d01cd0a3472cf",
+      "weather_context_sha256": "3e604766e5373b2d1f134ce53d68e5d783421821b69c6ac4a6ed3e010156bb4a",
+      "registered_context_groups": 2868,
+      "observed_scored": 2151,
+      "daylight_scored": 916,
+      "matched_original_taf_rows": 1863,
+      "changed_forecasts": 916
+    },
+    "delay_sensitivity/utc/4h/7": {
+      "regional_prediction_sha256": "d9aec5b2f1b0a66bed0d140bb24b09da0014decc09dd010bd4c999413315327f",
+      "matched_canberra_prediction_sha256": "2c89fc381ee0aed2c58731300453a50323d551800d0ecf4d64d2a4e246cfc78f",
+      "weather_context_sha256": "f2f1eec7936236a885bf88a90f2f0f7fd1d2b7c22cabc9f0fe80560c864aec14",
+      "registered_context_groups": 2964,
+      "observed_scored": 2223,
+      "daylight_scored": 1097,
+      "matched_original_taf_rows": 1863,
+      "changed_forecasts": 1097
+    },
+    "delay_sensitivity/utc/4h/8": {
+      "regional_prediction_sha256": "53d13ce0f66170226eb5363a3e5db35d5a02c8dbeeaee6a4a0832d514ca7d695",
+      "matched_canberra_prediction_sha256": "080b876af94905dff69aace146157d52310a791a519489b375278cadb7d9f7ad",
+      "weather_context_sha256": "639c388a1bb73337136cc8724308a737cebd33a36fef869547703fec612e401b",
+      "registered_context_groups": 2868,
+      "observed_scored": 2151,
+      "daylight_scored": 1117,
+      "matched_original_taf_rows": 1851,
+      "changed_forecasts": 1117
+    },
+    "delay_sensitivity/utc/4h/9": {
+      "regional_prediction_sha256": "dbda8fad9c04fa6d10fe1970c1b82bc04aaa04cbe24942a21a03eab38b7ef61e",
+      "matched_canberra_prediction_sha256": "33739a24e52323c73a478f5c62b0fb99d3145d1113f23c6eb9fdb25e1917d15a",
+      "weather_context_sha256": "bbc6855bd4d41f6985282924d585a68369f1d99299889f79b961e0632db2301a",
+      "registered_context_groups": 2964,
+      "observed_scored": 2223,
+      "daylight_scored": 1246,
+      "matched_original_taf_rows": 1956,
+      "changed_forecasts": 1246
+    },
+    "delay_sensitivity/utc/4h/10": {
+      "regional_prediction_sha256": "3a39d6828bcaac93b9c4a7fe102a60a0a2b65cd4714fadbd322528e424fdbd0e",
+      "matched_canberra_prediction_sha256": "4c8ca4afbf5ecfd21514f9dc693708346b25b8be845b70dfc36c69110ee912ee",
+      "weather_context_sha256": "f83f2a11482c95487b01b09f25f77c4434bebbc3c6324f467f7d668421e901cc",
+      "registered_context_groups": 2964,
+      "observed_scored": 2223,
+      "daylight_scored": 1203,
+      "matched_original_taf_rows": 1947,
+      "changed_forecasts": 1203
+    },
+    "delay_sensitivity/utc/4h/11": {
+      "regional_prediction_sha256": "8af57c06c2f2595b4f47d14a2ed3abc392f6cf2dd63daef2686df7ab3fd243ca",
+      "matched_canberra_prediction_sha256": "25be30f93d4dbf1462b584436b8b577caf4a5500267e20767ef4030763bcca41",
+      "weather_context_sha256": "a4d5048b6845b812b29378c59d36943ffd8b945086741b8475a369a27e37d277",
+      "registered_context_groups": 2676,
+      "observed_scored": 2007,
+      "daylight_scored": 1022,
+      "matched_original_taf_rows": 1788,
+      "changed_forecasts": 1022
+    },
+    "delay_sensitivity/utc/4h/12": {
+      "regional_prediction_sha256": "f6c6eedf31985b76b61331532be74b960defcf8a33239680db996c62c6a08492",
+      "matched_canberra_prediction_sha256": "ab99caf7259e72ff5cae8a32da4caa1ff30ca724d24e1f40c127681e7cdff23c",
+      "weather_context_sha256": "af847e02725fee7cdf6330b7c7ae26b8d3e91c185d66a90f8276e32d4a8a34d3",
+      "registered_context_groups": 2964,
+      "observed_scored": 2223,
+      "daylight_scored": 1019,
+      "matched_original_taf_rows": 1881,
+      "changed_forecasts": 0
+    },
+    "delay_sensitivity/utc/4h/13": {
+      "regional_prediction_sha256": "65625ee23a9a81aa4c18eef1a87e8d1d0a68d5d6eb7a3ab5eb942e5184f2f75a",
+      "matched_canberra_prediction_sha256": "526393568acd7d47f866bd9f2d2c35ab8ed4b434f0a574fd3336dad5990a6e64",
+      "weather_context_sha256": "f4d38595e84b311f1a7815a39f9cf2afec68c2d24e49a2ade627a426698ac32e",
+      "registered_context_groups": 2868,
+      "observed_scored": 2151,
+      "daylight_scored": 894,
+      "matched_original_taf_rows": 1911,
+      "changed_forecasts": 894
+    },
+    "delay_sensitivity/utc/4h/14": {
+      "regional_prediction_sha256": "b3264c0dd0df60f603df23aed1a85dbba2a0751506f6aae688a3a2f5a469d620",
+      "matched_canberra_prediction_sha256": "d9a399c4ea064559d1f2e0593bf00718d430dd1d3ecb5dba8eda409f470d6b14",
+      "weather_context_sha256": "b504fea4123d9a619f63576b1cb000251188aec4477f5c91fe9745da2b664042",
+      "registered_context_groups": 2964,
+      "observed_scored": 2223,
+      "daylight_scored": 826,
+      "matched_original_taf_rows": 2001,
+      "changed_forecasts": 826
+    },
+    "delay_sensitivity/utc/4h/15": {
+      "regional_prediction_sha256": "2fdac56df87e239b3325b25833fe50e2ec8c834e6d509d836acf62144cbdf5de",
+      "matched_canberra_prediction_sha256": "596bc5993c3587171b7657c656edf39bd42d2e2ca123a1677cdd59d39566463a",
+      "weather_context_sha256": "b0b9236090f699bdcef4c1681c16f8ae8501280852a62b01e250bf369d98a23a",
+      "registered_context_groups": 2868,
+      "observed_scored": 2151,
+      "daylight_scored": 711,
+      "matched_original_taf_rows": 1893,
+      "changed_forecasts": 711
+    },
+    "delay_sensitivity/utc/d1/1": {
+      "regional_prediction_sha256": "6cf6949e7596aef59942761d6063459205b4b3fcd05486c9e918f227388e6def",
+      "matched_canberra_prediction_sha256": "82f892c2175f034f1f7aa610a5f151da18060377b9fe2c0334e87f2e67b338ce",
+      "weather_context_sha256": "3f35a78a2e6a95f26fb857e174881b4003af6b31b3be5ef1e9ef12c33d4e2085",
+      "registered_context_groups": 2160,
+      "observed_scored": 2160,
+      "daylight_scored": 900,
+      "matched_original_taf_rows": 1620,
+      "changed_forecasts": 0
+    },
+    "delay_sensitivity/utc/d1/2": {
+      "regional_prediction_sha256": "b77532d9b28990482c64136ff456a211146fdf8998e6734c2d9c221afc03c15e",
+      "matched_canberra_prediction_sha256": "1aad56804a9261ab95735bdc1bf52c75695757963250342ee49bd84c643cfb89",
+      "weather_context_sha256": "1b1b357a6b135f9e0247cd6b567c5e8247363cb028a48fb90f6f9e929e106ac2",
+      "registered_context_groups": 2232,
+      "observed_scored": 2232,
+      "daylight_scored": 819,
+      "matched_original_taf_rows": 1674,
+      "changed_forecasts": 0
+    },
+    "delay_sensitivity/utc/d1/3": {
+      "regional_prediction_sha256": "470eaa363bc177ea39606a23d58bb084e851b65b9d9b7ddbce1bb9763b7142f9",
+      "matched_canberra_prediction_sha256": "6b0da5be714a3dd14ea2537d6062613bbf386e237fbe3bee8f403e98023512e5",
+      "weather_context_sha256": "a29e84f59567021f2c3adca7920a5d56610a3e846665da4430c2f24aa7742e97",
+      "registered_context_groups": 2160,
+      "observed_scored": 2160,
+      "daylight_scored": 720,
+      "matched_original_taf_rows": 1602,
+      "changed_forecasts": 720
+    },
+    "delay_sensitivity/utc/d1/4": {
+      "regional_prediction_sha256": "b6409f4db88a79a52a9dcb474aaaa715e1ade2b92085f5c82d56aac36bf3e487",
+      "matched_canberra_prediction_sha256": "91f6fb3d26c086e7229de5fe601481d8e63f9e048ed260a2bdc8c1284435e9e7",
+      "weather_context_sha256": "065e828d9417a6ac6d09406291410749de615a7393f2eabba495c2436bb928f1",
+      "registered_context_groups": 2232,
+      "observed_scored": 2232,
+      "daylight_scored": 776,
+      "matched_original_taf_rows": 1656,
+      "changed_forecasts": 0
+    },
+    "delay_sensitivity/utc/d1/5": {
+      "regional_prediction_sha256": "485538e4fb6074d88e0295b93379cd6ca17d41282e1ff5c4a9fd75eba2563b57",
+      "matched_canberra_prediction_sha256": "4dd4cd2a997454bc5416d3a5062c93c01926373c0e76d69567ec7dcda1c80245",
+      "weather_context_sha256": "1e772cbaed55224ee288f06126f604c8cc5b1bbc4531ad021127a87f142090df",
+      "registered_context_groups": 2232,
+      "observed_scored": 2232,
+      "daylight_scored": 901,
+      "matched_original_taf_rows": 1674,
+      "changed_forecasts": 901
+    },
+    "delay_sensitivity/utc/d1/6": {
+      "regional_prediction_sha256": "c53aec9d42381b5c3c04f00e348aa6c18b8cd51ae036fbf4b1d74d89af9ceb86",
+      "matched_canberra_prediction_sha256": "8b9e38792846fb79c4b4a0df3cf2862d9d75a55e7b30e80cc93d53d5063cb3bd",
+      "weather_context_sha256": "2049550b7e23f4861a7e6827a7e04bd7234d65eb9164eb0a491c68a78f37ad66",
+      "registered_context_groups": 2160,
+      "observed_scored": 2160,
+      "daylight_scored": 925,
+      "matched_original_taf_rows": 1620,
+      "changed_forecasts": 925
+    },
+    "delay_sensitivity/utc/d1/7": {
+      "regional_prediction_sha256": "3f146bf9b7f65450d93e7c3cda970cb48075e23f655c4e95de8b207ad53adb36",
+      "matched_canberra_prediction_sha256": "87b9580e05b59f9798a893280fc81a6187babdaea970a81d779ac4c3e40c03eb",
+      "weather_context_sha256": "063de264acced578a4c89abc5c13b620f884545d31aaa9486a88c22e6cc10ccb",
+      "registered_context_groups": 2232,
+      "observed_scored": 2232,
+      "daylight_scored": 1106,
+      "matched_original_taf_rows": 1674,
+      "changed_forecasts": 1106
+    },
+    "delay_sensitivity/utc/d1/8": {
+      "regional_prediction_sha256": "720cf48bf2785bb0b66d1433ca7f19b1d8c4c3f44e2a41044058da1e23830af8",
+      "matched_canberra_prediction_sha256": "e082d7c1a229284160d5a7696ac8526239e023be70b4a920005472c6b79d2d35",
+      "weather_context_sha256": "334ff1074cf1a8433eeb7e2b356ecd1471af4c44740219c889802f15bd1f92ce",
+      "registered_context_groups": 2160,
+      "observed_scored": 2160,
+      "daylight_scored": 1126,
+      "matched_original_taf_rows": 1620,
+      "changed_forecasts": 0
+    },
+    "delay_sensitivity/utc/d1/9": {
+      "regional_prediction_sha256": "dd03d36127e04a2601b71024fd1390252acd78b86cd794976e34e7658a234c3e",
+      "matched_canberra_prediction_sha256": "45ff8d820db0d24aa3942f63eb1ed9e9bb69300112f09dcfeef10b5f0f34c7c9",
+      "weather_context_sha256": "700e018df8f8e1ae5578ae16d5f0d337980866c8e1a1c42b60a71760ead9ba52",
+      "registered_context_groups": 2232,
+      "observed_scored": 2232,
+      "daylight_scored": 1255,
+      "matched_original_taf_rows": 1674,
+      "changed_forecasts": 0
+    },
+    "delay_sensitivity/utc/d1/10": {
+      "regional_prediction_sha256": "ddec72a1382de52aefa6f77200ad0207c72ea0690417d459c3c8ff640b491081",
+      "matched_canberra_prediction_sha256": "68d8f52940dfeadec44ef836748ae25fb951513a7a1fea8189b698577594a6f3",
+      "weather_context_sha256": "01bf9605a8b8492e6941e72fcdc51ea87713b0211cc17a2ffb69e7304c2afbe4",
+      "registered_context_groups": 2232,
+      "observed_scored": 2232,
+      "daylight_scored": 1212,
+      "matched_original_taf_rows": 1656,
+      "changed_forecasts": 0
+    },
+    "delay_sensitivity/utc/d1/11": {
+      "regional_prediction_sha256": "8bac0cd7f4df31f827f1dccac8b60558a3d0fac05dac164e81fa9042618822e7",
+      "matched_canberra_prediction_sha256": "9897ba41a449da79331f98518f05be0f9bdf53a0ad3c0bd282b6a86d9bdbb58a",
+      "weather_context_sha256": "e29a98189771e9ea757aafe5b9782253fc06a9a7d780e8de530732a008f28811",
+      "registered_context_groups": 2016,
+      "observed_scored": 2016,
+      "daylight_scored": 1031,
+      "matched_original_taf_rows": 1512,
+      "changed_forecasts": 1031
+    },
+    "delay_sensitivity/utc/d1/12": {
+      "regional_prediction_sha256": "ab49a9c3838537a1295d87ad6c5f6bb0a434e6127fc2ff1893fbc4d1e5a0875f",
+      "matched_canberra_prediction_sha256": "2f168e240f06fccac598fed7dcfc6dd285e85454de45e1edeb0312b8077f1db4",
+      "weather_context_sha256": "bd23f35236235d195b1f22d69be756f43dce5dd74a158ec4034a273a172804b1",
+      "registered_context_groups": 2232,
+      "observed_scored": 2232,
+      "daylight_scored": 1028,
+      "matched_original_taf_rows": 1674,
+      "changed_forecasts": 1028
+    },
+    "delay_sensitivity/utc/d1/13": {
+      "regional_prediction_sha256": "31cb9db53cfe8b6d5f8a1463d37730bd4752f90563175e49d82333c4a6b584bb",
+      "matched_canberra_prediction_sha256": "91dda6f6da52e3d6d3f045da3d5418be0bd328966d34d19719b7ef27bf740e54",
+      "weather_context_sha256": "e72fe5c19171aa8db6f1f952701730e85fa44c0379277a974f9e75cc00bf4e5e",
+      "registered_context_groups": 2160,
+      "observed_scored": 2160,
+      "daylight_scored": 903,
+      "matched_original_taf_rows": 1620,
+      "changed_forecasts": 903
+    },
+    "delay_sensitivity/utc/d1/14": {
+      "regional_prediction_sha256": "68f81f848588d2e4ef4707a036d42af5696ae811c9363507840e22f84a9631a2",
+      "matched_canberra_prediction_sha256": "10fd5052e3e2a22abe82a45beae65af2ac817577d40d5898155bc3373da6eab4",
+      "weather_context_sha256": "fe648c90dde3381262affe09a030b6e59225e755fb795209ac31286ce8102694",
+      "registered_context_groups": 2232,
+      "observed_scored": 2232,
+      "daylight_scored": 835,
+      "matched_original_taf_rows": 1620,
+      "changed_forecasts": 0
+    },
+    "delay_sensitivity/utc/d1/15": {
+      "regional_prediction_sha256": "d5c591974a3a46bcf73e3dca95dbf6fb3e4c74d29bee926f2e57f2f089271693",
+      "matched_canberra_prediction_sha256": "edad0f93faf0475a1c6486e0de279bfded7ebc36bab7fa56366f155b44e544bc",
+      "weather_context_sha256": "83abd307057c5506a03d82ceb2585204d8ea687ea380da7a04e970a24e72d7d1",
+      "registered_context_groups": 2160,
+      "observed_scored": 2160,
+      "daylight_scored": 720,
+      "matched_original_taf_rows": 1620,
+      "changed_forecasts": 0
+    },
+    "delay_sensitivity/local/d1/1": {
+      "regional_prediction_sha256": "22cac44bca7e85cb5c153a246245b088ac9d4dffcc9ebba5e2439d1d24e393a1",
+      "matched_canberra_prediction_sha256": "da2e06a62d995fb1005e6316132a5e7b47ad543c198c30257f091136b8d2a3cd",
+      "weather_context_sha256": "398a5364fe8996b5f667595fabcd5ee9883ff39595147d1de49242c1f55d8574",
+      "registered_context_groups": 2088,
+      "observed_scored": 2088,
+      "daylight_scored": 870,
+      "matched_original_taf_rows": 1410,
+      "changed_forecasts": 870
+    },
+    "delay_sensitivity/local/d1/2": {
+      "regional_prediction_sha256": "e8590676d3378420dd1f6484792d5ae59134b38c0bfd418149af232280357b7b",
+      "matched_canberra_prediction_sha256": "f2a010c83384772e5aa6cfdd75da850e05da7591d9e356392a7460bbdae4529f",
+      "weather_context_sha256": "5e663dd7e33b3578401891bdc8bf1ccd7ac4d04dadad5f34f35f4d636c3f34c1",
+      "registered_context_groups": 2160,
+      "observed_scored": 2160,
+      "daylight_scored": 792,
+      "matched_original_taf_rows": 1440,
+      "changed_forecasts": 792
+    },
+    "delay_sensitivity/local/d1/3": {
+      "regional_prediction_sha256": "a5a7dd945129d180e26dbcbded7cd9a1735f559a44102f20225ce05a34c84e7b",
+      "matched_canberra_prediction_sha256": "d37ca09e38c1684d0a32eb28c29552cadeda35613b61e10160dfbf79e434c7ab",
+      "weather_context_sha256": "d9f771b031f096bf972b94c7c7069079bf43a1da3c8a506ea7c5ca380520ec8d",
+      "registered_context_groups": 2088,
+      "observed_scored": 2088,
+      "daylight_scored": 696,
+      "matched_original_taf_rows": 1392,
+      "changed_forecasts": 696
+    },
+    "delay_sensitivity/local/d1/4": {
+      "regional_prediction_sha256": "d62b0aec9b436d3c420b387593eacae191502687c78549a9971ec4470fff2356",
+      "matched_canberra_prediction_sha256": "65685a884dd37f55ed93fc95eeb5efb286394e9945b48a09debe9002ecaab830",
+      "weather_context_sha256": "74f33a8698786bf1a2c287c388ba712a76800112eb813cc7616658bfdc18dda6",
+      "registered_context_groups": 2160,
+      "observed_scored": 2160,
+      "daylight_scored": 752,
+      "matched_original_taf_rows": 1458,
+      "changed_forecasts": 0
+    },
+    "delay_sensitivity/local/d1/5": {
+      "regional_prediction_sha256": "9cc005ad8938f26cc8e42538d913bb7793f294a845942678b1adf0f092495a49",
+      "matched_canberra_prediction_sha256": "2776dcc2aacc4b35313e3f89fec5b2c80548b02fe760e15e1510fb40fc398957",
+      "weather_context_sha256": "e16973319fdb71a561a080b5189c676ded9e00f2987cc53987e2487651d84045",
+      "registered_context_groups": 2160,
+      "observed_scored": 2160,
+      "daylight_scored": 871,
+      "matched_original_taf_rows": 1440,
+      "changed_forecasts": 871
+    },
+    "delay_sensitivity/local/d1/6": {
+      "regional_prediction_sha256": "845f49ab47aa1ada444e4423bd90ba1868481ab66723bde793a1446f58da6710",
+      "matched_canberra_prediction_sha256": "b8d9b9788925123945bd3f3bc5be616747d1c540ce9500807e6e092146eb7c70",
+      "weather_context_sha256": "e7a35d5154615e34e3be17968f998e26700c446a206156914ed2b37da4f15485",
+      "registered_context_groups": 2088,
+      "observed_scored": 2088,
+      "daylight_scored": 892,
+      "matched_original_taf_rows": 1392,
+      "changed_forecasts": 892
+    },
+    "delay_sensitivity/local/d1/7": {
+      "regional_prediction_sha256": "371db2a28cd47fe43aed9285df62591a7755a4f4641a763e683150687ca5b107",
+      "matched_canberra_prediction_sha256": "55ec75d7166a4a80b2468321263f19ae488b84a6a35ff19dd7ceae8758a5e3c2",
+      "weather_context_sha256": "c15199f26567c5743281bd6d4f89ebedae3f2ad0279aa672579c86677a208213",
+      "registered_context_groups": 2160,
+      "observed_scored": 2160,
+      "daylight_scored": 1072,
+      "matched_original_taf_rows": 1467,
+      "changed_forecasts": 1072
+    },
+    "delay_sensitivity/local/d1/8": {
+      "regional_prediction_sha256": "0dcdabbd30db78d04138ed0e9e725d38dd9d7f110e03fd6fccee110f1a827f9d",
+      "matched_canberra_prediction_sha256": "8bef6dad03c47c7115c80521dcaf944ae6815cd89f80524beff75d182d47bb21",
+      "weather_context_sha256": "b2d205db781cf22af2c50ef5d9237889641dd09c0ebf433f93d4f232e277dbed",
+      "registered_context_groups": 2088,
+      "observed_scored": 2088,
+      "daylight_scored": 1087,
+      "matched_original_taf_rows": 1479,
+      "changed_forecasts": 0
+    },
+    "delay_sensitivity/local/d1/9": {
+      "regional_prediction_sha256": "23131caa587c86f15358d6cdecb00ab860b60ff4e7617f433abfef00ca16fdb3",
+      "matched_canberra_prediction_sha256": "d90c2b5e48edd3301040a5728bc8da2564176b27f49e11b57fdaa88815204f6e",
+      "weather_context_sha256": "a6d931c5fd0d3366b1db16bb324d91d2b46ef444bf2d8bdccdcf008f0815ebb7",
+      "registered_context_groups": 2160,
+      "observed_scored": 2160,
+      "daylight_scored": 1217,
+      "matched_original_taf_rows": 1530,
+      "changed_forecasts": 1217
+    },
+    "delay_sensitivity/local/d1/10": {
+      "regional_prediction_sha256": "71ca15dfa860731e6534ca5267c0b2e1b723d9cb780ac544f2d79c8b389a5f84",
+      "matched_canberra_prediction_sha256": "96aec35ec9a84ae4254da999a56b40223b1caa383d363fc83a17c41fb605fd1c",
+      "weather_context_sha256": "c64c5f7376c7c4c9ffa18eddceb2bdd240b7777534f0a792e2bb6b47c86f1bcc",
+      "registered_context_groups": 2160,
+      "observed_scored": 2160,
+      "daylight_scored": 1173,
+      "matched_original_taf_rows": 1530,
+      "changed_forecasts": 1173
+    },
+    "delay_sensitivity/local/d1/11": {
+      "regional_prediction_sha256": "ac80150a582ed0bfa9f9ace6c07d8851cfb701e23f74275d4f8cd0e95d9ee00d",
+      "matched_canberra_prediction_sha256": "6db2f11caff4cd0ad2d88d529540bb55b1ca195fccdf060cada28e4ac6de056b",
+      "weather_context_sha256": "635558da2a2f8b7216b21cf897e357b6226d9ecd02488233e93ec046f873d885",
+      "registered_context_groups": 1944,
+      "observed_scored": 1944,
+      "daylight_scored": 992,
+      "matched_original_taf_rows": 1377,
+      "changed_forecasts": 992
+    },
+    "delay_sensitivity/local/d1/12": {
+      "regional_prediction_sha256": "9f6273197a64a3bef0bd16d826e3eaac140809bc9e8140621dda9e0586e29314",
+      "matched_canberra_prediction_sha256": "65ec99d79d465c9d01bddec055805c4d98de281ca6296621b47491a6e0a573b4",
+      "weather_context_sha256": "8929be7c4b5e0c01da78946000c71175eeb03e87824c9b3df4e749b44aeb4a6c",
+      "registered_context_groups": 2160,
+      "observed_scored": 2160,
+      "daylight_scored": 995,
+      "matched_original_taf_rows": 1479,
+      "changed_forecasts": 995
+    },
+    "delay_sensitivity/local/d1/13": {
+      "regional_prediction_sha256": "e0c84173d5be7dced861771ed1b477c40c70ebe65e3791937308679623ab4356",
+      "matched_canberra_prediction_sha256": "1a7ec5daf7cb7254c44e0975f8b8fce6c5e042624925ff67e431f39746243773",
+      "weather_context_sha256": "765a408527b6196d96ebde9949adfeeb4ce78a0b4701b8fe859e637ce6d9ffc0",
+      "registered_context_groups": 2088,
+      "observed_scored": 2088,
+      "daylight_scored": 872,
+      "matched_original_taf_rows": 1425,
+      "changed_forecasts": 872
+    },
+    "delay_sensitivity/local/d1/14": {
+      "regional_prediction_sha256": "d1f1dddde0ebcdd9aebce014c844ea8aa73aee2046fa528f1ff15e583ec9d8c5",
+      "matched_canberra_prediction_sha256": "cccaa316e1d2668f2b5e2a7f93070d973e4c991786bbc2e6c3645c2d1c1d744b",
+      "weather_context_sha256": "bb86e4c7f3c5329728f74047a4c647bc12d7c0b40a62e3ca47bd94b7d75bc437",
+      "registered_context_groups": 2160,
+      "observed_scored": 2160,
+      "daylight_scored": 808,
+      "matched_original_taf_rows": 1440,
+      "changed_forecasts": 0
+    },
+    "delay_sensitivity/local/d1/15": {
+      "regional_prediction_sha256": "7697adff77da27664b820faa74858e9101576f49fd57e6631f5ff6b229106b9e",
+      "matched_canberra_prediction_sha256": "990bcf215ab05c4e06d9b8c84d5f7fc731869afc8703d61734b6ad0b29e8f188",
+      "weather_context_sha256": "c8fe6442ff9a7ba32b7b5937451b59f7fb1d449c846427a9befa38a6509578a7",
+      "registered_context_groups": 2088,
+      "observed_scored": 2088,
+      "daylight_scored": 696,
+      "matched_original_taf_rows": 1446,
+      "changed_forecasts": 696
+    }
+  },
+  "scores": [
+    {
+      "stage": "original_test",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "official_all",
+      "months": 15,
+      "scored_points": 187239,
+      "months_at_95": 0,
+      "score": {
+        "regional_frozen": 92.00867696434983,
+        "canberra": 92.00203022959138,
+        "normalized_local": 92.0335636014256,
+        "shared_plus_local": 91.98301602587895,
+        "ranked_shared_plus_local": 91.97700373061662,
+        "base_cfs": 91.98977222407306
+      },
+      "pair": {
+        "regional_frozen_minus_canberra": {
+          "delta_pp": 0.006646734758437371,
+          "month_wins": 12,
+          "95pct_contiguous_3month_block": [
+            -0.020374829905127546,
+            0.028726071020725163
+          ]
+        },
+        "normalized_local_minus_canberra": {
+          "delta_pp": 0.03153337183420414,
+          "month_wins": 14,
+          "95pct_contiguous_3month_block": [
+            0.014159865056787619,
+            0.05265386786322013
+          ]
+        },
+        "shared_plus_local_minus_normalized_local": {
+          "delta_pp": -0.0505475755466468,
+          "month_wins": 3,
+          "95pct_contiguous_3month_block": [
+            -0.0885869296474335,
+            -0.014932342518980148
+          ]
+        },
+        "ranked_shared_plus_local_minus_shared_plus_local": {
+          "delta_pp": -0.006012295262320322,
+          "month_wins": 6,
+          "95pct_contiguous_3month_block": [
+            -0.012414319280430325,
+            -0.0008064009827554249
+          ]
+        }
+      }
+    },
+    {
+      "stage": "original_test",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "registered_daylight",
+      "months": 15,
+      "scored_points": 84617,
+      "months_at_95": 0,
+      "score": {
+        "regional_frozen": 87.96400110375717,
+        "canberra": 87.95489293165419,
+        "normalized_local": 88.00648250990658,
+        "shared_plus_local": 87.92573911107715,
+        "ranked_shared_plus_local": 87.91624390541986,
+        "base_cfs": 87.93494241049653
+      },
+      "pair": {
+        "regional_frozen_minus_canberra": {
+          "delta_pp": 0.009108172102997969,
+          "month_wins": 12,
+          "95pct_contiguous_3month_block": [
+            -0.03141439599053702,
+            0.04163198688055445
+          ]
+        },
+        "normalized_local_minus_canberra": {
+          "delta_pp": 0.051589578252411644,
+          "month_wins": 14,
+          "95pct_contiguous_3month_block": [
+            0.022388253153749177,
+            0.08876839531467616
+          ]
+        },
+        "shared_plus_local_minus_normalized_local": {
+          "delta_pp": -0.08074339882942923,
+          "month_wins": 2,
+          "95pct_contiguous_3month_block": [
+            -0.142427172386574,
+            -0.025509069767609086
+          ]
+        },
+        "ranked_shared_plus_local_minus_shared_plus_local": {
+          "delta_pp": -0.009495205657288844,
+          "month_wins": 6,
+          "95pct_contiguous_3month_block": [
+            -0.018671659484952863,
+            -0.0016845849647610133
+          ]
+        }
+      }
+    },
+    {
+      "stage": "original_test",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "official_all",
+      "months": 15,
+      "scored_points": 186912,
+      "months_at_95": 0,
+      "score": {
+        "regional_frozen": 91.63000496486508,
+        "canberra": 91.6330276755757,
+        "normalized_local": 91.63300631789305,
+        "shared_plus_local": 91.59971414758976,
+        "ranked_shared_plus_local": 91.6007887133449,
+        "base_cfs": 91.63395369967672
+      },
+      "pair": {
+        "regional_frozen_minus_canberra": {
+          "delta_pp": -0.0030227107106327368,
+          "month_wins": 3,
+          "95pct_contiguous_3month_block": [
+            -0.010081349426360475,
+            0.002344179209490941
+          ]
+        },
+        "normalized_local_minus_canberra": {
+          "delta_pp": -2.135768266289991e-05,
+          "month_wins": 6,
+          "95pct_contiguous_3month_block": [
+            -0.02252620095133047,
+            0.024070589124300663
+          ]
+        },
+        "shared_plus_local_minus_normalized_local": {
+          "delta_pp": -0.03329217030330843,
+          "month_wins": 1,
+          "95pct_contiguous_3month_block": [
+            -0.05205467882025042,
+            -0.00977681881697284
+          ]
+        },
+        "ranked_shared_plus_local_minus_shared_plus_local": {
+          "delta_pp": 0.0010745657551818036,
+          "month_wins": 9,
+          "95pct_contiguous_3month_block": [
+            -0.007375827948457451,
+            0.008385037148088135
+          ]
+        }
+      }
+    },
+    {
+      "stage": "original_test",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "registered_daylight",
+      "months": 15,
+      "scored_points": 84527,
+      "months_at_95": 0,
+      "score": {
+        "regional_frozen": 87.43317664564032,
+        "canberra": 87.43724406500573,
+        "normalized_local": 87.43798642708437,
+        "shared_plus_local": 87.38914065764979,
+        "ranked_shared_plus_local": 87.39150892548061,
+        "base_cfs": 87.44003191160114
+      },
+      "pair": {
+        "regional_frozen_minus_canberra": {
+          "delta_pp": -0.004067419365413608,
+          "month_wins": 3,
+          "95pct_contiguous_3month_block": [
+            -0.015444419467652893,
+            0.0051799344624186006
+          ]
+        },
+        "normalized_local_minus_canberra": {
+          "delta_pp": 0.0007423620786568108,
+          "month_wins": 6,
+          "95pct_contiguous_3month_block": [
+            -0.03575281626083988,
+            0.03950207042754787
+          ]
+        },
+        "shared_plus_local_minus_normalized_local": {
+          "delta_pp": -0.04884576943456504,
+          "month_wins": 3,
+          "95pct_contiguous_3month_block": [
+            -0.07765060349409948,
+            -0.011927524478850652
+          ]
+        },
+        "ranked_shared_plus_local_minus_shared_plus_local": {
+          "delta_pp": 0.0023682678308006187,
+          "month_wins": 9,
+          "95pct_contiguous_3month_block": [
+            -0.008900316923153658,
+            0.012558466732569036
+          ]
+        }
+      }
+    },
+    {
+      "stage": "original_test",
+      "clock": "local",
+      "product": "d1",
+      "scope": "official_all",
+      "months": 15,
+      "scored_points": 186408,
+      "months_at_95": 0,
+      "score": {
+        "regional_frozen": 91.44810033003183,
+        "canberra": 91.44026614291126,
+        "normalized_local": 91.47731595437877,
+        "shared_plus_local": 91.40187885474344,
+        "ranked_shared_plus_local": 91.40872143208904,
+        "base_cfs": 91.42399586385456
+      },
+      "pair": {
+        "regional_frozen_minus_canberra": {
+          "delta_pp": 0.00783418712056232,
+          "month_wins": 8,
+          "95pct_contiguous_3month_block": [
+            -0.0026025490466800956,
+            0.018647474982759715
+          ]
+        },
+        "normalized_local_minus_canberra": {
+          "delta_pp": 0.037049811467505835,
+          "month_wins": 11,
+          "95pct_contiguous_3month_block": [
+            0.00456124353591747,
+            0.07571423565948217
+          ]
+        },
+        "shared_plus_local_minus_normalized_local": {
+          "delta_pp": -0.07543709963533256,
+          "month_wins": 1,
+          "95pct_contiguous_3month_block": [
+            -0.120594442892068,
+            -0.035384793261788575
+          ]
+        },
+        "ranked_shared_plus_local_minus_shared_plus_local": {
+          "delta_pp": 0.0068425773455733935,
+          "month_wins": 8,
+          "95pct_contiguous_3month_block": [
+            -0.003699085236205164,
+            0.016698486684092018
+          ]
+        }
+      }
+    },
+    {
+      "stage": "original_test",
+      "clock": "local",
+      "product": "d1",
+      "scope": "registered_daylight",
+      "months": 15,
+      "scored_points": 84316,
+      "months_at_95": 0,
+      "score": {
+        "regional_frozen": 87.136155709562,
+        "canberra": 87.12452344191296,
+        "normalized_local": 87.18357061878937,
+        "shared_plus_local": 87.06706188464035,
+        "ranked_shared_plus_local": 87.0765972543054,
+        "base_cfs": 87.1016990002083
+      },
+      "pair": {
+        "regional_frozen_minus_canberra": {
+          "delta_pp": 0.011632267649070134,
+          "month_wins": 8,
+          "95pct_contiguous_3month_block": [
+            -0.004168700678902345,
+            0.02838204492666231
+          ]
+        },
+        "normalized_local_minus_canberra": {
+          "delta_pp": 0.059047176876459655,
+          "month_wins": 11,
+          "95pct_contiguous_3month_block": [
+            0.007504724899910305,
+            0.1214586033117748
+          ]
+        },
+        "shared_plus_local_minus_normalized_local": {
+          "delta_pp": -0.11650873414905523,
+          "month_wins": 1,
+          "95pct_contiguous_3month_block": [
+            -0.1893057913591138,
+            -0.05294924302321156
+          ]
+        },
+        "ranked_shared_plus_local_minus_shared_plus_local": {
+          "delta_pp": 0.009535369665067605,
+          "month_wins": 8,
+          "95pct_contiguous_3month_block": [
+            -0.005473542364456349,
+            0.023348924783206302
+          ]
+        }
+      }
+    },
+    {
+      "stage": "official_rolling",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "official_all",
+      "months": 15,
+      "scored_points": 32697,
+      "months_at_95": 0,
+      "score": {
+        "regional_frozen": 92.082843902455,
+        "canberra": 92.08412200181424,
+        "normalized_local": 92.09990560734038,
+        "shared_plus_local": 92.03899166997739,
+        "ranked_shared_plus_local": 92.03989989009982,
+        "base_cfs": 92.04768473366617
+      },
+      "pair": {
+        "regional_frozen_minus_canberra": {
+          "delta_pp": -0.0012780993592286904,
+          "month_wins": 9,
+          "95pct_contiguous_3month_block": [
+            -0.034544430915451584,
+            0.021995102023152906
+          ]
+        },
+        "normalized_local_minus_canberra": {
+          "delta_pp": 0.015783605526130864,
+          "month_wins": 8,
+          "95pct_contiguous_3month_block": [
+            -0.014759722975911889,
+            0.049374251593270246
+          ]
+        },
+        "shared_plus_local_minus_normalized_local": {
+          "delta_pp": -0.060913937362949845,
+          "month_wins": 4,
+          "95pct_contiguous_3month_block": [
+            -0.10463193454615734,
+            -0.00999995058263003
+          ]
+        },
+        "ranked_shared_plus_local_minus_shared_plus_local": {
+          "delta_pp": 0.0009082201223956569,
+          "month_wins": 7,
+          "95pct_contiguous_3month_block": [
+            -0.010327434656954324,
+            0.016774034926331182
+          ]
+        }
+      }
+    },
+    {
+      "stage": "official_rolling",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "registered_daylight",
+      "months": 15,
+      "scored_points": 14122,
+      "months_at_95": 0,
+      "score": {
+        "regional_frozen": 87.86668947460304,
+        "canberra": 87.86960798312036,
+        "normalized_local": 87.89641141288729,
+        "shared_plus_local": 87.79709284209943,
+        "ranked_shared_plus_local": 87.7979248654023,
+        "base_cfs": 87.81046985612963
+      },
+      "pair": {
+        "regional_frozen_minus_canberra": {
+          "delta_pp": -0.0029185085173329146,
+          "month_wins": 9,
+          "95pct_contiguous_3month_block": [
+            -0.05384792404855053,
+            0.03318110250164068
+          ]
+        },
+        "normalized_local_minus_canberra": {
+          "delta_pp": 0.026803429766910844,
+          "month_wins": 8,
+          "95pct_contiguous_3month_block": [
+            -0.020767663637658983,
+            0.080286137928801
+          ]
+        },
+        "shared_plus_local_minus_normalized_local": {
+          "delta_pp": -0.09931857078784863,
+          "month_wins": 4,
+          "95pct_contiguous_3month_block": [
+            -0.16953751609492354,
+            -0.019552705567645812
+          ]
+        },
+        "ranked_shared_plus_local_minus_shared_plus_local": {
+          "delta_pp": 0.0008320233028513257,
+          "month_wins": 7,
+          "95pct_contiguous_3month_block": [
+            -0.016325672199739454,
+            0.024881003362199023
+          ]
+        }
+      }
+    },
+    {
+      "stage": "official_rolling",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "official_all",
+      "months": 15,
+      "scored_points": 32832,
+      "months_at_95": 0,
+      "score": {
+        "regional_frozen": 91.70489169199071,
+        "canberra": 91.69020974963324,
+        "normalized_local": 91.67711048749422,
+        "shared_plus_local": 91.66609374780474,
+        "ranked_shared_plus_local": 91.66775078987959,
+        "base_cfs": 91.67198490085539
+      },
+      "pair": {
+        "regional_frozen_minus_canberra": {
+          "delta_pp": 0.014681942357467885,
+          "month_wins": 6,
+          "95pct_contiguous_3month_block": [
+            0.0049405856380181495,
+            0.025135786823468228
+          ]
+        },
+        "normalized_local_minus_canberra": {
+          "delta_pp": -0.0130992621390457,
+          "month_wins": 5,
+          "95pct_contiguous_3month_block": [
+            -0.047779764802205145,
+            0.028810748590659803
+          ]
+        },
+        "shared_plus_local_minus_normalized_local": {
+          "delta_pp": -0.011016739689469545,
+          "month_wins": 7,
+          "95pct_contiguous_3month_block": [
+            -0.049291364721545036,
+            0.02441019517257909
+          ]
+        },
+        "ranked_shared_plus_local_minus_shared_plus_local": {
+          "delta_pp": 0.0016570420748460415,
+          "month_wins": 8,
+          "95pct_contiguous_3month_block": [
+            -0.009870011376271252,
+            0.013490087791759033
+          ]
+        }
+      }
+    },
+    {
+      "stage": "official_rolling",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "registered_daylight",
+      "months": 15,
+      "scored_points": 14257,
+      "months_at_95": 0,
+      "score": {
+        "regional_frozen": 87.34607611295404,
+        "canberra": 87.3233608080606,
+        "normalized_local": 87.30000141752869,
+        "shared_plus_local": 87.28775113042654,
+        "ranked_shared_plus_local": 87.29046766848377,
+        "base_cfs": 87.29556629905163
+      },
+      "pair": {
+        "regional_frozen_minus_canberra": {
+          "delta_pp": 0.02271530489344305,
+          "month_wins": 6,
+          "95pct_contiguous_3month_block": [
+            0.007446224819210557,
+            0.038345653679740126
+          ]
+        },
+        "normalized_local_minus_canberra": {
+          "delta_pp": -0.023359390531907328,
+          "month_wins": 5,
+          "95pct_contiguous_3month_block": [
+            -0.07744979668643566,
+            0.03877340594678706
+          ]
+        },
+        "shared_plus_local_minus_normalized_local": {
+          "delta_pp": -0.012250287102143412,
+          "month_wins": 7,
+          "95pct_contiguous_3month_block": [
+            -0.06758849724863823,
+            0.04273214232379038
+          ]
+        },
+        "ranked_shared_plus_local_minus_shared_plus_local": {
+          "delta_pp": 0.0027165380572095423,
+          "month_wins": 8,
+          "95pct_contiguous_3month_block": [
+            -0.015355581152879124,
+            0.021517255679995555
+          ]
+        }
+      }
+    },
+    {
+      "stage": "official_rolling",
+      "clock": "local",
+      "product": "d1",
+      "scope": "official_all",
+      "months": 15,
+      "scored_points": 31752,
+      "months_at_95": 0,
+      "score": {
+        "regional_frozen": 91.47036224786991,
+        "canberra": 91.47777817023315,
+        "normalized_local": 91.4925286686122,
+        "shared_plus_local": 91.45483582866243,
+        "ranked_shared_plus_local": 91.46755314389765,
+        "base_cfs": 91.43774228095474
+      },
+      "pair": {
+        "regional_frozen_minus_canberra": {
+          "delta_pp": -0.007415922363221247,
+          "month_wins": 3,
+          "95pct_contiguous_3month_block": [
+            -0.018735810926228662,
+            0.004119422956035621
+          ]
+        },
+        "normalized_local_minus_canberra": {
+          "delta_pp": 0.014750498379045022,
+          "month_wins": 8,
+          "95pct_contiguous_3month_block": [
+            -0.012230577290226658,
+            0.04401479863420614
+          ]
+        },
+        "shared_plus_local_minus_normalized_local": {
+          "delta_pp": -0.03769283994976717,
+          "month_wins": 5,
+          "95pct_contiguous_3month_block": [
+            -0.09213509729613498,
+            0.027353974640286688
+          ]
+        },
+        "ranked_shared_plus_local_minus_shared_plus_local": {
+          "delta_pp": 0.01271731523521377,
+          "month_wins": 9,
+          "95pct_contiguous_3month_block": [
+            -0.004505551646457727,
+            0.031926656073640716
+          ]
+        }
+      }
+    },
+    {
+      "stage": "official_rolling",
+      "clock": "local",
+      "product": "d1",
+      "scope": "registered_daylight",
+      "months": 15,
+      "scored_points": 13785,
+      "months_at_95": 0,
+      "score": {
+        "regional_frozen": 86.9721166158644,
+        "canberra": 86.98392532667977,
+        "normalized_local": 87.00232821804545,
+        "shared_plus_local": 86.94930630637705,
+        "ranked_shared_plus_local": 86.96998799978795,
+        "base_cfs": 86.92322890910697
+      },
+      "pair": {
+        "regional_frozen_minus_canberra": {
+          "delta_pp": -0.011808710815358836,
+          "month_wins": 3,
+          "95pct_contiguous_3month_block": [
+            -0.028829228377838946,
+            0.005415519604488209
+          ]
+        },
+        "normalized_local_minus_canberra": {
+          "delta_pp": 0.018402891365713003,
+          "month_wins": 8,
+          "95pct_contiguous_3month_block": [
+            -0.020763977255725763,
+            0.05964260676657562
+          ]
+        },
+        "shared_plus_local_minus_normalized_local": {
+          "delta_pp": -0.0530219116683971,
+          "month_wins": 5,
+          "95pct_contiguous_3month_block": [
+            -0.13811643882086674,
+            0.04995761394797361
+          ]
+        },
+        "ranked_shared_plus_local_minus_shared_plus_local": {
+          "delta_pp": 0.020681693410908034,
+          "month_wins": 9,
+          "95pct_contiguous_3month_block": [
+            -0.007484035786035292,
+            0.052553277546510915
+          ]
+        }
+      }
+    },
+    {
+      "stage": "delay_sensitivity",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "official_all",
+      "months": 15,
+      "scored_points": 32697,
+      "months_at_95": 0,
+      "score": {
+        "regional_frozen": 92.07791184368278,
+        "canberra": 92.0800568701947,
+        "normalized_local": 92.08993273655652,
+        "shared_plus_local": 92.03207760256744,
+        "ranked_shared_plus_local": 92.03416721568769,
+        "base_cfs": 92.04768473366617
+      },
+      "pair": {
+        "regional_frozen_minus_canberra": {
+          "delta_pp": -0.0021450265119312916,
+          "month_wins": 9,
+          "95pct_contiguous_3month_block": [
+            -0.035444505847234326,
+            0.022822675854963375
+          ]
+        },
+        "normalized_local_minus_canberra": {
+          "delta_pp": 0.009875866361834558,
+          "month_wins": 8,
+          "95pct_contiguous_3month_block": [
+            -0.014837214764917636,
+            0.03587097404223363
+          ]
+        },
+        "shared_plus_local_minus_normalized_local": {
+          "delta_pp": -0.05785513398908127,
+          "month_wins": 5,
+          "95pct_contiguous_3month_block": [
+            -0.09176569015616476,
+            -0.017802734082931176
+          ]
+        },
+        "ranked_shared_plus_local_minus_shared_plus_local": {
+          "delta_pp": 0.0020896131202296905,
+          "month_wins": 7,
+          "95pct_contiguous_3month_block": [
+            -0.007908498860149393,
+            0.015793747203576854
+          ]
+        }
+      }
+    },
+    {
+      "stage": "delay_sensitivity",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "registered_daylight",
+      "months": 15,
+      "scored_points": 14122,
+      "months_at_95": 0,
+      "score": {
+        "regional_frozen": 87.85848110371295,
+        "canberra": 87.86321526976795,
+        "normalized_local": 87.8798700025689,
+        "shared_plus_local": 87.78631686812089,
+        "ranked_shared_plus_local": 87.78902210306455,
+        "base_cfs": 87.81046985612963
+      },
+      "pair": {
+        "regional_frozen_minus_canberra": {
+          "delta_pp": -0.004734166054993239,
+          "month_wins": 9,
+          "95pct_contiguous_3month_block": [
+            -0.05569456219240389,
+            0.033371874073307425
+          ]
+        },
+        "normalized_local_minus_canberra": {
+          "delta_pp": 0.01665473280092821,
+          "month_wins": 8,
+          "95pct_contiguous_3month_block": [
+            -0.022005728201912805,
+            0.05915992994344503
+          ]
+        },
+        "shared_plus_local_minus_normalized_local": {
+          "delta_pp": -0.09355313444797465,
+          "month_wins": 5,
+          "95pct_contiguous_3month_block": [
+            -0.14948420050679057,
+            -0.02940249737348083
+          ]
+        },
+        "ranked_shared_plus_local_minus_shared_plus_local": {
+          "delta_pp": 0.0027052349436549623,
+          "month_wins": 7,
+          "95pct_contiguous_3month_block": [
+            -0.012554730047364512,
+            0.023625790564695916
+          ]
+        }
+      }
+    },
+    {
+      "stage": "delay_sensitivity",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "official_all",
+      "months": 15,
+      "scored_points": 32832,
+      "months_at_95": 0,
+      "score": {
+        "regional_frozen": 91.70514007201523,
+        "canberra": 91.6895313667852,
+        "normalized_local": 91.67486352976456,
+        "shared_plus_local": 91.66431336338083,
+        "ranked_shared_plus_local": 91.66597219883054,
+        "base_cfs": 91.67198490085539
+      },
+      "pair": {
+        "regional_frozen_minus_canberra": {
+          "delta_pp": 0.015608705230011804,
+          "month_wins": 6,
+          "95pct_contiguous_3month_block": [
+            0.005275868327326331,
+            0.02706085290470336
+          ]
+        },
+        "normalized_local_minus_canberra": {
+          "delta_pp": -0.014667837020656787,
+          "month_wins": 5,
+          "95pct_contiguous_3month_block": [
+            -0.05157021677685236,
+            0.02911708916806231
+          ]
+        },
+        "shared_plus_local_minus_normalized_local": {
+          "delta_pp": -0.010550166383758134,
+          "month_wins": 7,
+          "95pct_contiguous_3month_block": [
+            -0.047424329552237056,
+            0.024584053057038584
+          ]
+        },
+        "ranked_shared_plus_local_minus_shared_plus_local": {
+          "delta_pp": 0.001658835449731555,
+          "month_wins": 11,
+          "95pct_contiguous_3month_block": [
+            -0.009768572589209039,
+            0.012981364782794458
+          ]
+        }
+      }
+    },
+    {
+      "stage": "delay_sensitivity",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "registered_daylight",
+      "months": 15,
+      "scored_points": 14257,
+      "months_at_95": 0,
+      "score": {
+        "regional_frozen": 87.34653215336068,
+        "canberra": 87.32235977559843,
+        "normalized_local": 87.29680298840212,
+        "shared_plus_local": 87.28493660127607,
+        "ranked_shared_plus_local": 87.28770938515976,
+        "base_cfs": 87.29556629905163
+      },
+      "pair": {
+        "regional_frozen_minus_canberra": {
+          "delta_pp": 0.024172377762279023,
+          "month_wins": 6,
+          "95pct_contiguous_3month_block": [
+            0.008488707023389944,
+            0.04143276946369952
+          ]
+        },
+        "normalized_local_minus_canberra": {
+          "delta_pp": -0.025556787196321314,
+          "month_wins": 5,
+          "95pct_contiguous_3month_block": [
+            -0.08297338334014207,
+            0.039492406437083925
+          ]
+        },
+        "shared_plus_local_minus_normalized_local": {
+          "delta_pp": -0.011866387126023408,
+          "month_wins": 7,
+          "95pct_contiguous_3month_block": [
+            -0.06514326616421787,
+            0.042953989996569436
+          ]
+        },
+        "ranked_shared_plus_local_minus_shared_plus_local": {
+          "delta_pp": 0.002772783883659713,
+          "month_wins": 11,
+          "95pct_contiguous_3month_block": [
+            -0.015219216317502553,
+            0.021046933034019763
+          ]
+        }
+      }
+    },
+    {
+      "stage": "delay_sensitivity",
+      "clock": "local",
+      "product": "d1",
+      "scope": "official_all",
+      "months": 15,
+      "scored_points": 31752,
+      "months_at_95": 0,
+      "score": {
+        "regional_frozen": 91.46455012651683,
+        "canberra": 91.4657634534132,
+        "normalized_local": 91.47945365213006,
+        "shared_plus_local": 91.45886361953829,
+        "ranked_shared_plus_local": 91.47044041380673,
+        "base_cfs": 91.43774228095474
+      },
+      "pair": {
+        "regional_frozen_minus_canberra": {
+          "delta_pp": -0.0012133268963746484,
+          "month_wins": 5,
+          "95pct_contiguous_3month_block": [
+            -0.027703675105014203,
+            0.03071786406134812
+          ]
+        },
+        "normalized_local_minus_canberra": {
+          "delta_pp": 0.013690198716874609,
+          "month_wins": 9,
+          "95pct_contiguous_3month_block": [
+            -0.017463716253736074,
+            0.04761604797104214
+          ]
+        },
+        "shared_plus_local_minus_normalized_local": {
+          "delta_pp": -0.020590032591786666,
+          "month_wins": 7,
+          "95pct_contiguous_3month_block": [
+            -0.08269624095906387,
+            0.043172701791717914
+          ]
+        },
+        "ranked_shared_plus_local_minus_shared_plus_local": {
+          "delta_pp": 0.01157679426845751,
+          "month_wins": 7,
+          "95pct_contiguous_3month_block": [
+            -0.009479761193707267,
+            0.032284508889115195
+          ]
+        }
+      }
+    },
+    {
+      "stage": "delay_sensitivity",
+      "clock": "local",
+      "product": "d1",
+      "scope": "registered_daylight",
+      "months": 15,
+      "scored_points": 13785,
+      "months_at_95": 0,
+      "score": {
+        "regional_frozen": 86.96329111624567,
+        "canberra": 86.96398757295869,
+        "normalized_local": 86.98228042339346,
+        "shared_plus_local": 86.95493452440179,
+        "ranked_shared_plus_local": 86.97455475567638,
+        "base_cfs": 86.92322890910697
+      },
+      "pair": {
+        "regional_frozen_minus_canberra": {
+          "delta_pp": -0.0006964567130211208,
+          "month_wins": 5,
+          "95pct_contiguous_3month_block": [
+            -0.043965764275865876,
+            0.05174201411733456
+          ]
+        },
+        "normalized_local_minus_canberra": {
+          "delta_pp": 0.018292850434808845,
+          "month_wins": 9,
+          "95pct_contiguous_3month_block": [
+            -0.02777187605703439,
+            0.06685926902563652
+          ]
+        },
+        "shared_plus_local_minus_normalized_local": {
+          "delta_pp": -0.027345898991679482,
+          "month_wins": 7,
+          "95pct_contiguous_3month_block": [
+            -0.12211039070765918,
+            0.07305547267334239
+          ]
+        },
+        "ranked_shared_plus_local_minus_shared_plus_local": {
+          "delta_pp": 0.01962023127458205,
+          "month_wins": 7,
+          "95pct_contiguous_3month_block": [
+            -0.013489277805259617,
+            0.05302426047773239
+          ]
+        }
+      }
+    }
+  ]
+}

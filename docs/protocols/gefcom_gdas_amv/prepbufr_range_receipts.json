@@ -1,0 +1,133 @@
+{
+  "url": "https://osdf-director.osg-htc.org/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013111406.nr",
+  "original_bytes": 29187728,
+  "full_sha256": "4095d587f1a4e040545a3a5640c598d38c8edc6a95a24b2fd9fb3cac26a1ec1a",
+  "ranges": [
+    {
+      "index": 0,
+      "range": [
+        0,
+        2097151
+      ],
+      "source": "https://dtn-pas.denv.nrp.internet2.edu:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013111406.nr",
+      "sha256": "08061ac5b139b632b593b39b6eb3e26689fc8ea296ee53f6233c929dcdfb3920"
+    },
+    {
+      "index": 1,
+      "range": [
+        2097152,
+        4194303
+      ],
+      "source": "https://dtn-pas.denv.nrp.internet2.edu:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013111406.nr",
+      "sha256": "501bafc7cb7b2f13ec73c486b3863a690640089513ddd36b1c3eeea9e0c0ed8c"
+    },
+    {
+      "index": 2,
+      "range": [
+        4194304,
+        6291455
+      ],
+      "source": "https://ncar-cache.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013111406.nr",
+      "sha256": "fa3a99d93764be63a334f7e006159cf038e8e8792e8877ae14a51a758f709e37"
+    },
+    {
+      "index": 3,
+      "range": [
+        6291456,
+        8388607
+      ],
+      "source": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013111406.nr",
+      "sha256": "b02bafb85602e3274a63631b501f09aea6626c34142b0a95aafad0e73e291ecc"
+    },
+    {
+      "index": 4,
+      "range": [
+        8388608,
+        10485759
+      ],
+      "source": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013111406.nr",
+      "sha256": "60dab6d2ff92600a63515eb9c6161905700eb9758305be486513e618f1c1b015"
+    },
+    {
+      "index": 5,
+      "range": [
+        10485760,
+        12582911
+      ],
+      "source": "https://unl-cache.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013111406.nr",
+      "sha256": "de0a22a512a069189290ddd6bcc887387ec9acee8560e7a6e34f403f2014c6ea"
+    },
+    {
+      "index": 6,
+      "range": [
+        12582912,
+        14680063
+      ],
+      "source": "https://dtn-pas.denv.nrp.internet2.edu:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013111406.nr",
+      "sha256": "3d0d6a433d6bdde6fafe8ad0f9a1fc898499779ea634373da62c0acd1e184159"
+    },
+    {
+      "index": 7,
+      "range": [
+        14680064,
+        16777215
+      ],
+      "source": "https://dtn-pas.kans.nrp.internet2.edu:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013111406.nr",
+      "sha256": "9a7a77c764bff891bf27f70a0f98313dd0f60fe53aac83d48085bc35e6686bb7"
+    },
+    {
+      "index": 8,
+      "range": [
+        16777216,
+        18874367
+      ],
+      "source": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013111406.nr",
+      "sha256": "332185fa734ee4290ca9d8269c40744cdd0049493055c6837455aeb4088643eb"
+    },
+    {
+      "index": 9,
+      "range": [
+        18874368,
+        20971519
+      ],
+      "source": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013111406.nr",
+      "sha256": "7705f44378399e66950c64fa7c9e099cc5985e23ffb236dc9b0e5431020c7a4b"
+    },
+    {
+      "index": 10,
+      "range": [
+        20971520,
+        23068671
+      ],
+      "source": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013111406.nr",
+      "sha256": "28a1ef2c80d6e1c6fdc38ecd827a95e1f1c785db98b29a6421936530d4ed0d44"
+    },
+    {
+      "index": 11,
+      "range": [
+        23068672,
+        25165823
+      ],
+      "source": "https://ncar-cache.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013111406.nr",
+      "sha256": "f69de06d7154e59bed81baa161a796ecfbc815af5d80ce5faf17820dd511afbb"
+    },
+    {
+      "index": 12,
+      "range": [
+        25165824,
+        27262975
+      ],
+      "source": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013111406.nr",
+      "sha256": "5b670127b9d0c31e2df26b5c7495f7051e1743f27d5ffa67aea8a47a84909f8e"
+    },
+    {
+      "index": 13,
+      "range": [
+        27262976,
+        29187727
+      ],
+      "source": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013111406.nr",
+      "sha256": "86b5d35bd6c88970faa92c3ce57d272aec63fcc125277d575b4f135bd593463c"
+    }
+  ]
+}

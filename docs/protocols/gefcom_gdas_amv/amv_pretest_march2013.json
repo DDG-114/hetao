@@ -1,0 +1,1516 @@
+{
+  "scope": "fixed four March 2013 00 UTC operational cycles; data availability only",
+  "reference_location": {
+    "latitude": -35.3106,
+    "longitude": 149.197
+  },
+  "satellite_codes": {
+    "171": "MTSAT-1R",
+    "172": "MTSAT-2"
+  },
+  "source_record_types": {
+    "252": "IR",
+    "242": "VIS",
+    "250": "WV"
+  },
+  "outcomes": [
+    {
+      "date": "20130305",
+      "file": "prepbufr.gdas.2013030500.nr",
+      "source": {
+        "archive_url": "https://osdf-director.osg-htc.org/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+        "original_bytes": 35683320,
+        "original_sha256": "de27b5e2dad66cc39525b1842ff0cb3f34506a58a2257b5c1e6d6e56885a351f",
+        "original_source_ranges": [
+          {
+            "range": [
+              0,
+              8191
+            ],
+            "size": 35683320,
+            "sha256": "038946484ab494bd66c30a1bffc97a24a53cdd777835dcaa3db9ac237fae9017",
+            "fetched_from": "https://dtn-pas.denv.nrp.internet2.edu:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              8192,
+              1056767
+            ],
+            "size": 35683320,
+            "sha256": "025f3384ca4adbb6efebd83b5006897d76dd1203908902208329ee6d7633a89b",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              1056768,
+              2105343
+            ],
+            "size": 35683320,
+            "sha256": "7ad3759d5ce41bd56fb2eddc32cc4f86c3a96de754a3bd06fe79be0c0e470e30",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 1056768-2105343/35683320', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              2105344,
+              3153919
+            ],
+            "size": 35683320,
+            "sha256": "95636b308390674fa32e19efe1799e643394503c5f963b6391f6a88b0d2d4755",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://osdf-director.osg-htc.org",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 2105344-3153919/35683320', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              3153920,
+              4202495
+            ],
+            "size": 35683320,
+            "sha256": "6bbaa51b9961a59219d0e7e67f3d3a8b17bc52f80ff993c270a6c6b123004112",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              4202496,
+              5251071
+            ],
+            "size": 35683320,
+            "sha256": "6aa02f1ec1f1d025746a4184aee1eabd016939b0cd1a34b2e9bea84257123e0f",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 4202496-5251071/35683320', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              5251072,
+              6299647
+            ],
+            "size": 35683320,
+            "sha256": "6f71eb54c3ef0a242e843cfa3e1fc13f6e40aca91be18ec930dda5c5dafec1db",
+            "fetched_from": "https://ncar-cache.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              6299648,
+              7348223
+            ],
+            "size": 35683320,
+            "sha256": "9677d47f2f7d66b36b0b5b73b7a052beb378cca45eaf6b2dbea62a03c68e8171",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              7348224,
+              8396799
+            ],
+            "size": 35683320,
+            "sha256": "9f4c644b7587387cc81ec0e21fdb0796d05287ca3a5dbe6a619f6c6f0a3a65b3",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 7348224-8396799/35683320', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              8396800,
+              9445375
+            ],
+            "size": 35683320,
+            "sha256": "f3d8f25893db082473cbcd88f154d335387ad532fdd3ab7530af78bbcc43e00e",
+            "fetched_from": "https://unl-cache.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              9445376,
+              10493951
+            ],
+            "size": 35683320,
+            "sha256": "ea5e8471e16a543b55bca52ba8a2905a4cb6391ad11336a2478cfa53deda07f7",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              10493952,
+              11542527
+            ],
+            "size": 35683320,
+            "sha256": "741acc960bc409c03fc4aa6e9103a6cb694d8fc9d30706dd6994bbf515b70cb2",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 10493952-11542527/35683320', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              11542528,
+              12591103
+            ],
+            "size": 35683320,
+            "sha256": "cc8026ee2e609b1e25ca89080bb3c8284f57f5e782174951246fb96e278456c0",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://osdf-director.osg-htc.org",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 11542528-12591103/35683320', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              12591104,
+              13639679
+            ],
+            "size": 35683320,
+            "sha256": "b97f373a7d2075a39fa1b862dccb95f8f887ba3379639ba587e6321fb6a35cbc",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              13639680,
+              14688255
+            ],
+            "size": 35683320,
+            "sha256": "bcd63e37a3af86f3c6ab2c1b9f8f1fe983fbd45f261ea9790edecf9a5a317d52",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 13639680-14688255/35683320', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              14688256,
+              15736831
+            ],
+            "size": 35683320,
+            "sha256": "a5ba0a2aa907abaa7994d6523cdf600a7315928fc1122f631ede9b2bf852d459",
+            "fetched_from": "https://dtn-pas.kans.nrp.internet2.edu:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              15736832,
+              16785407
+            ],
+            "size": 35683320,
+            "sha256": "2619199510f6da4fe030ef7f4b2103ffc48afdc03c74fac662392493fa55d188",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              16785408,
+              17833983
+            ],
+            "size": 35683320,
+            "sha256": "80991d8f3fc2af803d5024cc53f988fced47b87d27c52556c2d52f62896a4285",
+            "fetched_from": "https://dtn-pas.denv.nrp.internet2.edu:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              17833984,
+              18882559
+            ],
+            "size": 35683320,
+            "sha256": "98cc8edd0ee175950688ab3faa03b6fafe31f76ff9139d4ee9cb5b8db9058ef4",
+            "fetched_from": "https://dtn-pas.denv.nrp.internet2.edu:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              18882560,
+              19931135
+            ],
+            "size": 35683320,
+            "sha256": "16c37c7bb412bbd875a0b62d2f56322fe081eb49f71e08bbd69035ed5b079af3",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              19931136,
+              20979711
+            ],
+            "size": 35683320,
+            "sha256": "d7a13ef0756d5e45222abf7efb6f029b527e7f69b3987514b947932202dd058e",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 19931136-20979711/35683320', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              20979712,
+              22028287
+            ],
+            "size": 35683320,
+            "sha256": "62d0900817c1e719d358eae2a7af00b8015fdaa6230616cbfdbe23941ba145a6",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://osdf-director.osg-htc.org",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 20979712-22028287/35683320', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              22028288,
+              23076863
+            ],
+            "size": 35683320,
+            "sha256": "4c61687723b0116479d0f8c018ac5383077d54b2c5c47edca5fb4baef7f964a1",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              23076864,
+              24125439
+            ],
+            "size": 35683320,
+            "sha256": "6b1898a9c856ffa9e243f03508f97ed1a8485139406a54182d3ea4b33aa4ffd8",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 23076864-24125439/35683320', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              24125440,
+              25174015
+            ],
+            "size": 35683320,
+            "sha256": "1f795aafc5194fd3b20b3d257eed1a20d7e8594ad7c9fbbcffec69b9408d9b88",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://osdf-director.osg-htc.org",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 24125440-25174015/35683320', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              25174016,
+              26222591
+            ],
+            "size": 35683320,
+            "sha256": "990d4cabe3fd3e6cf4acfcd0e72296d379d32a3263a3857eebfc8c3a1f792db6",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              26222592,
+              27271167
+            ],
+            "size": 35683320,
+            "sha256": "f2f54b9fde4065f8ac9777df57b7d4f32d531d2bd0e994149ea39c340d76870a",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 26222592-27271167/35683320', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              27271168,
+              28319743
+            ],
+            "size": 35683320,
+            "sha256": "8af2373bc7b8dacf088fee74db96c3a3fdabc2b56ba2789ce403b4d602aace90",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://osdf-director.osg-htc.org",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 27271168-28319743/35683320', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              28319744,
+              29368319
+            ],
+            "size": 35683320,
+            "sha256": "c879b2bf1b5758558f9a0582560cdcf1493834c21972acaab506345d320834ec",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              29368320,
+              30416895
+            ],
+            "size": 35683320,
+            "sha256": "f38f6a2f20ec4dd28f496584b918e76ebf78189f60864d24d5e513a359703209",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 29368320-30416895/35683320', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              30416896,
+              31465471
+            ],
+            "size": 35683320,
+            "sha256": "75fa95be9ef9e62d2cfdb2305c5d912017de0c731e99488ea7574eada308f445",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://osdf-director.osg-htc.org",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 30416896-31465471/35683320', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              31465472,
+              32514047
+            ],
+            "size": 35683320,
+            "sha256": "d596624949959ade1e17e1d12763239e6d53bcee4de98ad82e56a579b0b3c0a8",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              32514048,
+              33562623
+            ],
+            "size": 35683320,
+            "sha256": "92427ba6e33ace32dfb212afb98382769c9dc0995464d019f3f7139e8be63173",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 32514048-33562623/35683320', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              33562624,
+              34611199
+            ],
+            "size": 35683320,
+            "sha256": "4d7f68f1c2d8e547b6b4e54aa10a4f2f845d86f0f28ad5dcc45a44db90a150a0",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://osdf-director.osg-htc.org",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 33562624-34611199/35683320', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              34611200,
+              35659775
+            ],
+            "size": 35683320,
+            "sha256": "1fc972d487d942ace56686ec2fffe03379a00fc8c852c2f0b42cc10560bb5c5a",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              35659776,
+              35683319
+            ],
+            "size": 35683320,
+            "sha256": "243bfdc7dc4cd6b35c16943dfa070eaeaa9e1e6dadfb724fbe1aa9da40354a32",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030500.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 35659776-35683319/35683320', 0 bytes\")"
+              }
+            ]
+          }
+        ],
+        "first_native_bufr_message_offset": 4,
+        "original_contains_fortran_blocking": true
+      },
+      "observations": {
+        "cycle_utc": "2013-03-05T00:00:00+00:00",
+        "assumed_usable_utc": "2013-03-05T07:00:00+00:00",
+        "assumed_usable_sydney": "2013-03-05T18:00:00+11:00",
+        "reference_window": "assumed cycle+7h availability; DHR provides observation time, no historical public-release receipt",
+        "first_native_satwnd_frame_offset": 2980604,
+        "satwnd_message_count": 1170,
+        "first_native_satwnd_frame_sha256": "2c8ecbb050e2b43e75ab3eae460d41186933c9dba59e8a384b0859258ff19f7f",
+        "spacecraft": [
+          "MTSAT-2"
+        ],
+        "worldwide_mtsat_observation_rows": 42097,
+        "deduplicated_inside500_rows": 0,
+        "wqm_le2_by_radius_km_and_channel": {
+          "350": {
+            "IR": 0,
+            "VIS": 39,
+            "WV": 4
+          },
+          "500": {
+            "IR": 0,
+            "VIS": 121,
+            "WV": 4
+          }
+        },
+        "report_observation_times_within_500km_utc": [
+          "2013-03-05T00:15:00+00:00",
+          "2013-03-05T00:31:00+00:00"
+        ]
+      },
+      "bounded_retry_reason": "RuntimeError('{\"range\": [10493952, 12591103], \"attempts\": [{\"attempt\": 1, \"mirror\": \"https://osdf-director.osg-htc.org\", \"error\": \"ValueError(\\\\\"HTTP 206, reported range \\'bytes 10493952-12591103/35683320\\', 0 bytes\\\\\")\"}, {\"attempt\": 2, \"mirror\": \"https://dtn-pas.denv.nrp.internet2.edu:8443\", \"error\": \"ValueError(\\\\\"HTTP 206, reported range \\'bytes 10493952-12591103/35683320\\', 0 bytes\\\\\")\"}, {\"attempt\": 3, \"mirror\": \"https://ncar.nationalresearchplatform.org:8443\", \"error\": \"TimeoutError(\\'The read operation timed out\\')\"}]}')"
+    },
+    {
+      "date": "20130312",
+      "file": "prepbufr.gdas.2013031200.nr",
+      "source": {
+        "archive_url": "https://osdf-director.osg-htc.org/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031200.nr",
+        "original_bytes": 34908432,
+        "original_sha256": "a90512bb5d5484e32f0be062d1dd56172a5c38d1c4a6ef2b5dda098877991bca",
+        "original_source_ranges": [
+          {
+            "range": [
+              0,
+              8191
+            ],
+            "size": 34908432,
+            "sha256": "038946484ab494bd66c30a1bffc97a24a53cdd777835dcaa3db9ac237fae9017",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031200.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              8192,
+              2105343
+            ],
+            "size": 34908432,
+            "sha256": "389e383e50ffae782771a808a74d8bae71219830030a2e2c32646d50dfcc7ad8",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031200.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              2105344,
+              4202495
+            ],
+            "size": 34908432,
+            "sha256": "898d957507fe4077de0cc4e0fc6ccfba482b2c9210a3c4ccd3a08a6b52da00d2",
+            "fetched_from": "https://ucsd-t2-cache.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031200.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              4202496,
+              6299647
+            ],
+            "size": 34908432,
+            "sha256": "74dca40759a3eb4c4626b1f5cd1d199e643f9357fe5da14d78e69e30c3c95919",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031200.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "<HTTPError 500: 'Internal Server Error'>"
+              }
+            ]
+          },
+          {
+            "range": [
+              6299648,
+              8396799
+            ],
+            "size": 34908432,
+            "sha256": "9d27ae57d638814a744e7053f8121d5dc02a9c908834df5a6812a80a06d27311",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031200.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              8396800,
+              10493951
+            ],
+            "size": 34908432,
+            "sha256": "fc9006eb78920897fb460a7e4fa84d8ab883dcd0f5ea68fc1e3c2680b755a2b5",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031200.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://osdf-director.osg-htc.org",
+                "error": "<HTTPError 500: 'Internal Server Error'>"
+              },
+              {
+                "attempt": 2,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 8396800-10493951/34908432', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              10493952,
+              12591103
+            ],
+            "size": 34908432,
+            "sha256": "69043b42ef40a074113f97df164254785cbe0ff2920d862617be72a6cc98d252",
+            "fetched_from": "https://dtn-pas.denv.nrp.internet2.edu:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031200.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              12591104,
+              14688255
+            ],
+            "size": 34908432,
+            "sha256": "e6c0d9bb985fe2aac7111477dfe871f129b9382756db1d66a729faf14168da55",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031200.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              14688256,
+              16785407
+            ],
+            "size": 34908432,
+            "sha256": "0e26ffd068f5eee8eb91170acf3733ad2f95b76a3677e33b9b26c8d38d25f8dc",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031200.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://osdf-director.osg-htc.org",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 14688256-16785407/34908432', 0 bytes\")"
+              },
+              {
+                "attempt": 2,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 14688256-16785407/34908432', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              16785408,
+              18882559
+            ],
+            "size": 34908432,
+            "sha256": "1991d2c99e80402c2e7e23b79df911bea0445a3e68b24dfd4e7f855b452d8035",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031200.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 16785408-18882559/34908432', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              18882560,
+              20979711
+            ],
+            "size": 34908432,
+            "sha256": "8905e37331f8e4a657b1ba4c509daa73dc627b9f780fd26a32166856cb9e7c71",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031200.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              20979712,
+              23076863
+            ],
+            "size": 34908432,
+            "sha256": "1d16a2d3fc9ce461ac1707a4c4e06e5e47c61344a7879b9e0d001da26f350fba",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031200.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://osdf-director.osg-htc.org",
+                "error": "<HTTPError 500: 'Internal Server Error'>"
+              },
+              {
+                "attempt": 2,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 20979712-23076863/34908432', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              23076864,
+              25174015
+            ],
+            "size": 34908432,
+            "sha256": "c629695e9c7f1360d6d6d003c57c9ce98e13f6ab9ef4c3d18a4e634b051f3c3b",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031200.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 23076864-25174015/34908432', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              25174016,
+              27271167
+            ],
+            "size": 34908432,
+            "sha256": "ea97df4c21b9569e25152a344cb357fee243951f8e1758a1f5bb7826ee21be6f",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031200.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              27271168,
+              29368319
+            ],
+            "size": 34908432,
+            "sha256": "fc473bc089a74eff61f39c5338d9eb312ba1785cdf7ede3accf4f01e7a0bac44",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031200.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://osdf-director.osg-htc.org",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 27271168-29368319/34908432', 0 bytes\")"
+              },
+              {
+                "attempt": 2,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 27271168-29368319/34908432', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              29368320,
+              31465471
+            ],
+            "size": 34908432,
+            "sha256": "fca56cff7c7435763754983d05cefdcccfdde8eedb2eb7436aec9aadc9849056",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031200.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 29368320-31465471/34908432', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              31465472,
+              33562623
+            ],
+            "size": 34908432,
+            "sha256": "df98e0ebd84b50024bb7bd0b5d43f9d28aa0884f179448cad7fec9a0dac6ee38",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031200.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              33562624,
+              34908431
+            ],
+            "size": 34908432,
+            "sha256": "5271b7f1a8c839e52491144c8992c959c8d285752cdb88d22a6cbb4fefd52f96",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031200.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://osdf-director.osg-htc.org",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 33562624-34908431/34908432', 0 bytes\")"
+              },
+              {
+                "attempt": 2,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 33562624-34908431/34908432', 0 bytes\")"
+              }
+            ]
+          }
+        ],
+        "first_native_bufr_message_offset": 4,
+        "original_contains_fortran_blocking": true
+      },
+      "observations": {
+        "cycle_utc": "2013-03-12T00:00:00+00:00",
+        "assumed_usable_utc": "2013-03-12T07:00:00+00:00",
+        "assumed_usable_sydney": "2013-03-12T18:00:00+11:00",
+        "reference_window": "assumed cycle+7h availability; DHR provides observation time, no historical public-release receipt",
+        "first_native_satwnd_frame_offset": 3065124,
+        "satwnd_message_count": 1213,
+        "first_native_satwnd_frame_sha256": "333138cf917f00df34994ea752ec3460eb1f3fb745489c2463502ddb896401d7",
+        "spacecraft": [
+          "MTSAT-2"
+        ],
+        "worldwide_mtsat_observation_rows": 42596,
+        "deduplicated_inside500_rows": 0,
+        "wqm_le2_by_radius_km_and_channel": {
+          "350": {
+            "IR": 0,
+            "VIS": 13,
+            "WV": 16
+          },
+          "500": {
+            "IR": 0,
+            "VIS": 47,
+            "WV": 25
+          }
+        },
+        "report_observation_times_within_500km_utc": [
+          "2013-03-11T22:31:00+00:00",
+          "2013-03-12T00:15:00+00:00",
+          "2013-03-12T00:31:00+00:00"
+        ]
+      }
+    },
+    {
+      "date": "20130319",
+      "file": "prepbufr.gdas.2013031900.nr",
+      "source": {
+        "archive_url": "https://osdf-director.osg-htc.org/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031900.nr",
+        "original_bytes": 36647280,
+        "original_sha256": "f1abbc7e4b1aecd03b80cef810f2684fff6cf7fc67f65353eb24d02a73565b8f",
+        "original_source_ranges": [
+          {
+            "range": [
+              0,
+              8191
+            ],
+            "size": 36647280,
+            "sha256": "038946484ab494bd66c30a1bffc97a24a53cdd777835dcaa3db9ac237fae9017",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031900.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://osdf-director.osg-htc.org",
+                "error": "<HTTPError 500: 'Internal Server Error'>"
+              },
+              {
+                "attempt": 2,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "<HTTPError 500: 'Internal Server Error'>"
+              }
+            ]
+          },
+          {
+            "range": [
+              8192,
+              2105343
+            ],
+            "size": 36647280,
+            "sha256": "99dd24d1e3502d0209fad3a48aab5019436c5dfb65913a58afe14ee2654b4351",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031900.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://osdf-director.osg-htc.org",
+                "error": "<HTTPError 500: 'Internal Server Error'>"
+              },
+              {
+                "attempt": 2,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 8192-2105343/36647280', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              2105344,
+              4202495
+            ],
+            "size": 36647280,
+            "sha256": "ac0e036465e4e903c831241d0c7d2747e2b1f7e03d3bff8a8d0ae7e0f66bfe8f",
+            "fetched_from": "https://dtn-pas.denv.nrp.internet2.edu:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031900.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              4202496,
+              6299647
+            ],
+            "size": 36647280,
+            "sha256": "75b093fcceea0f60fdbeb7e35bb167a13d788a9c3c863b5b03574a6176631bed",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031900.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              6299648,
+              8396799
+            ],
+            "size": 36647280,
+            "sha256": "38ffa1bd2000b4c64c8f8a53b21c09b2ea6b8f38ec59bcdc8cfd1d3234c43f63",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031900.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://osdf-director.osg-htc.org",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 6299648-8396799/36647280', 0 bytes\")"
+              },
+              {
+                "attempt": 2,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 6299648-8396799/36647280', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              8396800,
+              10493951
+            ],
+            "size": 36647280,
+            "sha256": "613db6719c739660f25c56bcd38d254f965929a15bbb1361fb35de3ad645fa7f",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031900.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 8396800-10493951/36647280', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              10493952,
+              12591103
+            ],
+            "size": 36647280,
+            "sha256": "47de5be027722fc5a9ed9064b81ca6716935a6ab2c0345c1ce30b82ef4d97b44",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031900.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              12591104,
+              14688255
+            ],
+            "size": 36647280,
+            "sha256": "0dbd2a6bf6991956b9175ba13dd423c5c42eab9dae679a1f9d8841129659ff03",
+            "fetched_from": "https://ncar-cache.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031900.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              14688256,
+              16785407
+            ],
+            "size": 36647280,
+            "sha256": "6c588ea48fe3de67cc9039961279c0dac04d1a62556c3a9be8e8db8c07937a65",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031900.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 14688256-16785407/36647280', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              16785408,
+              18882559
+            ],
+            "size": 36647280,
+            "sha256": "73150c7236122880c639cfc94d23491129f492a60c9b31536670b9acec7bb37a",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031900.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              18882560,
+              20979711
+            ],
+            "size": 36647280,
+            "sha256": "106ce9ea803502e45c305466fb6d476660a818d577fd1ef57c28fba326ba0fbe",
+            "fetched_from": "https://unl-cache.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031900.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              20979712,
+              23076863
+            ],
+            "size": 36647280,
+            "sha256": "d7e0a242942523e05d127e8a2fd550237e254e03371bbdd8bf25928aa6084f7f",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031900.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 20979712-23076863/36647280', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              23076864,
+              25174015
+            ],
+            "size": 36647280,
+            "sha256": "739ef52a447cf09a7b45306c05560957fa4f7f18d72bc564c69f6c454571a5be",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031900.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              25174016,
+              27271167
+            ],
+            "size": 36647280,
+            "sha256": "503242073e8eb212112b004a63e293fb26d452bf8f4fb2915b05b9bd353a5560",
+            "fetched_from": "https://ucsd-t2-cache.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031900.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              27271168,
+              29368319
+            ],
+            "size": 36647280,
+            "sha256": "331751382c97711967d975f65e4889feddb42912494ec5b6f377a418e9c1f7e1",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031900.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 27271168-29368319/36647280', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              29368320,
+              31465471
+            ],
+            "size": 36647280,
+            "sha256": "d46d5e445ded4b19efa3b9bc9c449cbc0897d8650f2f9820024d814e67c14fad",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031900.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              31465472,
+              33562623
+            ],
+            "size": 36647280,
+            "sha256": "36cbf3a76c261630bf7fdee16f1cce2933c97da03e2cce9d78798be26d4585cc",
+            "fetched_from": "https://dtn-pas.kans.nrp.internet2.edu:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031900.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              33562624,
+              35659775
+            ],
+            "size": 36647280,
+            "sha256": "8b3d1289f52b3a09d953267f1ad621f1f47b933b1d5a80e2504fbbb23ec0622b",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031900.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 33562624-35659775/36647280', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              35659776,
+              36647279
+            ],
+            "size": 36647280,
+            "sha256": "f03a5a529fff291da2ed7d2e20e8e29c7efcf514bf51b7b67a331d17d50d18f1",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031900.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          }
+        ],
+        "first_native_bufr_message_offset": 4,
+        "original_contains_fortran_blocking": true
+      },
+      "observations": {
+        "cycle_utc": "2013-03-19T00:00:00+00:00",
+        "assumed_usable_utc": "2013-03-19T07:00:00+00:00",
+        "assumed_usable_sydney": "2013-03-19T18:00:00+11:00",
+        "reference_window": "assumed cycle+7h availability; DHR provides observation time, no historical public-release receipt",
+        "first_native_satwnd_frame_offset": 2958276,
+        "satwnd_message_count": 1225,
+        "first_native_satwnd_frame_sha256": "f7809bd551324a173f5c1114cfadc70ccde7fdc896a18d73f14bae2ae76d71dd",
+        "spacecraft": [
+          "MTSAT-2"
+        ],
+        "worldwide_mtsat_observation_rows": 42635,
+        "deduplicated_inside500_rows": 0,
+        "wqm_le2_by_radius_km_and_channel": {
+          "350": {
+            "IR": 0,
+            "VIS": 6,
+            "WV": 17
+          },
+          "500": {
+            "IR": 0,
+            "VIS": 24,
+            "WV": 33
+          }
+        },
+        "report_observation_times_within_500km_utc": [
+          "2013-03-18T22:31:00+00:00",
+          "2013-03-19T00:15:00+00:00",
+          "2013-03-19T00:31:00+00:00"
+        ]
+      }
+    },
+    {
+      "date": "20130326",
+      "file": "prepbufr.gdas.2013032600.nr",
+      "source": {
+        "archive_url": "https://osdf-director.osg-htc.org/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013032600.nr",
+        "original_bytes": 34057960,
+        "original_sha256": "0f003483da6dcfea9b2d660b2a1cf4bec3da6dc97116c6ced70aa50c8431dd4b",
+        "original_source_ranges": [
+          {
+            "range": [
+              0,
+              8191
+            ],
+            "size": 34057960,
+            "sha256": "038946484ab494bd66c30a1bffc97a24a53cdd777835dcaa3db9ac237fae9017",
+            "fetched_from": "https://dtn-pas.denv.nrp.internet2.edu:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013032600.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              8192,
+              2105343
+            ],
+            "size": 34057960,
+            "sha256": "8d0948d93e794e0f0f38b052b1a03ea09fd42f071495134de4d134873d6c4b76",
+            "fetched_from": "https://dtn-pas.denv.nrp.internet2.edu:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013032600.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              2105344,
+              4202495
+            ],
+            "size": 34057960,
+            "sha256": "e87f71d88112a8e4634644f001e4db481fa6fbbf28c36248302a3ab05521c785",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013032600.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              4202496,
+              6299647
+            ],
+            "size": 34057960,
+            "sha256": "64a4f5ba68894d9b9815bce08ec653741cc5413a5e07be9d9953a04d6e1de775",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013032600.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://osdf-director.osg-htc.org",
+                "error": "TimeoutError('The read operation timed out')"
+              },
+              {
+                "attempt": 2,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 4202496-6299647/34057960', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              6299648,
+              8396799
+            ],
+            "size": 34057960,
+            "sha256": "2d17ef31e1159d406d6be8e24609142a2241b3a5a6d47c1f8dc8399e6d82857a",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013032600.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 6299648-8396799/34057960', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              8396800,
+              10493951
+            ],
+            "size": 34057960,
+            "sha256": "9fd59de68999bb104071154a794aca2f08f74a0d25e52f8da90625a1f1184c40",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013032600.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              10493952,
+              12591103
+            ],
+            "size": 34057960,
+            "sha256": "a89eb573583d6e5277b6c1e7e95b2c63e0265c7b7316256751886abb5f488e74",
+            "fetched_from": "https://unl-cache.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013032600.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              12591104,
+              14688255
+            ],
+            "size": 34057960,
+            "sha256": "f235a8d1c11638212b1b7bb8285a0ebaf32d378558af79aba1c3ab24ce34367e",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013032600.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 12591104-14688255/34057960', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              14688256,
+              16785407
+            ],
+            "size": 34057960,
+            "sha256": "356bea76587ea99dd90c7ab8393c0ac7d62e01a1eb7a6db4e5c9079516c0c3ae",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013032600.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              16785408,
+              18882559
+            ],
+            "size": 34057960,
+            "sha256": "3d793cd5afa6ac0bfa162c5e5e32b9b7e7d7b4aac45761c41f7bc805fc644c6c",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013032600.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://osdf-director.osg-htc.org",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 16785408-18882559/34057960', 0 bytes\")"
+              },
+              {
+                "attempt": 2,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 16785408-18882559/34057960', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              18882560,
+              20979711
+            ],
+            "size": 34057960,
+            "sha256": "322d66845032857c763a0c0dedf70b1a35ab264245c696fcf2a77bca2a6a4cb2",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013032600.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 18882560-20979711/34057960', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              20979712,
+              23076863
+            ],
+            "size": 34057960,
+            "sha256": "40bc0e2ac1aad1640b65b10d8a00ed6e70d61ef20150cdad30c5179b5417ff75",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013032600.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              23076864,
+              25174015
+            ],
+            "size": 34057960,
+            "sha256": "32fe3935c055a4273b254ece0151fb22075e23d0c34f1046d72d5da85759b8d0",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013032600.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://osdf-director.osg-htc.org",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 23076864-25174015/34057960', 0 bytes\")"
+              },
+              {
+                "attempt": 2,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 23076864-25174015/34057960', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              25174016,
+              27271167
+            ],
+            "size": 34057960,
+            "sha256": "435304ec3b1561fd8b8209012f34e47a385447d82c4f5996e35a4becc62ba66d",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013032600.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 25174016-27271167/34057960', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              27271168,
+              29368319
+            ],
+            "size": 34057960,
+            "sha256": "e93e5bde150b87c565f3a0c48c27f2ed8e426298cd08cbe16c4de9c3f6984435",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013032600.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              29368320,
+              31465471
+            ],
+            "size": 34057960,
+            "sha256": "7d8a1ab46e2141885e486116bc596869d7c60e5f3dd8d383ec29cba7e56d6842",
+            "fetched_from": "https://ucsd-t2-cache.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013032600.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          },
+          {
+            "range": [
+              31465472,
+              33562623
+            ],
+            "size": 34057960,
+            "sha256": "425740f653433fcbfd9ccf0ec22b6ab2016a54271484bd3b08abfcf7030cd55b",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013032600.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": [
+              {
+                "attempt": 1,
+                "mirror": "https://dtn-pas.denv.nrp.internet2.edu:8443",
+                "error": "ValueError(\"HTTP 206, reported range 'bytes 31465472-33562623/34057960', 0 bytes\")"
+              }
+            ]
+          },
+          {
+            "range": [
+              33562624,
+              34057959
+            ],
+            "size": 34057960,
+            "sha256": "6af5227ab4a9492ddbb32e753cd2ad9ab834be8c761f60fbaf9e7afc08ed72ce",
+            "fetched_from": "https://ncar.nationalresearchplatform.org:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013032600.nr",
+            "if_matched_etag": null,
+            "past_attempt_errors": []
+          }
+        ],
+        "first_native_bufr_message_offset": 4,
+        "original_contains_fortran_blocking": true
+      },
+      "observations": {
+        "cycle_utc": "2013-03-26T00:00:00+00:00",
+        "assumed_usable_utc": "2013-03-26T07:00:00+00:00",
+        "assumed_usable_sydney": "2013-03-26T18:00:00+11:00",
+        "reference_window": "assumed cycle+7h availability; DHR provides observation time, no historical public-release receipt",
+        "first_native_satwnd_frame_offset": 3010836,
+        "satwnd_message_count": 1100,
+        "first_native_satwnd_frame_sha256": "7a63cbe0afff6349b713d4ff4abe30fd64cb16e5ed2cd024f5d771d550dc4571",
+        "spacecraft": [
+          "MTSAT-2"
+        ],
+        "worldwide_mtsat_observation_rows": 31124,
+        "deduplicated_inside500_rows": 0,
+        "wqm_le2_by_radius_km_and_channel": {
+          "350": {
+            "IR": 84,
+            "VIS": 0,
+            "WV": 93
+          },
+          "500": {
+            "IR": 158,
+            "VIS": 2,
+            "WV": 179
+          }
+        },
+        "report_observation_times_within_500km_utc": [
+          "2013-03-25T22:31:00+00:00",
+          "2013-03-26T00:15:00+00:00",
+          "2013-03-26T00:31:00+00:00"
+        ]
+      }
+    }
+  ],
+  "elapsed_seconds": 85.18,
+  "candidate_dates": [
+    "20130305",
+    "20130312",
+    "20130319",
+    "20130326"
+  ],
+  "transport_retry": "March 5 only, smaller 1 MiB original ranges, after other three cycles succeeded"
+}

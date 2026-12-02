@@ -338,6 +338,128 @@ def sensor_calibration_replays(root, titles):
                    config["candidate"],(config["mae_accuracy"],config["rmse_accuracy"]))
 
 
+def issue_blend_replays(root, titles):
+    run = root/"evidence/issue_blend"
+    selection = run/"selection.json"
+    if not selection.is_file():
+        return
+    checks = root/"references/issue_blend"
+    source = digest(root/"source/issue_blend/gefcom_issue_blend.py")
+    registration = digest(root/"inputs/registrations/issue_blend.md")
+    seal = digest(selection)
+    snapshot = {path: checksum for checksum, path in
+                (line.split("  ", 1) for line in (checks/"baseline_snapshot.sha256").read_text().splitlines())}
+    choices = json.loads(selection.read_text())
+    paired = json.loads((checks/"paired.json").read_text())
+    cases = {(r["clock"],r["horizon"],r["task"],r["phase"]):r for r in paired["receipts"]}
+    complete = {f"{clock}/gefcom_task_{task:02d}/{horizon}/frozen.json"
+                for clock,horizon in titles for task in range(1,16)}
+    if (set(choices) != complete or paired["checked_products"] != 2*len(complete)
+            or len(cases) != 2*len(complete) or paired["selection_sha256"] != seal
+            or paired["station_months_sha256"] != digest(checks/"station_months.csv")):
+        raise ValueError("Incomplete forecast combination archive")
+
+    def signed_inputs(bindings):
+        return bindings and all(snapshot.get(path) == checksum == digest(root/path)
+                                for path,checksum in bindings.items())
+
+    for path,checksum in choices.items():
+        clock,group,horizon,_ = path.split("/")
+        task = int(group.rsplit("_",1)[1])
+        freeze = run/path
+        config = json.loads(freeze.read_text())
+        training_end = datetime.fromisoformat(config["training_last_meter_utc"])
+        validation_start = datetime.fromisoformat(config["validation_first_issue_utc"])
+        history_end = datetime.fromisoformat(config["history_last_meter_utc"])
+        if (digest(freeze) != checksum or config["selection_registered_sha256"] != registration
+                or config["source_code_sha256"] != source or training_end > validation_start
+                or config["model_sha256"] != digest(freeze.parent/"stack.joblib")
+                or config["validation_sha256"] != digest(freeze.parent/"inner_validation.csv")
+                or not signed_inputs(config["history_inputs"])):
+            raise ValueError(f"Forecast combination differs from the frozen training in {freeze.parent}")
+        for phase,branch,label in (
+            ("formal","official_rolling","原赛逐月"),
+            ("delay","delay_sensitivity","原赛逐月输入延迟"),
+        ):
+            folder = run/clock/branch/group/horizon
+            prior = root/"evidence/online_bias"/clock/branch/group/horizon
+            check = cases[clock,horizon,task,phase]
+            audit = json.loads((folder/"combination_audit.json").read_text())
+            result = json.loads((folder/"test.json").read_text())
+            issue = datetime.fromisoformat(audit["first_issue_utc"])
+            if (result["selection_sha256"] != seal or result["registration_sha256"] != registration
+                    or audit["selection_sha256"] != seal or audit["stage"] != phase or history_end > issue
+                    or audit["sealed_history_latest_meter_utc"] != config["history_last_meter_utc"]
+                    or not audit["rule_frozen_before_first_issue"] or not audit["issue_and_scoring_keys_match"]
+                    or not check["all_inputs_available_under_signed_parent_assumptions"]
+                    or check["earliest_issue_utc"] != audit["first_issue_utc"]
+                    or audit["prediction_sha256"] != check["digest"]
+                    or check["digest"] != digest(folder/"test_predictions.csv.gz")
+                    or audit["parent_prediction_sha256"] != check["parent_sha256"]
+                    or check["parent_sha256"] != digest(prior/"test_predictions.csv.gz")
+                    or not signed_inputs(audit["sources"])):
+                raise ValueError(f"Unpaired forecast combination or changed issue time in {folder}")
+            yield ("时间顺序融合"+titles[clock,horizon]+label,"GEFCom2014",task,horizon,folder,
+                   config["candidate"],(config["mae_accuracy"],config["rmse_accuracy"]))
+
+
+def regional_residual_replays(root, titles):
+    run = root/"evidence/regional_residual"
+    selection = run/"selection.json"
+    if not selection.is_file():
+        return
+    checks = root/"references/regional_residual"
+    source = root/"source/regional_residual"
+    prior = root/"evidence/canberra_taf"
+    registration = digest(root/"inputs/registrations/regional_residual.json")
+    seal = digest(selection)
+    prior_seal = digest(prior/"selection.json")
+    choices = json.loads(selection.read_text())
+    paired = json.loads((checks/"regional_paired.json").read_text())
+    complete = {f"{clock}/gefcom_task_{task:02d}/{horizon}/frozen.json"
+                for clock,horizon in titles for task in range(1,16)}
+    bindings = {"regional_residual_registration":registration,"taf_registration":registration,
+                "regional_residual_code":digest(source/"regional_residual.py"),
+                "taf_code":digest(source/"gefcom_regional_residual_run.py"),
+                "regional_canberra_selection":prior_seal}
+    if (set(choices) != complete or paired["validated_fits"] != len(complete)
+            or paired["validated_cases"] != 3*len(complete) or len(paired["cases"]) != 3*len(complete)
+            or paired["regional_selection_sha256"] != seal or paired["canberra_selection_sha256"] != prior_seal
+            or paired["registration_sha256"] != registration
+            or paired["signed_station_month_csv"] != digest(checks/"regional_station_months.csv")):
+        raise ValueError("Incomplete regional residual archive")
+    for path,checksum in choices.items():
+        clock,group,horizon,_ = path.split("/")
+        task = int(group.rsplit("_",1)[1])
+        freeze = run/path
+        config = json.loads(freeze.read_text())
+        if (digest(freeze) != checksum or any(config["inputs"][key] != value for key,value in bindings.items())
+                or config["inputs"]["regional_paired_canberra_freeze"] != digest(prior/path)
+                or config["validation_sha256"] != digest(freeze.parent/"validation_candidates.csv")
+                or config["regional_rank_sha256"] != digest(freeze.parent/"regional_rank_fit.json")
+                or any(digest(freeze.parent/key) != value for key,value in config["models"].items())):
+            raise ValueError(f"Regional residual training differs from its freeze in {freeze.parent}")
+        for branch,case,label,minutes in (
+            ("","original_test","任务测试段",60),
+            ("official_rolling","official_rolling","原赛逐月",60),
+            ("delay_sensitivity","delay_sensitivity","原赛逐月机场延迟180分钟",180),
+        ):
+            folder = run/clock/branch/group/horizon
+            predecessor = prior/clock/branch/group/horizon
+            check = paired["cases"][f"{case}/{clock}/{horizon}/{task}"]
+            audit = json.loads((folder/"band_audit.json").read_text())
+            result = json.loads((folder/"test.json").read_text())
+            if (result["selection_sha256"] != seal or result["registration_sha256"] != registration
+                    or audit["taf_buffer_minutes"] != minutes or audit["interval_receipt_delay_hours"] != 12
+                    or not audit["taf_sources_replayed"]
+                    or check["regional_prediction_sha256"] != digest(folder/"test_predictions.csv.gz")
+                    or check["matched_canberra_prediction_sha256"] != digest(predecessor/"test_predictions.csv.gz")
+                    or check["weather_context_sha256"] != digest(folder/"regional_weather_inputs.csv.gz")):
+                raise ValueError(f"Regional residual input clock or forecast pairing changed in {folder}")
+            yield ("三站区域残差"+titles[clock,horizon]+label,"GEFCom2014",task,horizon,folder,
+                   config["candidate"],(config["mae_accuracy"],config["rmse_accuracy"]))
+
+
 def main(root,public=None):
     details, monthly, files, groups = [], [], {}, {}
     order={"near":"1", "4h":"2", "d1":"3"}
@@ -1062,6 +1184,10 @@ def main(root,public=None):
         record(*replay)
     for replay in sensor_calibration_replays(root, titles):
         record(*replay)
+    for replay in issue_blend_replays(root, titles):
+        record(*replay)
+    for replay in regional_residual_replays(root, titles):
+        record(*replay)
     for variant, label, archive_name, prefix, member_key, member_count in (
         ("jma_eps1", "日本月集合", "canberra_jma_eps.npz", "eps", "ensemble_members", 50),
         ("jma_epsw", "日本周集合", "canberra_epsw.npz", "epsw", "sampled_members", 11),
@@ -1163,7 +1289,7 @@ def main(root,public=None):
         if clocks:
             write_csv(public/"GEFCom原赛天气发布时间对照.csv",clocks)
         write_csv(public/"验收汇总.csv",summary)
-        by_contest=[r for r in monthly if r["数据集"]=="GEFCom2014" and (r["切分或复核"].startswith(("NOAA多周期短波","近红外云图","可见光云图","扩展可见光云图","CFS短波窗口","CFS长波水汽","堪培拉机场预报","悉尼来流条件","近月电表偏差订正","MTSAT逐星校准","日本月集合","日本周集合"))
+        by_contest=[r for r in monthly if r["数据集"]=="GEFCom2014" and (r["切分或复核"].startswith(("NOAA多周期短波","近红外云图","可见光云图","扩展可见光云图","CFS短波窗口","CFS长波水汽","堪培拉机场预报","悉尼来流条件","近月电表偏差订正","MTSAT逐星校准","日本月集合","日本周集合","时间顺序融合","三站区域残差"))
                     and "原赛逐月" in r["切分或复核"] or r["切分或复核"] in
                     ("原赛逐月外推","公开站点坐标第4小时原赛逐月","公开站点坐标UTC日前原赛逐月","公开站点坐标当地日前原赛逐月","日本业务预报原赛逐月","卫星云图原赛逐月","PPT历史窗口原赛逐月","原始雷达回波原赛逐月","双雷达逐扫描面积原赛逐月","东澳当地零点原赛逐月","东澳当地零点多周期原赛逐月","UTC六小时更新业务预报原赛逐月","东澳当地六小时更新预报原赛逐月"))]
         by_stanford=[r for r in monthly if r["数据集"]=="SKIPP’D" and r["任务或年份"]==2019 and

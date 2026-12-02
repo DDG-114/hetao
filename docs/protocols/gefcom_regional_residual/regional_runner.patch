@@ -1,0 +1,48 @@
+--- a/open_solar/gefcom_regional_residual_run.py
++++ b/open_solar/gefcom_regional_residual_run.py
+@@ -22,0 +23 @@
++from . import regional_residual
+@@ -76 +77 @@
+-def predict(args, sites, sources, mode, rel, meter, task, zone, name, frozen, references, taf=None):
++def predict(args, sites, sources, mode, rel, meter, task, zone, name, frozen, references, taf=None, regional=None, old_regional=None):
+@@ -85,6 +86,10 @@
+-    new = civil_weather_model.ensemble(folder,frozen,x,r)
+-    channel = ("taf" if taf else "atmosphere" if args.atmosphere_dataset
+-               else "interval" if args.flux_interval else args.band.lower())
+-    for label, feature in (("proxy_prediction",f"comparable_without_{channel}"),
+-                           ("point_prediction",f"{channel}_at_station")):
+-        meta[label] = model_prediction(joblib.load(folder/(feature+".joblib")),x,r)
++    if regional:
++        old_export=regional.root/zone/branch/rel/"test_predictions.csv.gz"
++        new=regional.predict(folder,frozen,old_regional,old_export,meta,x,r,out)
++    else:
++        new = civil_weather_model.ensemble(folder,frozen,x,r)
++        channel = ("taf" if taf else "atmosphere" if args.atmosphere_dataset
++                   else "interval" if args.flux_interval else args.band.lower())
++        for label, feature in (("proxy_prediction",f"comparable_without_{channel}"),
++                               ("point_prediction",f"{channel}_at_station")):
++            meta[label] = model_prediction(joblib.load(folder/(feature+".joblib")),x,r)
+@@ -172,0 +178 @@
++    regional = regional_residual.Experiment(args) if args.regional_residual_registration else None
+@@ -215,0 +222,6 @@
++            old_regional=regional.previous(zone,rel) if regional else None
++            if old_regional:
++                expected=old_regional[1]["inputs"]
++                if any(expected[k]!=value for k,value in signed.items() if k not in {"taf_code","taf_registration"}):
++                    raise ValueError("Matched Canberra source family differs from its sealed weather archives")
++                signed.update(regional.signature,regional_paired_canberra_freeze=file_hash(old_regional[0]/"frozen.json"))
+@@ -253 +265,4 @@
+-                fit(folder,sources,name,references,signed,channel)
++                if regional:
++                    regional.fit(folder,sources,name,references,signed,old_regional)
++                else:
++                    fit(folder,sources,name,references,signed,channel)
+@@ -263 +278 @@
+-            predict(args,sites,sources,args.phase,rel,meter,task,zone,name,config,references,taf)
++            predict(args,sites,sources,args.phase,rel,meter,task,zone,name,config,references,taf,regional,old_regional)
+@@ -281,0 +297,2 @@
++    p.add_argument("--regional-residual-registration",type=Path)
++    p.add_argument("--regional-residual-prior",type=Path)
+@@ -290,0 +308,2 @@
++    if args.regional_residual_registration and (not args.canberra_taf or not args.regional_residual_prior):
++        p.error("Regional residual fit requires the matching Canberra TAF archive and predecessor")

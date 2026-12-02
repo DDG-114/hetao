@@ -1,0 +1,5 @@
+--- a/open_solar/data.py
++++ b/open_solar/data.py
+@@ -124 +124 @@
+-        # Fit the solar clock to training-period ECMWF top-of-atmosphere net shortwave radiation.
++        # Fit the solar clock to *training-period* extraterrestrial radiation.

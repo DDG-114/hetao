@@ -1,0 +1,2065 @@
+{
+  "retrospective_use_of_original_target_power": true,
+  "measurements_used_to_compute_hypothetical_error_corrections": true,
+  "valid_as_issued_forecast": false,
+  "signed_snapshot_sha256": "b19fa609e015d007fa9174eefe6855c537b21dca93e53e26a4450de5710a9b09",
+  "matched_forecast_models": [
+    "online_bias",
+    "canberra_taf",
+    "cfs_shortwave",
+    "cfs_interval",
+    "cfs_atmosphere",
+    "mtsat_sensor",
+    "mtsat_visible_extended",
+    "jma_eps1",
+    "jma_epsw"
+  ],
+  "station_month_table_sha256": "d35ab4126099d92c5ce7c1c5f550a96a8f29294952adb6228694f68f8f986fda",
+  "summary": [
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "months": 15,
+      "mean_rmse_accuracy_pct": {
+        "incumbent": 92.11617905462523,
+        "ideal_additive_region": 95.36222331056902,
+        "ideal_transmission_region": 95.53353824919635,
+        "ideal_untuned_member": 92.40719702151863,
+        "ideal_convex_range": 92.40743066649021
+      },
+      "months_at_95": {
+        "incumbent": 0,
+        "ideal_additive_region": 11,
+        "ideal_transmission_region": 13,
+        "ideal_untuned_member": 0,
+        "ideal_convex_range": 0
+      },
+      "shared_additive_fraction_of_sse": 0.6475579277369266,
+      "shared_clear_sky_fraction_of_sse": 0.6736352358205467
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "months": 15,
+      "mean_rmse_accuracy_pct": {
+        "incumbent": 91.70711403579867,
+        "ideal_additive_region": 95.22678591683054,
+        "ideal_transmission_region": 95.41814528126712,
+        "ideal_untuned_member": 92.02955396832043,
+        "ideal_convex_range": 92.02974498671152
+      },
+      "months_at_95": {
+        "incumbent": 0,
+        "ideal_additive_region": 10,
+        "ideal_transmission_region": 13,
+        "ideal_untuned_member": 0,
+        "ideal_convex_range": 0
+      },
+      "shared_additive_fraction_of_sse": 0.6615596208605673,
+      "shared_clear_sky_fraction_of_sse": 0.6880904627637254
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "months": 15,
+      "mean_rmse_accuracy_pct": {
+        "incumbent": 91.50941198016045,
+        "ideal_additive_region": 95.23579865333937,
+        "ideal_transmission_region": 95.42028287660035,
+        "ideal_untuned_member": 91.8920022163618,
+        "ideal_convex_range": 91.89220564993188
+      },
+      "months_at_95": {
+        "incumbent": 0,
+        "ideal_additive_region": 11,
+        "ideal_transmission_region": 12,
+        "ideal_untuned_member": 0,
+        "ideal_convex_range": 0
+      },
+      "shared_additive_fraction_of_sse": 0.6793716814559247,
+      "shared_clear_sky_fraction_of_sse": 0.703751957902238
+    }
+  ],
+  "tasks": [
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "task": 1,
+      "observed": 2151,
+      "three_site_points": 2151,
+      "all_three_daylight_points": 714,
+      "accuracy_pct": {
+        "incumbent": 92.03748820663422,
+        "ideal_additive_region": 95.57126364075114,
+        "ideal_transmission_region": 95.60026383821175,
+        "ideal_untuned_member": 92.18740770808355,
+        "ideal_convex_range": 92.18746396820103
+      },
+      "sum_squared_errors": {
+        "incumbent": 13.693148368438939,
+        "ideal_additive_region": 4.227971054198932,
+        "ideal_transmission_region": 4.184799754344674,
+        "ideal_untuned_member": 13.184755911875072,
+        "ideal_convex_range": 13.18456941711255
+      },
+      "fraction_sse_common_3_station_additive": 0.69123455465188,
+      "fraction_sse_common_clear_sky_proportional": 0.6943873211809978,
+      "five_largest_error_dates_shares": {
+        "2013-04-11": 0.1091676712032306,
+        "2013-04-03": 0.0720992078336002,
+        "2013-04-04": 0.0709350413347071,
+        "2013-04-22": 0.0672986403194865,
+        "2013-04-15": 0.06348183134986304
+      },
+      "input_digests": {
+        "evidence/online_bias/utc/official_rolling/gefcom_task_01/4h/test_predictions.csv.gz": "42c59672c53269765039e5198dca1d2e45fa24e1cc1c13ab9e2c00d143a423f3",
+        "evidence/canberra_taf/utc/official_rolling/gefcom_task_01/4h/test_predictions.csv.gz": "801014c5c2ddc4156e086f1fe77f3d53755951c3d5d24a90febe64e9b506dbfd",
+        "evidence/cfs_shortwave/utc/official_rolling/gefcom_task_01/4h/test_predictions.csv.gz": "2446c173716f3b2ad4a42c8c0d187bd79afaaaebb491d382c4825bf24c71ed25",
+        "evidence/cfs_interval/utc/official_rolling/gefcom_task_01/4h/test_predictions.csv.gz": "a0d04b059a1253881f8dc226d1726c1523da314b9ba1215600f385d565559389",
+        "evidence/cfs_atmosphere/utc/official_rolling/gefcom_task_01/4h/test_predictions.csv.gz": "23090e9490a0e0b1a6ccafecb0c739e5d249f6a828056e5b110e9d39031b3db5",
+        "evidence/mtsat_sensor/utc/official_rolling/gefcom_task_01/4h/test_predictions.csv.gz": "415df3a76609fdc261332923e0d41d50ac8c77458b5e91508183414ae5de5038",
+        "evidence/mtsat_visible_extended/utc/official_rolling/gefcom_task_01/4h/test_predictions.csv.gz": "a48f25b33638a6a2ef81199ab75722cb1d26f53c93566679aacde6dc4265207d",
+        "evidence/jma_eps1/utc/official_rolling/gefcom_task_01/4h/test_predictions.csv.gz": "3b7330f79222f00da153951ec11413c7903b69f5846e76f7902298b893215171",
+        "evidence/jma_epsw/utc/official_rolling/gefcom_task_01/4h/test_predictions.csv.gz": "f45570bfadfe6ff17027a58616b3473220817925ad8344f16ddf8c87e3367a8f",
+        "references/online_bias/trace/utc/gefcom_task_01/4h/official.csv.gz": "9951a05f18cadd2317c4dd526f0b9face1413ce10ef0fdd7087295f8865f31ea",
+        "references/online_bias/trace/utc/gefcom_task_01/4h/official.json": "88df480d1c1a674bd591b71410115ae94f6e0dd6754e162de2135f9b5c6c2d7c"
+      }
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "task": 1,
+      "observed": 2160,
+      "three_site_points": 2160,
+      "all_three_daylight_points": 723,
+      "accuracy_pct": {
+        "incumbent": 91.61522114494068,
+        "ideal_additive_region": 95.41339750785144,
+        "ideal_transmission_region": 95.45414120156269,
+        "ideal_untuned_member": 91.93607631373605,
+        "ideal_convex_range": 91.93611274580655
+      },
+      "sum_squared_errors": {
+        "incumbent": 15.25039762565347,
+        "ideal_additive_region": 4.552784218826748,
+        "ideal_transmission_region": 4.473041497290319,
+        "ideal_untuned_member": 14.115786870056217,
+        "ideal_convex_range": 14.115661688836328
+      },
+      "fraction_sse_common_3_station_additive": 0.701464556493381,
+      "fraction_sse_common_clear_sky_proportional": 0.7066934510765812,
+      "five_largest_error_dates_shares": {
+        "2013-04-11": 0.1055705201010123,
+        "2013-04-04": 0.07000093841946049,
+        "2013-04-03": 0.06550623336384619,
+        "2013-04-15": 0.06195537417509648,
+        "2013-04-23": 0.05920925280686061
+      },
+      "input_digests": {
+        "evidence/online_bias/utc/official_rolling/gefcom_task_01/d1/test_predictions.csv.gz": "fccd359dd602eed82a2349493c24600dabd3f47d58810b7d454590926ba887e9",
+        "evidence/canberra_taf/utc/official_rolling/gefcom_task_01/d1/test_predictions.csv.gz": "9ebb53769a7eeaebcad418c3385aeac1d0796b457f98232be12d39ddbeb32767",
+        "evidence/cfs_shortwave/utc/official_rolling/gefcom_task_01/d1/test_predictions.csv.gz": "776d7179b2e0ad37a730d24e5e029f965db51a3b4b01588f576211da1647f9cf",
+        "evidence/cfs_interval/utc/official_rolling/gefcom_task_01/d1/test_predictions.csv.gz": "f610d2423653bf0edc8d670f703b6fd6bbced4f24306aa2737a0835a49ae608b",
+        "evidence/cfs_atmosphere/utc/official_rolling/gefcom_task_01/d1/test_predictions.csv.gz": "115f88aeb54183210e9a4228a5385ec0d7c719135ebc7569cbf4c2ffcb4b9861",
+        "evidence/mtsat_sensor/utc/official_rolling/gefcom_task_01/d1/test_predictions.csv.gz": "21107f30ea7fa08d9dc59653550741a883cc6b6e81981d6badf42745063ab17b",
+        "evidence/mtsat_visible_extended/utc/official_rolling/gefcom_task_01/d1/test_predictions.csv.gz": "96b384483e63d0c30e9dc5a7253a46d13d1b64f6691d9eaca40e9ff841ee1a01",
+        "evidence/jma_eps1/utc/official_rolling/gefcom_task_01/d1/test_predictions.csv.gz": "d314c243344f86c0bbc43a360329cf3ad2316b26fd067af30dc0de4b08138a85",
+        "evidence/jma_epsw/utc/official_rolling/gefcom_task_01/d1/test_predictions.csv.gz": "b586d6ab4cf69762c6015c0b0169f9fc5624d54a11a51e228943a53c06ac4a32",
+        "references/online_bias/trace/utc/gefcom_task_01/d1/official.csv.gz": "65b0a66328d933bec81055b689a2d506e0cffd080235b223b7e9ee785bd9a96e",
+        "references/online_bias/trace/utc/gefcom_task_01/d1/official.json": "cace988ad10ffbbb564292a664720dd515c0b6a0a1d159e9ea98f4540b51ba10"
+      }
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "task": 1,
+      "observed": 2088,
+      "three_site_points": 2088,
+      "all_three_daylight_points": 696,
+      "accuracy_pct": {
+        "incumbent": 91.44374035400223,
+        "ideal_additive_region": 95.34464961312253,
+        "ideal_transmission_region": 95.31043837935024,
+        "ideal_untuned_member": 91.90084175546663,
+        "ideal_convex_range": 91.90102577051269
+      },
+      "sum_squared_errors": {
+        "incumbent": 15.379752988713346,
+        "ideal_additive_region": 4.533599485197875,
+        "ideal_transmission_region": 4.603531846850933,
+        "ideal_untuned_member": 13.78128599489617,
+        "ideal_convex_range": 13.78065467430528
+      },
+      "fraction_sse_common_3_station_additive": 0.7052228674592549,
+      "fraction_sse_common_clear_sky_proportional": 0.7006758268335453,
+      "five_largest_error_dates_shares": {
+        "2013-04-04": 0.10016733115653646,
+        "2013-04-15": 0.08389350639637189,
+        "2013-04-11": 0.08330389800004165,
+        "2013-04-23": 0.07997712832087261,
+        "2013-04-22": 0.07735266543559707
+      },
+      "input_digests": {
+        "evidence/online_bias/local/official_rolling/gefcom_task_01/d1/test_predictions.csv.gz": "49d90087b28170674d56665d44d65ea3a23574130866a6c141f437fe77dd86c0",
+        "evidence/canberra_taf/local/official_rolling/gefcom_task_01/d1/test_predictions.csv.gz": "1484b5f449de8efcbb35763396d5b4a586992984c47ca9e3ac116987190558d8",
+        "evidence/cfs_shortwave/local/official_rolling/gefcom_task_01/d1/test_predictions.csv.gz": "e7790430aaeaf547ae84dd2cb80a5304b6f689c62cfe07ae4821647e8d0fd110",
+        "evidence/cfs_interval/local/official_rolling/gefcom_task_01/d1/test_predictions.csv.gz": "fe56cad0ec3671b48681d1bcbeb5d548f32d1da68cc1846119e0b4ed9edfa476",
+        "evidence/cfs_atmosphere/local/official_rolling/gefcom_task_01/d1/test_predictions.csv.gz": "2ed09890d454aa1a6f8bafe81584df424c61d59db633b0ecd36c8510f1f446e0",
+        "evidence/mtsat_sensor/local/official_rolling/gefcom_task_01/d1/test_predictions.csv.gz": "c0cb89465a83612aeb5b53f1f4dde1c0b024a2adf65297269b033eb6031e917b",
+        "evidence/mtsat_visible_extended/local/official_rolling/gefcom_task_01/d1/test_predictions.csv.gz": "65bfcd3bf8b67e20cc731a543740aa97b53950fe9e6eb1648d1e99f0d43c45d7",
+        "evidence/jma_eps1/local/official_rolling/gefcom_task_01/d1/test_predictions.csv.gz": "f0ce622eaf402e909d443dc94be5d4490740b823d9c3ff34ccab861e14a65659",
+        "evidence/jma_epsw/local/official_rolling/gefcom_task_01/d1/test_predictions.csv.gz": "59f2ed61fb7988bb03b9a0a58e0e5308e43ab2e162e554d6da7ec8d2ec379b48",
+        "references/online_bias/trace/local/gefcom_task_01/d1/official.csv.gz": "b8b4c566cfbd7ac4e3cf12dc190bd278679e34d2b544e8346221e62579d92537",
+        "references/online_bias/trace/local/gefcom_task_01/d1/official.json": "d00178e91d35968623a1aa8a1b7cfddbaaffaacf6f44489614815a1ad57bbef9"
+      }
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "task": 2,
+      "observed": 2223,
+      "three_site_points": 2223,
+      "all_three_daylight_points": 735,
+      "accuracy_pct": {
+        "incumbent": 93.53296662057836,
+        "ideal_additive_region": 95.9758908119054,
+        "ideal_transmission_region": 96.12236122412996,
+        "ideal_untuned_member": 93.53296662057836,
+        "ideal_convex_range": 93.53296662057836
+      },
+      "sum_squared_errors": {
+        "incumbent": 9.350578941524114,
+        "ideal_additive_region": 3.6008182661604886,
+        "ideal_transmission_region": 3.3547835789525045,
+        "ideal_untuned_member": 9.350578941524114,
+        "ideal_convex_range": 9.350578941524114
+      },
+      "fraction_sse_common_3_station_additive": 0.6149095913013525,
+      "fraction_sse_common_clear_sky_proportional": 0.6412218323664902,
+      "five_largest_error_dates_shares": {
+        "2013-05-26": 0.19498291477991975,
+        "2013-05-08": 0.08069445797976167,
+        "2013-05-28": 0.0712570690328289,
+        "2013-05-31": 0.06733700241200909,
+        "2013-05-15": 0.05556144493770771
+      },
+      "input_digests": {
+        "evidence/online_bias/utc/official_rolling/gefcom_task_02/4h/test_predictions.csv.gz": "e1767f4c2cc3e95d6866117e2663a0becadd12650c6215f2aa49c129bbff1c82",
+        "evidence/canberra_taf/utc/official_rolling/gefcom_task_02/4h/test_predictions.csv.gz": "04e93332952453bc4d65db3c65e5ca2584e8ed43c93c20359dca185fb6492cd6",
+        "evidence/cfs_shortwave/utc/official_rolling/gefcom_task_02/4h/test_predictions.csv.gz": "ff61e7cb7d6328cf0c7b9ef7cb527742518f4f9d84136c7035f6dec4fdd901d1",
+        "evidence/cfs_interval/utc/official_rolling/gefcom_task_02/4h/test_predictions.csv.gz": "b1449f34be622b7b6788d4dc44df3098b3a655c768063085946945fa53ee7b2d",
+        "evidence/cfs_atmosphere/utc/official_rolling/gefcom_task_02/4h/test_predictions.csv.gz": "53f801e8acee10a844a2fe5fb95430d49ca597fd2daed74c915174842c8ec5d3",
+        "evidence/mtsat_sensor/utc/official_rolling/gefcom_task_02/4h/test_predictions.csv.gz": "26af6d05779edd29cb4aa41a75dd95b7b15e6fa3e61c58e00866f9958a450599",
+        "evidence/mtsat_visible_extended/utc/official_rolling/gefcom_task_02/4h/test_predictions.csv.gz": "2436afa0276fa315829c194b4465ca8510a5d5881e08f9e55e947b7aec088585",
+        "evidence/jma_eps1/utc/official_rolling/gefcom_task_02/4h/test_predictions.csv.gz": "04229e2789f489084df61b2f54a76f8fc4773a7f192ff7bf649efdc686277fd2",
+        "evidence/jma_epsw/utc/official_rolling/gefcom_task_02/4h/test_predictions.csv.gz": "db3515449e18957624bf4eafb3596a01d0fd114bd72fde7daeb88a78a202f486",
+        "references/online_bias/trace/utc/gefcom_task_02/4h/official.csv.gz": "0288e30631dfda888598d7cde12ff3acfd46a7653034e04c34e169fcbd458d9f",
+        "references/online_bias/trace/utc/gefcom_task_02/4h/official.json": "1c2f08f53224ba978102fd8f25d45597f4da2d8a1aee46fadd47c0afd05f04ef"
+      }
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "task": 2,
+      "observed": 2232,
+      "three_site_points": 2232,
+      "all_three_daylight_points": 744,
+      "accuracy_pct": {
+        "incumbent": 93.29097135807868,
+        "ideal_additive_region": 95.88851081365814,
+        "ideal_transmission_region": 96.01860089471094,
+        "ideal_untuned_member": 93.64041099841624,
+        "ideal_convex_range": 93.64049466308597
+      },
+      "sum_squared_errors": {
+        "incumbent": 10.081673171771051,
+        "ideal_additive_region": 3.7777401943911175,
+        "ideal_transmission_region": 3.557661559679765,
+        "ideal_untuned_member": 9.063481462502551,
+        "ideal_convex_range": 9.063241150763645
+      },
+      "fraction_sse_common_3_station_additive": 0.6252863855010804,
+      "fraction_sse_common_clear_sky_proportional": 0.647115959914143,
+      "five_largest_error_dates_shares": {
+        "2013-05-26": 0.1836888705322959,
+        "2013-05-28": 0.05802344632448169,
+        "2013-05-15": 0.051145477663402,
+        "2013-05-07": 0.05043996713523583,
+        "2013-05-20": 0.04858046241742222
+      },
+      "input_digests": {
+        "evidence/online_bias/utc/official_rolling/gefcom_task_02/d1/test_predictions.csv.gz": "59981b7b83133c7ee447e4c9cd624010c05462dfdc0af222020378dbc5014c14",
+        "evidence/canberra_taf/utc/official_rolling/gefcom_task_02/d1/test_predictions.csv.gz": "6de6ac6c657076074a8b2f9929be7f001c3863b495b41f416c6b110da0514871",
+        "evidence/cfs_shortwave/utc/official_rolling/gefcom_task_02/d1/test_predictions.csv.gz": "88722de407596764c7ddfd2168298e1afa1252ee4869a9015790517adee748c1",
+        "evidence/cfs_interval/utc/official_rolling/gefcom_task_02/d1/test_predictions.csv.gz": "87b0c95d641052be6f03311c47419b9279bc4a81bd6b3c3e5ebe6de464c39418",
+        "evidence/cfs_atmosphere/utc/official_rolling/gefcom_task_02/d1/test_predictions.csv.gz": "d3f1f55d6b583b45395185ab9c322fa4a9d551f23bdf4092023f51e71aa4b78c",
+        "evidence/mtsat_sensor/utc/official_rolling/gefcom_task_02/d1/test_predictions.csv.gz": "3c97891107fb7f87284d2bb9a7d19e3247ed3a4b1e242fada20458b15c79c028",
+        "evidence/mtsat_visible_extended/utc/official_rolling/gefcom_task_02/d1/test_predictions.csv.gz": "0b2ea6407a671fb4a6ee6c676c2d8165eda2fd8c85ee9cdb24e4dc4086f2df69",
+        "evidence/jma_eps1/utc/official_rolling/gefcom_task_02/d1/test_predictions.csv.gz": "92ff81f16a11cba3f1ca3eb08762e493d22eac1187bf65c448962753fc5adb61",
+        "evidence/jma_epsw/utc/official_rolling/gefcom_task_02/d1/test_predictions.csv.gz": "9ecf1e184ab82f2a485946f265b72f52dac05254b9b8c3dfb3accd14fe120176",
+        "references/online_bias/trace/utc/gefcom_task_02/d1/official.csv.gz": "ffe734dedb1b1cb605e93e9a4cf938d17c673823fc105013be081ccd223d1417",
+        "references/online_bias/trace/utc/gefcom_task_02/d1/official.json": "c9c2ac3149ca8677d4f1b234d6e8102690b91aadc03b194cabef40674d6be99d"
+      }
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "task": 2,
+      "observed": 2160,
+      "three_site_points": 2160,
+      "all_three_daylight_points": 720,
+      "accuracy_pct": {
+        "incumbent": 93.08471929169886,
+        "ideal_additive_region": 96.01825642837099,
+        "ideal_transmission_region": 96.14387091673731,
+        "ideal_untuned_member": 93.5225803811725,
+        "ideal_convex_range": 93.52286201910833
+      },
+      "sum_squared_errors": {
+        "incumbent": 10.389271164038432,
+        "ideal_additive_region": 3.4287853828634414,
+        "ideal_transmission_region": 3.2314665370507223,
+        "ideal_untuned_member": 9.143118417528813,
+        "ideal_convex_range": 9.14234220660911
+      },
+      "fraction_sse_common_3_station_additive": 0.6699686312229594,
+      "fraction_sse_common_clear_sky_proportional": 0.6889611902482471,
+      "five_largest_error_dates_shares": {
+        "2013-05-26": 0.2069148468426534,
+        "2013-05-15": 0.0877798819327734,
+        "2013-05-31": 0.084344566325736,
+        "2013-05-06": 0.05325457220427355,
+        "2013-05-23": 0.04984819009477038
+      },
+      "input_digests": {
+        "evidence/online_bias/local/official_rolling/gefcom_task_02/d1/test_predictions.csv.gz": "b083181e4ab6d1ec305151ea9b03171356c0a077f5af47bdfc7b4f0ba30f1dcb",
+        "evidence/canberra_taf/local/official_rolling/gefcom_task_02/d1/test_predictions.csv.gz": "2837e0ac6288d2fdaa3a52e763a130a13d1ca9538a4c8d2430624b039c42166b",
+        "evidence/cfs_shortwave/local/official_rolling/gefcom_task_02/d1/test_predictions.csv.gz": "548caecee4249be22451bfc475c530345d0541c5be5b950ae1550cc9de713602",
+        "evidence/cfs_interval/local/official_rolling/gefcom_task_02/d1/test_predictions.csv.gz": "3a8ec3e0662b5ba0b50b055af0adb02439181493456816ba3c295050eb7d76b6",
+        "evidence/cfs_atmosphere/local/official_rolling/gefcom_task_02/d1/test_predictions.csv.gz": "82a32d7524c7b45f3db72e47854cce124c1d56d22781e55b279a2aebe8ad8afb",
+        "evidence/mtsat_sensor/local/official_rolling/gefcom_task_02/d1/test_predictions.csv.gz": "b4d304791dd99214bf27b9b2c7a1d6fcfe239affdfb84654e32dd5f6c26946a8",
+        "evidence/mtsat_visible_extended/local/official_rolling/gefcom_task_02/d1/test_predictions.csv.gz": "10aa942e0286f05b60a4a10e09565cd0dd60b19d0e5a5a7e41ab3acfa9891d80",
+        "evidence/jma_eps1/local/official_rolling/gefcom_task_02/d1/test_predictions.csv.gz": "5d91ee804ae48e286e4c717255862679d716914081d8d531bb509833ffdece09",
+        "evidence/jma_epsw/local/official_rolling/gefcom_task_02/d1/test_predictions.csv.gz": "1a5ba906a052eb4f7a77c5c1f5ceee5910ea4e82053f26e8babb962ccd22e984",
+        "references/online_bias/trace/local/gefcom_task_02/d1/official.csv.gz": "57406ba3ef212c744ae1a18ca364187b4f656a64afd3201ff2d729f442de19ef",
+        "references/online_bias/trace/local/gefcom_task_02/d1/official.json": "2cfd516abe79ee467c23d93b0e8a19091b9c64184e570f3c598d0297e465a10c"
+      }
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "task": 3,
+      "observed": 2151,
+      "three_site_points": 2151,
+      "all_three_daylight_points": 711,
+      "accuracy_pct": {
+        "incumbent": 92.58923330100431,
+        "ideal_additive_region": 95.71541588868084,
+        "ideal_transmission_region": 95.95704025535211,
+        "ideal_untuned_member": 93.14899585423525,
+        "ideal_convex_range": 93.14963439282745
+      },
+      "sum_squared_errors": {
+        "incumbent": 11.874429393967649,
+        "ideal_additive_region": 3.998383778249365,
+        "ideal_transmission_region": 3.581662688887948,
+        "ideal_untuned_member": 10.13915059055359,
+        "ideal_convex_range": 10.137267222635685
+      },
+      "fraction_sse_common_3_station_additive": 0.6632778177719773,
+      "fraction_sse_common_clear_sky_proportional": 0.6983718063364395,
+      "five_largest_error_dates_shares": {
+        "2013-06-26": 0.11600179698504673,
+        "2013-06-07": 0.07749837891200141,
+        "2013-06-25": 0.07050973808481831,
+        "2013-06-02": 0.06549619585916981,
+        "2013-06-10": 0.06225336812171459
+      },
+      "input_digests": {
+        "evidence/online_bias/utc/official_rolling/gefcom_task_03/4h/test_predictions.csv.gz": "5d321b9a5585dd4397823fbc3727b84a05577dd1e601b8e5bbea3d92e588184a",
+        "evidence/canberra_taf/utc/official_rolling/gefcom_task_03/4h/test_predictions.csv.gz": "56d3fe241bc500a1aa51e89dc272240c5f8704e06d8cb77a6c90cf344536c612",
+        "evidence/cfs_shortwave/utc/official_rolling/gefcom_task_03/4h/test_predictions.csv.gz": "1702cc81d5f13f83a623751c35931e30b85193f2663d9e2d9f9d8a1aad92f76d",
+        "evidence/cfs_interval/utc/official_rolling/gefcom_task_03/4h/test_predictions.csv.gz": "4ac5f8e8c5cf7a86cc79b1ed3739f17ce8a09a3f9b72b17725a82e19b52484d7",
+        "evidence/cfs_atmosphere/utc/official_rolling/gefcom_task_03/4h/test_predictions.csv.gz": "70d750e6f5a3f51952f17d7bb057791561503fba48955d2b2df481d48b75e889",
+        "evidence/mtsat_sensor/utc/official_rolling/gefcom_task_03/4h/test_predictions.csv.gz": "c6f3bba8e8fa3ecaf4347df2fa1f79d32b1ff312ba8affc1e683968798dc0f3c",
+        "evidence/mtsat_visible_extended/utc/official_rolling/gefcom_task_03/4h/test_predictions.csv.gz": "07702187b4956baccf1048660b7c3d127ce92f6e130986f054054d6c6e652620",
+        "evidence/jma_eps1/utc/official_rolling/gefcom_task_03/4h/test_predictions.csv.gz": "9233f7881f7784c5a945cf3823c9e3a9666836669754a8e7f314aef6c695e064",
+        "evidence/jma_epsw/utc/official_rolling/gefcom_task_03/4h/test_predictions.csv.gz": "4ce0ce11ebc71b2e909a645feebbdc76d00d2fec9a844c7d4fff4fb52cc17e1c",
+        "references/online_bias/trace/utc/gefcom_task_03/4h/official.csv.gz": "ac78f16d5573416b94ece90dd700de7b4ea67b0d55ff03ffcab4265b4e30448d",
+        "references/online_bias/trace/utc/gefcom_task_03/4h/official.json": "de85a20f32fc8bbda268335fd206223c7d3eb021efcfd9b4e355ad6410906cad"
+      }
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "task": 3,
+      "observed": 2160,
+      "three_site_points": 2160,
+      "all_three_daylight_points": 720,
+      "accuracy_pct": {
+        "incumbent": 92.4029186567433,
+        "ideal_additive_region": 95.77457190316427,
+        "ideal_transmission_region": 96.07018997224128,
+        "ideal_untuned_member": 92.86526227766024,
+        "ideal_convex_range": 92.8655232966427
+      },
+      "sum_squared_errors": {
+        "incumbent": 12.488699543707355,
+        "ideal_additive_region": 3.8959077222817733,
+        "ideal_transmission_region": 3.3926004720551397,
+        "ideal_untuned_member": 11.018744725825723,
+        "ideal_convex_range": 11.017931994420884
+      },
+      "fraction_sse_common_3_station_additive": 0.6880453638389601,
+      "fraction_sse_common_clear_sky_proportional": 0.7283463774445147,
+      "five_largest_error_dates_shares": {
+        "2013-06-26": 0.15890779334700939,
+        "2013-06-07": 0.09385001082821218,
+        "2013-06-11": 0.07167608994311414,
+        "2013-06-10": 0.056112770539925166,
+        "2013-06-25": 0.048092071528182845
+      },
+      "input_digests": {
+        "evidence/online_bias/utc/official_rolling/gefcom_task_03/d1/test_predictions.csv.gz": "e94eeec15bf45d7d04a97c9c805efe9cb080ca30a797d6600db964a2885b62f7",
+        "evidence/canberra_taf/utc/official_rolling/gefcom_task_03/d1/test_predictions.csv.gz": "cff07e9252a379bfad438dc429e5c3f18f3993a4d8b73b8ee0342e20f88bb833",
+        "evidence/cfs_shortwave/utc/official_rolling/gefcom_task_03/d1/test_predictions.csv.gz": "f9c6a25194eb17874e2b675894dae7dcec9b7a223ee4fe60dfad4e5e37b43cb4",
+        "evidence/cfs_interval/utc/official_rolling/gefcom_task_03/d1/test_predictions.csv.gz": "142c25a35d73a682d3a67ab752fdd8f2e73f67c2b57b1f72771eac2b9002843d",
+        "evidence/cfs_atmosphere/utc/official_rolling/gefcom_task_03/d1/test_predictions.csv.gz": "78c726474466a3a79a4a892adf3063f7cc059fab631d87ae28c0c7356caaf990",
+        "evidence/mtsat_sensor/utc/official_rolling/gefcom_task_03/d1/test_predictions.csv.gz": "4833eb73f4109a18cdd1162f44650b89e3d567632411071b2e59d71fc6506d29",
+        "evidence/mtsat_visible_extended/utc/official_rolling/gefcom_task_03/d1/test_predictions.csv.gz": "08ea4384196a5efe71dbcb847ebeadab47ca7095284deb672dc2eab5614ff75f",
+        "evidence/jma_eps1/utc/official_rolling/gefcom_task_03/d1/test_predictions.csv.gz": "cc8d4fe83c27b90a7b0db2c49cd39820f7bce68dd6ec2640d8fbad433564fac2",
+        "evidence/jma_epsw/utc/official_rolling/gefcom_task_03/d1/test_predictions.csv.gz": "155d9a60fc4cafae69fa0c4d5b0df1a9e88292c1766deaf920030c08fecd511f",
+        "references/online_bias/trace/utc/gefcom_task_03/d1/official.csv.gz": "8840f9247fc955e7ef0ec2f8f13f315256b17a9970a6ef4fd61e0e628a720f8b",
+        "references/online_bias/trace/utc/gefcom_task_03/d1/official.json": "149a1b371c46f799e87a3dfcaf2c30832038b6becb195c07807a5fce8e3e5d03"
+      }
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "task": 3,
+      "observed": 2088,
+      "three_site_points": 2088,
+      "all_three_daylight_points": 696,
+      "accuracy_pct": {
+        "incumbent": 92.3384210024088,
+        "ideal_additive_region": 95.76781019088358,
+        "ideal_transmission_region": 96.00538269787323,
+        "ideal_untuned_member": 92.70406245234952,
+        "ideal_convex_range": 92.7041575409185
+      },
+      "sum_squared_errors": {
+        "incumbent": 12.28180987712674,
+        "ideal_additive_region": 3.7699646716952753,
+        "ideal_transmission_region": 3.3735064312448904,
+        "ideal_untuned_member": 11.136065284087042,
+        "ideal_convex_range": 11.135776353516516
+      },
+      "fraction_sse_common_3_station_additive": 0.6930448598853219,
+      "fraction_sse_common_clear_sky_proportional": 0.7253249753094123,
+      "five_largest_error_dates_shares": {
+        "2013-06-26": 0.13822581484970858,
+        "2013-06-07": 0.09191375304339032,
+        "2013-06-02": 0.062301478308988564,
+        "2013-06-11": 0.057619575789566425,
+        "2013-06-23": 0.046485840764262654
+      },
+      "input_digests": {
+        "evidence/online_bias/local/official_rolling/gefcom_task_03/d1/test_predictions.csv.gz": "d721f185307d76713c4c486a1a2afb84d72df1df4810002c700ea4b3e592769a",
+        "evidence/canberra_taf/local/official_rolling/gefcom_task_03/d1/test_predictions.csv.gz": "d6fae7c972df52862045d8bc25fc84301f919d6c8aa3669ffdab7c073bbf0dad",
+        "evidence/cfs_shortwave/local/official_rolling/gefcom_task_03/d1/test_predictions.csv.gz": "60fdb126b872a8141974b4db0353ee767162f004d6f461552d4bab3de6a9cc0d",
+        "evidence/cfs_interval/local/official_rolling/gefcom_task_03/d1/test_predictions.csv.gz": "9ff0993b39d3efef589549e5eefc9b6a2433b51a313e27c8a39629574605e6b5",
+        "evidence/cfs_atmosphere/local/official_rolling/gefcom_task_03/d1/test_predictions.csv.gz": "a496d73bce3b433affd597f97484278a11e6283ddacee15ed4a8de9b05c96a6c",
+        "evidence/mtsat_sensor/local/official_rolling/gefcom_task_03/d1/test_predictions.csv.gz": "0545dce030453ce49e5c4ed0f510dbfcfe7b4eab057fa6bc41849f42666d85f0",
+        "evidence/mtsat_visible_extended/local/official_rolling/gefcom_task_03/d1/test_predictions.csv.gz": "637ae91059be27395c4ccf1d1dcba52596b018c1112015c606c35fb369f0e52e",
+        "evidence/jma_eps1/local/official_rolling/gefcom_task_03/d1/test_predictions.csv.gz": "183aeda201127b296ede1ce9e49830bf48197ba165285ec54c51987ac74c3fae",
+        "evidence/jma_epsw/local/official_rolling/gefcom_task_03/d1/test_predictions.csv.gz": "c760d0763178af90d82aafad852375349daadb5b518dd1b2b27d25648978f6e7",
+        "references/online_bias/trace/local/gefcom_task_03/d1/official.csv.gz": "cc4d935c0bf21d3e17c0582b75cca4d9ab1509167954ad43e2fc11d423394311",
+        "references/online_bias/trace/local/gefcom_task_03/d1/official.json": "c04d14be8391bae57ad657a31c8b7738f4a0d9954d0659464d9420032a1c4c52"
+      }
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "task": 4,
+      "observed": 2223,
+      "three_site_points": 2223,
+      "all_three_daylight_points": 735,
+      "accuracy_pct": {
+        "incumbent": 92.20836275618731,
+        "ideal_additive_region": 95.0627714531189,
+        "ideal_transmission_region": 95.34895568500502,
+        "ideal_untuned_member": 92.54942312145893,
+        "ideal_convex_range": 92.54949014281155
+      },
+      "sum_squared_errors": {
+        "incumbent": 13.561358247303138,
+        "ideal_additive_region": 5.456765497230548,
+        "ideal_transmission_region": 4.8935891026740075,
+        "ideal_untuned_member": 12.424585068742175,
+        "ideal_convex_range": 12.424359705151018
+      },
+      "fraction_sse_common_3_station_additive": 0.597623969684917,
+      "fraction_sse_common_clear_sky_proportional": 0.6391519924896044,
+      "five_largest_error_dates_shares": {
+        "2013-07-02": 0.1255011740601521,
+        "2013-07-19": 0.059801383645978465,
+        "2013-07-10": 0.0596832551266659,
+        "2013-07-30": 0.056582780534478454,
+        "2013-07-12": 0.05250399127458701
+      },
+      "input_digests": {
+        "evidence/online_bias/utc/official_rolling/gefcom_task_04/4h/test_predictions.csv.gz": "971f5b8cdaf62e87d2c424a1bc1c380b6c14c79f534e66dad6389ce4bdc4d13c",
+        "evidence/canberra_taf/utc/official_rolling/gefcom_task_04/4h/test_predictions.csv.gz": "1f0f47b82dd538b17eb3778cc5d025585f9d5f744484daee1e77f54de9bad9b8",
+        "evidence/cfs_shortwave/utc/official_rolling/gefcom_task_04/4h/test_predictions.csv.gz": "4c7a9d2c78578eb52a326bf76802134aa00f6993d012e91b001f9f49be65ad1e",
+        "evidence/cfs_interval/utc/official_rolling/gefcom_task_04/4h/test_predictions.csv.gz": "c371d840412909d2a426a3abdfa309c8178cf41d630bcb81ec9b0b97b167a071",
+        "evidence/cfs_atmosphere/utc/official_rolling/gefcom_task_04/4h/test_predictions.csv.gz": "35bfb3ed7f37327c1e0b4c87a9f0cbc737ff7ff3bc69ec0d7adf7b6004232471",
+        "evidence/mtsat_sensor/utc/official_rolling/gefcom_task_04/4h/test_predictions.csv.gz": "c4f3226f988027106deaebef32e7304aca78491b4b96e339a50bab636f15f535",
+        "evidence/mtsat_visible_extended/utc/official_rolling/gefcom_task_04/4h/test_predictions.csv.gz": "017ca6a14014c66a62dc60f31256190cb7798d5976a044f5c55d6434975d3fb3",
+        "evidence/jma_eps1/utc/official_rolling/gefcom_task_04/4h/test_predictions.csv.gz": "4273af6622d17f8ad13e1738a4b3f77fb2b3037364b123a2f7fdb59c33e92c87",
+        "evidence/jma_epsw/utc/official_rolling/gefcom_task_04/4h/test_predictions.csv.gz": "4a43155dc90870682543a532e961671801c39c8cd63f393a19b7f0899102837a",
+        "references/online_bias/trace/utc/gefcom_task_04/4h/official.csv.gz": "e04e9c1535d0df440c4609248b5de5f39ccf3d2365bd15eff88c3cbfed49065c",
+        "references/online_bias/trace/utc/gefcom_task_04/4h/official.json": "923f309539c85e2ea733aa76b6ad2aaa2b15030b57fa7c0b08d6ce157afdb34f"
+      }
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "task": 4,
+      "observed": 2232,
+      "three_site_points": 2232,
+      "all_three_daylight_points": 744,
+      "accuracy_pct": {
+        "incumbent": 92.03951258473404,
+        "ideal_additive_region": 94.94921027891304,
+        "ideal_transmission_region": 95.23181186295986,
+        "ideal_untuned_member": 92.3358506669132,
+        "ideal_convex_range": 92.33592546892406
+      },
+      "sum_squared_errors": {
+        "incumbent": 14.237083222251012,
+        "ideal_additive_region": 5.730173006576793,
+        "ideal_transmission_region": 5.161967809130635,
+        "ideal_untuned_member": 13.21987468607167,
+        "ideal_convex_range": 13.219627167355222
+      },
+      "fraction_sse_common_3_station_additive": 0.5975177698181074,
+      "fraction_sse_common_clear_sky_proportional": 0.6374279950079212,
+      "five_largest_error_dates_shares": {
+        "2013-07-02": 0.11439093788134991,
+        "2013-07-12": 0.07478287014158651,
+        "2013-07-13": 0.06369107858620211,
+        "2013-07-19": 0.06290265066544981,
+        "2013-07-01": 0.057616138739703324
+      },
+      "input_digests": {
+        "evidence/online_bias/utc/official_rolling/gefcom_task_04/d1/test_predictions.csv.gz": "2b6dceb31563d4b5fdef7d6a9e3d6fa4b2e431903f38eae655e165bc2106b22d",
+        "evidence/canberra_taf/utc/official_rolling/gefcom_task_04/d1/test_predictions.csv.gz": "1c6eb07f80f3d640739f60008184c87a28dce97c91e9b5f1eefca5cafa6ed906",
+        "evidence/cfs_shortwave/utc/official_rolling/gefcom_task_04/d1/test_predictions.csv.gz": "a9a30f1845e9e235ca1f8e8741398ee0c0df84cc2d64a0b45e46bd547fa0f838",
+        "evidence/cfs_interval/utc/official_rolling/gefcom_task_04/d1/test_predictions.csv.gz": "30133ef7287fa6491c1603823931756d89c2caf8f3006fc6c44d12ec9fe78f3e",
+        "evidence/cfs_atmosphere/utc/official_rolling/gefcom_task_04/d1/test_predictions.csv.gz": "a9d90417481be62f0f68d51675a65e0754e43c276fe29c4df8e7faa3bae12ee3",
+        "evidence/mtsat_sensor/utc/official_rolling/gefcom_task_04/d1/test_predictions.csv.gz": "528149f4a9a373d8fc055c8ff665efa4a17f7f5fbe59dccc95c6d7bd6af71aed",
+        "evidence/mtsat_visible_extended/utc/official_rolling/gefcom_task_04/d1/test_predictions.csv.gz": "147130d0ab24fc2080eae29b4b1f8b297095ad059488b8bf8c21991e2d9a5575",
+        "evidence/jma_eps1/utc/official_rolling/gefcom_task_04/d1/test_predictions.csv.gz": "294dc28d3d57a981a6b4b259c684f5205242d1dc71168c549fddf656025fc2cb",
+        "evidence/jma_epsw/utc/official_rolling/gefcom_task_04/d1/test_predictions.csv.gz": "f68fd726cf944d2686e292a6356a84b53c1c391d4d31ff09a7829045805549ad",
+        "references/online_bias/trace/utc/gefcom_task_04/d1/official.csv.gz": "d7ed40c159cf93cf4f5ffaec4d53026cfd60f8c915d8c212e7b6c5731bad9f5a",
+        "references/online_bias/trace/utc/gefcom_task_04/d1/official.json": "adad8febec788ed981ab8093a3088701ac8fe236c0292e7a6ebd448a835ed408"
+      }
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "task": 4,
+      "observed": 2160,
+      "three_site_points": 2160,
+      "all_three_daylight_points": 720,
+      "accuracy_pct": {
+        "incumbent": 91.68893058093313,
+        "ideal_additive_region": 95.06843839469546,
+        "ideal_transmission_region": 95.35255528193359,
+        "ideal_untuned_member": 91.94151958561547,
+        "ideal_convex_range": 91.94155379766748
+      },
+      "sum_squared_errors": {
+        "incumbent": 14.984917952194953,
+        "ideal_additive_region": 5.291679748739554,
+        "ideal_transmission_region": 4.752564232925253,
+        "ideal_untuned_member": 14.092869184170604,
+        "ideal_convex_range": 14.092747346991317
+      },
+      "fraction_sse_common_3_station_additive": 0.6468662847790606,
+      "fraction_sse_common_clear_sky_proportional": 0.682843493165132,
+      "five_largest_error_dates_shares": {
+        "2013-07-02": 0.1372902852167538,
+        "2013-07-12": 0.07717288333354615,
+        "2013-07-17": 0.056744209458194826,
+        "2013-07-19": 0.055189212517173535,
+        "2013-07-28": 0.04733404648445091
+      },
+      "input_digests": {
+        "evidence/online_bias/local/official_rolling/gefcom_task_04/d1/test_predictions.csv.gz": "d55f318dfbd5ae36d1bba9e7aab79035999cd9084a10343b3638f1303bce1123",
+        "evidence/canberra_taf/local/official_rolling/gefcom_task_04/d1/test_predictions.csv.gz": "568d684310b352aa9372b5ffdf0a8483080d04bc0133f11c5541286f2449f8de",
+        "evidence/cfs_shortwave/local/official_rolling/gefcom_task_04/d1/test_predictions.csv.gz": "e747488617362ee9ad71e7e15ff1fc9dc78be02565c76d3328e18b0ae796d8c9",
+        "evidence/cfs_interval/local/official_rolling/gefcom_task_04/d1/test_predictions.csv.gz": "1fe1d19ef0875d5c1b741ec737faf43e34ac5135aeaedf5b2f40b19330a07634",
+        "evidence/cfs_atmosphere/local/official_rolling/gefcom_task_04/d1/test_predictions.csv.gz": "12e7c91a0c0df8fbf3eac8a8470b9a9f1cf1cef9a3af9b9d43fcc5adab71353a",
+        "evidence/mtsat_sensor/local/official_rolling/gefcom_task_04/d1/test_predictions.csv.gz": "482a254d98c9fa8e39c0360ebc81c668e57b1f42287d3a364ffb223ae74743be",
+        "evidence/mtsat_visible_extended/local/official_rolling/gefcom_task_04/d1/test_predictions.csv.gz": "c09df265f9d08a88c40adf9aa9e26679f1ce0c267fab30ba4700b62bfda84f63",
+        "evidence/jma_eps1/local/official_rolling/gefcom_task_04/d1/test_predictions.csv.gz": "9658ea1620f081a1b590f226040adda7c3de3c0723ee3ff3d2c4caccb3f51856",
+        "evidence/jma_epsw/local/official_rolling/gefcom_task_04/d1/test_predictions.csv.gz": "d857b24989633b6c4355a7c3b75e94f4831a35d8662a6d7bc0db17d52fd93b6e",
+        "references/online_bias/trace/local/gefcom_task_04/d1/official.csv.gz": "5047a7110f0fc91a3c47225cf90a45208813b76f148766748ea01634e852bdec",
+        "references/online_bias/trace/local/gefcom_task_04/d1/official.json": "68c3bc7e7e4a480bae9d7dfce1f1e34e0cce92c659e92bca8edd087c19e82f3f"
+      }
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "task": 5,
+      "observed": 2223,
+      "three_site_points": 2223,
+      "all_three_daylight_points": 735,
+      "accuracy_pct": {
+        "incumbent": 89.07596115766074,
+        "ideal_additive_region": 92.60087330031548,
+        "ideal_transmission_region": 92.92771229833211,
+        "ideal_untuned_member": 89.3272658074684,
+        "ideal_convex_range": 89.32734318293191
+      },
+      "sum_squared_errors": {
+        "incumbent": 27.292947573130917,
+        "ideal_additive_region": 12.241219592572577,
+        "ideal_transmission_region": 11.233481334710314,
+        "ideal_untuned_member": 26.078284456025386,
+        "ideal_convex_range": 26.07797609445815
+      },
+      "fraction_sse_common_3_station_additive": 0.5514878134810295,
+      "fraction_sse_common_clear_sky_proportional": 0.5884108411299139,
+      "five_largest_error_dates_shares": {
+        "2013-08-25": 0.11115684716605455,
+        "2013-08-24": 0.10332978332455574,
+        "2013-08-09": 0.07377387541702743,
+        "2013-08-11": 0.0713621144430588,
+        "2013-08-10": 0.0658621816314477
+      },
+      "input_digests": {
+        "evidence/online_bias/utc/official_rolling/gefcom_task_05/4h/test_predictions.csv.gz": "46c08b238b44217b0fb615753ac2516c43d5327fcddfc03e986522ee146ff6db",
+        "evidence/canberra_taf/utc/official_rolling/gefcom_task_05/4h/test_predictions.csv.gz": "39633be49eaceac68487c1811a0b5e777fa9039a9d5f828ee2f4dfc6e0dbe024",
+        "evidence/cfs_shortwave/utc/official_rolling/gefcom_task_05/4h/test_predictions.csv.gz": "a0526ef681aae5fd4d40beb509f8077b16ed9a23cd91efcea8db975665e37768",
+        "evidence/cfs_interval/utc/official_rolling/gefcom_task_05/4h/test_predictions.csv.gz": "3cfd00f777085e800a9f1585b5725f1ab9be2470b28f878c7cd9250253fde147",
+        "evidence/cfs_atmosphere/utc/official_rolling/gefcom_task_05/4h/test_predictions.csv.gz": "1e8efa85be7a1fb08625317d5d8bba31b399c24b58e6dc36f4911da0af968f73",
+        "evidence/mtsat_sensor/utc/official_rolling/gefcom_task_05/4h/test_predictions.csv.gz": "715bde8de9612b115ba2573f8c57e7252224fd677166d799cff1c8df0d80bbbe",
+        "evidence/mtsat_visible_extended/utc/official_rolling/gefcom_task_05/4h/test_predictions.csv.gz": "58a481962015e43873c920eaaffd717525a89bfdf9fa0f3ca12e837f5f12632e",
+        "evidence/jma_eps1/utc/official_rolling/gefcom_task_05/4h/test_predictions.csv.gz": "2daad5d06e53aa7d9cdca17c55c4a386dd331362f5d7b704e0beeb1ccf871ff5",
+        "evidence/jma_epsw/utc/official_rolling/gefcom_task_05/4h/test_predictions.csv.gz": "3b9414b9bacbcbdff16422d4c5bc9a09b7ff8d74241f820f63aef4d269e992f6",
+        "references/online_bias/trace/utc/gefcom_task_05/4h/official.csv.gz": "5531f332d1fdbe3065cb139a29b123458fc9cbec5038af3fb47001bfde95c50a",
+        "references/online_bias/trace/utc/gefcom_task_05/4h/official.json": "b16bd83746f4fc7da878415c54631503e794b83dbd0b3243dad6fc740c33e4d0"
+      }
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "task": 5,
+      "observed": 2232,
+      "three_site_points": 2232,
+      "all_three_daylight_points": 744,
+      "accuracy_pct": {
+        "incumbent": 89.1155180252597,
+        "ideal_additive_region": 92.59803600138264,
+        "ideal_transmission_region": 92.88255531553257,
+        "ideal_untuned_member": 89.37787932640659,
+        "ideal_convex_range": 89.37790946527744
+      },
+      "sum_squared_errors": {
+        "incumbent": 27.124803036682167,
+        "ideal_additive_region": 12.321445205200828,
+        "ideal_transmission_region": 11.440435130797383,
+        "ideal_untuned_member": 25.87864810381567,
+        "ideal_convex_range": 25.87850151432382
+      },
+      "fraction_sse_common_3_station_additive": 0.5457498737027529,
+      "fraction_sse_common_clear_sky_proportional": 0.578229743628887,
+      "five_largest_error_dates_shares": {
+        "2013-08-24": 0.1029355924167742,
+        "2013-08-25": 0.09636015482413754,
+        "2013-08-05": 0.06907996293333164,
+        "2013-08-09": 0.0680537189345543,
+        "2013-08-10": 0.0640326344485972
+      },
+      "input_digests": {
+        "evidence/online_bias/utc/official_rolling/gefcom_task_05/d1/test_predictions.csv.gz": "fc1d7fade7c4211288a6d1a5014c2569130bbb175f18a3bb1cd96e94eb950fdb",
+        "evidence/canberra_taf/utc/official_rolling/gefcom_task_05/d1/test_predictions.csv.gz": "411b8ba216f1fd6edff77a37d74190a32fe2c9f7decb7bad9221781a578f8c45",
+        "evidence/cfs_shortwave/utc/official_rolling/gefcom_task_05/d1/test_predictions.csv.gz": "af365a73a12acbeaa953b83e74de982ddfae7e9d733bcd023d7e846be95afb17",
+        "evidence/cfs_interval/utc/official_rolling/gefcom_task_05/d1/test_predictions.csv.gz": "bbaf0aad3b356728c6ac2fae552c589d1e3b365530d4314a328c91cd9caa397d",
+        "evidence/cfs_atmosphere/utc/official_rolling/gefcom_task_05/d1/test_predictions.csv.gz": "9158cb718e868622c46a4b0abc7535a8735e0e2ec85c37840f4412414b89a65c",
+        "evidence/mtsat_sensor/utc/official_rolling/gefcom_task_05/d1/test_predictions.csv.gz": "53615b074b7dfe54adc0e325739991b94caabf36be2e9b5a32e543403a8efddc",
+        "evidence/mtsat_visible_extended/utc/official_rolling/gefcom_task_05/d1/test_predictions.csv.gz": "ac4ed7aba9ae8743e6fc4a416f2d5533d0956b69e7b968533fe9bd707a209662",
+        "evidence/jma_eps1/utc/official_rolling/gefcom_task_05/d1/test_predictions.csv.gz": "67aa43237d88aa4288b399166a8b24c500283969f96c2cc53d499faa4a571cbe",
+        "evidence/jma_epsw/utc/official_rolling/gefcom_task_05/d1/test_predictions.csv.gz": "fa2ab11d8a9816e70c221bcf251c75e7a45bcf9a1dba32e9f11761196af9e88a",
+        "references/online_bias/trace/utc/gefcom_task_05/d1/official.csv.gz": "39352196950e401a3f23bab296dfadfe0c1d14d7597a80821e63bd7cd610e574",
+        "references/online_bias/trace/utc/gefcom_task_05/d1/official.json": "1e614530f57ab628bd441d32835e585bc857c7a5e934392ebf1195f7febce5c3"
+      }
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "task": 5,
+      "observed": 2160,
+      "three_site_points": 2160,
+      "all_three_daylight_points": 720,
+      "accuracy_pct": {
+        "incumbent": 88.34455857814623,
+        "ideal_additive_region": 92.43109176326087,
+        "ideal_transmission_region": 92.72346677527513,
+        "ideal_untuned_member": 88.6317564438819,
+        "ideal_convex_range": 88.6317697021851
+      },
+      "sum_squared_errors": {
+        "incumbent": 30.01350828218956,
+        "ideal_additive_region": 12.464173239812057,
+        "ideal_transmission_region": 11.569105955509398,
+        "ideal_untuned_member": 28.56658995246767,
+        "ideal_convex_range": 28.56652284563704
+      },
+      "fraction_sse_common_3_station_additive": 0.5847145517737267,
+      "fraction_sse_common_clear_sky_proportional": 0.6145366997174846,
+      "five_largest_error_dates_shares": {
+        "2013-08-25": 0.10150472496778205,
+        "2013-08-24": 0.09826715488800121,
+        "2013-08-05": 0.09779543413639276,
+        "2013-08-06": 0.06506004514174425,
+        "2013-08-09": 0.06443624555666225
+      },
+      "input_digests": {
+        "evidence/online_bias/local/official_rolling/gefcom_task_05/d1/test_predictions.csv.gz": "ecb7c7a4a9458bd54fd6350d5d51e0632230225e8f92f13031f02d1b954f1b6c",
+        "evidence/canberra_taf/local/official_rolling/gefcom_task_05/d1/test_predictions.csv.gz": "45afce88c4dd83f2ff3839ac79af3c199645f9e98c3dc262dcf12164e3c38373",
+        "evidence/cfs_shortwave/local/official_rolling/gefcom_task_05/d1/test_predictions.csv.gz": "4a9ab4c1cf9c64edcb4767e4daa514c522fc44294aae707fb733467e2e331f81",
+        "evidence/cfs_interval/local/official_rolling/gefcom_task_05/d1/test_predictions.csv.gz": "c401d57176ace40359b706f1ed8b769e9a28a4f07a5a1e25dead640e524db940",
+        "evidence/cfs_atmosphere/local/official_rolling/gefcom_task_05/d1/test_predictions.csv.gz": "6d9c43dea0b42d79fc0b0e61ee9749d5db4306bdf5d9e36563cf469f1a89c22f",
+        "evidence/mtsat_sensor/local/official_rolling/gefcom_task_05/d1/test_predictions.csv.gz": "4935b14f312ce9a617a7ff5d134befe69c0506b4d2746217375f2456ed891818",
+        "evidence/mtsat_visible_extended/local/official_rolling/gefcom_task_05/d1/test_predictions.csv.gz": "2555c64788b34c99c6629bc98d08d603a197c40a6cdbe1e17561f48b1ec4efb1",
+        "evidence/jma_eps1/local/official_rolling/gefcom_task_05/d1/test_predictions.csv.gz": "06ecd259512fb7774cab5f483273357eed104a6f7c5afb7200186a5f8d9ca003",
+        "evidence/jma_epsw/local/official_rolling/gefcom_task_05/d1/test_predictions.csv.gz": "e12e184145327b4329bd05b561e39b5ff86eff5fd3f11cbf0c9e7037dd448a83",
+        "references/online_bias/trace/local/gefcom_task_05/d1/official.csv.gz": "404a90f41b4544b32b93cf160eb8138b9e18194c3ed575e3936958c66eafffdf",
+        "references/online_bias/trace/local/gefcom_task_05/d1/official.json": "21ccc16ed857ebf1902c89bab7823207d4d42bf161ffd41fd6104d1b10a20307"
+      }
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "task": 6,
+      "observed": 2151,
+      "three_site_points": 2151,
+      "all_three_daylight_points": 777,
+      "accuracy_pct": {
+        "incumbent": 91.83965413927677,
+        "ideal_additive_region": 95.76285160410994,
+        "ideal_transmission_region": 95.91677570325314,
+        "ideal_untuned_member": 91.97045912635176,
+        "ideal_convex_range": 91.97046951733107
+      },
+      "sum_squared_errors": {
+        "incumbent": 14.338119378072332,
+        "ideal_additive_region": 3.864364896158919,
+        "ideal_transmission_region": 3.5874594525199965,
+        "ideal_untuned_member": 13.882051329908695,
+        "ideal_convex_range": 13.882014994993177
+      },
+      "fraction_sse_common_3_station_additive": 0.7304831411803702,
+      "fraction_sse_common_clear_sky_proportional": 0.7497956769695756,
+      "five_largest_error_dates_shares": {
+        "2013-09-22": 0.16390137287004408,
+        "2013-09-19": 0.0862896192585601,
+        "2013-09-14": 0.07894377879612,
+        "2013-09-05": 0.06296948585521349,
+        "2013-09-20": 0.061108690706674226
+      },
+      "input_digests": {
+        "evidence/online_bias/utc/official_rolling/gefcom_task_06/4h/test_predictions.csv.gz": "ea2a9397524b8430569d586b3035061bffa748472ceecf6ec84bff2174876aa2",
+        "evidence/canberra_taf/utc/official_rolling/gefcom_task_06/4h/test_predictions.csv.gz": "753dc70fc9a39f09f8b43c1a728bc163ca1f0a68f6c242e41818c529023d5882",
+        "evidence/cfs_shortwave/utc/official_rolling/gefcom_task_06/4h/test_predictions.csv.gz": "3fa5441b36fb68080392800a62e06c36e99b2890601ecba55a81babe467fee6a",
+        "evidence/cfs_interval/utc/official_rolling/gefcom_task_06/4h/test_predictions.csv.gz": "399a7f230367d04e162db93a2f777bdf9cb19a66070115d446ee58dd1c7c7fdc",
+        "evidence/cfs_atmosphere/utc/official_rolling/gefcom_task_06/4h/test_predictions.csv.gz": "c1230ea423ecf8d9b283d523786d9f9b522b235a8368805ae954e66586abb1a7",
+        "evidence/mtsat_sensor/utc/official_rolling/gefcom_task_06/4h/test_predictions.csv.gz": "2719fe47fb78491192f5638c9ae4085658e83019791308999699414e2ac7fb07",
+        "evidence/mtsat_visible_extended/utc/official_rolling/gefcom_task_06/4h/test_predictions.csv.gz": "bc1b88bc716b7fc292c680bc7ad885cca3724b30d956108caad0b3981258ba64",
+        "evidence/jma_eps1/utc/official_rolling/gefcom_task_06/4h/test_predictions.csv.gz": "876c77c0aab4d2df81cedc4677f47db5e59a19baec21eff34ff9124c6781c3bd",
+        "evidence/jma_epsw/utc/official_rolling/gefcom_task_06/4h/test_predictions.csv.gz": "1575ec480e0db3935c35838fcad0e2347b313e639991c458b46e6794fabd6279",
+        "references/online_bias/trace/utc/gefcom_task_06/4h/official.csv.gz": "acb53e08c69cce986edc86b67bbaae48d3216cd00febecca4c25352a66acc530",
+        "references/online_bias/trace/utc/gefcom_task_06/4h/official.json": "4198ab169cd9655de4d3a42f70cf048a5c445dbf760b7042032a5ea5cdd6b458"
+      }
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "task": 6,
+      "observed": 2160,
+      "three_site_points": 2160,
+      "all_three_daylight_points": 786,
+      "accuracy_pct": {
+        "incumbent": 91.44492603684365,
+        "ideal_additive_region": 95.6210438046916,
+        "ideal_transmission_region": 95.82989447088049,
+        "ideal_untuned_member": 91.84243695490464,
+        "ideal_convex_range": 91.84274973703859
+      },
+      "sum_squared_errors": {
+        "incumbent": 15.829267923506073,
+        "ideal_additive_region": 4.15808233024463,
+        "ideal_transmission_region": 3.7574482389847508,
+        "ideal_untuned_member": 14.395739469417,
+        "ideal_convex_range": 14.394637221198023
+      },
+      "fraction_sse_common_3_station_additive": 0.7373168266316359,
+      "fraction_sse_common_clear_sky_proportional": 0.7626265309840999,
+      "five_largest_error_dates_shares": {
+        "2013-09-22": 0.12536500474957482,
+        "2013-09-17": 0.0984502394943069,
+        "2013-09-19": 0.08065738126789455,
+        "2013-09-06": 0.0744080288568379,
+        "2013-09-05": 0.062191544016103315
+      },
+      "input_digests": {
+        "evidence/online_bias/utc/official_rolling/gefcom_task_06/d1/test_predictions.csv.gz": "189654785b82d616c75a7c436b630d5d0faa3f47cf340449f0986a665c170fb1",
+        "evidence/canberra_taf/utc/official_rolling/gefcom_task_06/d1/test_predictions.csv.gz": "8f566323042d60ca2e1f935371a7e4c0df5a29ff71588b482513a221e1b65730",
+        "evidence/cfs_shortwave/utc/official_rolling/gefcom_task_06/d1/test_predictions.csv.gz": "afc0485a8daecfb6b3a7dd92c3db1a44c424b5f3040815cffc65dbf143cd1de0",
+        "evidence/cfs_interval/utc/official_rolling/gefcom_task_06/d1/test_predictions.csv.gz": "7a7327f1655d7dfcd4a2a177e7f5dcc9e338e4e4d334bd6eb76f07b655faccc7",
+        "evidence/cfs_atmosphere/utc/official_rolling/gefcom_task_06/d1/test_predictions.csv.gz": "e34324d4432d26e3f5a639ee8cb7d0c8d389b36cca00d959a5f08c107f28e507",
+        "evidence/mtsat_sensor/utc/official_rolling/gefcom_task_06/d1/test_predictions.csv.gz": "ef713ad9e960007989e9550bb57660585c6f51ff5e733833e967cbda912cc330",
+        "evidence/mtsat_visible_extended/utc/official_rolling/gefcom_task_06/d1/test_predictions.csv.gz": "4a724e3aedc75e1dbb04af32d4bd045508195a3342d568b3b5c03735bd6523fc",
+        "evidence/jma_eps1/utc/official_rolling/gefcom_task_06/d1/test_predictions.csv.gz": "da750eb45c04dac1e628cb6eaa0b60c346d5112b6cf5cb3427c12d5a8d5940df",
+        "evidence/jma_epsw/utc/official_rolling/gefcom_task_06/d1/test_predictions.csv.gz": "84459b6af890e4c86b1f513c60e5b1ba8513bea00297c53b19ecf50d9bd7b9ee",
+        "references/online_bias/trace/utc/gefcom_task_06/d1/official.csv.gz": "d3498beffbffd01229d6b668ce509d277979636119a0c1d4e9328152b2c1ad18",
+        "references/online_bias/trace/utc/gefcom_task_06/d1/official.json": "a02d7de3dc0ed8f37adf5e8bd88bbe7ca528626ec517806caffa8c7d0e4395db"
+      }
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "task": 6,
+      "observed": 2088,
+      "three_site_points": 2088,
+      "all_three_daylight_points": 759,
+      "accuracy_pct": {
+        "incumbent": 91.8678561999085,
+        "ideal_additive_region": 95.61522592193577,
+        "ideal_transmission_region": 95.81580316636973,
+        "ideal_untuned_member": 92.14390179945268,
+        "ideal_convex_range": 92.14397746674223
+      },
+      "sum_squared_errors": {
+        "incumbent": 13.828256455087303,
+        "ideal_additive_region": 4.020209113102377,
+        "ideal_transmission_region": 3.657804121515642,
+        "ideal_untuned_member": 12.90481847611785,
+        "ideal_convex_range": 12.90457092949637
+      },
+      "fraction_sse_common_3_station_additive": 0.7092757770179063,
+      "fraction_sse_common_clear_sky_proportional": 0.7354833464800281,
+      "five_largest_error_dates_shares": {
+        "2013-09-22": 0.115451377118294,
+        "2013-09-17": 0.11051457604680308,
+        "2013-09-19": 0.07912267043853997,
+        "2013-09-18": 0.06745583724501793,
+        "2013-09-20": 0.06688893036014112
+      },
+      "input_digests": {
+        "evidence/online_bias/local/official_rolling/gefcom_task_06/d1/test_predictions.csv.gz": "75d59d01faaccf7aa4b84a192a9890263295fbfc0c001a899d167f2f4dc161d5",
+        "evidence/canberra_taf/local/official_rolling/gefcom_task_06/d1/test_predictions.csv.gz": "34a640b721fd3978037ae6389920540dfc3fef8dfc9020c8f529696be117bbd7",
+        "evidence/cfs_shortwave/local/official_rolling/gefcom_task_06/d1/test_predictions.csv.gz": "25db2d8044607cbeecfe8ff7af2c710a2ecd2203d33f9d2352d5a69d9fd64b79",
+        "evidence/cfs_interval/local/official_rolling/gefcom_task_06/d1/test_predictions.csv.gz": "2306e64841151fabe940c0af9ea93fdacb5ac549076927a9f8f00efcd40f5fe9",
+        "evidence/cfs_atmosphere/local/official_rolling/gefcom_task_06/d1/test_predictions.csv.gz": "a7e55b1cd06520b26f42ac9b052230568d39321e07b997589d06052c2c7f7b35",
+        "evidence/mtsat_sensor/local/official_rolling/gefcom_task_06/d1/test_predictions.csv.gz": "cd03606c53026faa1eb2464388b7ca67c92f3d8ce0d9fbdecd41caebe0b2c268",
+        "evidence/mtsat_visible_extended/local/official_rolling/gefcom_task_06/d1/test_predictions.csv.gz": "b2a91afe5a445ec589547137899366c01913d1be725b598d1eff3a01678d0216",
+        "evidence/jma_eps1/local/official_rolling/gefcom_task_06/d1/test_predictions.csv.gz": "466b41a9d37661f6f36263f374215802ef943a1688da386f41b5ee995ce804f3",
+        "evidence/jma_epsw/local/official_rolling/gefcom_task_06/d1/test_predictions.csv.gz": "2b60882ed6cdf1dc54e0e99202f4e08160172508f0fccd436704c64fb3866b67",
+        "references/online_bias/trace/local/gefcom_task_06/d1/official.csv.gz": "000fa24e9b90d83e2f90836e8d24d292d5a87b3680187ab58652aa7fb9abc692",
+        "references/online_bias/trace/local/gefcom_task_06/d1/official.json": "4e0220e85773347d46b020ede7c0f0c550cffb4c97cfd8a269aa369c0def334e"
+      }
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "task": 7,
+      "observed": 2223,
+      "three_site_points": 2223,
+      "all_three_daylight_points": 828,
+      "accuracy_pct": {
+        "incumbent": 92.39122398157988,
+        "ideal_additive_region": 95.81920948899342,
+        "ideal_transmission_region": 95.92820285295474,
+        "ideal_untuned_member": 92.45741365854461,
+        "ideal_convex_range": 92.45741422433288
+      },
+      "sum_squared_errors": {
+        "incumbent": 13.040770200208026,
+        "ideal_additive_region": 3.9034709533221275,
+        "ideal_transmission_region": 3.7215180675468362,
+        "ideal_untuned_member": 12.818554194193494,
+        "ideal_convex_range": 12.81855235953025
+      },
+      "fraction_sse_common_3_station_additive": 0.7006717476503145,
+      "fraction_sse_common_clear_sky_proportional": 0.7146243657075201,
+      "five_largest_error_dates_shares": {
+        "2013-10-20": 0.10919568937749104,
+        "2013-10-17": 0.10583598619689669,
+        "2013-10-23": 0.08969044467848009,
+        "2013-10-03": 0.07647016118016244,
+        "2013-10-22": 0.0624886761967694
+      },
+      "input_digests": {
+        "evidence/online_bias/utc/official_rolling/gefcom_task_07/4h/test_predictions.csv.gz": "dac9ab797e43cf3b1070c03c0fe87e047653923432bc8ccab284cd73acf9c87d",
+        "evidence/canberra_taf/utc/official_rolling/gefcom_task_07/4h/test_predictions.csv.gz": "f0d6827229a61cd8364dedabac9c7516908e26ca698afcae5609a1d378cd4ee9",
+        "evidence/cfs_shortwave/utc/official_rolling/gefcom_task_07/4h/test_predictions.csv.gz": "f93e819a51ac2ccc58ed062a38382a5a25e032a176a742e4dde2dc52431ef806",
+        "evidence/cfs_interval/utc/official_rolling/gefcom_task_07/4h/test_predictions.csv.gz": "382a93d7c1e221e470e1ad60432df07c2065c0bad317254ac7ea24936ff034fb",
+        "evidence/cfs_atmosphere/utc/official_rolling/gefcom_task_07/4h/test_predictions.csv.gz": "5d6b47952d31634c248b0f6e3809a2d15224e8772a92ba24b6eec3a71507ca54",
+        "evidence/mtsat_sensor/utc/official_rolling/gefcom_task_07/4h/test_predictions.csv.gz": "6f012a26e5354dc94735f28280e97a572812e7ca076d17f37536849340d68981",
+        "evidence/mtsat_visible_extended/utc/official_rolling/gefcom_task_07/4h/test_predictions.csv.gz": "b24c02e49e69c1a021fc6dce9287a02baaac2ebbb4323bc748c74d1d26d579af",
+        "evidence/jma_eps1/utc/official_rolling/gefcom_task_07/4h/test_predictions.csv.gz": "2c6b019d4e693d4e8e5f4c17b57569bfaf048bbafc08e22e97620a825d17c2e9",
+        "evidence/jma_epsw/utc/official_rolling/gefcom_task_07/4h/test_predictions.csv.gz": "b4eb5fae96e5924993f8a53938e631887649024155289dadc2c8238426a4f171",
+        "references/online_bias/trace/utc/gefcom_task_07/4h/official.csv.gz": "cd35ad13d15fd7778d0ae8b278f93449f66f7a18d2ba6dffdd8a924b7a043cb5",
+        "references/online_bias/trace/utc/gefcom_task_07/4h/official.json": "b4364e4c7df4334646bef9a008e884a4d1cdf219628a894561b9d790f1bb4915"
+      }
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "task": 7,
+      "observed": 2232,
+      "three_site_points": 2232,
+      "all_three_daylight_points": 837,
+      "accuracy_pct": {
+        "incumbent": 91.82632193935218,
+        "ideal_additive_region": 95.60752262652717,
+        "ideal_transmission_region": 95.76896021678577,
+        "ideal_untuned_member": 91.99055100837613,
+        "ideal_convex_range": 91.9905616556008
+      },
+      "sum_squared_errors": {
+        "incumbent": 15.121166737300829,
+        "ideal_additive_region": 4.332956021021894,
+        "ideal_transmission_region": 4.0524958851572315,
+        "ideal_untuned_member": 14.523091774060656,
+        "ideal_convex_range": 14.523054490207333
+      },
+      "fraction_sse_common_3_station_additive": 0.7134509461936309,
+      "fraction_sse_common_clear_sky_proportional": 0.731998465755916,
+      "five_largest_error_dates_shares": {
+        "2013-10-20": 0.092197185797502,
+        "2013-10-17": 0.08395863513055911,
+        "2013-10-03": 0.08394760911916291,
+        "2013-10-23": 0.0836604529146954,
+        "2013-10-28": 0.0640123149672042
+      },
+      "input_digests": {
+        "evidence/online_bias/utc/official_rolling/gefcom_task_07/d1/test_predictions.csv.gz": "6a919e8846c3606a496a9fd5990efb1a05075769b854702286c017eb8ec67be4",
+        "evidence/canberra_taf/utc/official_rolling/gefcom_task_07/d1/test_predictions.csv.gz": "2ecf075f2bafd796d055774d43c3d389e4c4f2796eafcbae99a46ab7d504a0fe",
+        "evidence/cfs_shortwave/utc/official_rolling/gefcom_task_07/d1/test_predictions.csv.gz": "83ac3cf2dcab6d311270f198645c9c93cf6259107be95100a37a37619f4f7ca1",
+        "evidence/cfs_interval/utc/official_rolling/gefcom_task_07/d1/test_predictions.csv.gz": "4fd1ea89d391435c8acdd57c47bbb154832fcb5978494ee2f04126b499fed13b",
+        "evidence/cfs_atmosphere/utc/official_rolling/gefcom_task_07/d1/test_predictions.csv.gz": "05987bd1360b06b8c636455bb4c266dec15902385e6a16fcd1d9571ec554e738",
+        "evidence/mtsat_sensor/utc/official_rolling/gefcom_task_07/d1/test_predictions.csv.gz": "e89dd312ff81582ceba7f4b411f04961c31d5c0c737b4531fa2b2508106a7a88",
+        "evidence/mtsat_visible_extended/utc/official_rolling/gefcom_task_07/d1/test_predictions.csv.gz": "b44deb84718649a9e5e77d189fc72645868ea05590106ec1f91eb1fffad9d54a",
+        "evidence/jma_eps1/utc/official_rolling/gefcom_task_07/d1/test_predictions.csv.gz": "f0c71e4ac14c2dd6d283f7f174e750065118b2de1b052c90dd01331e07463d0c",
+        "evidence/jma_epsw/utc/official_rolling/gefcom_task_07/d1/test_predictions.csv.gz": "08f0ea6ea5de0a658ce30677cb2a34c7dbb5992ea5b5f2d22f0bc4cfe524747e",
+        "references/online_bias/trace/utc/gefcom_task_07/d1/official.csv.gz": "5f58c8c62c8356836839af56367b3ee3b61b2376bb27b5eae621b7287d239ecb",
+        "references/online_bias/trace/utc/gefcom_task_07/d1/official.json": "8a8ba350e63af07861cec573dfdd87c0887d496325ecc4c58d0ad620b9a8b46b"
+      }
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "task": 7,
+      "observed": 2160,
+      "three_site_points": 2160,
+      "all_three_daylight_points": 810,
+      "accuracy_pct": {
+        "incumbent": 92.11844346379331,
+        "ideal_additive_region": 95.71961802368955,
+        "ideal_transmission_region": 95.82644105260813,
+        "ideal_untuned_member": 92.51475114635966,
+        "ideal_convex_range": 92.51495761542022
+      },
+      "sum_squared_errors": {
+        "incumbent": 13.58983689054143,
+        "ideal_additive_region": 3.971276009425795,
+        "ideal_transmission_region": 3.7958674287362406,
+        "ideal_untuned_member": 12.277808779583811,
+        "ideal_convex_range": 12.277171937803692
+      },
+      "fraction_sse_common_3_station_additive": 0.7077760357675952,
+      "fraction_sse_common_clear_sky_proportional": 0.7206833710139541,
+      "five_largest_error_dates_shares": {
+        "2013-10-17": 0.10695880728227058,
+        "2013-10-20": 0.10622176053187322,
+        "2013-10-03": 0.09054539948522533,
+        "2013-10-21": 0.07199637815770478,
+        "2013-10-23": 0.0674656676277056
+      },
+      "input_digests": {
+        "evidence/online_bias/local/official_rolling/gefcom_task_07/d1/test_predictions.csv.gz": "7a51ddf8b5d4a53cd11a4597a5e6d165aadf4e3484e170d286d99bc5bdf7f530",
+        "evidence/canberra_taf/local/official_rolling/gefcom_task_07/d1/test_predictions.csv.gz": "429be79bcdaa3abb491ba9ea3a17da39aaca0bd1a798a11789ecf65a59109d64",
+        "evidence/cfs_shortwave/local/official_rolling/gefcom_task_07/d1/test_predictions.csv.gz": "853cd0d6f0d497e7a58d7026d92f9e2ec82e5ca497ab7e5f7fe1fe3341d75a0d",
+        "evidence/cfs_interval/local/official_rolling/gefcom_task_07/d1/test_predictions.csv.gz": "abd9a4e13014545936ca32d2f3528c16c8505f76fea1df0e8435ebbe65db30e0",
+        "evidence/cfs_atmosphere/local/official_rolling/gefcom_task_07/d1/test_predictions.csv.gz": "3226e543ee7f52f3e49175b98642b4c52f00b81aea323f9155d9d10d00b64d4c",
+        "evidence/mtsat_sensor/local/official_rolling/gefcom_task_07/d1/test_predictions.csv.gz": "1d65a52d4b596f535a4f6e6884ff98dbb4168fc0aee7bf65dc016ece79e1213f",
+        "evidence/mtsat_visible_extended/local/official_rolling/gefcom_task_07/d1/test_predictions.csv.gz": "d1bc9fa8b5752b24b6281746e9ded7927c4ff2c0c9a29cedd8b2011c042cd8fa",
+        "evidence/jma_eps1/local/official_rolling/gefcom_task_07/d1/test_predictions.csv.gz": "31cb6c1673ae6f4eca6c192a345a8a47d362a4cb4a0a9e244144143eb9c6e985",
+        "evidence/jma_epsw/local/official_rolling/gefcom_task_07/d1/test_predictions.csv.gz": "cebf971e84933f1cfed172362e347291da7d87f7b4b6f551e21659aa82704e8b",
+        "references/online_bias/trace/local/gefcom_task_07/d1/official.csv.gz": "3fbe28e32c2bfea252b107602130c330ce569533d69a33569036df9aae20456a",
+        "references/online_bias/trace/local/gefcom_task_07/d1/official.json": "27da500c85740f8a5c9d9d16345937245318ee5246ea110bde47bdd622539b30"
+      }
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "task": 8,
+      "observed": 2151,
+      "three_site_points": 2151,
+      "all_three_daylight_points": 801,
+      "accuracy_pct": {
+        "incumbent": 92.17184713189303,
+        "ideal_additive_region": 95.67060631272588,
+        "ideal_transmission_region": 95.61754719571232,
+        "ideal_untuned_member": 92.17184713189303,
+        "ideal_convex_range": 92.17184713189303
+      },
+      "sum_squared_errors": {
+        "incumbent": 13.229730518214204,
+        "ideal_additive_region": 4.068147393644734,
+        "ideal_transmission_region": 4.165876133841058,
+        "ideal_untuned_member": 13.229730518214204,
+        "ideal_convex_range": 13.229730518214204
+      },
+      "fraction_sse_common_3_station_additive": 0.6924996024640215,
+      "fraction_sse_common_clear_sky_proportional": 0.6851125479762695,
+      "five_largest_error_dates_shares": {
+        "2013-11-29": 0.10611585592172158,
+        "2013-11-10": 0.1006539662729852,
+        "2013-11-21": 0.07635124424653163,
+        "2013-11-02": 0.07054073953059428,
+        "2013-11-28": 0.06927680717808427
+      },
+      "input_digests": {
+        "evidence/online_bias/utc/official_rolling/gefcom_task_08/4h/test_predictions.csv.gz": "aa7778b7250f171bf3b205ba76e37b7894af862b6ae1b9c6e8eca26026043feb",
+        "evidence/canberra_taf/utc/official_rolling/gefcom_task_08/4h/test_predictions.csv.gz": "216a2a15ad19f6bcaac43e897cccc24bf66bb55ab2c99eaeafab974490addef0",
+        "evidence/cfs_shortwave/utc/official_rolling/gefcom_task_08/4h/test_predictions.csv.gz": "4e393586b4187da8ac6910519e2b429d6b29c18cc95cdcf0ba7b244d2a2aac24",
+        "evidence/cfs_interval/utc/official_rolling/gefcom_task_08/4h/test_predictions.csv.gz": "267e2d760eba5c2754368dd4845c51110edbfbaaf12a8475181dd51f2fdd7873",
+        "evidence/cfs_atmosphere/utc/official_rolling/gefcom_task_08/4h/test_predictions.csv.gz": "309be2ec6e4c029f17ce9b533d11edd4410106313c3e358f5a56bd590f330da8",
+        "evidence/mtsat_sensor/utc/official_rolling/gefcom_task_08/4h/test_predictions.csv.gz": "69559c648ccac26fa77b9051f502e1bad0f30a29217e830d4856a9c6598e387f",
+        "evidence/mtsat_visible_extended/utc/official_rolling/gefcom_task_08/4h/test_predictions.csv.gz": "32ca97ff03f0b998471ef0c17edde7911cc8cd9c2f40e09c8b04b88f272088c4",
+        "evidence/jma_eps1/utc/official_rolling/gefcom_task_08/4h/test_predictions.csv.gz": "30f3fc4d1acb9374251ba11b03558ba7c6a2f4204412c7d5fbbcbc2de94c9b72",
+        "evidence/jma_epsw/utc/official_rolling/gefcom_task_08/4h/test_predictions.csv.gz": "e8e4cb14653aa17727f580830fcbc6adddcd4190d8f6bcbb321a4d362b2e6d3f",
+        "references/online_bias/trace/utc/gefcom_task_08/4h/official.csv.gz": "34936303337f75fe69a92b1a9f44512807e3ba7d5fab1387264cbe6f1aef093c",
+        "references/online_bias/trace/utc/gefcom_task_08/4h/official.json": "1cafcc870f4c801a821a9df6b3712e964312c99e8914fad59e4094ff0bad1ba1"
+      }
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "task": 8,
+      "observed": 2160,
+      "three_site_points": 2160,
+      "all_three_daylight_points": 810,
+      "accuracy_pct": {
+        "incumbent": 91.59773459138432,
+        "ideal_additive_region": 95.44597364308353,
+        "ideal_transmission_region": 95.3904456973644,
+        "ideal_untuned_member": 91.7492135926414,
+        "ideal_convex_range": 91.74921635350732
+      },
+      "sum_squared_errors": {
+        "incumbent": 15.308271575840974,
+        "ideal_additive_region": 4.520812776828379,
+        "ideal_transmission_region": 4.64002186649932,
+        "ideal_untuned_member": 14.764167494353002,
+        "ideal_convex_range": 14.764157850479517
+      },
+      "fraction_sse_common_3_station_additive": 0.7046816974449956,
+      "fraction_sse_common_clear_sky_proportional": 0.6968944636557106,
+      "five_largest_error_dates_shares": {
+        "2013-11-10": 0.1267231631513618,
+        "2013-11-02": 0.0906317289473953,
+        "2013-11-21": 0.08239949521515555,
+        "2013-11-22": 0.06524960622057784,
+        "2013-11-28": 0.06380012026073972
+      },
+      "input_digests": {
+        "evidence/online_bias/utc/official_rolling/gefcom_task_08/d1/test_predictions.csv.gz": "0786c1c9a7dc2cfbd1bcc62aa06ebb73ba07d6be00863ed88cf017f88fec5f33",
+        "evidence/canberra_taf/utc/official_rolling/gefcom_task_08/d1/test_predictions.csv.gz": "41ee615c7ca4d007b134d21dfe251e1cd5f567e3ebbf6efa9120bea7d1c639af",
+        "evidence/cfs_shortwave/utc/official_rolling/gefcom_task_08/d1/test_predictions.csv.gz": "e9048969384494017cd5457dfb644f5c9b94986fe105d14688c1622cb0965bcc",
+        "evidence/cfs_interval/utc/official_rolling/gefcom_task_08/d1/test_predictions.csv.gz": "27ebe5d377c8228d3402c99634a7ef94b507668408598c7fe774e268917e989d",
+        "evidence/cfs_atmosphere/utc/official_rolling/gefcom_task_08/d1/test_predictions.csv.gz": "03fe2f3177a10212904dbf08ec5dec60d622f285f3b9c8d75311163154d5faa4",
+        "evidence/mtsat_sensor/utc/official_rolling/gefcom_task_08/d1/test_predictions.csv.gz": "9731f804ed5640ff682878afdb5b015c9ce6237c714f70c9f4fce4f3a769b02c",
+        "evidence/mtsat_visible_extended/utc/official_rolling/gefcom_task_08/d1/test_predictions.csv.gz": "060a97c6388a7c517e0df176e744a329d5e5d1424fb33261bafa8c6ee17ced4a",
+        "evidence/jma_eps1/utc/official_rolling/gefcom_task_08/d1/test_predictions.csv.gz": "5fddf9b5ef2d65b513a08e81f98aa51f8c79c35dd8368f31b04da4525934788b",
+        "evidence/jma_epsw/utc/official_rolling/gefcom_task_08/d1/test_predictions.csv.gz": "ec6f9a3db0ce694f0d2e5178c75dcb4c0495f65be9a439c3dc29475d20577c6c",
+        "references/online_bias/trace/utc/gefcom_task_08/d1/official.csv.gz": "b1baf01a6b4b6bdf527518182b74ac20b3cfe1e6068d9420dba3afeefdfcb04c",
+        "references/online_bias/trace/utc/gefcom_task_08/d1/official.json": "0ec0db0030287c97db7cd04f7923a5ca27583cb5dcd70a62f9e7a10cc80b5a2c"
+      }
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "task": 8,
+      "observed": 2088,
+      "three_site_points": 2088,
+      "all_three_daylight_points": 783,
+      "accuracy_pct": {
+        "incumbent": 91.29838751841898,
+        "ideal_additive_region": 95.4131407522388,
+        "ideal_transmission_region": 95.35951691198791,
+        "ideal_untuned_member": 91.66355245888151,
+        "ideal_convex_range": 91.66376573301524
+      },
+      "sum_squared_errors": {
+        "incumbent": 15.97967109393541,
+        "ideal_additive_region": 4.422633298029467,
+        "ideal_transmission_region": 4.551858332962604,
+        "ideal_untuned_member": 14.668607473761352,
+        "ideal_convex_range": 14.667922510377988
+      },
+      "fraction_sse_common_3_station_additive": 0.7232337717071072,
+      "fraction_sse_common_clear_sky_proportional": 0.7151469322362886,
+      "five_largest_error_dates_shares": {
+        "2013-11-10": 0.1673513843459845,
+        "2013-11-29": 0.09789134632962326,
+        "2013-11-02": 0.08753697465401314,
+        "2013-11-13": 0.07193510652482259,
+        "2013-11-28": 0.06005968649791818
+      },
+      "input_digests": {
+        "evidence/online_bias/local/official_rolling/gefcom_task_08/d1/test_predictions.csv.gz": "230e277b2daf0604ac188479bf904d173605ac3eaa7047115de1027a56180345",
+        "evidence/canberra_taf/local/official_rolling/gefcom_task_08/d1/test_predictions.csv.gz": "03b66c2b84366fd61560e219caf127c8493fb577ebbc79da18c272a65d1b9c5d",
+        "evidence/cfs_shortwave/local/official_rolling/gefcom_task_08/d1/test_predictions.csv.gz": "884f79660602dd081978f4a5d3802a0531fd0118b1408a2c462473acf34d9c9a",
+        "evidence/cfs_interval/local/official_rolling/gefcom_task_08/d1/test_predictions.csv.gz": "6d9802d93b8311876265504419f07f1fbafdf22042b74476955e580ffc757c3c",
+        "evidence/cfs_atmosphere/local/official_rolling/gefcom_task_08/d1/test_predictions.csv.gz": "42a54d7e9c0a69a0a33f733a34298bad91bd771c19cfc6dc61930bf0c8e4446c",
+        "evidence/mtsat_sensor/local/official_rolling/gefcom_task_08/d1/test_predictions.csv.gz": "ffac9627320bac7b52652698d7fee8af4b5e460081b09206cfc676176db71300",
+        "evidence/mtsat_visible_extended/local/official_rolling/gefcom_task_08/d1/test_predictions.csv.gz": "7bd415c679a2b3ef942f47c98d38985a8037a4bb16c98ff2f13ec065de08384f",
+        "evidence/jma_eps1/local/official_rolling/gefcom_task_08/d1/test_predictions.csv.gz": "e232df05e8f8214aca29653214a483a0d2bc23aa3fbed359ee6b7843c46eaa0a",
+        "evidence/jma_epsw/local/official_rolling/gefcom_task_08/d1/test_predictions.csv.gz": "84f83769c4a0f80f4e696dffc38ce1b02f6a2f9842a3034c51c3753b079f93b1",
+        "references/online_bias/trace/local/gefcom_task_08/d1/official.csv.gz": "4e895f9cbc4b176921abbe93fa7ab9356ab85662028a202ab8d914274ebd6110",
+        "references/online_bias/trace/local/gefcom_task_08/d1/official.json": "52f19270b95d2d542c2947dd4d79f2419194c24f5d1eb4bef53db135ee7c59a5"
+      }
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "task": 9,
+      "observed": 2223,
+      "three_site_points": 2223,
+      "all_three_daylight_points": 900,
+      "accuracy_pct": {
+        "incumbent": 92.35546408971506,
+        "ideal_additive_region": 94.9810146192018,
+        "ideal_transmission_region": 95.14333933488105,
+        "ideal_untuned_member": 93.05144046151027,
+        "ideal_convex_range": 93.05234205922814
+      },
+      "sum_squared_errors": {
+        "incumbent": 13.324814593155999,
+        "ideal_additive_region": 5.717782099288612,
+        "ideal_transmission_region": 5.310449760938358,
+        "ideal_untuned_member": 11.017507468900007,
+        "ideal_convex_range": 11.014409714310677
+      },
+      "fraction_sse_common_3_station_additive": 0.5708921832034026,
+      "fraction_sse_common_clear_sky_proportional": 0.6014616395738853,
+      "five_largest_error_dates_shares": {
+        "2013-12-05": 0.10327573851351389,
+        "2013-12-24": 0.0857451808002609,
+        "2013-12-26": 0.08365601053247752,
+        "2013-12-04": 0.06383480258277084,
+        "2013-12-15": 0.05889259992823757
+      },
+      "input_digests": {
+        "evidence/online_bias/utc/official_rolling/gefcom_task_09/4h/test_predictions.csv.gz": "e547c500f72c1675d8663727c192c76a861be11cb640a5dfb3fa4cb13cb20224",
+        "evidence/canberra_taf/utc/official_rolling/gefcom_task_09/4h/test_predictions.csv.gz": "05b84e5b3aa0808bc3bfc1ac41f9475fa8767c26d64a128129616d711723340a",
+        "evidence/cfs_shortwave/utc/official_rolling/gefcom_task_09/4h/test_predictions.csv.gz": "ba05a7e136175204788e289128b1946f07c7661d83295adf273ee7c160b14394",
+        "evidence/cfs_interval/utc/official_rolling/gefcom_task_09/4h/test_predictions.csv.gz": "94ce151531005a480e673bf96c55e2ee5cb365cc53f54e5c086f9e8808da4dbb",
+        "evidence/cfs_atmosphere/utc/official_rolling/gefcom_task_09/4h/test_predictions.csv.gz": "d0cbc94102d0d08437405f1a4e33c42163f20277b056cbdfe67a3bd5db27cef8",
+        "evidence/mtsat_sensor/utc/official_rolling/gefcom_task_09/4h/test_predictions.csv.gz": "3654105481a75bac02931eedd7c1380c163ca469827bae209154ec3de87a6282",
+        "evidence/mtsat_visible_extended/utc/official_rolling/gefcom_task_09/4h/test_predictions.csv.gz": "bac303fcb4dded2d0379552d6cf0e2b4d778f609fb411642079a3e460449260e",
+        "evidence/jma_eps1/utc/official_rolling/gefcom_task_09/4h/test_predictions.csv.gz": "7eff80732cc99061313adb6390a5c81e6c5f96133b6c4f38cb10db971bf4e387",
+        "evidence/jma_epsw/utc/official_rolling/gefcom_task_09/4h/test_predictions.csv.gz": "87b9fa75c35f0ae0d0306eb67d35dd0a699ad60e61be9f84cd377da57af9e40f",
+        "references/online_bias/trace/utc/gefcom_task_09/4h/official.csv.gz": "43a8464f50bd8d77d580b7c2abf3b55763f3129da76e81a2d0218c63389545d7",
+        "references/online_bias/trace/utc/gefcom_task_09/4h/official.json": "aa7ad5ef7c56f37c3caf6058189159eb57d45846db577f162f90abf6ab5f5f66"
+      }
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "task": 9,
+      "observed": 2232,
+      "three_site_points": 2232,
+      "all_three_daylight_points": 909,
+      "accuracy_pct": {
+        "incumbent": 91.77925958069218,
+        "ideal_additive_region": 94.84568633744948,
+        "ideal_transmission_region": 95.06300469632083,
+        "ideal_untuned_member": 91.9562040751202,
+        "ideal_convex_range": 91.95621922504415
+      },
+      "sum_squared_errors": {
+        "incumbent": 15.483331144185449,
+        "ideal_additive_region": 6.1045652806160495,
+        "ideal_transmission_region": 5.539792479717044,
+        "ideal_untuned_member": 14.829387050946467,
+        "ideal_convex_range": 14.829337707811284
+      },
+      "fraction_sse_common_3_station_additive": 0.605733080060841,
+      "fraction_sse_common_clear_sky_proportional": 0.6422092618100831,
+      "five_largest_error_dates_shares": {
+        "2013-12-05": 0.08946093906400661,
+        "2013-12-04": 0.08868078215390708,
+        "2013-12-21": 0.07839188242432214,
+        "2013-12-26": 0.06626556678232653,
+        "2013-12-24": 0.06053704295375629
+      },
+      "input_digests": {
+        "evidence/online_bias/utc/official_rolling/gefcom_task_09/d1/test_predictions.csv.gz": "3b4c57893016da65deaa7b1c93d71494ee1fb9756d2744eaefc1d513e3629fb2",
+        "evidence/canberra_taf/utc/official_rolling/gefcom_task_09/d1/test_predictions.csv.gz": "115574e3d9c817e44a8f9efe805f77f4d1663cfba78a1283c8ca082494ec7600",
+        "evidence/cfs_shortwave/utc/official_rolling/gefcom_task_09/d1/test_predictions.csv.gz": "a41450ab07bbc102a49501087a013f77a31868dafcdee7b9aa08808947ed9843",
+        "evidence/cfs_interval/utc/official_rolling/gefcom_task_09/d1/test_predictions.csv.gz": "bdc3231124fe20017a83bd0d5085a4ef128fd9a96de7913bb9465bd053497dc4",
+        "evidence/cfs_atmosphere/utc/official_rolling/gefcom_task_09/d1/test_predictions.csv.gz": "c436cffe524ec8e6d9b7bb8177e54799e9affc0ad873ffc03b36a82144c152a5",
+        "evidence/mtsat_sensor/utc/official_rolling/gefcom_task_09/d1/test_predictions.csv.gz": "7aa5ebba63aeac2d17d8f8b58b3db4a6ccfe7d8881d44d83ebfd84a18a587495",
+        "evidence/mtsat_visible_extended/utc/official_rolling/gefcom_task_09/d1/test_predictions.csv.gz": "893a66b77faa9261f0d5b9666143b01dcb86f4ce8cc859e8d60bf537f9d03e62",
+        "evidence/jma_eps1/utc/official_rolling/gefcom_task_09/d1/test_predictions.csv.gz": "b571201611c171bc3a7b265267904be066583a34424ec42bff6cebf6063304ba",
+        "evidence/jma_epsw/utc/official_rolling/gefcom_task_09/d1/test_predictions.csv.gz": "57f4513611fc2e901719ee5bcd0f3dc8ecaa70e897197c29bba97226d30184a6",
+        "references/online_bias/trace/utc/gefcom_task_09/d1/official.csv.gz": "5e652f0ba85add5417a8d1e5e61a18d30821ee314750505256b99161e8971808",
+        "references/online_bias/trace/utc/gefcom_task_09/d1/official.json": "95504176d4b3188fdf4832e326655b676b30e8adc243727287e2749419b6b38c"
+      }
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "task": 9,
+      "observed": 2160,
+      "three_site_points": 2160,
+      "all_three_daylight_points": 882,
+      "accuracy_pct": {
+        "incumbent": 91.2589434197271,
+        "ideal_additive_region": 94.65896038342743,
+        "ideal_transmission_region": 94.90619226913849,
+        "ideal_untuned_member": 91.32141276241103,
+        "ideal_convex_range": 91.32141394471505
+      },
+      "sum_squared_errors": {
+        "incumbent": 17.021642948980656,
+        "ideal_additive_region": 6.361080932585674,
+        "ideal_transmission_region": 5.719147313540736,
+        "ideal_untuned_member": 16.781867231068613,
+        "ideal_convex_range": 16.78186273095342
+      },
+      "fraction_sse_common_3_station_additive": 0.6262945385676412,
+      "fraction_sse_common_clear_sky_proportional": 0.6640073269846594,
+      "five_largest_error_dates_shares": {
+        "2013-12-05": 0.10712146612637354,
+        "2013-12-21": 0.09151505257551709,
+        "2013-12-22": 0.06655497870494588,
+        "2013-12-25": 0.0627756700168163,
+        "2013-12-26": 0.06081866468456225
+      },
+      "input_digests": {
+        "evidence/online_bias/local/official_rolling/gefcom_task_09/d1/test_predictions.csv.gz": "6a57f5bdd28fa6f84c0ab408f04ddc31015c9b9417f0e1cf58a34dc2b4da9373",
+        "evidence/canberra_taf/local/official_rolling/gefcom_task_09/d1/test_predictions.csv.gz": "a3cb76b0ed47d0a4bef97cd46761f34b6285c7dbae09c77419173fc7020c4ebc",
+        "evidence/cfs_shortwave/local/official_rolling/gefcom_task_09/d1/test_predictions.csv.gz": "4c25262b02f40a2296c154c8e3bedd31e255a0636a24b96d0de6052e2fa5e5f8",
+        "evidence/cfs_interval/local/official_rolling/gefcom_task_09/d1/test_predictions.csv.gz": "bb240fae83d05e8ad0cb77916dd75c7fe909cb88af481281ab96c5178a00cf74",
+        "evidence/cfs_atmosphere/local/official_rolling/gefcom_task_09/d1/test_predictions.csv.gz": "c542c2e2d73826e773080edd6f2c931ff393e013ceeeec2ab07931c85fe4b232",
+        "evidence/mtsat_sensor/local/official_rolling/gefcom_task_09/d1/test_predictions.csv.gz": "6a63a398bf4e1b44726686c175be783e48ce20a79333ba1e920c36946138ac19",
+        "evidence/mtsat_visible_extended/local/official_rolling/gefcom_task_09/d1/test_predictions.csv.gz": "1b78a63476d312950c5258c267e5f9011c4dca09d53e0832e0a24208dc8e8ef7",
+        "evidence/jma_eps1/local/official_rolling/gefcom_task_09/d1/test_predictions.csv.gz": "435e13e9eeb9883f1fda51cd2b6cdddd9d93292cc8f9f35067d3e009b8b14e12",
+        "evidence/jma_epsw/local/official_rolling/gefcom_task_09/d1/test_predictions.csv.gz": "47fee48b461cb1d041cb21b426ab0e02876555558e2a53f5b7b6c07daf3cd9da",
+        "references/online_bias/trace/local/gefcom_task_09/d1/official.csv.gz": "88944484da4e5aa2224c15c2e3fb7a85c3ddccc81d47dca4c69e019278bbe33d",
+        "references/online_bias/trace/local/gefcom_task_09/d1/official.json": "8f51df586130f98d1f76dab39fd244efe62b381bc8c4b86dd8aa41966fb4eedd"
+      }
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "task": 10,
+      "observed": 2223,
+      "three_site_points": 2223,
+      "all_three_daylight_points": 918,
+      "accuracy_pct": {
+        "incumbent": 91.5965554531807,
+        "ideal_additive_region": 94.26287347348013,
+        "ideal_transmission_region": 94.55668825085598,
+        "ideal_untuned_member": 91.7845285792142,
+        "ideal_convex_range": 91.78456876386716
+      },
+      "sum_squared_errors": {
+        "incumbent": 16.685464031783685,
+        "ideal_additive_region": 7.596841870744106,
+        "ideal_transmission_region": 6.720503760321976,
+        "ideal_untuned_member": 15.982760050157195,
+        "ideal_convex_range": 15.982634920323909
+      },
+      "fraction_sse_common_3_station_additive": 0.544702990802468,
+      "fraction_sse_common_clear_sky_proportional": 0.5972240419852711,
+      "five_largest_error_dates_shares": {
+        "2014-01-05": 0.08761222200848426,
+        "2014-01-04": 0.0837305835942233,
+        "2014-01-02": 0.07865887305957091,
+        "2014-01-31": 0.07118127969959237,
+        "2014-01-09": 0.06635342983850995
+      },
+      "input_digests": {
+        "evidence/online_bias/utc/official_rolling/gefcom_task_10/4h/test_predictions.csv.gz": "49f64bcea68cd5e50a329592be702fdec17a90135fe54af052d8f6a90dbd9ad4",
+        "evidence/canberra_taf/utc/official_rolling/gefcom_task_10/4h/test_predictions.csv.gz": "cda6e3a8a173455fe55c8379549506ce02976861c127da5c9e6fb342dcba9663",
+        "evidence/cfs_shortwave/utc/official_rolling/gefcom_task_10/4h/test_predictions.csv.gz": "2d06b95a57abb62bc516db099e08159628b0d142b3a700aaef37accb283f32a8",
+        "evidence/cfs_interval/utc/official_rolling/gefcom_task_10/4h/test_predictions.csv.gz": "f5d98a9030c2c03661d5d080f416250bda3cc74a93d32f3b9766f07efa05e97b",
+        "evidence/cfs_atmosphere/utc/official_rolling/gefcom_task_10/4h/test_predictions.csv.gz": "593e2cf7cb1d299b8e7f6e3a3408b39e3c7e909682bb1e794099fd6a00ec23ef",
+        "evidence/mtsat_sensor/utc/official_rolling/gefcom_task_10/4h/test_predictions.csv.gz": "da63e3d2fc1a5e5ea5f1c1f9f09f3f15cf81f59e614521b422736df39b413356",
+        "evidence/mtsat_visible_extended/utc/official_rolling/gefcom_task_10/4h/test_predictions.csv.gz": "5f3dcd53b8f442b70450bd65d5d4cff2e2ac7a7f8cd568a01cccb6868c4897cf",
+        "evidence/jma_eps1/utc/official_rolling/gefcom_task_10/4h/test_predictions.csv.gz": "86f6a5c7aa47fe2eadbd1371b7a4583c22c520c36e43d7459ca9458e9c830f4c",
+        "evidence/jma_epsw/utc/official_rolling/gefcom_task_10/4h/test_predictions.csv.gz": "fbe4e40a7aabf67ea777e62629ba85c18f9bf1d8198edb57d2a56ac2161afacd",
+        "references/online_bias/trace/utc/gefcom_task_10/4h/official.csv.gz": "59dc14848e68032bedc16093cfae9a704a8bbcc5e04b2a768c79534ac36fb089",
+        "references/online_bias/trace/utc/gefcom_task_10/4h/official.json": "e3f6d1a1f6ede81b5e8c4cc48b3266d9c61abc7b5cd683fe0ab5dd75aff42ff7"
+      }
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "task": 10,
+      "observed": 2232,
+      "three_site_points": 2232,
+      "all_three_daylight_points": 927,
+      "accuracy_pct": {
+        "incumbent": 91.10852702989901,
+        "ideal_additive_region": 94.05184090905563,
+        "ideal_transmission_region": 94.31545853691786,
+        "ideal_untuned_member": 91.2938665097795,
+        "ideal_convex_range": 91.29389566575983
+      },
+      "sum_squared_errors": {
+        "incumbent": 18.519990810217962,
+        "ideal_additive_region": 8.200293574347144,
+        "ideal_transmission_region": 7.362770957611637,
+        "ideal_untuned_member": 17.779516766105942,
+        "ideal_convex_range": 17.779400751757947
+      },
+      "fraction_sse_common_3_station_additive": 0.5572193497081636,
+      "fraction_sse_common_clear_sky_proportional": 0.6024419756434541,
+      "five_largest_error_dates_shares": {
+        "2014-01-02": 0.09212359014508632,
+        "2014-01-09": 0.08222465605225182,
+        "2014-01-04": 0.0789103525165423,
+        "2014-01-05": 0.07560762118724147,
+        "2014-01-01": 0.06777644513608284
+      },
+      "input_digests": {
+        "evidence/online_bias/utc/official_rolling/gefcom_task_10/d1/test_predictions.csv.gz": "c9b432afa7d1f892dec2da97e8bb5f7a1544e618401158241f08d7c533efb7bf",
+        "evidence/canberra_taf/utc/official_rolling/gefcom_task_10/d1/test_predictions.csv.gz": "9dea8ca1049a23e9ff079f076b87f207c6ddc3d9df8877763c015c0a8cbada98",
+        "evidence/cfs_shortwave/utc/official_rolling/gefcom_task_10/d1/test_predictions.csv.gz": "5a7739c03a04137e727b40bf2ef773c36514240acb8bbab35800cf18e6d239ec",
+        "evidence/cfs_interval/utc/official_rolling/gefcom_task_10/d1/test_predictions.csv.gz": "07d969437ddd67bc7537599da98646524d060930486cd72a7b00e9e6b55ec1ce",
+        "evidence/cfs_atmosphere/utc/official_rolling/gefcom_task_10/d1/test_predictions.csv.gz": "2e7b6c5ceca9274fef6a69b569df23752a1bf21e03f6302d0a6d339e0eb0aef1",
+        "evidence/mtsat_sensor/utc/official_rolling/gefcom_task_10/d1/test_predictions.csv.gz": "9128a3bd0306e87afa245049dbe52f05277b206a13066afd1eb50452e81059fe",
+        "evidence/mtsat_visible_extended/utc/official_rolling/gefcom_task_10/d1/test_predictions.csv.gz": "b6050df384d0abe99d630c53780340e9d81b15c3c795a9625a01d5e80bf21041",
+        "evidence/jma_eps1/utc/official_rolling/gefcom_task_10/d1/test_predictions.csv.gz": "f65a262f8a0e7a9b184ad3dbf4b9e2deeb9c84daaeb1eb993a441d708a0a748c",
+        "evidence/jma_epsw/utc/official_rolling/gefcom_task_10/d1/test_predictions.csv.gz": "eaa102f402f7e0e37b86accb490f9472d0f54549a8c8e9378d65b80452fe278c",
+        "references/online_bias/trace/utc/gefcom_task_10/d1/official.csv.gz": "05b1d1224b2928ef11bbfd2518d80cfc7e5a95e09745ec073b98008e2b91ec77",
+        "references/online_bias/trace/utc/gefcom_task_10/d1/official.json": "44b100084d1057a95aa5168ca2fa96cc696a68ab454048ad6d67c918636a524c"
+      }
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "task": 10,
+      "observed": 2160,
+      "three_site_points": 2160,
+      "all_three_daylight_points": 900,
+      "accuracy_pct": {
+        "incumbent": 91.22888478184638,
+        "ideal_additive_region": 94.25991988492768,
+        "ideal_transmission_region": 94.57876999495076,
+        "ideal_untuned_member": 91.45990272284764,
+        "ideal_convex_range": 91.45992809517512
+      },
+      "sum_squared_errors": {
+        "incumbent": 17.467076258187213,
+        "ideal_additive_region": 7.350242528671488,
+        "ideal_transmission_region": 6.45915077671687,
+        "ideal_untuned_member": 16.601616575742245,
+        "ideal_convex_range": 16.601529890855385
+      },
+      "fraction_sse_common_3_station_additive": 0.5791944558994948,
+      "fraction_sse_common_clear_sky_proportional": 0.6302099629473296,
+      "five_largest_error_dates_shares": {
+        "2014-01-05": 0.07897181377101797,
+        "2014-01-03": 0.07750514576977842,
+        "2014-01-31": 0.07719888300603096,
+        "2014-01-04": 0.07462699198388531,
+        "2014-01-02": 0.0744957347840839
+      },
+      "input_digests": {
+        "evidence/online_bias/local/official_rolling/gefcom_task_10/d1/test_predictions.csv.gz": "fe9c61af8cdaa8768163097b4a91bc0a107ca3b7a17228803e642c98a6ac7327",
+        "evidence/canberra_taf/local/official_rolling/gefcom_task_10/d1/test_predictions.csv.gz": "4fa89c3ac400fa2de974a38f5a3f650b0f4a13f916ae3f017e8d527ca40a71b5",
+        "evidence/cfs_shortwave/local/official_rolling/gefcom_task_10/d1/test_predictions.csv.gz": "9584fb69568dd005c77a62f717ebb46dfed5e59c1ac87fa328b03e04be6b4886",
+        "evidence/cfs_interval/local/official_rolling/gefcom_task_10/d1/test_predictions.csv.gz": "59835b00fa9c05199afbf26fab0c322ad6530b18b1bf730fc7617ebf70963d72",
+        "evidence/cfs_atmosphere/local/official_rolling/gefcom_task_10/d1/test_predictions.csv.gz": "b1a7bc2597bbde212fd7985652c8585b8f8667188fc10ca8b4fec58234cd979e",
+        "evidence/mtsat_sensor/local/official_rolling/gefcom_task_10/d1/test_predictions.csv.gz": "d5059f08866974ff52a5e4b65af9117a056418f7814ceb1070a9a6eba36037fa",
+        "evidence/mtsat_visible_extended/local/official_rolling/gefcom_task_10/d1/test_predictions.csv.gz": "16f7e0fcc321f35e4ad5006b57abca27347e02e759c687c5111aa1e783608467",
+        "evidence/jma_eps1/local/official_rolling/gefcom_task_10/d1/test_predictions.csv.gz": "ed57525f181c3423d2cf8663f3638fd32f9e4e0ef79ad5961a6b1c417ecc2786",
+        "evidence/jma_epsw/local/official_rolling/gefcom_task_10/d1/test_predictions.csv.gz": "16675edb6e3fdd189a1caedf538d9a6b4273aab50c3409f71344b278a6750a57",
+        "references/online_bias/trace/local/gefcom_task_10/d1/official.csv.gz": "8f7f552245d64143aefdeefafb8e12d0398e231fe0912ebf955577ed44f85e09",
+        "references/online_bias/trace/local/gefcom_task_10/d1/official.json": "f84af06899cbed61ae75049df435ad9eebc6d42a5a572cf6b4c56fdfa1f0a082"
+      }
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "task": 11,
+      "observed": 2007,
+      "three_site_points": 2007,
+      "all_three_daylight_points": 747,
+      "accuracy_pct": {
+        "incumbent": 92.81889610138101,
+        "ideal_additive_region": 96.01304122003239,
+        "ideal_transmission_region": 96.14130450544818,
+        "ideal_untuned_member": 93.21824067725503,
+        "ideal_convex_range": 93.21834216069426
+      },
+      "sum_squared_errors": {
+        "incumbent": 10.437789977615289,
+        "ideal_additive_region": 3.2116662448368176,
+        "ideal_transmission_region": 3.0007932666236092,
+        "ideal_untuned_member": 9.307078800263804,
+        "ideal_convex_range": 9.30680427439707
+      },
+      "fraction_sse_common_3_station_additive": 0.6923039980949508,
+      "fraction_sse_common_clear_sky_proportional": 0.7125068359241697,
+      "five_largest_error_dates_shares": {
+        "2014-02-19": 0.18826272770328367,
+        "2014-02-16": 0.133172131871952,
+        "2014-02-26": 0.11051879360666825,
+        "2014-02-27": 0.1006098014942895,
+        "2014-02-04": 0.0901395924734658
+      },
+      "input_digests": {
+        "evidence/online_bias/utc/official_rolling/gefcom_task_11/4h/test_predictions.csv.gz": "2aac6c4169f6ac3b44ed6c0bf749ab1aa6081057c4581c8e0c5024e5365915f0",
+        "evidence/canberra_taf/utc/official_rolling/gefcom_task_11/4h/test_predictions.csv.gz": "146053a0d5011eef680be807a5fe34dd914621d35156f642350678d188929ab2",
+        "evidence/cfs_shortwave/utc/official_rolling/gefcom_task_11/4h/test_predictions.csv.gz": "8c792b54cb9a46ff7bdc8e057f85490272c542ad6d7d37c631e166512894a644",
+        "evidence/cfs_interval/utc/official_rolling/gefcom_task_11/4h/test_predictions.csv.gz": "36cb46aed6cb1ec64c002e92164a6c16782cfdfddeba70b7a45cdf9b9e626e66",
+        "evidence/cfs_atmosphere/utc/official_rolling/gefcom_task_11/4h/test_predictions.csv.gz": "42870f0f60fc2b2bc423b40b5490cbb84ca851e2e83c2ef6ee74ff1d07e8b85f",
+        "evidence/mtsat_sensor/utc/official_rolling/gefcom_task_11/4h/test_predictions.csv.gz": "c99cdf3ecf6dd58c37ad53aa54b45bf4ef6ac74f9a4674340e820b1dd46f8bfe",
+        "evidence/mtsat_visible_extended/utc/official_rolling/gefcom_task_11/4h/test_predictions.csv.gz": "f81749d67bf3de3bea31ffabc9db3a7406d0ceb998982939ee6f603a52c738b9",
+        "evidence/jma_eps1/utc/official_rolling/gefcom_task_11/4h/test_predictions.csv.gz": "66bd855acdad449777a3b32fc1cb64c26d89eac985d99b863f7485eb81a36a32",
+        "evidence/jma_epsw/utc/official_rolling/gefcom_task_11/4h/test_predictions.csv.gz": "e29ed2342ffcc9f39788a26641105b4b20fc368b6e298e7c33af1a018a21998e",
+        "references/online_bias/trace/utc/gefcom_task_11/4h/official.csv.gz": "648764d13e1fa959a7d1c05627701484c47cd8643f0aa70c15c51ca0b5baf898",
+        "references/online_bias/trace/utc/gefcom_task_11/4h/official.json": "4c72b7cf713f4ad85abecff15070c4bc6ced694f5161fe7ff10e26b48a1e1761"
+      }
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "task": 11,
+      "observed": 2016,
+      "three_site_points": 2016,
+      "all_three_daylight_points": 756,
+      "accuracy_pct": {
+        "incumbent": 91.67589917062139,
+        "ideal_additive_region": 95.7534153026935,
+        "ideal_transmission_region": 95.84064389798124,
+        "ideal_untuned_member": 91.82383864577434,
+        "ideal_convex_range": 91.82384218835479
+      },
+      "sum_squared_errors": {
+        "incumbent": 14.066225616571574,
+        "ideal_additive_region": 3.669030512877323,
+        "ideal_transmission_region": 3.5018456857264875,
+        "ideal_untuned_member": 13.57436210361194,
+        "ideal_convex_range": 13.574351364352047
+      },
+      "fraction_sse_common_3_station_additive": 0.7391602685119171,
+      "fraction_sse_common_clear_sky_proportional": 0.7510458184602893,
+      "five_largest_error_dates_shares": {
+        "2014-02-19": 0.20568634143541684,
+        "2014-02-26": 0.10717277437251725,
+        "2014-02-16": 0.10304646963470665,
+        "2014-02-14": 0.09253012357647322,
+        "2014-02-27": 0.09072972992290067
+      },
+      "input_digests": {
+        "evidence/online_bias/utc/official_rolling/gefcom_task_11/d1/test_predictions.csv.gz": "2987659c1e5448423f2679efb825f77a121474dfc3c3b1af3628270b9ee2d7d3",
+        "evidence/canberra_taf/utc/official_rolling/gefcom_task_11/d1/test_predictions.csv.gz": "b4832687a9d9c63c9c59f406c45154dff24948864c6fcfea33d52510066f032b",
+        "evidence/cfs_shortwave/utc/official_rolling/gefcom_task_11/d1/test_predictions.csv.gz": "e0e7255fe1bb0f2d36a57da8a8420a49400ff5a581df84db721d77e2802690e9",
+        "evidence/cfs_interval/utc/official_rolling/gefcom_task_11/d1/test_predictions.csv.gz": "738a92f50bc8395d637b08463d1d74c907cdd12739a360515e31fd7d655ae078",
+        "evidence/cfs_atmosphere/utc/official_rolling/gefcom_task_11/d1/test_predictions.csv.gz": "dcbb1bde4cd821626272468b1b9f299e81c147bdb2bab832a6caaffecd07b140",
+        "evidence/mtsat_sensor/utc/official_rolling/gefcom_task_11/d1/test_predictions.csv.gz": "df6858297396d72acf336b47b15fff6993ad0b79922b334211d2a452f8161821",
+        "evidence/mtsat_visible_extended/utc/official_rolling/gefcom_task_11/d1/test_predictions.csv.gz": "0320f131fbd3141dcffa8d0dc605d1ff361f3a0d7f59bb75e73eb41e6261b1fc",
+        "evidence/jma_eps1/utc/official_rolling/gefcom_task_11/d1/test_predictions.csv.gz": "d39f62f1968266428a5e01a05db4a14a4415ee9ead01123a052b664f5a7d986a",
+        "evidence/jma_epsw/utc/official_rolling/gefcom_task_11/d1/test_predictions.csv.gz": "b5a5b754c59bd48fb696129c6a06c8239e1163bc06972f038c32e3d81ee54f5b",
+        "references/online_bias/trace/utc/gefcom_task_11/d1/official.csv.gz": "87925419a5aa6baaf9fcd241dc0473770ed1cf187ba0e1faf4e968b81fb4cf0b",
+        "references/online_bias/trace/utc/gefcom_task_11/d1/official.json": "fa0ab473dbfff8668786b42308145951814f627a3015c7076d879b050c1caafb"
+      }
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "task": 11,
+      "observed": 1944,
+      "three_site_points": 1944,
+      "all_three_daylight_points": 729,
+      "accuracy_pct": {
+        "incumbent": 91.68046031502067,
+        "ideal_additive_region": 95.72824003260358,
+        "ideal_transmission_region": 95.84051959886392,
+        "ideal_untuned_member": 91.90384727991392,
+        "ideal_convex_range": 91.9038715355501
+      },
+      "sum_squared_errors": {
+        "incumbent": 13.612867492538609,
+        "ideal_additive_region": 3.5967776355233774,
+        "ideal_transmission_region": 3.377369498891384,
+        "ideal_untuned_member": 12.898409601875079,
+        "ideal_convex_range": 12.898335403936937
+      },
+      "fraction_sse_common_3_station_additive": 0.7357810441117701,
+      "fraction_sse_common_clear_sky_proportional": 0.7518987457460697,
+      "five_largest_error_dates_shares": {
+        "2014-02-19": 0.18815443377796232,
+        "2014-02-26": 0.11507575695524663,
+        "2014-02-16": 0.11199420467708086,
+        "2014-02-27": 0.10584700563511223,
+        "2014-02-14": 0.09882319149187364
+      },
+      "input_digests": {
+        "evidence/online_bias/local/official_rolling/gefcom_task_11/d1/test_predictions.csv.gz": "bf2b3bc80e44f436978dbfb5b59e5e7100f1c97db2ac3f5ab794c623c9751a29",
+        "evidence/canberra_taf/local/official_rolling/gefcom_task_11/d1/test_predictions.csv.gz": "6108b9656a0ccc8b88f7fcfc2b96c43fbe56397c3021ac1d6fcac066857c9414",
+        "evidence/cfs_shortwave/local/official_rolling/gefcom_task_11/d1/test_predictions.csv.gz": "2b9dbf728d5cd27b2a4898e3a78c7afca8227c54021ef849fe407f18688e85f4",
+        "evidence/cfs_interval/local/official_rolling/gefcom_task_11/d1/test_predictions.csv.gz": "8fcc56fc3477bdfd7f07d0e1551d919bd0e230610e281ca31b4d3afbe4d03f36",
+        "evidence/cfs_atmosphere/local/official_rolling/gefcom_task_11/d1/test_predictions.csv.gz": "78053bc6453b89bd1cc7c24bf19690f922a0792dd303b5923c7863560de654b7",
+        "evidence/mtsat_sensor/local/official_rolling/gefcom_task_11/d1/test_predictions.csv.gz": "c5748599bd2574bce15ddbf06419261f407ad530b28731f3559a1211433c6c5c",
+        "evidence/mtsat_visible_extended/local/official_rolling/gefcom_task_11/d1/test_predictions.csv.gz": "54f91b20d471bb6444cea6136d116d4f5c7b4727dd0e8cbd420490ae1f9d1f59",
+        "evidence/jma_eps1/local/official_rolling/gefcom_task_11/d1/test_predictions.csv.gz": "cf25f6c14e5c52087bf6f7ccac73df8011572c1fbee6f323f08fa6bfb5b389d4",
+        "evidence/jma_epsw/local/official_rolling/gefcom_task_11/d1/test_predictions.csv.gz": "4c3e2d130a1806578ec62f6d8ecfd0b71c70fe656974e182ed2d064e2c936a45",
+        "references/online_bias/trace/local/gefcom_task_11/d1/official.csv.gz": "e7c70cee82c18d6925e1bf60c6ca4403e284a1d311e664e7dfea7121b167e7c4",
+        "references/online_bias/trace/local/gefcom_task_11/d1/official.json": "e17c5c7dfa9cc513d3ec1ef9a8d3007da5c101099d12b7cdc4ad1c43cfca0051"
+      }
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "task": 12,
+      "observed": 2223,
+      "three_site_points": 2223,
+      "all_three_daylight_points": 822,
+      "accuracy_pct": {
+        "incumbent": 90.92146176528321,
+        "ideal_additive_region": 95.41565573142792,
+        "ideal_transmission_region": 95.60645681165809,
+        "ideal_untuned_member": 91.14402944801077,
+        "ideal_convex_range": 91.14406027694615
+      },
+      "sum_squared_errors": {
+        "incumbent": 18.347514655344003,
+        "ideal_additive_region": 4.673067225217462,
+        "ideal_transmission_region": 4.325659468056788,
+        "ideal_untuned_member": 17.460374973164544,
+        "ideal_convex_range": 17.46025622236136
+      },
+      "fraction_sse_common_3_station_additive": 0.7453024394311435,
+      "fraction_sse_common_clear_sky_proportional": 0.7642373068334424,
+      "five_largest_error_dates_shares": {
+        "2014-03-05": 0.11546610223580743,
+        "2014-03-09": 0.09250984289986763,
+        "2014-03-08": 0.08706658349440534,
+        "2014-03-30": 0.0846601780392477,
+        "2014-03-13": 0.06053198044901137
+      },
+      "input_digests": {
+        "evidence/online_bias/utc/official_rolling/gefcom_task_12/4h/test_predictions.csv.gz": "ac156d001cf628dd5ffd31b558b84492c07c20471df84a2c4060437298d5e4bc",
+        "evidence/canberra_taf/utc/official_rolling/gefcom_task_12/4h/test_predictions.csv.gz": "4aba355bfcb59d0b77587f8d3c3cff8c265ea9bcaf8fde73eb45efbd2bb18fab",
+        "evidence/cfs_shortwave/utc/official_rolling/gefcom_task_12/4h/test_predictions.csv.gz": "9bc779217347cfaae9b5f450d5050b4b289c3652e8dae9d71d7ae70c710fede0",
+        "evidence/cfs_interval/utc/official_rolling/gefcom_task_12/4h/test_predictions.csv.gz": "b529ba6d8c9e982fcf7fdca7605c9c540263456c36c4090cbdf03fa81f8de7af",
+        "evidence/cfs_atmosphere/utc/official_rolling/gefcom_task_12/4h/test_predictions.csv.gz": "0599d3ef43151eb65395087bdfe28ae66392da02e3a260ede566d5ae7784e188",
+        "evidence/mtsat_sensor/utc/official_rolling/gefcom_task_12/4h/test_predictions.csv.gz": "8f4bd51486714053f259ffa47515f86cd4f6f2ad74de787a0d6ee0db0fdceb0f",
+        "evidence/mtsat_visible_extended/utc/official_rolling/gefcom_task_12/4h/test_predictions.csv.gz": "322bd22aad7c1556565a0dc50099c045333d01e12477ce5fb7278f6cc07abffe",
+        "evidence/jma_eps1/utc/official_rolling/gefcom_task_12/4h/test_predictions.csv.gz": "d8ef90d3c049838e79a125e2e4b9c886813a97abcdeb97898649e2e1bab32c0e",
+        "evidence/jma_epsw/utc/official_rolling/gefcom_task_12/4h/test_predictions.csv.gz": "844e02b74ef8f229c2b2230c6d8261b1709ea04f89e7fbbd971d6471cd951f4d",
+        "references/online_bias/trace/utc/gefcom_task_12/4h/official.csv.gz": "1c7b4a0039f23540978f38c5afa0c2a820210bf5ddb4947d22fea426822c29cc",
+        "references/online_bias/trace/utc/gefcom_task_12/4h/official.json": "d3541df218e5e19f0b51d6c35d3327f2b6db39bf47c14153e3ecf32952613ea7"
+      }
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "task": 12,
+      "observed": 2232,
+      "three_site_points": 2232,
+      "all_three_daylight_points": 831,
+      "accuracy_pct": {
+        "incumbent": 90.375134709815,
+        "ideal_additive_region": 95.1917155092932,
+        "ideal_transmission_region": 95.45289375712503,
+        "ideal_untuned_member": 90.74183305050606,
+        "ideal_convex_range": 90.74187143993578
+      },
+      "sum_squared_errors": {
+        "incumbent": 20.70837209245523,
+        "ideal_additive_region": 5.17293087458195,
+        "ideal_transmission_region": 4.648356345871801,
+        "ideal_untuned_member": 19.16289493101028,
+        "ideal_convex_range": 19.16273516258034
+      },
+      "fraction_sse_common_3_station_additive": 0.7502009886877286,
+      "fraction_sse_common_clear_sky_proportional": 0.7755325080542977,
+      "five_largest_error_dates_shares": {
+        "2014-03-09": 0.09695821316059704,
+        "2014-03-30": 0.08564100782560957,
+        "2014-03-05": 0.08020854237257806,
+        "2014-03-28": 0.06904983286754315,
+        "2014-03-13": 0.06470768834062691
+      },
+      "input_digests": {
+        "evidence/online_bias/utc/official_rolling/gefcom_task_12/d1/test_predictions.csv.gz": "974433f5407d7ad3c1768a009c3b54b0b8b3d2bc9f03dcb388d52a536f8c5528",
+        "evidence/canberra_taf/utc/official_rolling/gefcom_task_12/d1/test_predictions.csv.gz": "a484e02ad440d46e01c4f2fe94f4bcf7930c2366dc1629e95d2e517d792518ed",
+        "evidence/cfs_shortwave/utc/official_rolling/gefcom_task_12/d1/test_predictions.csv.gz": "84849794db2b3efd1bd4d76802c9016ab367bac4c21fc4e2449322a35c7f3c1e",
+        "evidence/cfs_interval/utc/official_rolling/gefcom_task_12/d1/test_predictions.csv.gz": "12664d7103c62daff2e35c005a03e319958dc090f283239b036283b9f5041e05",
+        "evidence/cfs_atmosphere/utc/official_rolling/gefcom_task_12/d1/test_predictions.csv.gz": "f26a884a29211dd888b794e4824f97cb6bb5b3571b316d0fae8019e266dceb3c",
+        "evidence/mtsat_sensor/utc/official_rolling/gefcom_task_12/d1/test_predictions.csv.gz": "744bf07cbd9d980c4a4f10b9bcf6b57e21bb8b38cc03aa888a22735067b5f40b",
+        "evidence/mtsat_visible_extended/utc/official_rolling/gefcom_task_12/d1/test_predictions.csv.gz": "d31030419fe14e20d55b0515d662f35de833a9c57d71090fe096a63270b65520",
+        "evidence/jma_eps1/utc/official_rolling/gefcom_task_12/d1/test_predictions.csv.gz": "382fcca8badd27846defd353d812996cd56a08696de17839ba20d688b79a4f73",
+        "evidence/jma_epsw/utc/official_rolling/gefcom_task_12/d1/test_predictions.csv.gz": "fbf94fd9a7a37bf41be0d6c7087fcbf8bdcccdd0e8d95321dc3452cee72c0c02",
+        "references/online_bias/trace/utc/gefcom_task_12/d1/official.csv.gz": "83dfd13d6cec1aff61149f1e079b34cb3c3e7e946252511a51b5aad7e6264f6d",
+        "references/online_bias/trace/utc/gefcom_task_12/d1/official.json": "e9db62d53d054cea428192b8e51e322e7681e6db11af390d257382c49902dd30"
+      }
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "task": 12,
+      "observed": 2160,
+      "three_site_points": 2160,
+      "all_three_daylight_points": 804,
+      "accuracy_pct": {
+        "incumbent": 90.03794166786335,
+        "ideal_additive_region": 95.29246454466444,
+        "ideal_transmission_region": 95.561240127152,
+        "ideal_untuned_member": 90.48417408234394,
+        "ideal_convex_range": 90.48449803359684
+      },
+      "sum_squared_errors": {
+        "incumbent": 21.444100639299876,
+        "ideal_additive_region": 4.798346407002446,
+        "ideal_transmission_region": 4.298179037807391,
+        "ideal_untuned_member": 19.56681620727356,
+        "ideal_convex_range": 19.565492900802738
+      },
+      "fraction_sse_common_3_station_additive": 0.7762393262504709,
+      "fraction_sse_common_clear_sky_proportional": 0.7995635671504795,
+      "five_largest_error_dates_shares": {
+        "2014-03-28": 0.11760248683778642,
+        "2014-03-09": 0.08846273097342601,
+        "2014-03-05": 0.07904618615564307,
+        "2014-03-30": 0.07176628468916979,
+        "2014-03-13": 0.06920699608148956
+      },
+      "input_digests": {
+        "evidence/online_bias/local/official_rolling/gefcom_task_12/d1/test_predictions.csv.gz": "71585c08ee7325ac8134b84fd15279022fd3a21eee4426ad08b446596b2b8941",
+        "evidence/canberra_taf/local/official_rolling/gefcom_task_12/d1/test_predictions.csv.gz": "7c2820043def82b7651fb519399adc930101401bddb5ce50bdd6c323a973ebdd",
+        "evidence/cfs_shortwave/local/official_rolling/gefcom_task_12/d1/test_predictions.csv.gz": "881c064123c85ce316028e180171ddcd9c449428a0b22688240684f2de03eb06",
+        "evidence/cfs_interval/local/official_rolling/gefcom_task_12/d1/test_predictions.csv.gz": "769fa8f112de8a733041c21fc442efde1c18feb757d0d6dadffd5fe03438abca",
+        "evidence/cfs_atmosphere/local/official_rolling/gefcom_task_12/d1/test_predictions.csv.gz": "63f5a6ce7e0161846274b7a2b694f46f23efc17c92b3356c2503e202b08ea40c",
+        "evidence/mtsat_sensor/local/official_rolling/gefcom_task_12/d1/test_predictions.csv.gz": "07e69f3923042c157558472f1e1d13e5ba09b893a0d6ba90799eb8f9843c03d5",
+        "evidence/mtsat_visible_extended/local/official_rolling/gefcom_task_12/d1/test_predictions.csv.gz": "f5244306fe2da52399c564ea8b6fd5931dd12a95cb5f8748ba9416bb378e1625",
+        "evidence/jma_eps1/local/official_rolling/gefcom_task_12/d1/test_predictions.csv.gz": "6321f82efc5fd59198df1a2297062a6ac58f52800c068500503e3b2a2786f58a",
+        "evidence/jma_epsw/local/official_rolling/gefcom_task_12/d1/test_predictions.csv.gz": "7e789f838ce39be25ec0bc15c07c8644e0726fe2e012efee682c6933f617e177",
+        "references/online_bias/trace/local/gefcom_task_12/d1/official.csv.gz": "0d00b3e3ebf7cedd0592c32d896dc339ef68c685e13c2002b15aeec2ad61cccc",
+        "references/online_bias/trace/local/gefcom_task_12/d1/official.json": "1beed0eea5e797b9603b426c42a34dafa458fd9111e716b80848ff86a430dcd1"
+      }
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "task": 13,
+      "observed": 2151,
+      "three_site_points": 2151,
+      "all_three_daylight_points": 711,
+      "accuracy_pct": {
+        "incumbent": 92.34217772619175,
+        "ideal_additive_region": 95.9684048658995,
+        "ideal_transmission_region": 96.03537948679833,
+        "ideal_untuned_member": 92.84130609431153,
+        "ideal_convex_range": 92.84238760697771
+      },
+      "sum_squared_errors": {
+        "incumbent": 12.638903664543825,
+        "ideal_additive_region": 3.497740967900897,
+        "ideal_transmission_region": 3.3825031555441387,
+        "ideal_untuned_member": 11.045319739828848,
+        "ideal_convex_range": 11.041932216432084
+      },
+      "fraction_sse_common_3_station_additive": 0.7232559832137038,
+      "fraction_sse_common_clear_sky_proportional": 0.732373689576166,
+      "five_largest_error_dates_shares": {
+        "2014-04-25": 0.1632144028300755,
+        "2014-04-03": 0.09985854887806887,
+        "2014-04-06": 0.06851008683953784,
+        "2014-04-29": 0.05928048188662802,
+        "2014-04-12": 0.05189579885837313
+      },
+      "input_digests": {
+        "evidence/online_bias/utc/official_rolling/gefcom_task_13/4h/test_predictions.csv.gz": "bf84d61e2ece07ae580b5f4b82207083ffe623078695bb50511c5194d66567b9",
+        "evidence/canberra_taf/utc/official_rolling/gefcom_task_13/4h/test_predictions.csv.gz": "287911f7ed7434dd5296c4bddd491354eac61265ceb3d14cbd640f6b81cdb46c",
+        "evidence/cfs_shortwave/utc/official_rolling/gefcom_task_13/4h/test_predictions.csv.gz": "a285ef8470c7d015ce68798fe465689cd1718a5c4ce6260f59f668bc9211a47d",
+        "evidence/cfs_interval/utc/official_rolling/gefcom_task_13/4h/test_predictions.csv.gz": "a048b5862fe9ec52303a2fde42780545bfae1396097b24dad0b7eff03757f8d3",
+        "evidence/cfs_atmosphere/utc/official_rolling/gefcom_task_13/4h/test_predictions.csv.gz": "e8725ca4d367030039c973deff476844fb8b6812f216d4b2da4d8c0fe5d64184",
+        "evidence/mtsat_sensor/utc/official_rolling/gefcom_task_13/4h/test_predictions.csv.gz": "4e01957348ba1d4f8a8577c5837c06dad2afc578c3ca26ff7efebd309fcaa90f",
+        "evidence/mtsat_visible_extended/utc/official_rolling/gefcom_task_13/4h/test_predictions.csv.gz": "447e83033f410f901e6f7abc89546f3b41b4863991d1cdbd60e475467639dbd4",
+        "evidence/jma_eps1/utc/official_rolling/gefcom_task_13/4h/test_predictions.csv.gz": "3f56025851b3d7a877cec18e7fe6e4e6dd09d6f07b3b7a19fe62eff8e1c23659",
+        "evidence/jma_epsw/utc/official_rolling/gefcom_task_13/4h/test_predictions.csv.gz": "14a41c4ecd87bf465f87078c604076c5f7f0cfc5c0be5b4c275fee2b182471e5",
+        "references/online_bias/trace/utc/gefcom_task_13/4h/official.csv.gz": "da4d2a5ddb5de8d62918817536f81ffa404b5851011342b23e8284cd55513b7e",
+        "references/online_bias/trace/utc/gefcom_task_13/4h/official.json": "c83ad2498b47088beedf5aefcefd7d2ff41acd2634b1a79fcf63bf56a256b0fa"
+      }
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "task": 13,
+      "observed": 2160,
+      "three_site_points": 2160,
+      "all_three_daylight_points": 720,
+      "accuracy_pct": {
+        "incumbent": 91.7377664949286,
+        "ideal_additive_region": 95.92188500332823,
+        "ideal_transmission_region": 96.06403709624455,
+        "ideal_untuned_member": 92.32877637529054,
+        "ideal_convex_range": 92.33033310751772
+      },
+      "sum_squared_errors": {
+        "incumbent": 14.771386922795706,
+        "ideal_additive_region": 3.602881491009678,
+        "ideal_transmission_region": 3.3468134380630254,
+        "ideal_untuned_member": 12.728931941218972,
+        "ideal_convex_range": 12.723701742767034
+      },
+      "fraction_sse_common_3_station_additive": 0.7560905072867878,
+      "fraction_sse_common_clear_sky_proportional": 0.7734259175827214,
+      "five_largest_error_dates_shares": {
+        "2014-04-25": 0.15046539858512095,
+        "2014-04-27": 0.07329405554768514,
+        "2014-04-06": 0.05834096733200739,
+        "2014-04-29": 0.05659462806590404,
+        "2014-04-03": 0.05556143421002036
+      },
+      "input_digests": {
+        "evidence/online_bias/utc/official_rolling/gefcom_task_13/d1/test_predictions.csv.gz": "063da7f52431a6ff0fc385d6c08e8d883fae2fb41699df79e9c6a009cfa112f0",
+        "evidence/canberra_taf/utc/official_rolling/gefcom_task_13/d1/test_predictions.csv.gz": "e5a99e6e7a5f7d9b602bf8ffab9c0e0c0034ba7b68bf0a7b442ddce71b799295",
+        "evidence/cfs_shortwave/utc/official_rolling/gefcom_task_13/d1/test_predictions.csv.gz": "a9f430b564d66f061c9910b15bda22fc5e5530c5c8e53320ea97dbc87310b13b",
+        "evidence/cfs_interval/utc/official_rolling/gefcom_task_13/d1/test_predictions.csv.gz": "20d6f7f634b8a848ce01808cfa43ad3d995387082809952b2f415facf721ff5e",
+        "evidence/cfs_atmosphere/utc/official_rolling/gefcom_task_13/d1/test_predictions.csv.gz": "51d1f57239e6d2b4cd6ce1d6fe8a49ca90f238aea87a5f0e91fee44314aec28f",
+        "evidence/mtsat_sensor/utc/official_rolling/gefcom_task_13/d1/test_predictions.csv.gz": "fc1fba448cd5559f65f8c71f14c52b54f98c4100c1e873214e3421ecff60ab42",
+        "evidence/mtsat_visible_extended/utc/official_rolling/gefcom_task_13/d1/test_predictions.csv.gz": "8f87b29ee038d3c2b464869774346c0b7423fd401867e0d9abe32e241f728879",
+        "evidence/jma_eps1/utc/official_rolling/gefcom_task_13/d1/test_predictions.csv.gz": "9f6b773f75aba687bcce18f9f581993d3769ad40dba4b49f93cee5e9e89d87c7",
+        "evidence/jma_epsw/utc/official_rolling/gefcom_task_13/d1/test_predictions.csv.gz": "c6749a499e6f24c825b5150bc9784eea9434c3efa8ea4a2ae6327b7b5335fd24",
+        "references/online_bias/trace/utc/gefcom_task_13/d1/official.csv.gz": "fd815d1c49f2406e396bc80c7ff528f4e9486b0b6cf8cc4a038c87f675bf62be",
+        "references/online_bias/trace/utc/gefcom_task_13/d1/official.json": "cce1f8c7a50d40aab0338a22f26a508d48391e28d418ab7a425b337877ffafad"
+      }
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "task": 13,
+      "observed": 2088,
+      "three_site_points": 2088,
+      "all_three_daylight_points": 696,
+      "accuracy_pct": {
+        "incumbent": 91.5706285220161,
+        "ideal_additive_region": 95.82608972562939,
+        "ideal_transmission_region": 95.99179632447674,
+        "ideal_untuned_member": 92.03698003165589,
+        "ideal_convex_range": 92.03777803897883
+      },
+      "sum_squared_errors": {
+        "incumbent": 14.872733878654444,
+        "ideal_additive_region": 3.6424991371914155,
+        "ideal_transmission_region": 3.3572440656133917,
+        "ideal_untuned_member": 13.269730936351284,
+        "ideal_convex_range": 13.2669734274024
+      },
+      "fraction_sse_common_3_station_additive": 0.7550887976003403,
+      "fraction_sse_common_clear_sky_proportional": 0.7742685310579143,
+      "five_largest_error_dates_shares": {
+        "2014-04-25": 0.18483449492746382,
+        "2014-04-27": 0.07715781862927658,
+        "2014-04-12": 0.06192538847846436,
+        "2014-04-06": 0.05824907944674016,
+        "2014-04-11": 0.05454487763825739
+      },
+      "input_digests": {
+        "evidence/online_bias/local/official_rolling/gefcom_task_13/d1/test_predictions.csv.gz": "af9c4c8f0dd82de76e4a170473b2db4fd2067bd7ef9802644f730e9ef1201f49",
+        "evidence/canberra_taf/local/official_rolling/gefcom_task_13/d1/test_predictions.csv.gz": "30ed808804b07c9810cbe7566013e4bd689ad7095a3e06c1737fb10f55a736c9",
+        "evidence/cfs_shortwave/local/official_rolling/gefcom_task_13/d1/test_predictions.csv.gz": "69f0f7e67b940c479ad30bb5f841de940362d6f2622807fbdf3e459031e80239",
+        "evidence/cfs_interval/local/official_rolling/gefcom_task_13/d1/test_predictions.csv.gz": "15cc3d32e10803f285dc7c1e2ac58d2f23db744b5250ef8dd56f343a772f56a2",
+        "evidence/cfs_atmosphere/local/official_rolling/gefcom_task_13/d1/test_predictions.csv.gz": "8fd47a164278e2b6e57e3a9eb035789cf4baa1e1361a202e237889105605e59e",
+        "evidence/mtsat_sensor/local/official_rolling/gefcom_task_13/d1/test_predictions.csv.gz": "daa82d405a02ba3b80c717744dd3ef4bc2904d5df871f033f367538501c21546",
+        "evidence/mtsat_visible_extended/local/official_rolling/gefcom_task_13/d1/test_predictions.csv.gz": "7365d6447b0c71ad017b74265d21120f7fd2ec0f6f05e30a65f2dde98865cd0f",
+        "evidence/jma_eps1/local/official_rolling/gefcom_task_13/d1/test_predictions.csv.gz": "054d91bb48235bd97df520f2c3eec28e1dec44c65b07139231bc6c81483bbba7",
+        "evidence/jma_epsw/local/official_rolling/gefcom_task_13/d1/test_predictions.csv.gz": "e5e72ca6afa42e948ed86913082de9169d546777f41f99ba0383f4708e9979c6",
+        "references/online_bias/trace/local/gefcom_task_13/d1/official.csv.gz": "fce8318f76bcee01c35823495a4e793080e531b5e030b82b5d68ac06ff150f38",
+        "references/online_bias/trace/local/gefcom_task_13/d1/official.json": "0cec16778b1e16fe91a84a4496454008d46f5fa4745fbfc802ea12af8cdc0e89"
+      }
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "task": 14,
+      "observed": 2223,
+      "three_site_points": 2223,
+      "all_three_daylight_points": 735,
+      "accuracy_pct": {
+        "incumbent": 94.00974479071134,
+        "ideal_additive_region": 96.69216739715056,
+        "ideal_transmission_region": 96.89109375420006,
+        "ideal_untuned_member": 94.36622816450665,
+        "ideal_convex_range": 94.36656793421206
+      },
+      "sum_squared_errors": {
+        "incumbent": 7.981452103638897,
+        "ideal_additive_region": 2.4334622411014672,
+        "ideal_transmission_region": 2.1645583514256574,
+        "ideal_untuned_member": 7.058718823138184,
+        "ideal_convex_range": 7.057864275207665
+      },
+      "fraction_sse_common_3_station_additive": 0.6951103371287531,
+      "fraction_sse_common_clear_sky_proportional": 0.7288014357138354,
+      "five_largest_error_dates_shares": {
+        "2014-05-02": 0.11002694153116946,
+        "2014-05-28": 0.09665300704653092,
+        "2014-05-04": 0.07498158634213191,
+        "2014-05-23": 0.06753990205086176,
+        "2014-05-20": 0.06384586423735539
+      },
+      "input_digests": {
+        "evidence/online_bias/utc/official_rolling/gefcom_task_14/4h/test_predictions.csv.gz": "8a80bfcd4b32aff60cbb105f00bfa51774e4a034ac77000d18acd969cd36e1d7",
+        "evidence/canberra_taf/utc/official_rolling/gefcom_task_14/4h/test_predictions.csv.gz": "167bbb9d4ccd7f210e4fc1832751c963c2cfeaf79665dc062e86b6f8859d33cc",
+        "evidence/cfs_shortwave/utc/official_rolling/gefcom_task_14/4h/test_predictions.csv.gz": "87429b795e634529a8da50118a3d1bf3c521c491779a8fe0454cd5ddff1e834e",
+        "evidence/cfs_interval/utc/official_rolling/gefcom_task_14/4h/test_predictions.csv.gz": "6e906f451dfc22d10cf7ae25c45421cddcc66e70514e84b6d4047b79dc1a5beb",
+        "evidence/cfs_atmosphere/utc/official_rolling/gefcom_task_14/4h/test_predictions.csv.gz": "9cee1fa582db46cae2b148fc4b4bb08d5d2a01886e8e58e9dc22d691673b6456",
+        "evidence/mtsat_sensor/utc/official_rolling/gefcom_task_14/4h/test_predictions.csv.gz": "76f27c964c34b78e394f77277eca22c844d3c47554dc2d08f8b2dce5659158a2",
+        "evidence/mtsat_visible_extended/utc/official_rolling/gefcom_task_14/4h/test_predictions.csv.gz": "45a9ea133f94702dfa68d60e2c884d40ad66486129e35d4b34b316aa089469ba",
+        "evidence/jma_eps1/utc/official_rolling/gefcom_task_14/4h/test_predictions.csv.gz": "3ab7ab6178b92347a88dd1440d73ee3b79b57b72db1399ce01d04d3872be0853",
+        "evidence/jma_epsw/utc/official_rolling/gefcom_task_14/4h/test_predictions.csv.gz": "026a9ae12efda22892be8b61f93fe8bb2cadef91150ac9552bc36b99ced417a4",
+        "references/online_bias/trace/utc/gefcom_task_14/4h/official.csv.gz": "88b043c6b40611f33191c6b8d9c84bc8b530b586d358797c5155960bcb2fc7be",
+        "references/online_bias/trace/utc/gefcom_task_14/4h/official.json": "3515b4241556070777f03b0a9fa84a203e66e7914c6527b96a31d40c0e17f5bd"
+      }
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "task": 14,
+      "observed": 2232,
+      "three_site_points": 2232,
+      "all_three_daylight_points": 744,
+      "accuracy_pct": {
+        "incumbent": 93.70070978705662,
+        "ideal_additive_region": 96.48600389668047,
+        "ideal_transmission_region": 96.7818784305633,
+        "ideal_untuned_member": 94.2286768698546,
+        "ideal_convex_range": 94.22891168504849
+      },
+      "sum_squared_errors": {
+        "incumbent": 8.857932897050796,
+        "ideal_additive_region": 2.7609055945919114,
+        "ideal_transmission_region": 2.322429714710026,
+        "ideal_untuned_member": 7.436332797397464,
+        "ideal_convex_range": 7.435736656004845
+      },
+      "fraction_sse_common_3_station_additive": 0.6883126541282402,
+      "fraction_sse_common_clear_sky_proportional": 0.7378135800189605,
+      "five_largest_error_dates_shares": {
+        "2014-05-02": 0.11494092402318065,
+        "2014-05-04": 0.08331959351966958,
+        "2014-05-30": 0.07402268916643566,
+        "2014-05-21": 0.06942681985263398,
+        "2014-05-25": 0.06571319669111689
+      },
+      "input_digests": {
+        "evidence/online_bias/utc/official_rolling/gefcom_task_14/d1/test_predictions.csv.gz": "5c0de145815ae671bd55356f99b058951be4e8e349b3bdaf38380a34cd786ac9",
+        "evidence/canberra_taf/utc/official_rolling/gefcom_task_14/d1/test_predictions.csv.gz": "0b1a25bc8999c70d926c3eaec5c97e69182b148536622cbe766b0607ba1ae1d1",
+        "evidence/cfs_shortwave/utc/official_rolling/gefcom_task_14/d1/test_predictions.csv.gz": "6ecc0a634ea0161327b93b160ff47e449eebca338aba5bd0c5e7ce82f2445613",
+        "evidence/cfs_interval/utc/official_rolling/gefcom_task_14/d1/test_predictions.csv.gz": "2c97f06992941fbfecd867b3282aa95ab516d3298b991cc39e16171c63cd2852",
+        "evidence/cfs_atmosphere/utc/official_rolling/gefcom_task_14/d1/test_predictions.csv.gz": "70ef5c959ad0f29bc26ed6e1504124c32987e385fd76d8384d44d491e7cf8043",
+        "evidence/mtsat_sensor/utc/official_rolling/gefcom_task_14/d1/test_predictions.csv.gz": "16603120dd023d693603bc5230fa1f9213429127b60cd5fe946b11618dbe6970",
+        "evidence/mtsat_visible_extended/utc/official_rolling/gefcom_task_14/d1/test_predictions.csv.gz": "f0afc7aa80ba83e7b4b55126a5d97a83dccbd85b2b03632925d8e16a7068b0c1",
+        "evidence/jma_eps1/utc/official_rolling/gefcom_task_14/d1/test_predictions.csv.gz": "8c161c5fa6d7f6a86b142f0f0d2086879a11e68c20841e323a35e909c1ad84cf",
+        "evidence/jma_epsw/utc/official_rolling/gefcom_task_14/d1/test_predictions.csv.gz": "09b9f424b66c91da138028f2bd794f5b1770eac13c69993739f612d384e34541",
+        "references/online_bias/trace/utc/gefcom_task_14/d1/official.csv.gz": "9b2cccb8a5e0c979a4bb5cea482f82b7815258a15814e604b301850da0d9481c",
+        "references/online_bias/trace/utc/gefcom_task_14/d1/official.json": "c95259e03bc6ce2afc7f34a0a019f86a646c02741329aaef55724abca50f5569"
+      }
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "task": 14,
+      "observed": 2160,
+      "three_site_points": 2160,
+      "all_three_daylight_points": 720,
+      "accuracy_pct": {
+        "incumbent": 93.55873502528037,
+        "ideal_additive_region": 96.52240350390974,
+        "ideal_transmission_region": 96.76437554609629,
+        "ideal_untuned_member": 94.26381818366772,
+        "ideal_convex_range": 94.26411226729415
+      },
+      "sum_squared_errors": {
+        "incumbent": 8.967021678141613,
+        "ideal_additive_region": 2.6143672648404257,
+        "ideal_transmission_region": 2.2752897157295533,
+        "ideal_untuned_member": 7.115503896900928,
+        "ideal_convex_range": 7.114784746392504
+      },
+      "fraction_sse_common_3_station_additive": 0.708446420820715,
+      "fraction_sse_common_clear_sky_proportional": 0.7462602637310564,
+      "five_largest_error_dates_shares": {
+        "2014-05-24": 0.10544395281097978,
+        "2014-05-02": 0.10494122231909693,
+        "2014-05-23": 0.06953116052801342,
+        "2014-05-20": 0.06842134522095004,
+        "2014-05-25": 0.06831465615052117
+      },
+      "input_digests": {
+        "evidence/online_bias/local/official_rolling/gefcom_task_14/d1/test_predictions.csv.gz": "d97afe3071391fdb5b09204d3d62d285aaf009ac2770670e0151bb5c2962f7ca",
+        "evidence/canberra_taf/local/official_rolling/gefcom_task_14/d1/test_predictions.csv.gz": "596f78c13baccfee848a1dac8c6b6200bab303f5740fd113ab323652f7c4a5b0",
+        "evidence/cfs_shortwave/local/official_rolling/gefcom_task_14/d1/test_predictions.csv.gz": "0f054c8c9bd0ff26511b2c2893c684463ea54a9c42e0fcb93c3a523699b5d770",
+        "evidence/cfs_interval/local/official_rolling/gefcom_task_14/d1/test_predictions.csv.gz": "dcf963dd761d4cb215f6f67422db5a64c7bc7c68565a2ebabc6244724ced2e49",
+        "evidence/cfs_atmosphere/local/official_rolling/gefcom_task_14/d1/test_predictions.csv.gz": "12c0749e7a995484c1f7d755bd08f333a43d889dc23e602f92c4a7c315f4d156",
+        "evidence/mtsat_sensor/local/official_rolling/gefcom_task_14/d1/test_predictions.csv.gz": "846e8cd51d70f1629c6eb28b572540bf7ba71cae34bc6138cb9feb43e7423713",
+        "evidence/mtsat_visible_extended/local/official_rolling/gefcom_task_14/d1/test_predictions.csv.gz": "d2f3bc2e63aac0deee5eb820ff2ef9577450cfe4c6af1d043297e37c2a3728d5",
+        "evidence/jma_eps1/local/official_rolling/gefcom_task_14/d1/test_predictions.csv.gz": "14f219b86e9021555c746427cea9b8c9dbc906e7a50fd6e5b56cac5f71fd2f3f",
+        "evidence/jma_epsw/local/official_rolling/gefcom_task_14/d1/test_predictions.csv.gz": "2eaa717514a30f9e027a58187efcde42d6cec7e78b6fe5db56f04bfe9d8d3888",
+        "references/online_bias/trace/local/gefcom_task_14/d1/official.csv.gz": "899fbe123818674390170dadaa36047e7aafbe87442955e8aef9b6f3f8807096",
+        "references/online_bias/trace/local/gefcom_task_14/d1/official.json": "6376a2368bd71ecf0dd2e3e1be04a63130b82a9f6e990db7cb161870413ca6f1"
+      }
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "task": 15,
+      "observed": 2151,
+      "three_site_points": 2151,
+      "all_three_daylight_points": 711,
+      "accuracy_pct": {
+        "incumbent": 91.85164859810094,
+        "ideal_additive_region": 94.92130985074176,
+        "ideal_transmission_region": 95.20995254115252,
+        "ideal_untuned_member": 92.35640286935697,
+        "ideal_convex_range": 92.35656201452022
+      },
+      "sum_squared_errors": {
+        "incumbent": 14.308218042824198,
+        "ideal_additive_region": 5.558223988963531,
+        "ideal_transmission_region": 4.943309127829874,
+        "ideal_untuned_member": 12.594375207079022,
+        "ideal_convex_range": 12.593841831680578
+      },
+      "fraction_sse_common_3_station_additive": 0.6115362533386139,
+      "fraction_sse_common_clear_sky_proportional": 0.6545125945778396,
+      "five_largest_error_dates_shares": {
+        "2014-06-24": 0.07167188064580236,
+        "2014-06-28": 0.06900040744860701,
+        "2014-06-05": 0.058091189136664896,
+        "2014-06-03": 0.05738510867160323,
+        "2014-06-11": 0.05439770725513961
+      },
+      "input_digests": {
+        "evidence/online_bias/utc/official_rolling/gefcom_task_15/4h/test_predictions.csv.gz": "dfe40221c37b7d2bff0534d5ed3bcf646caf12c3d54ace5ed9bb0d8079201f35",
+        "evidence/canberra_taf/utc/official_rolling/gefcom_task_15/4h/test_predictions.csv.gz": "ea33f394e8d57872cae9ae9b1a6c967861f5093cb48a08ffc175e63cea59d02e",
+        "evidence/cfs_shortwave/utc/official_rolling/gefcom_task_15/4h/test_predictions.csv.gz": "b8978d141196d6c7297a508200bdf4414c9a51bfe048ee45fe030e5712e619ee",
+        "evidence/cfs_interval/utc/official_rolling/gefcom_task_15/4h/test_predictions.csv.gz": "ce2bbc3450e67ea72e5d3f632d90d8f613e2e6c6c750d2e830d009138aa740a3",
+        "evidence/cfs_atmosphere/utc/official_rolling/gefcom_task_15/4h/test_predictions.csv.gz": "a855d31d9ffea609f8e60de4518582cbd33aa786da4b46ed2712edb00a1009b2",
+        "evidence/mtsat_sensor/utc/official_rolling/gefcom_task_15/4h/test_predictions.csv.gz": "9eeba25849d26e9a22caa43a42ef0bb2ff8b831b596f30262bce6c4aa36560fa",
+        "evidence/mtsat_visible_extended/utc/official_rolling/gefcom_task_15/4h/test_predictions.csv.gz": "b3b65e00d747e10800fffed24dfff031a84783e92ff4ed250ceea0b7fd989578",
+        "evidence/jma_eps1/utc/official_rolling/gefcom_task_15/4h/test_predictions.csv.gz": "9ca60e8de2ebde4563b6ae87624b2f843809fd950bf3fb5f7b529b488e44ce1d",
+        "evidence/jma_epsw/utc/official_rolling/gefcom_task_15/4h/test_predictions.csv.gz": "4724106cbd77b923852e758bb0046de9fc69a863514fe0dddabd11a486b176de",
+        "references/online_bias/trace/utc/gefcom_task_15/4h/official.csv.gz": "3e304287f362f3198cd30a882c86e8b380a8bb94bcef6ed8f70521cf68a2470a",
+        "references/online_bias/trace/utc/gefcom_task_15/4h/official.json": "a2d227f38b1561ab64a78dc1d28085cc48f1dc7ff28807f78b0d80fb141433ac"
+      }
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "task": 15,
+      "observed": 2160,
+      "three_site_points": 2160,
+      "all_three_daylight_points": 720,
+      "accuracy_pct": {
+        "incumbent": 91.89628942663077,
+        "ideal_additive_region": 94.85297521468537,
+        "ideal_transmission_region": 95.10766317181614,
+        "ideal_untuned_member": 92.33243285942667,
+        "ideal_convex_range": 92.33260810312898
+      },
+      "sum_squared_errors": {
+        "incumbent": 14.198355110152779,
+        "ideal_additive_region": 5.733551447412981,
+        "ideal_transmission_region": 5.179978027826683,
+        "ideal_untuned_member": 12.709867774149059,
+        "ideal_convex_range": 12.709302874722823
+      },
+      "fraction_sse_common_3_station_additive": 0.5961819941161278,
+      "fraction_sse_common_clear_sky_proportional": 0.6351705540789967,
+      "five_largest_error_dates_shares": {
+        "2014-06-28": 0.07850642125634535,
+        "2014-06-03": 0.06211374994808329,
+        "2014-06-24": 0.05739171943247634,
+        "2014-06-16": 0.053081333943187904,
+        "2014-06-10": 0.05180266105304598
+      },
+      "input_digests": {
+        "evidence/online_bias/utc/official_rolling/gefcom_task_15/d1/test_predictions.csv.gz": "9d2ee622513515c6bfe16cb432a230ddcfee56d31cd76e2149e66cc0862e8371",
+        "evidence/canberra_taf/utc/official_rolling/gefcom_task_15/d1/test_predictions.csv.gz": "64d965281e6c439708ba81dbcde5fd751a20218a3931b7e15152601208f89da5",
+        "evidence/cfs_shortwave/utc/official_rolling/gefcom_task_15/d1/test_predictions.csv.gz": "aef3ae01f07aa5c8d665a93470400f5d9de9f1181c5cf12288ec75a9278b7389",
+        "evidence/cfs_interval/utc/official_rolling/gefcom_task_15/d1/test_predictions.csv.gz": "633fe4b25a130d9db1ebb2041a5cb8527b45ffc2e5a20c2075b7869123c1b8a0",
+        "evidence/cfs_atmosphere/utc/official_rolling/gefcom_task_15/d1/test_predictions.csv.gz": "2d50d222ae0681a9ce9506992d4985f263c45665c2877c647e6f31ee92040a47",
+        "evidence/mtsat_sensor/utc/official_rolling/gefcom_task_15/d1/test_predictions.csv.gz": "c04cb33e457ebbceb73e1f7398e856b2737d103a06891fbd52209fa1df782edd",
+        "evidence/mtsat_visible_extended/utc/official_rolling/gefcom_task_15/d1/test_predictions.csv.gz": "c1b9f39933711e39ce9843d9a54ebdf1b191b7124b5e225f1c63e6f47d35f37a",
+        "evidence/jma_eps1/utc/official_rolling/gefcom_task_15/d1/test_predictions.csv.gz": "57d07de7d57dceec0c7508eeacd478de855a44fa78ccc92dce5d85e613bd92b0",
+        "evidence/jma_epsw/utc/official_rolling/gefcom_task_15/d1/test_predictions.csv.gz": "cfe54ddd9e6ba7aba5051d930f3bafd9c77991d8e09d7276ea80ce8d0730d1ba",
+        "references/online_bias/trace/utc/gefcom_task_15/d1/official.csv.gz": "b1bb090d5b6848c5f8928e659521dbdc8dd8feb346289039637b03a2749e4290",
+        "references/online_bias/trace/utc/gefcom_task_15/d1/official.json": "ecd8103246570ceee8c148f8331012b65b142fac327fd70dd15caacc5015c9b9"
+      }
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "task": 15,
+      "observed": 2088,
+      "three_site_points": 2088,
+      "all_three_daylight_points": 696,
+      "accuracy_pct": {
+        "incumbent": 91.12052898134311,
+        "ideal_additive_region": 94.87067063673085,
+        "ideal_transmission_region": 95.12387410619188,
+        "ideal_untuned_member": 91.88693215940691,
+        "ideal_convex_range": 91.88741318809846
+      },
+      "sum_squared_errors": {
+        "incumbent": 16.478370691476794,
+        "ideal_additive_region": 5.502311880337635,
+        "ideal_transmission_region": 4.9845378751260965,
+        "ideal_untuned_member": 13.757275369451412,
+        "ideal_convex_range": 13.755665113555441
+      },
+      "fraction_sse_common_3_station_additive": 0.6660888395244301,
+      "fraction_sse_common_clear_sky_proportional": 0.6975102715886663,
+      "five_largest_error_dates_shares": {
+        "2014-06-03": 0.0728627807593627,
+        "2014-06-24": 0.06390183922731785,
+        "2014-06-16": 0.0605339747239519,
+        "2014-06-28": 0.052242074767128,
+        "2014-06-17": 0.048272173775318034
+      },
+      "input_digests": {
+        "evidence/online_bias/local/official_rolling/gefcom_task_15/d1/test_predictions.csv.gz": "9aa658646244ed0da02cd1378d51a09d6a5953e94fd3853644e6dbab87848830",
+        "evidence/canberra_taf/local/official_rolling/gefcom_task_15/d1/test_predictions.csv.gz": "0f52d723c12fffc473259ae9594598c903ca9717ad12f45d277d65282d2b14f6",
+        "evidence/cfs_shortwave/local/official_rolling/gefcom_task_15/d1/test_predictions.csv.gz": "a482d76512b6cb652888af38435df29da465a24e99f3646b19f7aae7ac6298e0",
+        "evidence/cfs_interval/local/official_rolling/gefcom_task_15/d1/test_predictions.csv.gz": "36fbe03aef852f88d04586a0ea72e113775e7869ef0487cdc15777cc3f4950a8",
+        "evidence/cfs_atmosphere/local/official_rolling/gefcom_task_15/d1/test_predictions.csv.gz": "8bcc1eb1a5cf43caa125edebf503c1a5f5bfcc39dcf32c10bee5ecc9151751ab",
+        "evidence/mtsat_sensor/local/official_rolling/gefcom_task_15/d1/test_predictions.csv.gz": "f447f1b6c3fe428243067c4dba1cfa7b8ceece4c016566963481646a7a6ad92f",
+        "evidence/mtsat_visible_extended/local/official_rolling/gefcom_task_15/d1/test_predictions.csv.gz": "d9049d69baaf2f70a5eff17bca17ecd7e76c7e121b088b1035b78de7a655fbc0",
+        "evidence/jma_eps1/local/official_rolling/gefcom_task_15/d1/test_predictions.csv.gz": "bc6882f2004f7cacfbd65fa893e8c86c91731c18cc64e9f264f5c17459f32f78",
+        "evidence/jma_epsw/local/official_rolling/gefcom_task_15/d1/test_predictions.csv.gz": "f4f65b871dd617cbc27f470f6477f299338b1586955f980503733be4758781c1",
+        "references/online_bias/trace/local/gefcom_task_15/d1/official.csv.gz": "33f08e91737cea6edd22b108669d788ce5926b918c2c0b2db2f557aefb21d50a",
+        "references/online_bias/trace/local/gefcom_task_15/d1/official.json": "f9744e378418ae83eae525842c1025b298dbd82b587e510664a7656c4064fe54"
+      }
+    }
+  ]
+}

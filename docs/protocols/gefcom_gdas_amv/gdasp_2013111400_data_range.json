@@ -1,0 +1,43 @@
+{
+  "url": "https://osdf-director.osg-htc.org/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013111400.nr",
+  "supplier": "https://dtn-pas.denv.nrp.internet2.edu:8443/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013111400.nr",
+  "http_content_range": "bytes 49152-114687/31453000",
+  "range_sha256": "7e7d32d694b61ad54f27cb1e2fa963786656dd4947be14a3541c9ea617d1b720",
+  "native_header": {
+    "source_message_index": 0,
+    "offset": 0,
+    "size_bytes": 9264,
+    "edition": 3,
+    "master_table": 0,
+    "center": 7,
+    "sub_center": 3,
+    "update_sequence": 0,
+    "optional_section_present": false,
+    "data_category": 102,
+    "international_sub_category": 0,
+    "local_sub_category": 0,
+    "master_table_version": 13,
+    "local_table_version": 0,
+    "year": 2013,
+    "month": 11,
+    "day": 14,
+    "hour": 0,
+    "minute": 0,
+    "second": 0,
+    "subsets": 5,
+    "compressed": false,
+    "section3_flags": 128,
+    "descriptors": [
+      "0-63-000",
+      "3-48-102",
+      "1-02-000",
+      "0-31-001",
+      "2-06-001",
+      "0-63-255"
+    ],
+    "table_epoch": 0
+  },
+  "absolute_file_offset": 49336,
+  "message_sha256": "ecd19df7f4de1db1d410f539d60fe4c8b4e6ca3150fb967db998708b404cfb69",
+  "stage": "bounded archive/header preflight; no whole 00Z download or data decode"
+}
