@@ -495,3 +495,22 @@ for phase in fit test delay; do
 done
 python -m open_solar.threshold_gap --root "$DELIVERY" --output threshold_gap.csv --local-midnight-output local_day_windows.csv
 ~~~
+
+## GEFCom 原赛电站天气的发布时间
+
+比赛组织者提供了三个电站精确位置的欧洲中期天气预报，按竞赛约定每日 00:00 发布，仅覆盖接下来的 24 个小时。火花奖日前回测设在前一日结束前起报。新对照固定目标时刻、训练截止、电表真值、天气变量和候选方法，仅改变可取得的原赛天气版本。预测输入只包含天气和从训练期固定的太阳几何、晴空出力。分别在每个任务的验证段选定两组模型，30 组全部固定后回放。[原赛说明，第 7.1 节](https://robjhyndman.com/papers/gefcom2014.pdf) · [方法登记](protocols/gefcom_station_weather_clock.md)
+
+| 评估日期 | 前一日 23:00 UTC，沿用旧的原赛站点天气 | 当天 00:00 UTC，按竞赛约定取得新站点天气 |
+|---|---:|---:|
+| 各任务 30% 测试段，日前 RMSE 准确率 | 88.4097% | 92.0371% |
+| 15 个不重叠原赛月，日前 RMSE 准确率 | 88.5120% | 92.2157% |
+
+15 个原赛月全部改善，平均相差 **3.7037 个百分点**，连续三个月分块的 95% 区间为 3.0616 至 4.3073。原赛当日新天气方案有 0/15 个月达到 95%，其 MAE 准确率为 96.3307%。这组对照衡量原赛天气的发布时间对结果的影响。前一日可发布的综合预测仍按六小时更新模型独立计分。逐点已核对同一真实功率、目标时段、训练截止和两个原赛气象变量。[站月对照](results/GEFCom原赛天气发布时间对照.csv) · [配对区间](results/GEFCom原赛天气发布时间配对区间.csv)
+
+~~~bash
+for phase in fit seal test official; do
+  python -m open_solar.contest_clock --phase "$phase" --data "$DATA" \
+    --registration docs/protocols/gefcom_station_weather_clock.md --output "$RUN/station_clock"
+done
+python -m open_solar.contest_clock_pair --run "$RUN/station_clock" --output "$RUN/station_clock_paired_outputs.json"
+~~~

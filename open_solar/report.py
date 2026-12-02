@@ -25,6 +25,63 @@ def write_csv(path, rows):
         w.writerows(rows)
 
 
+def station_weather_comparison(root):
+    study = root/"evidence/station_clock"
+    if not (study/"selection.json").is_file():
+        return []
+    matrix = json.loads((study/"selection.json").read_text())
+    clocks = ("previous", "midnight")
+    keys = {f"{c}/gefcom_task_{t:02d}/d1/frozen.json" for c in clocks for t in range(1,16)}
+    if set(matrix) != keys:
+        raise ValueError("The 30 controlled station-weather selections are incomplete")
+    seal = digest(study/"selection.json")
+    registered = digest(root/"inputs/registrations/station_clock.md")
+    pairs = json.loads((root/"references/station_clock/paired_outputs.json").read_text())
+    by_split = {(r["split"],r["task"]):r for r in pairs["pairs"]}
+    if (len(by_split)!=30 or pairs["paired_forecast_products"]!=30 or not pairs["identical_targets_meter_and_calibration_cutoff"]
+            or pairs["power_issue_difference_hours"]!=1 or pairs["native_weather_difference_hours"]!=24):
+        raise ValueError("Station weather was not paired for both clocks and all tasks")
+    for key in keys:
+        path = study/key
+        config = json.loads(path.read_text())
+        if (digest(path) != matrix[key] or config["inputs"]["registration"] != registered
+                or config["inputs"]["clock"] != key.split("/")[0]
+                or digest(path.parent/"validation_candidates.csv") != config["validation_sha256"]
+                or any(digest(path.parent/name) != h for name,h in config["models"].items())):
+            raise ValueError(f"Changed station-weather selection {path}")
+    comparisons = []
+    for task in range(1,16):
+        for branch,label in (("", "任务测试段"),("official_rolling", "15 个不重复原赛月")):
+            scores = []
+            for clock in clocks:
+                folder = study/clock/branch/f"gefcom_task_{task:02d}"/"d1"
+                receipt = json.loads((folder/"station_clock_audit.json").read_text())
+                native = json.loads((folder/"audit.json").read_text())
+                pair = by_split[branch or "main",task]
+                if (not native["raw_truth_verified"] or not native["availability_verified_under_configured_lags"]
+                        or receipt["verified_original_cloud_and_radiation_rows"] != native["station_issues"]*72
+                        or pair["issued_rows"] != native["station_issues"]*72 or pair["observed_first_day"] != native["observed_scoring_points"]
+                        or pair[clock+"_sha256"] != digest(folder/"test_predictions.csv.gz")
+                        or receipt["selection_sha256"] != seal or receipt["registration_sha256"] != registered
+                        or receipt["mode"] != clock or receipt["same_day_forecast_by_competition_convention"] != (clock=="midnight")):
+                    raise ValueError(f"Incomplete original weather and meter verification {folder}")
+                with (folder/"audit_monthly.csv").open() as f:
+                    scores.append({(r["zone"],r["month"]):r for r in csv.DictReader(f) if int(r["observed"])})
+            older,newer = scores
+            if set(older) != set(newer):
+                raise ValueError("Station-weather clocks use different observed months")
+            for k, old in older.items():
+                new = newer[k]
+                if old["observed"]!=new["observed"] or old["expected"]!=new["expected"]:
+                    raise ValueError("Station-weather clocks cover different observation counts")
+                a,b = float(old["rmse_accuracy"]),float(new["rmse_accuracy"])
+                comparisons.append({"日期范围":label, "任务":task, "站点":k[0], "月份":k[1], "实测点数":int(old["observed"]),
+                    "前夜23时MAE准确率%":old["mae_accuracy"], "前夜23时RMSE准确率%":a,
+                    "原赛零点MAE准确率%":new["mae_accuracy"], "原赛零点RMSE准确率%":b,
+                    "零点减前夜RMSE准确率百分点":b-a})
+    return comparisons
+
+
 def main(root,public=None):
     details, monthly, files, groups = [], [], {}, {}
     order={"near":"1", "4h":"2", "d1":"3"}
@@ -100,6 +157,7 @@ def main(root,public=None):
         ("discussion","湾区预报员天气讨论",(("", "",30),("延迟两小时","delay120",120))),
         ("point","湾区逐点云况矩阵",(("", "",30),("延迟九十分钟","delay90",90))),
         ("coastal","海岸至内陆云况和辐射",(("", "",4),("延迟六小时","delay6",6))),
+        ("ndfd","屋顶所在网格的数字云量预报",(("", "",30),("延迟九十分钟","delay90",90))),
         ("recent","午夜最新逐时辐射",(("","",4),("延迟六小时","delay6",6)))):
         parent=root/"evidence"/method
         freeze=parent/"skippd_2019/d1/frozen.json"
@@ -142,6 +200,11 @@ def main(root,public=None):
                     not timing["discussion_reproduced"] or timing["with_region"]<=0 or timing["with_regional_shortwave"]<=0
                     or saved["inputs"]["discussion_fit"]!=digest(root/"evidence/discussion/skippd_2019/d1/frozen.json")):
                 raise ValueError("Coastal and preceding radiative forecast timing or weights differ")
+            if method=="ndfd" and (timing["delay_minutes"]!=delay or timing["minimum_age_minutes"]<delay or
+                    not timing["discussion_reproduced"] or timing["maximum_interpolation_hours"]!=3 or
+                    timing["with_native_roof_forecast"]<=0 or saved["inputs"]["coastal_selection"]!=
+                    digest(root/"evidence/coastal/skippd_2019/d1/frozen.json")):
+                raise ValueError("NDFD native grids or the preceding coastal forecasts differ")
             record(label+extra,"SKIPP’D",2019,"d1",folder,saved["candidate"],(saved["mae_accuracy"],saved["rmse_accuracy"]))
     cfs=root/"evidence/cfs"
     for folder in sorted(cfs.glob("gefcom_task_*/*")):
@@ -366,8 +429,13 @@ def main(root,public=None):
     write_csv(root/"验收汇总.csv",summary)
     write_csv(root/"逐任务成绩.csv",details)
     write_csv(root/"逐站逐月成绩.csv",monthly)
+    clocks = station_weather_comparison(root)
+    if clocks:
+        write_csv(root/"GEFCom原赛天气发布时间对照.csv",clocks)
     if public is not None:
         public.mkdir(parents=True,exist_ok=True)
+        if clocks:
+            write_csv(public/"GEFCom原赛天气发布时间对照.csv",clocks)
         write_csv(public/"验收汇总.csv",summary)
         by_contest=[r for r in monthly if r["数据集"]=="GEFCom2014" and r["切分或复核"] in
                     ("原赛逐月外推","日本业务预报原赛逐月","卫星云图原赛逐月","PPT历史窗口原赛逐月","原始雷达回波原赛逐月","双雷达逐扫描面积原赛逐月","东澳当地零点原赛逐月","东澳当地零点多周期原赛逐月","UTC六小时更新业务预报原赛逐月","东澳当地六小时更新预报原赛逐月")]
