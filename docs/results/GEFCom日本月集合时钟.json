@@ -1,0 +1,1634 @@
+[
+  {
+    "clock": "utc",
+    "product": "4h",
+    "buffer_hours": 6,
+    "scored_observed": 32697,
+    "scored_with_eps": 32697,
+    "scored_with_same_utc_day_edition": 384,
+    "recorded_release_age_hours_quantiles": [
+      0.4638888888888889,
+      8.478055555555555,
+      41.480555555555554,
+      79.4775,
+      95.47916666666667
+    ],
+    "tasks": [
+      {
+        "clock": "utc",
+        "product": "4h",
+        "monthly_task": 1,
+        "buffer_hours": 6,
+        "scored_observed": 2151,
+        "scored_with_eps": 2151,
+        "scored_with_same_utc_day_edition": 27,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          0.4638888888888889,
+          7.480833333333333,
+          42.46388888888889,
+          81.47888888888889,
+          95.47888888888889
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "4h",
+        "monthly_task": 2,
+        "buffer_hours": 6,
+        "scored_observed": 2223,
+        "scored_with_eps": 2223,
+        "scored_with_same_utc_day_edition": 27,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          0.46444444444444444,
+          8.478333333333333,
+          41.48,
+          77.47805555555556,
+          95.47888888888889
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "4h",
+        "monthly_task": 3,
+        "buffer_hours": 6,
+        "scored_observed": 2151,
+        "scored_with_eps": 2151,
+        "scored_with_same_utc_day_edition": 24,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          0.4775,
+          8.480833333333333,
+          42.48027777777778,
+          78.4775,
+          95.4786111111111
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "4h",
+        "monthly_task": 4,
+        "buffer_hours": 6,
+        "scored_observed": 2223,
+        "scored_with_eps": 2223,
+        "scored_with_same_utc_day_edition": 27,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          0.4775,
+          8.478055555555555,
+          41.47805555555556,
+          81.4775,
+          95.4786111111111
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "4h",
+        "monthly_task": 5,
+        "buffer_hours": 6,
+        "scored_observed": 2223,
+        "scored_with_eps": 2223,
+        "scored_with_same_utc_day_edition": 27,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          0.4777777777777778,
+          8.478055555555555,
+          41.47805555555556,
+          77.47805555555556,
+          95.47916666666667
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "4h",
+        "monthly_task": 6,
+        "buffer_hours": 6,
+        "scored_observed": 2151,
+        "scored_with_eps": 2151,
+        "scored_with_same_utc_day_edition": 24,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          0.47694444444444445,
+          8.480833333333333,
+          44.480555555555554,
+          81.47722222222222,
+          95.47833333333334
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "4h",
+        "monthly_task": 7,
+        "buffer_hours": 6,
+        "scored_observed": 2223,
+        "scored_with_eps": 2223,
+        "scored_with_same_utc_day_edition": 24,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          0.4741666666666667,
+          8.475277777777778,
+          41.475,
+          77.47444444444444,
+          95.47527777777778
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "4h",
+        "monthly_task": 8,
+        "buffer_hours": 6,
+        "scored_observed": 2151,
+        "scored_with_eps": 2151,
+        "scored_with_same_utc_day_edition": 24,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          0.4752777777777778,
+          8.474444444444444,
+          39.479166666666664,
+          78.47444444444444,
+          95.47611111111111
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "4h",
+        "monthly_task": 9,
+        "buffer_hours": 6,
+        "scored_observed": 2223,
+        "scored_with_eps": 2223,
+        "scored_with_same_utc_day_edition": 27,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          0.4747222222222222,
+          8.477222222222222,
+          43.478611111111114,
+          81.47472222222223,
+          95.47833333333334
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "4h",
+        "monthly_task": 10,
+        "buffer_hours": 6,
+        "scored_observed": 2223,
+        "scored_with_eps": 2223,
+        "scored_with_same_utc_day_edition": 27,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          0.4775,
+          8.477777777777778,
+          41.48,
+          77.47777777777777,
+          95.47805555555556
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "4h",
+        "monthly_task": 11,
+        "buffer_hours": 6,
+        "scored_observed": 2007,
+        "scored_with_eps": 2007,
+        "scored_with_same_utc_day_edition": 24,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          0.4775,
+          8.477944444444445,
+          42.4775,
+          79.4775,
+          95.47805555555556
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "4h",
+        "monthly_task": 12,
+        "buffer_hours": 6,
+        "scored_observed": 2223,
+        "scored_with_eps": 2223,
+        "scored_with_same_utc_day_edition": 27,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          0.4775,
+          8.478055555555555,
+          41.47833333333333,
+          81.4775,
+          95.47833333333334
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "4h",
+        "monthly_task": 13,
+        "buffer_hours": 6,
+        "scored_observed": 2151,
+        "scored_with_eps": 2151,
+        "scored_with_same_utc_day_edition": 24,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          0.47694444444444445,
+          8.480555555555556,
+          42.48027777777778,
+          78.47694444444444,
+          95.47777777777777
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "4h",
+        "monthly_task": 14,
+        "buffer_hours": 6,
+        "scored_observed": 2223,
+        "scored_with_eps": 2223,
+        "scored_with_same_utc_day_edition": 24,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          0.4777777777777778,
+          8.478055555555555,
+          41.477777777777774,
+          77.47777777777777,
+          95.47805555555556
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "4h",
+        "monthly_task": 15,
+        "buffer_hours": 6,
+        "scored_observed": 2151,
+        "scored_with_eps": 2151,
+        "scored_with_same_utc_day_edition": 27,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          0.47638888888888886,
+          7.480277777777777,
+          42.47638888888889,
+          81.47694444444444,
+          95.47805555555556
+        ]
+      }
+    ]
+  },
+  {
+    "clock": "utc",
+    "product": "4h",
+    "buffer_hours": 24,
+    "scored_observed": 32697,
+    "scored_with_eps": 32697,
+    "scored_with_same_utc_day_edition": 0,
+    "recorded_release_age_hours_quantiles": [
+      13.463888888888889,
+      21.478055555555557,
+      55.47527777777778,
+      92.4775,
+      108.47916666666667
+    ],
+    "tasks": [
+      {
+        "clock": "utc",
+        "product": "4h",
+        "monthly_task": 1,
+        "buffer_hours": 24,
+        "scored_observed": 2151,
+        "scored_with_eps": 2151,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          13.463888888888889,
+          20.480833333333333,
+          56.480555555555554,
+          94.47888888888889,
+          108.47888888888889
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "4h",
+        "monthly_task": 2,
+        "buffer_hours": 24,
+        "scored_observed": 2223,
+        "scored_with_eps": 2223,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          13.464444444444444,
+          21.47833333333333,
+          54.48,
+          90.47805555555556,
+          108.47888888888889
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "4h",
+        "monthly_task": 3,
+        "buffer_hours": 24,
+        "scored_observed": 2151,
+        "scored_with_eps": 2151,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          13.4775,
+          21.480833333333333,
+          54.47805555555556,
+          91.4775,
+          108.4786111111111
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "4h",
+        "monthly_task": 4,
+        "buffer_hours": 24,
+        "scored_observed": 2223,
+        "scored_with_eps": 2223,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          13.4775,
+          21.478055555555557,
+          55.47805555555556,
+          94.4775,
+          108.4786111111111
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "4h",
+        "monthly_task": 5,
+        "buffer_hours": 24,
+        "scored_observed": 2223,
+        "scored_with_eps": 2223,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          13.477777777777778,
+          21.478055555555557,
+          54.48027777777778,
+          90.47805555555556,
+          108.47916666666667
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "4h",
+        "monthly_task": 6,
+        "buffer_hours": 24,
+        "scored_observed": 2151,
+        "scored_with_eps": 2151,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          13.476944444444445,
+          21.480833333333333,
+          56.480555555555554,
+          91.47805555555556,
+          108.47833333333334
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "4h",
+        "monthly_task": 7,
+        "buffer_hours": 24,
+        "scored_observed": 2223,
+        "scored_with_eps": 2223,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          13.474166666666667,
+          21.475,
+          54.474444444444444,
+          93.47444444444444,
+          108.47694444444444
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "4h",
+        "monthly_task": 8,
+        "buffer_hours": 24,
+        "scored_observed": 2151,
+        "scored_with_eps": 2151,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          13.474444444444444,
+          20.479166666666668,
+          53.478611111111114,
+          91.47444444444444,
+          108.47611111111111
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "4h",
+        "monthly_task": 9,
+        "buffer_hours": 24,
+        "scored_observed": 2223,
+        "scored_with_eps": 2223,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          13.474722222222223,
+          21.477222222222224,
+          57.47555555555556,
+          94.47472222222223,
+          108.47833333333334
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "4h",
+        "monthly_task": 10,
+        "buffer_hours": 24,
+        "scored_observed": 2223,
+        "scored_with_eps": 2223,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          13.4775,
+          21.477777777777778,
+          54.48,
+          90.47777777777777,
+          108.47805555555556
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "4h",
+        "monthly_task": 11,
+        "buffer_hours": 24,
+        "scored_observed": 2007,
+        "scored_with_eps": 2007,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          13.4775,
+          21.477944444444447,
+          55.4775,
+          92.4775,
+          108.47805555555556
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "4h",
+        "monthly_task": 12,
+        "buffer_hours": 24,
+        "scored_observed": 2223,
+        "scored_with_eps": 2223,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          13.4775,
+          21.478055555555557,
+          54.47833333333333,
+          94.4775,
+          108.47833333333334
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "4h",
+        "monthly_task": 13,
+        "buffer_hours": 24,
+        "scored_observed": 2151,
+        "scored_with_eps": 2151,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          13.476944444444445,
+          21.480555555555554,
+          54.4775,
+          91.47694444444444,
+          108.47777777777777
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "4h",
+        "monthly_task": 14,
+        "buffer_hours": 24,
+        "scored_observed": 2223,
+        "scored_with_eps": 2223,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          13.4775,
+          21.477777777777778,
+          54.477777777777774,
+          90.47777777777777,
+          108.47805555555556
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "4h",
+        "monthly_task": 15,
+        "buffer_hours": 24,
+        "scored_observed": 2151,
+        "scored_with_eps": 2151,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          13.47638888888889,
+          20.48027777777778,
+          56.47972222222222,
+          94.47694444444444,
+          108.47805555555556
+        ]
+      }
+    ]
+  },
+  {
+    "clock": "utc",
+    "product": "d1",
+    "buffer_hours": 6,
+    "scored_observed": 32832,
+    "scored_with_eps": 32832,
+    "scored_with_same_utc_day_edition": 9432,
+    "recorded_release_age_hours_quantiles": [
+      0.4638888888888889,
+      0.47805555555555557,
+      24.48027777777778,
+      72.47722222222222,
+      72.47916666666667
+    ],
+    "tasks": [
+      {
+        "clock": "utc",
+        "product": "d1",
+        "monthly_task": 1,
+        "buffer_hours": 6,
+        "scored_observed": 2160,
+        "scored_with_eps": 2160,
+        "scored_with_same_utc_day_edition": 648,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          0.4638888888888889,
+          0.47886111111111107,
+          24.480694444444445,
+          72.47811111111112,
+          72.47888888888889
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "d1",
+        "monthly_task": 2,
+        "buffer_hours": 6,
+        "scored_observed": 2232,
+        "scored_with_eps": 2232,
+        "scored_with_same_utc_day_edition": 648,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          0.46444444444444444,
+          0.4786111111111111,
+          24.48027777777778,
+          72.46444444444444,
+          72.47888888888889
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "d1",
+        "monthly_task": 3,
+        "buffer_hours": 6,
+        "scored_observed": 2160,
+        "scored_with_eps": 2160,
+        "scored_with_same_utc_day_edition": 576,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          0.4775,
+          0.47830555555555554,
+          24.480555555555554,
+          72.47755555555557,
+          72.4786111111111
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "d1",
+        "monthly_task": 4,
+        "buffer_hours": 6,
+        "scored_observed": 2232,
+        "scored_with_eps": 2232,
+        "scored_with_same_utc_day_edition": 648,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          0.4775,
+          0.4786111111111111,
+          24.480555555555554,
+          72.47805555555556,
+          72.4786111111111
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "d1",
+        "monthly_task": 5,
+        "buffer_hours": 6,
+        "scored_observed": 2232,
+        "scored_with_eps": 2232,
+        "scored_with_same_utc_day_edition": 648,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          0.4777777777777778,
+          0.4786111111111111,
+          24.480555555555554,
+          72.47777777777777,
+          72.47916666666667
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "d1",
+        "monthly_task": 6,
+        "buffer_hours": 6,
+        "scored_observed": 2160,
+        "scored_with_eps": 2160,
+        "scored_with_same_utc_day_edition": 576,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          0.47694444444444445,
+          0.47825,
+          24.480694444444445,
+          72.47725,
+          72.47833333333334
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "d1",
+        "monthly_task": 7,
+        "buffer_hours": 6,
+        "scored_observed": 2232,
+        "scored_with_eps": 2232,
+        "scored_with_same_utc_day_edition": 648,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          0.4741666666666667,
+          0.4752777777777778,
+          24.47888888888889,
+          72.47416666666666,
+          72.47527777777778
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "d1",
+        "monthly_task": 8,
+        "buffer_hours": 6,
+        "scored_observed": 2160,
+        "scored_with_eps": 2160,
+        "scored_with_same_utc_day_edition": 648,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          0.47444444444444445,
+          0.4757777777777778,
+          24.478472222222223,
+          72.47452777777778,
+          72.47611111111111
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "d1",
+        "monthly_task": 9,
+        "buffer_hours": 6,
+        "scored_observed": 2232,
+        "scored_with_eps": 2232,
+        "scored_with_same_utc_day_edition": 648,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          0.4747222222222222,
+          0.47833333333333333,
+          24.479444444444443,
+          72.47555555555556,
+          72.47833333333334
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "d1",
+        "monthly_task": 10,
+        "buffer_hours": 6,
+        "scored_observed": 2232,
+        "scored_with_eps": 2232,
+        "scored_with_same_utc_day_edition": 648,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          0.4775,
+          0.4777777777777778,
+          24.48027777777778,
+          72.4775,
+          72.47805555555556
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "d1",
+        "monthly_task": 11,
+        "buffer_hours": 6,
+        "scored_observed": 2016,
+        "scored_with_eps": 2016,
+        "scored_with_same_utc_day_edition": 576,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          0.4775,
+          0.4777777777777778,
+          24.48,
+          72.4775,
+          72.47805555555556
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "d1",
+        "monthly_task": 12,
+        "buffer_hours": 6,
+        "scored_observed": 2232,
+        "scored_with_eps": 2232,
+        "scored_with_same_utc_day_edition": 648,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          0.4775,
+          0.47833333333333333,
+          24.48027777777778,
+          72.47777777777777,
+          72.47833333333334
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "d1",
+        "monthly_task": 13,
+        "buffer_hours": 6,
+        "scored_observed": 2160,
+        "scored_with_eps": 2160,
+        "scored_with_same_utc_day_edition": 576,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          0.47694444444444445,
+          0.47775,
+          24.48027777777778,
+          72.477,
+          72.47777777777777
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "d1",
+        "monthly_task": 14,
+        "buffer_hours": 6,
+        "scored_observed": 2232,
+        "scored_with_eps": 2232,
+        "scored_with_same_utc_day_edition": 648,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          0.4775,
+          0.47805555555555557,
+          24.47972222222222,
+          72.4775,
+          72.47805555555556
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "d1",
+        "monthly_task": 15,
+        "buffer_hours": 6,
+        "scored_observed": 2160,
+        "scored_with_eps": 2160,
+        "scored_with_same_utc_day_edition": 648,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          0.47638888888888886,
+          0.47691666666666666,
+          24.48,
+          72.47666666666667,
+          72.47805555555556
+        ]
+      }
+    ]
+  },
+  {
+    "clock": "utc",
+    "product": "d1",
+    "buffer_hours": 24,
+    "scored_observed": 32832,
+    "scored_with_eps": 32832,
+    "scored_with_same_utc_day_edition": 0,
+    "recorded_release_age_hours_quantiles": [
+      24.46388888888889,
+      24.478055555555557,
+      48.48027777777778,
+      96.47722222222222,
+      96.47916666666667
+    ],
+    "tasks": [
+      {
+        "clock": "utc",
+        "product": "d1",
+        "monthly_task": 1,
+        "buffer_hours": 24,
+        "scored_observed": 2160,
+        "scored_with_eps": 2160,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          24.46388888888889,
+          24.47886111111111,
+          48.48083333333334,
+          96.47811111111112,
+          96.47888888888889
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "d1",
+        "monthly_task": 2,
+        "buffer_hours": 24,
+        "scored_observed": 2232,
+        "scored_with_eps": 2232,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          24.464444444444446,
+          24.47888888888889,
+          48.48027777777778,
+          96.46444444444444,
+          96.47888888888889
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "d1",
+        "monthly_task": 3,
+        "buffer_hours": 24,
+        "scored_observed": 2160,
+        "scored_with_eps": 2160,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          24.4775,
+          24.478305555555554,
+          48.48041666666667,
+          96.47755555555557,
+          96.4786111111111
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "d1",
+        "monthly_task": 4,
+        "buffer_hours": 24,
+        "scored_observed": 2232,
+        "scored_with_eps": 2232,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          24.4775,
+          24.47861111111111,
+          48.480555555555554,
+          96.47805555555556,
+          96.4786111111111
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "d1",
+        "monthly_task": 5,
+        "buffer_hours": 24,
+        "scored_observed": 2232,
+        "scored_with_eps": 2232,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          24.477777777777778,
+          24.47861111111111,
+          48.480555555555554,
+          96.47777777777777,
+          96.47916666666667
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "d1",
+        "monthly_task": 6,
+        "buffer_hours": 24,
+        "scored_observed": 2160,
+        "scored_with_eps": 2160,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          24.476944444444445,
+          24.47825,
+          48.48027777777777,
+          96.47725,
+          96.47833333333334
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "d1",
+        "monthly_task": 7,
+        "buffer_hours": 24,
+        "scored_observed": 2232,
+        "scored_with_eps": 2232,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          24.474166666666665,
+          24.475277777777777,
+          48.47888888888889,
+          96.47444444444444,
+          96.47694444444444
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "d1",
+        "monthly_task": 8,
+        "buffer_hours": 24,
+        "scored_observed": 2160,
+        "scored_with_eps": 2160,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          24.474444444444444,
+          24.47577777777778,
+          48.47888888888889,
+          96.47452777777778,
+          96.47611111111111
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "d1",
+        "monthly_task": 9,
+        "buffer_hours": 24,
+        "scored_observed": 2232,
+        "scored_with_eps": 2232,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          24.474722222222223,
+          24.47833333333333,
+          48.47944444444445,
+          96.47555555555556,
+          96.47833333333334
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "d1",
+        "monthly_task": 10,
+        "buffer_hours": 24,
+        "scored_observed": 2232,
+        "scored_with_eps": 2232,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          24.4775,
+          24.478055555555557,
+          48.48027777777778,
+          96.4775,
+          96.47805555555556
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "d1",
+        "monthly_task": 11,
+        "buffer_hours": 24,
+        "scored_observed": 2016,
+        "scored_with_eps": 2016,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 8,
+        "recorded_release_age_hours_quantiles": [
+          24.4775,
+          24.4775,
+          48.48,
+          96.4775,
+          96.47805555555556
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "d1",
+        "monthly_task": 12,
+        "buffer_hours": 24,
+        "scored_observed": 2232,
+        "scored_with_eps": 2232,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          24.4775,
+          24.478055555555557,
+          48.48027777777778,
+          96.47777777777777,
+          96.47833333333334
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "d1",
+        "monthly_task": 13,
+        "buffer_hours": 24,
+        "scored_observed": 2160,
+        "scored_with_eps": 2160,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          24.476944444444445,
+          24.47775,
+          48.48027777777778,
+          96.477,
+          96.47777777777777
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "d1",
+        "monthly_task": 14,
+        "buffer_hours": 24,
+        "scored_observed": 2232,
+        "scored_with_eps": 2232,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          24.4775,
+          24.478055555555557,
+          48.47972222222222,
+          96.4775,
+          96.47805555555556
+        ]
+      },
+      {
+        "clock": "utc",
+        "product": "d1",
+        "monthly_task": 15,
+        "buffer_hours": 24,
+        "scored_observed": 2160,
+        "scored_with_eps": 2160,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          24.476388888888888,
+          24.476916666666668,
+          48.48027777777778,
+          96.47666666666667,
+          96.47805555555556
+        ]
+      }
+    ]
+  },
+  {
+    "clock": "local",
+    "product": "d1",
+    "buffer_hours": 6,
+    "scored_observed": 31752,
+    "scored_with_eps": 31752,
+    "scored_with_same_utc_day_edition": 0,
+    "recorded_release_age_hours_quantiles": [
+      13.474444444444444,
+      13.480277777777777,
+      38.48,
+      85.47777777777777,
+      86.47916666666667
+    ],
+    "tasks": [
+      {
+        "clock": "local",
+        "product": "d1",
+        "monthly_task": 1,
+        "buffer_hours": 6,
+        "scored_observed": 2088,
+        "scored_with_eps": 2088,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          13.47861111111111,
+          14.463888888888889,
+          38.48083333333334,
+          86.47805555555556,
+          86.47888888888889
+        ]
+      },
+      {
+        "clock": "local",
+        "product": "d1",
+        "monthly_task": 2,
+        "buffer_hours": 6,
+        "scored_observed": 2160,
+        "scored_with_eps": 2160,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          14.464444444444444,
+          14.478833333333334,
+          38.48041666666667,
+          86.46580555555555,
+          86.47888888888889
+        ]
+      },
+      {
+        "clock": "local",
+        "product": "d1",
+        "monthly_task": 3,
+        "buffer_hours": 6,
+        "scored_observed": 2088,
+        "scored_with_eps": 2088,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          14.4775,
+          14.478055555555555,
+          38.480555555555554,
+          86.47805555555556,
+          86.4786111111111
+        ]
+      },
+      {
+        "clock": "local",
+        "product": "d1",
+        "monthly_task": 4,
+        "buffer_hours": 6,
+        "scored_observed": 2160,
+        "scored_with_eps": 2160,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          14.4775,
+          14.478555555555555,
+          38.48041666666667,
+          86.47805555555556,
+          86.4786111111111
+        ]
+      },
+      {
+        "clock": "local",
+        "product": "d1",
+        "monthly_task": 5,
+        "buffer_hours": 6,
+        "scored_observed": 2160,
+        "scored_with_eps": 2160,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          14.477777777777778,
+          14.478555555555555,
+          38.480555555555554,
+          86.47780555555555,
+          86.47916666666667
+        ]
+      },
+      {
+        "clock": "local",
+        "product": "d1",
+        "monthly_task": 6,
+        "buffer_hours": 6,
+        "scored_observed": 2088,
+        "scored_with_eps": 2088,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          14.476944444444445,
+          14.4775,
+          38.480555555555554,
+          86.4775,
+          86.47833333333334
+        ]
+      },
+      {
+        "clock": "local",
+        "product": "d1",
+        "monthly_task": 7,
+        "buffer_hours": 6,
+        "scored_observed": 2160,
+        "scored_with_eps": 2160,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          13.474444444444444,
+          13.478027777777777,
+          37.47888888888889,
+          85.47419444444444,
+          85.47527777777778
+        ]
+      },
+      {
+        "clock": "local",
+        "product": "d1",
+        "monthly_task": 8,
+        "buffer_hours": 6,
+        "scored_observed": 2088,
+        "scored_with_eps": 2088,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          13.474444444444444,
+          13.475277777777778,
+          37.478611111111114,
+          85.47527777777778,
+          85.47611111111111
+        ]
+      },
+      {
+        "clock": "local",
+        "product": "d1",
+        "monthly_task": 9,
+        "buffer_hours": 6,
+        "scored_observed": 2160,
+        "scored_with_eps": 2160,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          13.474722222222223,
+          13.478222222222222,
+          37.480000000000004,
+          85.47558333333333,
+          85.47833333333334
+        ]
+      },
+      {
+        "clock": "local",
+        "product": "d1",
+        "monthly_task": 10,
+        "buffer_hours": 6,
+        "scored_observed": 2160,
+        "scored_with_eps": 2160,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          13.4775,
+          13.478027777777777,
+          37.48027777777778,
+          85.47752777777778,
+          85.47805555555556
+        ]
+      },
+      {
+        "clock": "local",
+        "product": "d1",
+        "monthly_task": 11,
+        "buffer_hours": 6,
+        "scored_observed": 1944,
+        "scored_with_eps": 1944,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 8,
+        "recorded_release_age_hours_quantiles": [
+          13.4775,
+          13.478055555555555,
+          37.48,
+          85.4775,
+          85.47805555555556
+        ]
+      },
+      {
+        "clock": "local",
+        "product": "d1",
+        "monthly_task": 12,
+        "buffer_hours": 6,
+        "scored_observed": 2160,
+        "scored_with_eps": 2160,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          13.4775,
+          13.478305555555556,
+          37.48027777777778,
+          85.47777777777777,
+          85.47833333333334
+        ]
+      },
+      {
+        "clock": "local",
+        "product": "d1",
+        "monthly_task": 13,
+        "buffer_hours": 6,
+        "scored_observed": 2088,
+        "scored_with_eps": 2088,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          13.476944444444445,
+          14.4775,
+          38.48027777777778,
+          86.4775,
+          86.47777777777777
+        ]
+      },
+      {
+        "clock": "local",
+        "product": "d1",
+        "monthly_task": 14,
+        "buffer_hours": 6,
+        "scored_observed": 2160,
+        "scored_with_eps": 2160,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          14.4775,
+          14.478027777777777,
+          38.47972222222222,
+          86.47752777777778,
+          86.47805555555556
+        ]
+      },
+      {
+        "clock": "local",
+        "product": "d1",
+        "monthly_task": 15,
+        "buffer_hours": 6,
+        "scored_observed": 2088,
+        "scored_with_eps": 2088,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          14.47638888888889,
+          14.476666666666667,
+          38.48027777777778,
+          86.47666666666667,
+          86.47805555555556
+        ]
+      }
+    ]
+  },
+  {
+    "clock": "local",
+    "product": "d1",
+    "buffer_hours": 24,
+    "scored_observed": 31752,
+    "scored_with_eps": 31752,
+    "scored_with_same_utc_day_edition": 0,
+    "recorded_release_age_hours_quantiles": [
+      13.474444444444444,
+      13.480277777777777,
+      38.48,
+      85.47777777777777,
+      86.47916666666667
+    ],
+    "tasks": [
+      {
+        "clock": "local",
+        "product": "d1",
+        "monthly_task": 1,
+        "buffer_hours": 24,
+        "scored_observed": 2088,
+        "scored_with_eps": 2088,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          13.47861111111111,
+          14.463888888888889,
+          38.48083333333334,
+          86.47805555555556,
+          86.47888888888889
+        ]
+      },
+      {
+        "clock": "local",
+        "product": "d1",
+        "monthly_task": 2,
+        "buffer_hours": 24,
+        "scored_observed": 2160,
+        "scored_with_eps": 2160,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          14.464444444444444,
+          14.478833333333334,
+          38.48041666666667,
+          86.46580555555555,
+          86.47888888888889
+        ]
+      },
+      {
+        "clock": "local",
+        "product": "d1",
+        "monthly_task": 3,
+        "buffer_hours": 24,
+        "scored_observed": 2088,
+        "scored_with_eps": 2088,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          14.4775,
+          14.478055555555555,
+          38.480555555555554,
+          86.47805555555556,
+          86.4786111111111
+        ]
+      },
+      {
+        "clock": "local",
+        "product": "d1",
+        "monthly_task": 4,
+        "buffer_hours": 24,
+        "scored_observed": 2160,
+        "scored_with_eps": 2160,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          14.4775,
+          14.478555555555555,
+          38.48041666666667,
+          86.47805555555556,
+          86.4786111111111
+        ]
+      },
+      {
+        "clock": "local",
+        "product": "d1",
+        "monthly_task": 5,
+        "buffer_hours": 24,
+        "scored_observed": 2160,
+        "scored_with_eps": 2160,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 10,
+        "recorded_release_age_hours_quantiles": [
+          14.477777777777778,
+          14.478555555555555,
+          38.480555555555554,
+          86.47780555555555,
+          86.47916666666667
+        ]
+      },
+      {
+        "clock": "local",
+        "product": "d1",
+        "monthly_task": 6,
+        "buffer_hours": 24,
+        "scored_observed": 2088,
+        "scored_with_eps": 2088,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          14.476944444444445,
+          14.4775,
+          38.480555555555554,
+          86.4775,
+          86.47833333333334
+        ]
+      },
+      {
+        "clock": "local",
+        "product": "d1",
+        "monthly_task": 7,
+        "buffer_hours": 24,
+        "scored_observed": 2160,
+        "scored_with_eps": 2160,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          13.474444444444444,
+          13.478027777777777,
+          37.47888888888889,
+          85.47419444444444,
+          85.47527777777778
+        ]
+      },
+      {
+        "clock": "local",
+        "product": "d1",
+        "monthly_task": 8,
+        "buffer_hours": 24,
+        "scored_observed": 2088,
+        "scored_with_eps": 2088,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          13.474444444444444,
+          13.475277777777778,
+          37.478611111111114,
+          85.47527777777778,
+          85.47611111111111
+        ]
+      },
+      {
+        "clock": "local",
+        "product": "d1",
+        "monthly_task": 9,
+        "buffer_hours": 24,
+        "scored_observed": 2160,
+        "scored_with_eps": 2160,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          13.474722222222223,
+          13.478222222222222,
+          37.480000000000004,
+          85.47558333333333,
+          85.47833333333334
+        ]
+      },
+      {
+        "clock": "local",
+        "product": "d1",
+        "monthly_task": 10,
+        "buffer_hours": 24,
+        "scored_observed": 2160,
+        "scored_with_eps": 2160,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          13.4775,
+          13.478027777777777,
+          37.48027777777778,
+          85.47752777777778,
+          85.47805555555556
+        ]
+      },
+      {
+        "clock": "local",
+        "product": "d1",
+        "monthly_task": 11,
+        "buffer_hours": 24,
+        "scored_observed": 1944,
+        "scored_with_eps": 1944,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 8,
+        "recorded_release_age_hours_quantiles": [
+          13.4775,
+          13.478055555555555,
+          37.48,
+          85.4775,
+          85.47805555555556
+        ]
+      },
+      {
+        "clock": "local",
+        "product": "d1",
+        "monthly_task": 12,
+        "buffer_hours": 24,
+        "scored_observed": 2160,
+        "scored_with_eps": 2160,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          13.4775,
+          13.478305555555556,
+          37.48027777777778,
+          85.47777777777777,
+          85.47833333333334
+        ]
+      },
+      {
+        "clock": "local",
+        "product": "d1",
+        "monthly_task": 13,
+        "buffer_hours": 24,
+        "scored_observed": 2088,
+        "scored_with_eps": 2088,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          13.476944444444445,
+          14.4775,
+          38.48027777777778,
+          86.4775,
+          86.47777777777777
+        ]
+      },
+      {
+        "clock": "local",
+        "product": "d1",
+        "monthly_task": 14,
+        "buffer_hours": 24,
+        "scored_observed": 2160,
+        "scored_with_eps": 2160,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          14.4775,
+          14.478027777777777,
+          38.47972222222222,
+          86.47752777777778,
+          86.47805555555556
+        ]
+      },
+      {
+        "clock": "local",
+        "product": "d1",
+        "monthly_task": 15,
+        "buffer_hours": 24,
+        "scored_observed": 2088,
+        "scored_with_eps": 2088,
+        "scored_with_same_utc_day_edition": 0,
+        "edition_count": 9,
+        "recorded_release_age_hours_quantiles": [
+          14.47638888888889,
+          14.476666666666667,
+          38.48027777777778,
+          86.47666666666667,
+          86.47805555555556
+        ]
+      }
+    ]
+  }
+]

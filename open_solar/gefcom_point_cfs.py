@@ -10,6 +10,7 @@ import warnings
 import joblib
 import numpy as np
 import pandas as pd
+from . import gefcom_flux_inputs
 from .gefcom_flux_inputs import FluxInputs, ShortwaveArchive, verify_flux
 from sklearn.ensemble import HistGradientBoostingRegressor
 from threadpoolctl import threadpool_limits
@@ -127,7 +128,7 @@ def grouped(args, tasks, zone, name, official):
     point_seal = file_hash(args.point_model/"selection.json")
     cfs_source = json.loads(args.flux_manifest.read_text())
     exact = {**provenance, "point_seal": point_seal, "flux_archive": cfs_source["sha256"],
-             "flux_inputs_code": file_hash(Path(__file__).with_name("flux_inputs.py")),
+             "flux_inputs_code": file_hash(Path(gefcom_flux_inputs.__file__)),
              "flux_manifest": file_hash(args.flux_manifest), "primary_delay": args.delay_hours, "point_code": file_hash(Path(__file__)), "point_registration": file_hash(args.registration),
              "baseline_model": file_hash(original/"frozen.json"), "baseline_seal": file_hash(args.original/"selection.json"),
              "radar": file_hash(args.echo), "motion": file_hash(args.motion), "japanese": file_hash(args.jma)}

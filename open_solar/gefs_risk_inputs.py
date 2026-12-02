@@ -25,15 +25,18 @@ class EnsembleWeather:
         if np.any(invalid):
             raise ValueError("A GEFS source receipt predates its model cycle")
 
-    def lookup(self,issue,midpoint,buffer_minutes):
+    def eligible_members(self,issue,midpoint,buffer_minutes):
         i = np.searchsorted(self.cycles,issue,side="right")-1
         j = np.searchsorted(self.leads,(midpoint-self.cycles[i.clip(0)]).astype(float)/3600,side="left")
         valid = (i>=0)&(j<len(self.leads))&(midpoint-self.cycles[i.clip(0)]>21600)
         i,j = i.clip(0,len(self.cycles)-1),j.clip(0,len(self.leads)-1)
         published = self.received[i,j]
         on_time = valid[:,None]&(published>=0)&(published+buffer_minutes*60<=issue[:,None])
-        data = self.weather[i,j]
-        present = on_time[:,:,None,None]&np.isfinite(data)
+        return self.weather[i,j],np.where(on_time,published,-1)
+
+    def lookup(self,issue,midpoint,buffer_minutes):
+        data,published = self.eligible_members(issue,midpoint,buffer_minutes)
+        present = (published>=0)[:,:,None,None]&np.isfinite(data)
         count = present.sum(axis=1)
         den = np.maximum(1,count)
         mean = np.where(present,data,0).sum(axis=1)/den
@@ -43,17 +46,22 @@ class EnsembleWeather:
         used = selected.max(axis=1)
         if np.any((used>=0)&(used+buffer_minutes*60>issue)):
             raise ValueError("A future GEFS member was admitted")
-        return summary.reshape(len(i),-1),used
+        return summary.reshape(len(issue),-1),used
+
+
+def clear_sky_flux(midpoints, latitude, longitude):
+    """Integrate the original six-hour weather interval at the supplied location."""
+    bins = (midpoints+21599)//21600*21600
+    endings,inverse = np.unique(bins,return_inverse=True)
+    start = (endings[:,None]-21600+900*np.arange(24)).ravel()
+    _,_,sun,earth = sun_position(pd.to_datetime(start,unit="s",utc=True),900,latitude,longitude)
+    up = np.maximum(sun,0)
+    return (1361*earth*up*np.exp(-.14/np.maximum(up,.025))).reshape(-1,24).mean(axis=1)[inverse]
 
 
 def relative_shortwave(midpoints, features):
     """Compute a six-hour clear-sky normalization at the actual forecast interval."""
-    bins = (midpoints+21599)//21600*21600
-    endings,inverse = np.unique(bins,return_inverse=True)
-    start = (endings[:,None]-21600+900*np.arange(24)).ravel()
-    _,_,sun,earth = sun_position(pd.to_datetime(start,unit="s",utc=True),900,37.427,-122.174)
-    up = np.maximum(sun,0)
-    clear = (1361*earth*up*np.exp(-.14/np.maximum(up,.025))).reshape(-1,24).mean(axis=1)[inverse]
+    clear = clear_sky_flux(midpoints,37.427,-122.174)
     roof = features[:,2]
     usable = np.isfinite(roof)&(clear>=35)
     ratio = np.divide(roof,clear,out=np.full(len(roof),np.nan),where=usable)

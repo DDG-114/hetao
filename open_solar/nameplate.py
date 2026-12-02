@@ -32,7 +32,13 @@ def check(root,meter,out):
                       ("front_hrrr","HRRR锋面低出力风险"),("front_gefs","GEFS低出力风险"),
                       ("front_combined","HRRR与GEFS低出力风险"),
                       ("front_gefs_calibrated","GEFS风险强度校准"),
-                      ("front_combined_calibrated","HRRR与GEFS风险强度校准")):
+                      ("front_combined_calibrated","HRRR与GEFS风险强度校准"),
+                      ("gefs_member_four_moments","GEFS四成员原特征"),("gefs_member_four_events","GEFS四成员事件比例"),
+                      ("gefs_member_four_seasonal","GEFS四成员季节加权"),("gefs_member_all_moments","GEFS全成员原特征"),
+                      ("gefs_member_all_events","GEFS全成员事件比例"),("gefs_member_all_seasonal","GEFS全成员季节加权"),
+                      ("gefs_member_west_four","GOES西侧与GEFS四成员"),("gefs_member_west_all","GOES西侧与GEFS全成员"),
+                      ("phase_east","东侧云掩膜加相态"),("phase_west","西侧云掩膜加相态"),
+                      ("revision_east","GEFS前后时次订正"),("revision_west","西侧云图和GEFS时次订正")):
         folder = root/"evidence"/key/"skippd_2019/d1"
         if (folder/"test_predictions.csv.gz").is_file():experiments.append((label,"d1",folder))
     original = pd.read_csv(meter,parse_dates=["Date"]).set_index("Date")

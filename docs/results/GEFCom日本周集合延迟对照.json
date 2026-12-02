@@ -1,0 +1,143 @@
+[
+  {
+    "clock": "utc",
+    "product": "4h",
+    "station_month_rows": 45,
+    "tasks": 15,
+    "scored_points": 32697,
+    "station_months_at_95": 0,
+    "tasks_at_95": 0,
+    "average_rmse_accuracy": {
+      "validation_frozen": 92.05027879886637,
+      "previous_operational": 92.04768473366617,
+      "matched_proxy": 92.05630599584,
+      "matched_location": 92.06408779943187
+    },
+    "comparisons": {
+      "validation_frozen minus previous_operational": {
+        "delta_pp": 0.002594065200199225,
+        "95pct": [
+          -0.00983675239832209,
+          0.020239773349623742
+        ],
+        "months_improved": 5
+      },
+      "matched_location minus matched_proxy": {
+        "delta_pp": 0.007781803591868197,
+        "95pct": [
+          -0.0023836315472323118,
+          0.01813770744138381
+        ],
+        "months_improved": 10
+      }
+    },
+    "scored_with_eps": 32697,
+    "scored_with_same_utc_day_edition": 0,
+    "recorded_release_age_hours_quantiles": [
+      16.031944444444445,
+      18.0575,
+      25.06111111111111,
+      36.058055555555555,
+      39.059444444444445
+    ],
+    "paired_interpretation": {
+      "previous_operational": "frozen NOAA CFSv2",
+      "matched_proxy": "matched residual model without JMA EPSW",
+      "matched_location": "matched residual model using JMA EPSW"
+    }
+  },
+  {
+    "clock": "utc",
+    "product": "d1",
+    "station_month_rows": 45,
+    "tasks": 15,
+    "scored_points": 32832,
+    "station_months_at_95": 0,
+    "tasks_at_95": 0,
+    "average_rmse_accuracy": {
+      "validation_frozen": 91.67754728098463,
+      "previous_operational": 91.67198490085539,
+      "matched_proxy": 91.67552968472191,
+      "matched_location": 91.69793798305247
+    },
+    "comparisons": {
+      "validation_frozen minus previous_operational": {
+        "delta_pp": 0.005562380129234157,
+        "95pct": [
+          -0.004247056299082175,
+          0.0164431327278855
+        ],
+        "months_improved": 6
+      },
+      "matched_location minus matched_proxy": {
+        "delta_pp": 0.022408298330560683,
+        "95pct": [
+          0.0024168412405227717,
+          0.04139732809102448
+        ],
+        "months_improved": 11
+      }
+    },
+    "scored_with_eps": 32832,
+    "scored_with_same_utc_day_edition": 0,
+    "recorded_release_age_hours_quantiles": [
+      27.031944444444445,
+      27.038611111111113,
+      27.057777777777776,
+      27.06111111111111,
+      27.0625
+    ],
+    "paired_interpretation": {
+      "previous_operational": "frozen NOAA CFSv2",
+      "matched_proxy": "matched residual model without JMA EPSW",
+      "matched_location": "matched residual model using JMA EPSW"
+    }
+  },
+  {
+    "clock": "local",
+    "product": "d1",
+    "station_month_rows": 45,
+    "tasks": 15,
+    "scored_points": 31752,
+    "station_months_at_95": 0,
+    "tasks_at_95": 0,
+    "average_rmse_accuracy": {
+      "validation_frozen": 91.43220141538968,
+      "previous_operational": 91.43774228095474,
+      "matched_proxy": 91.45632508364935,
+      "matched_location": 91.45346524786015
+    },
+    "comparisons": {
+      "validation_frozen minus previous_operational": {
+        "delta_pp": -0.0055408655650524,
+        "95pct": [
+          -0.01845758535665709,
+          0.008551577568994162
+        ],
+        "months_improved": 4
+      },
+      "matched_location minus matched_proxy": {
+        "delta_pp": -0.002859835789195131,
+        "95pct": [
+          -0.02385504094761046,
+          0.01633346317402129
+        ],
+        "months_improved": 6
+      }
+    },
+    "scored_with_eps": 31752,
+    "scored_with_same_utc_day_edition": 0,
+    "recorded_release_age_hours_quantiles": [
+      16.031944444444445,
+      16.054444444444446,
+      17.040277777777778,
+      17.06111111111111,
+      17.0625
+    ],
+    "paired_interpretation": {
+      "previous_operational": "frozen NOAA CFSv2",
+      "matched_proxy": "matched residual model without JMA EPSW",
+      "matched_location": "matched residual model using JMA EPSW"
+    }
+  }
+]

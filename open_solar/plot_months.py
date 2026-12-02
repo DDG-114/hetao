@@ -36,11 +36,11 @@ def draw(tables, path, font=None):
     fig, (left,right) = plt.subplots(1,2,figsize=(13.3,5.45),gridspec_kw={"width_ratios":[.95,1.52]})
     fig.subplots_adjust(left=.115,right=.975,bottom=.23,top=.72,wspace=.36)
     fig.text(.055,.93,label("公开光伏预测的逐月准确率","Monthly solar forecast accuracy"),fontsize=23,weight="bold",color="#143643")
-    fig.text(.055,.855,label("Stanford 按 30.1 kW-DC 装机评分，GEFCom 使用原始小时电表",
-                           "Stanford uses the 30.1 kW-DC nameplate. GEFCom uses the original hourly meters."),fontsize=11,color="#456873")
+    fig.text(.055,.855,label("Stanford 按火花奖 30.0 kW 口径评分，GEFCom 使用原始小时电表",
+                           "Stanford uses the award's 30.0 kW rating. GEFCom uses the original hourly meters."),fontsize=11,color="#456873")
     blue,orange,green = "#156082","#c05625","#16796c"
     items = [("主实验","15 分钟","MAE",97.),("主实验","15 分钟","RMSE",96.),
-             ("主实验","第 4 小时","RMSE",95.),("GEFS风险强度校准","日前 D+1","RMSE",95.)]
+             ("主实验","第 4 小时","RMSE",95.),("西侧云图和GEFS时次订正","日前 D+1","RMSE",95.)]
     labels=[]
     months = ("2019-09","2019-10")
     for index,(model,horizon,metric,threshold) in enumerate(items):
@@ -51,7 +51,7 @@ def draw(tables, path, font=None):
             found=[r for r in stanford if (r["方案"],r["时域"],r["月份"])==(model,horizon,month) and int(r["有效评分点"])>0]
             if len(found)!=1:
                 raise ValueError(f"Missing or duplicated measured Stanford month {model} {horizon} {month}")
-            accuracy=float(found[0][metric+"准确率%"])
+            accuracy=float(found[0]["30kW口径"+metric+"准确率%"])
             y=3-index+(.13 if j==0 else -.13)
             margin=accuracy-threshold
             color=(blue,orange)[j]

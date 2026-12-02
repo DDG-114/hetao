@@ -68,7 +68,11 @@ def main():
     out = a.verification_dir
     out.mkdir(parents=True, exist_ok=True)
     receipts = []
-    for day, lag in (("2018-01-01", "45"), ("2018-08-15", "90"), ("2019-09-18", "165")):
+    if "noaa-goes17" in content["source"]:
+        samples = (("2019-05-07", "45"), ("2019-09-18", "90"), ("2019-10-27", "165"))
+    else:
+        samples = (("2018-01-01", "45"), ("2018-08-15", "90"), ("2019-09-18", "165"))
+    for day,lag in samples:
         scan = rows[day]["scans"][lag]
         key = scan["key"]
         path = out / Path(key).name

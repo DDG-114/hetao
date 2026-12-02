@@ -105,7 +105,7 @@ def design(ref, extras, ensemble, bulletins, satellite, issues, delay):
                 ref["ensemble_shortwave"] = tuple(v.reshape(clock.shape) for v in relative_shortwave(midpoint,values))
     return np.concatenate(features,axis=2),samples,receipts
 
-def train(x, labels):
+def train(x, labels, weights=None):
     y = labels[:, :, 0]
     good = np.isfinite(y)
     models = []
@@ -113,7 +113,8 @@ def train(x, labels):
         target = y[good] <= threshold
         fit = HistGradientBoostingClassifier(max_iter=150,max_leaf_nodes=10,learning_rate=.045,
                 min_samples_leaf=42,l2_regularization=12.,early_stopping=False,random_state=114)
-        fit.fit(x[good], target)
+        sample_weight = np.broadcast_to(np.asarray(weights)[:,None],y.shape)[good] if weights is not None else None
+        fit.fit(x[good],target,sample_weight=sample_weight)
         models.append(fit)
     return models
 
@@ -190,14 +191,15 @@ def first_day_state(source, sat, meter, extras, ensemble, fit, delay):
     return meta, first, valid, issues, ref, inputs, cycles, receipts, refs.previous_coastal.to_numpy()
 
 
-def run(args):
+def run(args,ensemble_loader=EnsembleWeather,extra_signatures=None,
+        extend_training=None,forecasts=candidates,satellite_loader=goes.CloudArchive):
     up = ndfd_model.Upstream(args)
-    satellite = goes.CloudArchive(args.satellites)
+    satellite = satellite_loader(args.satellites)
     meter = day.library_meter(args.data)
     native = FrontalWeather(args.frontal) if args.frontal else None
     if native and json.loads(args.frontal_source.read_text())["sha256"] != file_hash(args.frontal):
         raise ValueError("HRRR input does not match its archived source record")
-    ensemble = EnsembleWeather(args.gefs) if args.gefs else None
+    ensemble = ensemble_loader(args.gefs) if args.gefs else None
     if ensemble and json.loads(args.gefs_source.read_text())["sha256"] != file_hash(args.gefs):
         raise ValueError("GEFS input does not match its archived source record")
     signed = {**day.input_signature(args, up), "satellite_file":file_hash(args.satellites),
@@ -209,6 +211,7 @@ def run(args):
               "gefs_source":file_hash(args.gefs_source) if ensemble else None,
               "gefs_reader":file_hash(Path(__file__).with_name("gefs_risk_inputs.py")),
               "calibrate_risk_effect":args.calibrate_risk_effect}
+    signed.update(extra_signatures or {})
     folder = args.output/"skippd_2019/d1"
     folder.mkdir(parents=True, exist_ok=True)
     freeze, table, weights = (folder/name for name in ("frozen.json","validation_candidates.csv","risk.joblib"))
@@ -226,7 +229,9 @@ def run(args):
                 "weather_only":train(goes.design(old["weather"],old["day"]),old["labels"])}
         if args.calibrate_risk_effect:
             models["class_means"] = event_moments(old["labels"])
-        forecast, _, _=candidates(models,x,ref,baseline[first].reshape(-1,96))
+        if extend_training is not None:
+            models.update(extend_training(historic,old))
+        forecast, _, _=forecasts(models,x,ref,baseline[first].reshape(-1,96))
         ranking=day.selections(scoring,forecast)
         pd.DataFrame([{k:v for k,v in row.items() if k!="weights"} for row in ranking]).to_csv(table,index=False)
         chosen_alt=next(row for row in ranking if any(k!="coastal_baseline" for k in row["weights"]))
@@ -249,7 +254,7 @@ def run(args):
                        ("hourly_radiation_cycle_utc",4),("discussion_issued_utc",.5),("bias_history_end_utc",0)):
         if (meta[name]+pd.Timedelta(hours=hours)>origins).any():
             raise ValueError(f"Ineligible precursor {name}")
-    refs, prob50, prob72=candidates(joblib.load(weights),x,ref,baseline[first].reshape(-1,96))
+    refs, prob50, prob72=forecasts(joblib.load(weights),x,ref,baseline[first].reshape(-1,96))
     pred=baseline.copy()
     pred[first]=sum(w*refs[key].to_numpy() for key,w in cfg["weights"].items())
     extra=baseline.copy()
@@ -283,8 +288,8 @@ def run(args):
     print(args.phase,check,flush=True)
 
 
-if __name__ == "__main__":
-    p=argparse.ArgumentParser(description=__doc__)
+def parser(description=__doc__):
+    p=argparse.ArgumentParser(description=description)
     for name in ("data","weather","regional","flux","hourly","incumbent","previous","calibrated","guidance","discussions",
         "discussion-fit","discussion-registration","coastal","native-flux","coastal-fit","coastal-registration","ndfd",
         "registration","analogue-registration","satellites","front-registration","output"):
@@ -296,10 +301,19 @@ if __name__ == "__main__":
     p.add_argument("--gefs-source",type=Path)
     p.add_argument("--calibrate-risk-effect",action="store_true")
     p.add_argument("--threads",type=int,default=4)
+    return p
+
+
+def arguments(p):
     a=p.parse_args()
     if (a.frontal is None)!=(a.frontal_source is None):
         p.error("Provide both the compact forecast archive and its provenance if enabled")
     if (a.gefs is None)!=(a.gefs_source is None):
         p.error("Provide both the compact GEFS forecast archive and its provenance if enabled")
+    return a
+
+
+if __name__ == "__main__":
+    a=arguments(parser())
     with threadpool_limits(limits=a.threads):
         run(a)

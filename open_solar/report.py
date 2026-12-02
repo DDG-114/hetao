@@ -341,6 +341,103 @@ def main(root,public=None):
                 raise ValueError(f"Weather availability or selection differs in {folder}")
             record(title+("延迟对照" if branch else ""),"SKIPP’D",2019,"d1",folder,cfg["candidate"],
                    (cfg["mae_accuracy"],cfg["rmse_accuracy"]))
+    members = (
+        ("four_moments","GEFS四成员原特征",4,False,False,False),
+        ("four_events","GEFS四成员事件比例",4,True,False,False),
+        ("four_seasonal","GEFS四成员季节加权",4,True,True,False),
+        ("all_moments","GEFS全成员原特征",21,False,False,False),
+        ("all_events","GEFS全成员事件比例",21,True,False,False),
+        ("all_seasonal","GEFS全成员季节加权",21,True,True,False),
+        ("west_four","GOES西侧与GEFS四成员",4,False,False,True),
+        ("west_all","GOES西侧与GEFS全成员",21,False,False,True),
+    )
+    for label,title,count,events,seasonal,west in members:
+        experiment = root/"evidence"/f"gefs_member_{label}"
+        path = experiment/"skippd_2019/d1"
+        freeze = path/"frozen.json"
+        if not freeze.exists():
+            continue
+        cfg = json.loads(freeze.read_text())
+        signed = cfg["inputs"]
+        source = root/"source/gefs_members"
+        inputs = root/"inputs/weather"
+        geodata = inputs/("GEFS_front" if count==4 else "GEFS_front21")
+        archive = geodata/"stanford_gefs_front.npz"
+        metadata = geodata/"source.json"
+        satellite = inputs/("GOES_west_priority/stanford_goes_west_priority.json" if west else "GOES16/stanford_goes16_daily.json")
+        registration = root/"inputs/registrations"/("goes_west.md" if west else "gefs_members.md")
+        expected = {"member_count":count,"member_events":events,"seasonal_risk":seasonal,"calibrate_risk_effect":True,
+                    "gefs_weather":digest(archive),"gefs_source":digest(metadata),
+                    "gefs_reader":digest(source/"gefs_risk_inputs.py"),
+                    "roof_frontal_code":digest(source/"front_risk.py"),"member_features":digest(source/"gefs_member_model.py"),
+                    "front_registration":digest(registration),"satellite_file":digest(satellite)}
+        if (json.loads(metadata.read_text())["sha256"] != expected["gefs_weather"]
+                or any(signed[key] != value for key,value in expected.items())
+                or cfg["validation_sha256"] != digest(path/"validation_candidates.csv")
+                or any(digest(path/name) != h for name,h in cfg["models"].items())):
+            raise ValueError(f"Changed member experiment or raw source in {experiment}")
+        if west:
+            merging = json.loads((satellite.parent/"selection.json").read_text())
+            if (merging["merged_sha256"] != expected["satellite_file"]
+                    or merging["east_sha256"] != digest(inputs/"GOES16/stanford_goes16_daily.json")
+                    or merging["west_sha256"] != digest(inputs/"GOES17/stanford_goes17_daily.json")):
+                raise ValueError("GOES-West priority files do not match their two originals")
+        for branch,desc,minutes in (("","",0),("delay6","延迟对照",60)):
+            folder = experiment/branch/"skippd_2019/d1"
+            audit_info = json.loads((folder/"risk_audit.json").read_text())
+            status = json.loads((folder/"test.json").read_text())
+            if (not audit_info["used_gefs"] or not audit_info["assumptions_checked"]
+                    or not audit_info["reproduced_coastal_reference"] or audit_info["points_with_gefs"] <= 0
+                    or audit_info["ensemble_receipt_buffer_minutes"] != minutes
+                    or status["selection_sha256"] != digest(freeze)):
+                raise ValueError(f"Member eligibility or selection differs in {folder}")
+            record(title+desc,"SKIPP’D",2019,"d1",folder,cfg["candidate"],
+                   (cfg["mae_accuracy"],cfg["rmse_accuracy"]))
+    for variant, label, west, phase in (
+        ("phase_east","东侧云掩膜加相态",False,True),
+        ("phase_west","西侧云掩膜加相态",True,True),
+        ("revision_east","GEFS前后时次订正",False,False),
+        ("revision_west","西侧云图和GEFS时次订正",True,False),
+    ):
+        root_run = root/"evidence"/variant
+        path = root_run/"skippd_2019/d1"
+        freeze = path/"frozen.json"
+        if not freeze.exists():
+            continue
+        cfg = json.loads(freeze.read_text())
+        signed = cfg["inputs"]
+        inputs = root/"inputs/weather"
+        registration = root/"inputs/registrations"/("goes_phase.md" if phase else "gefs_revision.md")
+        sat = inputs/("GOES_west_priority/stanford_goes_west_priority.json" if west else "GOES16/stanford_goes16_daily.json")
+        code_dir = root/"source"/("goes_phase" if phase else "gefs_revision")
+        expected = {"roof_frontal_code":digest(code_dir/"front_risk.py"),
+                    "gefs_reader":digest(root/"source/gefs_members/gefs_risk_inputs.py"),
+                    "front_registration":digest(registration),"satellite_file":digest(sat),
+                    "gefs_weather":digest(inputs/"GEFS_front/stanford_gefs_front.npz"),"calibrate_risk_effect":True}
+        if phase:
+            archive = inputs/"GOES17_phase/stanford_goes17_phase_daily.json"
+            expected.update(cloud_phase_code=digest(code_dir/"cloud_phase_risk.py"),
+                            cloud_phase_original=digest(archive),cloud_phase_source=digest(archive.with_name("source.json")))
+            primary = expected["cloud_phase_original"]
+        else:
+            archive = inputs/"GEFS_prior18/stanford_gefs_front.npz"
+            expected.update(revision_code=digest(code_dir/"gefs_revision.py"),
+                            gefs_prior_cycle=digest(archive),gefs_prior_source=digest(archive.with_name("source.json")))
+            primary = expected["gefs_prior_cycle"]
+        if (json.loads(archive.with_name("source.json").read_text())["sha256"] != primary
+                or any(signed[k] != v for k,v in expected.items())
+                or cfg["validation_sha256"] != digest(path/"validation_candidates.csv")
+                or any(digest(path/n) != h for n,h in cfg["models"].items())):
+            raise ValueError(f"Changed model or historical phase / GEFS input in {path}")
+        for branch,desc,minutes in (("","",0),("delay6","延迟对照",60)):
+            out = root_run/branch/"skippd_2019/d1"
+            audit_info = json.loads((out/"risk_audit.json").read_text())
+            status = json.loads((out/"test.json").read_text())
+            if (not audit_info["used_gefs"] or not audit_info["assumptions_checked"]
+                    or not audit_info["reproduced_coastal_reference"] or audit_info["points_with_gefs"] <= 0
+                    or audit_info["ensemble_receipt_buffer_minutes"] != minutes or status["selection_sha256"] != digest(freeze)):
+                raise ValueError(f"Changed GOES or GEFS availability check in {out}")
+            record(label+desc,"SKIPP’D",2019,"d1",out,cfg["candidate"],(cfg["mae_accuracy"],cfg["rmse_accuracy"]))
     adaptive = root/"evidence/adaptive_day/skippd_2019/d1"
     freeze = adaptive/"frozen.json"
     if freeze.is_file():
@@ -642,6 +739,55 @@ def main(root,public=None):
                     raise ValueError(f"IR4 coverage or paired times are invalid in {folder}")
                 record("近红外云图"+titles[clock,horizon]+name,"GEFCom2014",int(group.rsplit("_",1)[1]),horizon,
                        folder,cfg["candidate"],(cfg["mae_accuracy"],cfg["rmse_accuracy"]))
+    for variant, label, archive_name, prefix, member_key, member_count in (
+        ("jma_eps1", "日本月集合", "canberra_jma_eps.npz", "eps", "ensemble_members", 50),
+        ("jma_epsw", "日本周集合", "canberra_epsw.npz", "epsw", "sampled_members", 11),
+    ):
+        eps = root/"evidence"/variant
+        lock = eps/"selection.json"
+        if not lock.is_file():
+            continue
+        source = root/"inputs/weather"/variant.upper()
+        code = root/"source"/variant
+        weather = {"eps_data":digest(source/archive_name),"eps_manifest":digest(source/"source.json"),
+                   "eps_native_checks":digest(root/"references"/variant/"native_checks.json"),
+                   "eps_registration":digest(root/"inputs/registrations"/(variant+".md")),
+                   "eps_inputs":digest(code/(prefix+"_inputs.py")),
+                   "eps_code":digest(code/(prefix+"_experiment.py")),"eps_minimum_buffer_hours":6}
+        if variant == "jma_epsw":
+            weather["shared_engine"] = digest(root/"source/jma_eps1/eps_experiment.py")
+        if json.loads((source/"source.json").read_text())["sha256"]!=weather["eps_data"]:
+            raise ValueError("JMA ensemble archive digest differs")
+        matrix = json.loads(lock.read_text())
+        keys = {f"{clock}/gefcom_task_{task:02d}/{name}/frozen.json"
+                for clock,name in titles for task in range(1,16)}
+        if set(matrix)!=keys:
+            raise ValueError("Incomplete JMA ensemble validation matrix")
+        for path,checksum in matrix.items():
+            clock,group,name,_ = path.split("/")
+            previous = root/"evidence/cfs_shortwave"/clock
+            freeze = eps/path
+            cfg = json.loads(freeze.read_text())
+            if (digest(freeze)!=checksum or cfg["validation_sha256"]!=digest(freeze.parent/"validation_candidates.csv")
+                    or any(cfg["inputs"][key]!=h for key,h in weather.items())
+                    or cfg["inputs"]["cfs_baseline"]!=digest(previous/group/name/"frozen.json")
+                    or any(digest(freeze.parent/key)!=h for key,h in cfg["models"].items())):
+                raise ValueError(f"Changed JMA ensemble model in {freeze.parent}")
+            for branch,description,hours in (("","任务测试段",6),("official_rolling","原赛逐月",6),
+                                             ("delay_sensitivity","原赛逐月延迟24小时",24)):
+                folder = eps/clock/branch/group/name
+                paired_branch = "official_rolling" if hours==24 else branch
+                earlier = previous/paired_branch/group/name/"test_predictions.csv.gz"
+                audit_info = json.loads((folder/"eps_audit.json").read_text())
+                summary = json.loads((folder/"test.json").read_text())
+                counted = json.loads((folder/"audit.json").read_text())["observed_scoring_points"]
+                if (not audit_info["frozen_cfs_baseline_exact_match"] or audit_info["cfs_baseline_sha256"]!=digest(earlier)
+                        or audit_info["minimum_buffer_hours"]!=hours or audit_info[member_key]!=member_count
+                        or audit_info["scored_with_eps"]!=counted or min(audit_info["forecast_age_hours_quantiles"])<0
+                        or summary["selection_sha256"]!=digest(lock)):
+                    raise ValueError(f"Changed JMA availability or paired evaluation in {folder}")
+                record(label+titles[clock,name]+description,"GEFCom2014",int(group.rsplit("_",1)[1]),name,
+                       folder,cfg["candidate"],(cfg["mae_accuracy"],cfg["rmse_accuracy"]))
     sequence = root/"evidence/sequence"
     if (sequence/"selection.json").is_file():
         matrix = json.loads((sequence/"selection.json").read_text())
@@ -694,7 +840,7 @@ def main(root,public=None):
         if clocks:
             write_csv(public/"GEFCom原赛天气发布时间对照.csv",clocks)
         write_csv(public/"验收汇总.csv",summary)
-        by_contest=[r for r in monthly if r["数据集"]=="GEFCom2014" and (r["切分或复核"].startswith(("NOAA多周期短波","近红外云图"))
+        by_contest=[r for r in monthly if r["数据集"]=="GEFCom2014" and (r["切分或复核"].startswith(("NOAA多周期短波","近红外云图","日本月集合"))
                     and "原赛逐月" in r["切分或复核"] or r["切分或复核"] in
                     ("原赛逐月外推","公开站点坐标第4小时原赛逐月","公开站点坐标UTC日前原赛逐月","公开站点坐标当地日前原赛逐月","日本业务预报原赛逐月","卫星云图原赛逐月","PPT历史窗口原赛逐月","原始雷达回波原赛逐月","双雷达逐扫描面积原赛逐月","东澳当地零点原赛逐月","东澳当地零点多周期原赛逐月","UTC六小时更新业务预报原赛逐月","东澳当地六小时更新预报原赛逐月"))]
         by_stanford=[r for r in monthly if r["数据集"]=="SKIPP’D" and r["任务或年份"]==2019 and

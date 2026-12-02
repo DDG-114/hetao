@@ -14,6 +14,7 @@ from threadpoolctl import threadpool_limits
 
 from . import gefcom_point_cfs as parent
 from .gefcom_flux_inputs import FluxInputs, ShortwaveArchive, verify_flux
+from . import gefcom_ir4_inputs
 from .gefcom_ir4_inputs import BandArchive, BandInputs
 
 from open_solar import civil_day, civil_weather_model, jma_cycles, operational_model, radar_area, radar_model, sixhour_weather
@@ -137,7 +138,7 @@ def task_run(job):
                 raise ValueError("The sealed CFS forecast and inputs no longer match")
             signed={**cfs["inputs"],"ir4_data":band.hash,"ir4_manifest":file_hash(args.band_manifest),
                 "ir4_native_checks":file_hash(args.native_checks),"ir4_registration":file_hash(args.band_registration),
-                "ir4_code":file_hash(Path(__file__)),"ir4_inputs":file_hash(Path(__file__).with_name("ir4_inputs.py")),
+                "ir4_code":file_hash(Path(__file__)),"ir4_inputs":file_hash(Path(gefcom_ir4_inputs.__file__)),
                 "cfs_baseline":file_hash(cfs_folder/"frozen.json"),"ir4_latency_minutes":args.band_minutes}
             sources=[]
             for site, cf, jma, ir in zip(sites,spec[2]["grid_indices"],spec[0]["cells"],sat["cells"]):
