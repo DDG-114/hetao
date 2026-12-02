@@ -1,0 +1,1530 @@
+{
+  "checked_products": 90,
+  "validated_fits": 45,
+  "selection_sha256": "f7488a78984140b65666b2689b98aa9e5a046b8ce386a06f12ac6fed9283d43c",
+  "registration_sha256": "90e5c1442fe6c5fc04331520ba38504b9b063c64b694e980a1ec401f4d7e6a06",
+  "image_sha256": "a94645c39f5b7abb0be0dbce1fae71c47cb1a0203de00b5d10933c51b1c57799",
+  "station_months_sha256": "482cc2fef1947d035ab63698cf4b26d6ac901a05fc92567adb00efd37c0f4bcf",
+  "comparisons": [
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "measured": 31752,
+      "results": [
+        {
+          "method": "incumbent",
+          "rmse_accuracy": 91.51518821852548,
+          "months_at_95": 0,
+          "delta_pp": 0.0,
+          "paired_95_pct_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "method": "near_image",
+          "rmse_accuracy": 90.83948001215653,
+          "months_at_95": 0,
+          "delta_pp": -0.6757082063689713,
+          "paired_95_pct_pp": [
+            -0.9660052417858344,
+            -0.42324501425431776
+          ]
+        },
+        {
+          "method": "regional_image",
+          "rmse_accuracy": 91.03118978152635,
+          "months_at_95": 0,
+          "delta_pp": -0.4839984369991479,
+          "paired_95_pct_pp": [
+            -0.7308179351868347,
+            -0.2683680633937854
+          ]
+        },
+        {
+          "method": "directional_image",
+          "rmse_accuracy": 91.04018039545583,
+          "months_at_95": 0,
+          "delta_pp": -0.4750078230696403,
+          "paired_95_pct_pp": [
+            -0.6158774072913181,
+            -0.32738889577974406
+          ]
+        },
+        {
+          "method": "selected",
+          "rmse_accuracy": 91.40207036630218,
+          "months_at_95": 0,
+          "delta_pp": -0.11311785222330097,
+          "paired_95_pct_pp": [
+            -0.21599924957792874,
+            -0.022574679361053996
+          ]
+        }
+      ]
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "measured": 31752,
+      "results": [
+        {
+          "method": "incumbent",
+          "rmse_accuracy": 91.50941198016046,
+          "months_at_95": 0,
+          "delta_pp": 0.0,
+          "paired_95_pct_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "method": "near_image",
+          "rmse_accuracy": 90.8165969293289,
+          "months_at_95": 0,
+          "delta_pp": -0.6928150508316009,
+          "paired_95_pct_pp": [
+            -0.9536178010107167,
+            -0.4658472890278902
+          ]
+        },
+        {
+          "method": "regional_image",
+          "rmse_accuracy": 90.99213961668607,
+          "months_at_95": 0,
+          "delta_pp": -0.5172723634744064,
+          "paired_95_pct_pp": [
+            -0.7334658444824242,
+            -0.28758808458709
+          ]
+        },
+        {
+          "method": "directional_image",
+          "rmse_accuracy": 91.13110730594165,
+          "months_at_95": 0,
+          "delta_pp": -0.37830467421882286,
+          "paired_95_pct_pp": [
+            -0.5367344538595373,
+            -0.21797033608549127
+          ]
+        },
+        {
+          "method": "selected",
+          "rmse_accuracy": 91.42325312262592,
+          "months_at_95": 0,
+          "delta_pp": -0.08615885753454317,
+          "paired_95_pct_pp": [
+            -0.1775512989356353,
+            -0.014212506368618467
+          ]
+        }
+      ]
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "delay_sensitivity",
+      "measured": 32697,
+      "results": [
+        {
+          "method": "incumbent",
+          "rmse_accuracy": 92.10923781416582,
+          "months_at_95": 0,
+          "delta_pp": 0.0,
+          "paired_95_pct_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "method": "near_image",
+          "rmse_accuracy": 91.74439215373631,
+          "months_at_95": 0,
+          "delta_pp": -0.36484566042953476,
+          "paired_95_pct_pp": [
+            -0.5631000320199226,
+            -0.18874636992214996
+          ]
+        },
+        {
+          "method": "regional_image",
+          "rmse_accuracy": 91.70508502069946,
+          "months_at_95": 0,
+          "delta_pp": -0.4041527934663615,
+          "paired_95_pct_pp": [
+            -0.5859137501507344,
+            -0.25340248893021705
+          ]
+        },
+        {
+          "method": "directional_image",
+          "rmse_accuracy": 91.74880261369344,
+          "months_at_95": 0,
+          "delta_pp": -0.36043520047237887,
+          "paired_95_pct_pp": [
+            -0.5145962495033575,
+            -0.23439381427369116
+          ]
+        },
+        {
+          "method": "selected",
+          "rmse_accuracy": 92.08187669774182,
+          "months_at_95": 0,
+          "delta_pp": -0.027361116423998057,
+          "paired_95_pct_pp": [
+            -0.12088249648216637,
+            0.0387991472101722
+          ]
+        }
+      ]
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "official_rolling",
+      "measured": 32697,
+      "results": [
+        {
+          "method": "incumbent",
+          "rmse_accuracy": 92.11617905462523,
+          "months_at_95": 0,
+          "delta_pp": 0.0,
+          "paired_95_pct_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "method": "near_image",
+          "rmse_accuracy": 91.73623304214087,
+          "months_at_95": 0,
+          "delta_pp": -0.379946012484397,
+          "paired_95_pct_pp": [
+            -0.6261939759734159,
+            -0.1854905978024108
+          ]
+        },
+        {
+          "method": "regional_image",
+          "rmse_accuracy": 91.73409376118715,
+          "months_at_95": 0,
+          "delta_pp": -0.38208529343809233,
+          "paired_95_pct_pp": [
+            -0.6212291282568569,
+            -0.20289682777210583
+          ]
+        },
+        {
+          "method": "directional_image",
+          "rmse_accuracy": 91.7828052199082,
+          "months_at_95": 0,
+          "delta_pp": -0.3333738347170595,
+          "paired_95_pct_pp": [
+            -0.5047657235014085,
+            -0.19579231045438167
+          ]
+        },
+        {
+          "method": "selected",
+          "rmse_accuracy": 92.11188764139567,
+          "months_at_95": 0,
+          "delta_pp": -0.0042914132295805985,
+          "paired_95_pct_pp": [
+            -0.06597930128190134,
+            0.05310506159315954
+          ]
+        }
+      ]
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "measured": 32832,
+      "results": [
+        {
+          "method": "incumbent",
+          "rmse_accuracy": 91.70203895923872,
+          "months_at_95": 0,
+          "delta_pp": 0.0,
+          "paired_95_pct_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "method": "near_image",
+          "rmse_accuracy": 90.98063684471255,
+          "months_at_95": 0,
+          "delta_pp": -0.7214021145261759,
+          "paired_95_pct_pp": [
+            -0.9162291310554732,
+            -0.5422945685962343
+          ]
+        },
+        {
+          "method": "regional_image",
+          "rmse_accuracy": 91.1294955405337,
+          "months_at_95": 0,
+          "delta_pp": -0.572543418705025,
+          "paired_95_pct_pp": [
+            -0.800728880407461,
+            -0.39401215996556366
+          ]
+        },
+        {
+          "method": "directional_image",
+          "rmse_accuracy": 91.21455336847713,
+          "months_at_95": 0,
+          "delta_pp": -0.487485590761573,
+          "paired_95_pct_pp": [
+            -0.6433758208450617,
+            -0.3248161580887673
+          ]
+        },
+        {
+          "method": "selected",
+          "rmse_accuracy": 91.63985019650167,
+          "months_at_95": 0,
+          "delta_pp": -0.06218876273704836,
+          "paired_95_pct_pp": [
+            -0.1248655188872211,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "measured": 32832,
+      "results": [
+        {
+          "method": "incumbent",
+          "rmse_accuracy": 91.70711403579868,
+          "months_at_95": 0,
+          "delta_pp": 0.0,
+          "paired_95_pct_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "method": "near_image",
+          "rmse_accuracy": 90.86922625752464,
+          "months_at_95": 0,
+          "delta_pp": -0.8378877782740413,
+          "paired_95_pct_pp": [
+            -1.1424917202765492,
+            -0.5786964313882749
+          ]
+        },
+        {
+          "method": "regional_image",
+          "rmse_accuracy": 91.09881643919536,
+          "months_at_95": 0,
+          "delta_pp": -0.6082975966033284,
+          "paired_95_pct_pp": [
+            -0.9508012214262963,
+            -0.3467383591159944
+          ]
+        },
+        {
+          "method": "directional_image",
+          "rmse_accuracy": 91.19312623954647,
+          "months_at_95": 0,
+          "delta_pp": -0.5139877962522111,
+          "paired_95_pct_pp": [
+            -0.7472818494207086,
+            -0.2933539579971602
+          ]
+        },
+        {
+          "method": "selected",
+          "rmse_accuracy": 91.65824121894788,
+          "months_at_95": 0,
+          "delta_pp": -0.04887281685081841,
+          "paired_95_pct_pp": [
+            -0.10154705591505048,
+            0.0
+          ]
+        }
+      ]
+    }
+  ],
+  "receipts": [
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "official_rolling",
+      "task": 1,
+      "model": "incumbent",
+      "full_rows": 8604,
+      "scored_rows": 2151,
+      "measured": 2151,
+      "observed_with_scan": 2151,
+      "prediction_sha256": "f8198b58ec4b68519cb7498684fa8498b7ba3a922a0417f356adc43792066f18",
+      "parent_sha256": "42c59672c53269765039e5198dca1d2e45fa24e1cc1c13ab9e2c00d143a423f3"
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "delay_sensitivity",
+      "task": 1,
+      "model": "incumbent",
+      "full_rows": 8604,
+      "scored_rows": 2151,
+      "measured": 2151,
+      "observed_with_scan": 2151,
+      "prediction_sha256": "4093fefc260f4d1ad14bb1fd39cfcf1f6ee0af68561e62b112a58ea51299d59e",
+      "parent_sha256": "829d5cc21de840bd6017d8be5bd4f32fe553fe235adfed627f30a75258f2424a"
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "official_rolling",
+      "task": 2,
+      "model": "incumbent",
+      "full_rows": 8892,
+      "scored_rows": 2223,
+      "measured": 2223,
+      "observed_with_scan": 2223,
+      "prediction_sha256": "a82e42eb4526458196241deece5314cb8ae92ec36b1441378172c7b90d8b6c98",
+      "parent_sha256": "e1767f4c2cc3e95d6866117e2663a0becadd12650c6215f2aa49c129bbff1c82"
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "delay_sensitivity",
+      "task": 2,
+      "model": "incumbent",
+      "full_rows": 8892,
+      "scored_rows": 2223,
+      "measured": 2223,
+      "observed_with_scan": 2223,
+      "prediction_sha256": "3bee89dcedb52e7bfc92369ef2c526ed371963cb482deafdcadb88c5550aa1fe",
+      "parent_sha256": "72a4db18cf05019d303280b6f25950f3d8a97efe61c9691337ba939dcd936da4"
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "official_rolling",
+      "task": 3,
+      "model": "incumbent",
+      "full_rows": 8604,
+      "scored_rows": 2151,
+      "measured": 2151,
+      "observed_with_scan": 2151,
+      "prediction_sha256": "cedfb12185748c172bfb47e2619348d4573e95b5822ec7616aa71046605ce5f7",
+      "parent_sha256": "5d321b9a5585dd4397823fbc3727b84a05577dd1e601b8e5bbea3d92e588184a"
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "delay_sensitivity",
+      "task": 3,
+      "model": "incumbent",
+      "full_rows": 8604,
+      "scored_rows": 2151,
+      "measured": 2151,
+      "observed_with_scan": 2151,
+      "prediction_sha256": "ded41ccc576b07826dcaa8850191afb1d30043635856d6523f2b9105499346e9",
+      "parent_sha256": "a38848ac8af2dece7824f486df27cf38c6e3749bce7f72d096dd4b73f4fb48c0"
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "official_rolling",
+      "task": 4,
+      "model": "incumbent",
+      "full_rows": 8892,
+      "scored_rows": 2223,
+      "measured": 2223,
+      "observed_with_scan": 2223,
+      "prediction_sha256": "0d6a2e3273d094ca6545a85a4a5bc533a3bc1a264da6b2c667bbb36989de11c5",
+      "parent_sha256": "971f5b8cdaf62e87d2c424a1bc1c380b6c14c79f534e66dad6389ce4bdc4d13c"
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "delay_sensitivity",
+      "task": 4,
+      "model": "incumbent",
+      "full_rows": 8892,
+      "scored_rows": 2223,
+      "measured": 2223,
+      "observed_with_scan": 2223,
+      "prediction_sha256": "c5f95d887cadb61b118b1755c6006144cfd6bef84fdee957a1470ecefa91d06e",
+      "parent_sha256": "ad9ae97ff7b2941c8605fe242ad052438d10b1b318bef0e5f0c527398dc80f55"
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "official_rolling",
+      "task": 5,
+      "model": "near_image",
+      "full_rows": 8892,
+      "scored_rows": 2223,
+      "measured": 2223,
+      "observed_with_scan": 2223,
+      "prediction_sha256": "667435422e5d85ed6c64dec6e5b534bfc7fa4b4eff5035e407fc4b21ebfb8577",
+      "parent_sha256": "46c08b238b44217b0fb615753ac2516c43d5327fcddfc03e986522ee146ff6db"
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "delay_sensitivity",
+      "task": 5,
+      "model": "near_image",
+      "full_rows": 8892,
+      "scored_rows": 2223,
+      "measured": 2223,
+      "observed_with_scan": 2223,
+      "prediction_sha256": "4e7b7e7412f9f926c45bd942de8dd3e0decdb6c37cb66bedb9b28f99b54ca79f",
+      "parent_sha256": "daaad0765399bb3cd83a352d72129112efe54540fdd5d8e976dead883cfe357a"
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "official_rolling",
+      "task": 6,
+      "model": "incumbent",
+      "full_rows": 8604,
+      "scored_rows": 2151,
+      "measured": 2151,
+      "observed_with_scan": 2151,
+      "prediction_sha256": "e5c0e8b1c78cc8f224162648f9e7cd3015e946f573bf2f2485455842f07b445a",
+      "parent_sha256": "ea2a9397524b8430569d586b3035061bffa748472ceecf6ec84bff2174876aa2"
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "delay_sensitivity",
+      "task": 6,
+      "model": "incumbent",
+      "full_rows": 8604,
+      "scored_rows": 2151,
+      "measured": 2151,
+      "observed_with_scan": 2151,
+      "prediction_sha256": "518d4ff9631ad789021f0872bb863fc85ff7021b9ab73f3776d2a92d409445bf",
+      "parent_sha256": "c07585dfd9d3e94bf5d0e42edc45cef1fbffecfc288e15b84c3eecaac889da9a"
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "official_rolling",
+      "task": 7,
+      "model": "directional_image",
+      "full_rows": 8892,
+      "scored_rows": 2223,
+      "measured": 2223,
+      "observed_with_scan": 2223,
+      "prediction_sha256": "09ca8d58a479964780b8a0127bf92b64982af7c1851f18637305ad98e41076e8",
+      "parent_sha256": "dac9ab797e43cf3b1070c03c0fe87e047653923432bc8ccab284cd73acf9c87d"
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "delay_sensitivity",
+      "task": 7,
+      "model": "directional_image",
+      "full_rows": 8892,
+      "scored_rows": 2223,
+      "measured": 2223,
+      "observed_with_scan": 2223,
+      "prediction_sha256": "af76acadd8a3e803497c4ae01791156a0f29df9e019cdfdbe9eb283090ab9a83",
+      "parent_sha256": "6b7b84ff069265c3f5998e8554e669b0284c3c5349d08a0220b2169dfdf7988d"
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "official_rolling",
+      "task": 8,
+      "model": "incumbent",
+      "full_rows": 8604,
+      "scored_rows": 2151,
+      "measured": 2151,
+      "observed_with_scan": 2151,
+      "prediction_sha256": "637d337cf863eda8a24eecef2dd400be365c6c9e30a56d662d8ba9f12889aa3b",
+      "parent_sha256": "aa7778b7250f171bf3b205ba76e37b7894af862b6ae1b9c6e8eca26026043feb"
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "delay_sensitivity",
+      "task": 8,
+      "model": "incumbent",
+      "full_rows": 8604,
+      "scored_rows": 2151,
+      "measured": 2151,
+      "observed_with_scan": 2151,
+      "prediction_sha256": "0315c9ddc47f5cdd3dce7164b13197d71e5ca0cd8ad69591a34e1696c1022382",
+      "parent_sha256": "837eb189ce94e16e00bea1cd81e15f7d85c2d5f304ae41ef36813f8fdc2ed3fc"
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "official_rolling",
+      "task": 9,
+      "model": "incumbent",
+      "full_rows": 8892,
+      "scored_rows": 2223,
+      "measured": 2223,
+      "observed_with_scan": 2223,
+      "prediction_sha256": "1abac226e0fee519bc2827d54b3d0d133890f788f7dae63ce3e7266dfd22215e",
+      "parent_sha256": "e547c500f72c1675d8663727c192c76a861be11cb640a5dfb3fa4cb13cb20224"
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "delay_sensitivity",
+      "task": 9,
+      "model": "incumbent",
+      "full_rows": 8892,
+      "scored_rows": 2223,
+      "measured": 2223,
+      "observed_with_scan": 2223,
+      "prediction_sha256": "f595eb91cf57d46ba5571f76858475cff3babbbb1aac9e83363964bd2df66f6e",
+      "parent_sha256": "509128c5bd765c23c99f17158fa21dbd1f9a8b703171039b7f41420e5a7abe3d"
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "official_rolling",
+      "task": 10,
+      "model": "incumbent",
+      "full_rows": 8892,
+      "scored_rows": 2223,
+      "measured": 2223,
+      "observed_with_scan": 2223,
+      "prediction_sha256": "04b9ee2d6ecbc1f32a3e45d7ec69f6a45ccbc4d62571cca8b681271c90c312ba",
+      "parent_sha256": "49f64bcea68cd5e50a329592be702fdec17a90135fe54af052d8f6a90dbd9ad4"
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "delay_sensitivity",
+      "task": 10,
+      "model": "incumbent",
+      "full_rows": 8892,
+      "scored_rows": 2223,
+      "measured": 2223,
+      "observed_with_scan": 2223,
+      "prediction_sha256": "b5ae0b33e6ea52c698b3da88534e70d67a7cb86c5f57126b7ea4b1b34d80e390",
+      "parent_sha256": "9e9e6715d94f1ed6d16bf6826ca393d9e96646ba033e9ffae2d41ce81ba053b4"
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "official_rolling",
+      "task": 11,
+      "model": "incumbent",
+      "full_rows": 8028,
+      "scored_rows": 2007,
+      "measured": 2007,
+      "observed_with_scan": 2007,
+      "prediction_sha256": "45bd2f1083c8975c49b40d45b68c96194288b1157f900726b4e472959d3d6560",
+      "parent_sha256": "2aac6c4169f6ac3b44ed6c0bf749ab1aa6081057c4581c8e0c5024e5365915f0"
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "delay_sensitivity",
+      "task": 11,
+      "model": "incumbent",
+      "full_rows": 8028,
+      "scored_rows": 2007,
+      "measured": 2007,
+      "observed_with_scan": 2007,
+      "prediction_sha256": "c3e54bc0e2868727791ebda52bbf1211112bd6479c7c83a69124a0bf61d43fde",
+      "parent_sha256": "2f11603e0acc9a094867539bc1c86d902ea56d9ddce9fdd4ec300b44ca0a1995"
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "official_rolling",
+      "task": 12,
+      "model": "incumbent",
+      "full_rows": 8892,
+      "scored_rows": 2223,
+      "measured": 2223,
+      "observed_with_scan": 2223,
+      "prediction_sha256": "60f5ffff6f772a019b9fedb497c1c5c424f6a9ea73b92868faf73ee2a70c955c",
+      "parent_sha256": "ac156d001cf628dd5ffd31b558b84492c07c20471df84a2c4060437298d5e4bc"
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "delay_sensitivity",
+      "task": 12,
+      "model": "incumbent",
+      "full_rows": 8892,
+      "scored_rows": 2223,
+      "measured": 2223,
+      "observed_with_scan": 2223,
+      "prediction_sha256": "7a41e71416341aee9d2cf3ba649ed8a89b03bac7cb7e38ff6b0d1cace516b93c",
+      "parent_sha256": "13682c53092b14cf6d84bef89ebb957c6c61ce13c5b29c09303fe0ce7cddda86"
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "official_rolling",
+      "task": 13,
+      "model": "incumbent",
+      "full_rows": 8604,
+      "scored_rows": 2151,
+      "measured": 2151,
+      "observed_with_scan": 2151,
+      "prediction_sha256": "cddc3002dac577a61a2f9b364e9cbf76ce8cdfd17e6183709bdc184f817cc97c",
+      "parent_sha256": "bf84d61e2ece07ae580b5f4b82207083ffe623078695bb50511c5194d66567b9"
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "delay_sensitivity",
+      "task": 13,
+      "model": "incumbent",
+      "full_rows": 8604,
+      "scored_rows": 2151,
+      "measured": 2151,
+      "observed_with_scan": 2151,
+      "prediction_sha256": "36f5d19ce8edec2cb3b04a2d1f93bba57d6155a03b83d47e8e46a0acbc329fbd",
+      "parent_sha256": "f838f0bea84d2c17e5a076214be233334069a12dbadd18a1f62cb260ca09a873"
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "official_rolling",
+      "task": 14,
+      "model": "incumbent",
+      "full_rows": 8892,
+      "scored_rows": 2223,
+      "measured": 2223,
+      "observed_with_scan": 2217,
+      "prediction_sha256": "99ee9e0012946cf3a1dd098ff57c89b0c8f67ea8bb7f9cdd54970618a190847d",
+      "parent_sha256": "8a80bfcd4b32aff60cbb105f00bfa51774e4a034ac77000d18acd969cd36e1d7"
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "delay_sensitivity",
+      "task": 14,
+      "model": "incumbent",
+      "full_rows": 8892,
+      "scored_rows": 2223,
+      "measured": 2223,
+      "observed_with_scan": 2217,
+      "prediction_sha256": "b4aa9d69d341b08b17f80f8ce0239f2be51a24d5ab6dd45107fbaebc17f4e50f",
+      "parent_sha256": "45cd0c2cd29bf4ac89a2709cd20b5b4476b957d8df890bb1cfc25637889824a1"
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "official_rolling",
+      "task": 15,
+      "model": "incumbent",
+      "full_rows": 8604,
+      "scored_rows": 2151,
+      "measured": 2151,
+      "observed_with_scan": 2151,
+      "prediction_sha256": "1faa390a4499351c9212138c65d759c1ef5f056b449f7a4b30c57b5c899d5b75",
+      "parent_sha256": "dfe40221c37b7d2bff0534d5ed3bcf646caf12c3d54ace5ed9bb0d8079201f35"
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "phase": "delay_sensitivity",
+      "task": 15,
+      "model": "incumbent",
+      "full_rows": 8604,
+      "scored_rows": 2151,
+      "measured": 2151,
+      "observed_with_scan": 2151,
+      "prediction_sha256": "1123df21f0fecd18095bcf53f63c6a6e1658e78fa4e786e86d1edf5a9e7bdbb4",
+      "parent_sha256": "cfca417e13f183bd5ab2365dbc441076131b8c1b9acd407df3edd0324a5355f3"
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "task": 1,
+      "model": "incumbent",
+      "full_rows": 6480,
+      "scored_rows": 2160,
+      "measured": 2160,
+      "observed_with_scan": 2160,
+      "prediction_sha256": "a47e4d90a183820666b74084955742da32386dfbd36e62968878321e53de7da3",
+      "parent_sha256": "fccd359dd602eed82a2349493c24600dabd3f47d58810b7d454590926ba887e9"
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "task": 1,
+      "model": "incumbent",
+      "full_rows": 6480,
+      "scored_rows": 2160,
+      "measured": 2160,
+      "observed_with_scan": 2160,
+      "prediction_sha256": "09d4c68fae5917bf80cd0d4f128a7756aad6b24a3192d220b2f7762dd63a94b3",
+      "parent_sha256": "910009808cfeffb9c85f0e2f92feaa3d23e743cbcc65c506ad88aa4bf594b2d0"
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "task": 2,
+      "model": "regional_image",
+      "full_rows": 6696,
+      "scored_rows": 2232,
+      "measured": 2232,
+      "observed_with_scan": 2232,
+      "prediction_sha256": "60bd070fa64ae301bf48b33953801e7cb7d8a7720777d8b2e5c24cee211a5cae",
+      "parent_sha256": "59981b7b83133c7ee447e4c9cd624010c05462dfdc0af222020378dbc5014c14"
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "task": 2,
+      "model": "regional_image",
+      "full_rows": 6696,
+      "scored_rows": 2232,
+      "measured": 2232,
+      "observed_with_scan": 2232,
+      "prediction_sha256": "1a6247947f021dea40210b8abc2cc71f942db4c13964b9c8b06bad67aa93c7fd",
+      "parent_sha256": "ab99fc526cd591a98a57cc3e5fc81e977792b442d637f45cb420e60b51195c1b"
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "task": 3,
+      "model": "incumbent",
+      "full_rows": 6480,
+      "scored_rows": 2160,
+      "measured": 2160,
+      "observed_with_scan": 2160,
+      "prediction_sha256": "6d2274cc51ebc9fae5881bf327de90b4b4518fe9b3139b97ecf6c872474b41f1",
+      "parent_sha256": "e94eeec15bf45d7d04a97c9c805efe9cb080ca30a797d6600db964a2885b62f7"
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "task": 3,
+      "model": "incumbent",
+      "full_rows": 6480,
+      "scored_rows": 2160,
+      "measured": 2160,
+      "observed_with_scan": 2160,
+      "prediction_sha256": "33c9ef30eadbdbcac6c6ee52ab1b25df6582dc3490f288d0d1a1775dffb6d1de",
+      "parent_sha256": "b32fdd1fea5eca012a4f458f5e440c0ab5ea1d5daae2fd763a48eaa60cac7686"
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "task": 4,
+      "model": "incumbent",
+      "full_rows": 6696,
+      "scored_rows": 2232,
+      "measured": 2232,
+      "observed_with_scan": 2232,
+      "prediction_sha256": "3b94944b1698eeb03238c6741ab6f8a59e611518ce65125364c2c479d329c3c6",
+      "parent_sha256": "2b6dceb31563d4b5fdef7d6a9e3d6fa4b2e431903f38eae655e165bc2106b22d"
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "task": 4,
+      "model": "incumbent",
+      "full_rows": 6696,
+      "scored_rows": 2232,
+      "measured": 2232,
+      "observed_with_scan": 2232,
+      "prediction_sha256": "5af94d54bc8b747fc54a01803982510755937f77b762ab6525a57f78f8d95066",
+      "parent_sha256": "cc66888768c1c07f92329f789263e1c91346c1fb8da30651e2c746c23eb7dd80"
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "task": 5,
+      "model": "incumbent",
+      "full_rows": 6696,
+      "scored_rows": 2232,
+      "measured": 2232,
+      "observed_with_scan": 2232,
+      "prediction_sha256": "8636e4eaa4c3f0c659260999f04885bb1eb87dd539809419dda7a7bdc486d683",
+      "parent_sha256": "fc1d7fade7c4211288a6d1a5014c2569130bbb175f18a3bb1cd96e94eb950fdb"
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "task": 5,
+      "model": "incumbent",
+      "full_rows": 6696,
+      "scored_rows": 2232,
+      "measured": 2232,
+      "observed_with_scan": 2232,
+      "prediction_sha256": "31dae44faa0a71fb1d06656bb4b7f98274ac09cde49c0c580420c8d9a00dae06",
+      "parent_sha256": "080be4eb16c428c0fb0a1992caed215cad77b11c0cd19f01150799cbc830bcdb"
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "task": 6,
+      "model": "incumbent",
+      "full_rows": 6480,
+      "scored_rows": 2160,
+      "measured": 2160,
+      "observed_with_scan": 2160,
+      "prediction_sha256": "e6597444788bd85886d91ab5358b331a4403ff8d9cec5ab0a20deedcf63ec16b",
+      "parent_sha256": "189654785b82d616c75a7c436b630d5d0faa3f47cf340449f0986a665c170fb1"
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "task": 6,
+      "model": "incumbent",
+      "full_rows": 6480,
+      "scored_rows": 2160,
+      "measured": 2160,
+      "observed_with_scan": 2160,
+      "prediction_sha256": "7936385484e10cfb76f249e4a720219ef658e60563485b95a3eea20bf91af909",
+      "parent_sha256": "d7c697372ad149bda4078196677a6c290cd16bbd64f2de25c71488980834b4c8"
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "task": 7,
+      "model": "incumbent",
+      "full_rows": 6696,
+      "scored_rows": 2232,
+      "measured": 2232,
+      "observed_with_scan": 2232,
+      "prediction_sha256": "feef5e2dd3022111254a8fe30b3f88566a1a2e6a2c4062deba9d6c0ff8aee1d0",
+      "parent_sha256": "6a919e8846c3606a496a9fd5990efb1a05075769b854702286c017eb8ec67be4"
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "task": 7,
+      "model": "incumbent",
+      "full_rows": 6696,
+      "scored_rows": 2232,
+      "measured": 2232,
+      "observed_with_scan": 2232,
+      "prediction_sha256": "f7cfd073195620aedb4cd8aaa425398524645be619f5ced7ac832cfef5ef351f",
+      "parent_sha256": "4c20db8708918e9bf614496e59a8ad46ec4e06abad0dc643206f06e1073e616b"
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "task": 8,
+      "model": "incumbent",
+      "full_rows": 6480,
+      "scored_rows": 2160,
+      "measured": 2160,
+      "observed_with_scan": 2160,
+      "prediction_sha256": "4d4bc9f9a5770d448d6b2be99a1b872d22ca7f493fda4f893ab2741b9d583883",
+      "parent_sha256": "0786c1c9a7dc2cfbd1bcc62aa06ebb73ba07d6be00863ed88cf017f88fec5f33"
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "task": 8,
+      "model": "incumbent",
+      "full_rows": 6480,
+      "scored_rows": 2160,
+      "measured": 2160,
+      "observed_with_scan": 2160,
+      "prediction_sha256": "603c1173e0047a07564f8fcf65cfe9cc4952bd088232295663537ca30739f7d2",
+      "parent_sha256": "4cd34074fe298220345c9c787def59d7d88e6ee9be22542f81d02756f0fd900e"
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "task": 9,
+      "model": "incumbent",
+      "full_rows": 6696,
+      "scored_rows": 2232,
+      "measured": 2232,
+      "observed_with_scan": 2232,
+      "prediction_sha256": "fe6f87ad5108cd97b173b0bb9806ad833fa0e91ae3201349f5694201425fd191",
+      "parent_sha256": "3b4c57893016da65deaa7b1c93d71494ee1fb9756d2744eaefc1d513e3629fb2"
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "task": 9,
+      "model": "incumbent",
+      "full_rows": 6696,
+      "scored_rows": 2232,
+      "measured": 2232,
+      "observed_with_scan": 2232,
+      "prediction_sha256": "8d0b2bdb7354b1274201508f89d6ab378076f71db5035cb0ca489e3769cde47a",
+      "parent_sha256": "01f5a31aa7617224a567193432a94da7240f6e6e8324b23d264dda3dd6e7d261"
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "task": 10,
+      "model": "incumbent",
+      "full_rows": 6696,
+      "scored_rows": 2232,
+      "measured": 2232,
+      "observed_with_scan": 2232,
+      "prediction_sha256": "f158c8693e8dd63af4dad86f4d42115c5e09779170e8ef98debdb3498015f147",
+      "parent_sha256": "c9b432afa7d1f892dec2da97e8bb5f7a1544e618401158241f08d7c533efb7bf"
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "task": 10,
+      "model": "incumbent",
+      "full_rows": 6696,
+      "scored_rows": 2232,
+      "measured": 2232,
+      "observed_with_scan": 2232,
+      "prediction_sha256": "909379f1584b39bba348471127f54329e439592b65d5a2c41b346040b8e5f04e",
+      "parent_sha256": "b42a9bad54ed07196c7bcdfa4f3e96f3d60bce66b6ffb1a9413c4b6ccd9510c7"
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "task": 11,
+      "model": "incumbent",
+      "full_rows": 6048,
+      "scored_rows": 2016,
+      "measured": 2016,
+      "observed_with_scan": 2016,
+      "prediction_sha256": "952760dbc4b6a8f3a7a7d319851fa45915190ca0883cb7eb2e0272c2a2ca2504",
+      "parent_sha256": "2987659c1e5448423f2679efb825f77a121474dfc3c3b1af3628270b9ee2d7d3"
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "task": 11,
+      "model": "incumbent",
+      "full_rows": 6048,
+      "scored_rows": 2016,
+      "measured": 2016,
+      "observed_with_scan": 2016,
+      "prediction_sha256": "488d4f1c81353419a7a0e996ca21b3e0dcbf0dac7e66ebd808aaf8cf4fa2a6a1",
+      "parent_sha256": "3589312cc90b875cfe660909ce7facf593c6c2a26a040b3c8874782f58973698"
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "task": 12,
+      "model": "incumbent",
+      "full_rows": 6696,
+      "scored_rows": 2232,
+      "measured": 2232,
+      "observed_with_scan": 2232,
+      "prediction_sha256": "f56f709655e5d515744fa263884843a8fd252095b00b281fe5699f6e801fdc55",
+      "parent_sha256": "974433f5407d7ad3c1768a009c3b54b0b8b3d2bc9f03dcb388d52a536f8c5528"
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "task": 12,
+      "model": "incumbent",
+      "full_rows": 6696,
+      "scored_rows": 2232,
+      "measured": 2232,
+      "observed_with_scan": 2232,
+      "prediction_sha256": "8141d12e3770cf157dd6eac5b9342712d4cf321b679691152fa5ad8ec2428d25",
+      "parent_sha256": "b1bf5fefb12f5b2228a691c58bc81b42827f9afa41a43919656925bd859e2949"
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "task": 13,
+      "model": "regional_image",
+      "full_rows": 6480,
+      "scored_rows": 2160,
+      "measured": 2160,
+      "observed_with_scan": 2160,
+      "prediction_sha256": "876fdd2115dc084d6d000289b999a80b7d26ec018419e5e3a19ded626c0866d8",
+      "parent_sha256": "063da7f52431a6ff0fc385d6c08e8d883fae2fb41699df79e9c6a009cfa112f0"
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "task": 13,
+      "model": "regional_image",
+      "full_rows": 6480,
+      "scored_rows": 2160,
+      "measured": 2160,
+      "observed_with_scan": 2160,
+      "prediction_sha256": "42060f689090af383ccf7142c17e8b3bdc10bc1a14063e70d48cc07215058b50",
+      "parent_sha256": "b29b8115719ff6467e263bc85847db48ca223e4083fe9170134f35a43e5ec11b"
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "task": 14,
+      "model": "incumbent",
+      "full_rows": 6696,
+      "scored_rows": 2232,
+      "measured": 2232,
+      "observed_with_scan": 2232,
+      "prediction_sha256": "c710531f6a2caab34c6fa88dee9966cd5297abe639d2d125eedff1b453973583",
+      "parent_sha256": "5c0de145815ae671bd55356f99b058951be4e8e349b3bdaf38380a34cd786ac9"
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "task": 14,
+      "model": "incumbent",
+      "full_rows": 6696,
+      "scored_rows": 2232,
+      "measured": 2232,
+      "observed_with_scan": 2232,
+      "prediction_sha256": "1360a433b7e15d4efdaddcb56684ba465337a1ea5c0f97a476fddf6961c5b21a",
+      "parent_sha256": "1ed024ae2627b70cb6909aae05aaa846fca0ade1066134d68cae5dc39c153125"
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "task": 15,
+      "model": "directional_image",
+      "full_rows": 6480,
+      "scored_rows": 2160,
+      "measured": 2160,
+      "observed_with_scan": 2160,
+      "prediction_sha256": "15987a44d6a81a1b72c6d5ff5f2b59449c4c9ecc2b8dcad68bd98a688630c0e0",
+      "parent_sha256": "9d2ee622513515c6bfe16cb432a230ddcfee56d31cd76e2149e66cc0862e8371"
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "task": 15,
+      "model": "directional_image",
+      "full_rows": 6480,
+      "scored_rows": 2160,
+      "measured": 2160,
+      "observed_with_scan": 2160,
+      "prediction_sha256": "56ba24f7fcccc09470ac02863d70eb1400a438e967133372fe9cc23caa1e9b29",
+      "parent_sha256": "d7da5ac8f27022bb10e8a30124c9c051229d497e95b0a1f41b4d7b5d66056168"
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "task": 1,
+      "model": "incumbent",
+      "full_rows": 6264,
+      "scored_rows": 2088,
+      "measured": 2088,
+      "observed_with_scan": 2088,
+      "prediction_sha256": "d6f9d888216769072dd5e02ed61bd9eb36c2067cd0327836721d5dc8a0f813b2",
+      "parent_sha256": "49d90087b28170674d56665d44d65ea3a23574130866a6c141f437fe77dd86c0"
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "task": 1,
+      "model": "incumbent",
+      "full_rows": 6264,
+      "scored_rows": 2088,
+      "measured": 2088,
+      "observed_with_scan": 2088,
+      "prediction_sha256": "fe1313fba5ab1e16160929578b588f842a66e08bd356768e32f7cbff3b429c9c",
+      "parent_sha256": "fa3d96694c6e55d6012c6c72ba4de93ed148adbcc0ac07ef9a7b18e4d38936f5"
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "task": 2,
+      "model": "incumbent",
+      "full_rows": 6480,
+      "scored_rows": 2160,
+      "measured": 2160,
+      "observed_with_scan": 2160,
+      "prediction_sha256": "713be4ce760b8bd58d589df063e92ddfb903628728c5f8d0eb7a1f57a0a1093d",
+      "parent_sha256": "b083181e4ab6d1ec305151ea9b03171356c0a077f5af47bdfc7b4f0ba30f1dcb"
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "task": 2,
+      "model": "incumbent",
+      "full_rows": 6480,
+      "scored_rows": 2160,
+      "measured": 2160,
+      "observed_with_scan": 2160,
+      "prediction_sha256": "6f47c35c15a56a5df97474a421109e03b1e420d45d8d5505f764ba416ec9eecf",
+      "parent_sha256": "8e956d431c362cd9cb3f9487eace8ab5211504852a6e7aa08bda68afd386f8b9"
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "task": 3,
+      "model": "directional_image",
+      "full_rows": 6264,
+      "scored_rows": 2088,
+      "measured": 2088,
+      "observed_with_scan": 2088,
+      "prediction_sha256": "fcc12b689e40f9c2b4ea3e4a028b86ff2bb0a1e7b5ec2ff14f02dc14f248ad07",
+      "parent_sha256": "d721f185307d76713c4c486a1a2afb84d72df1df4810002c700ea4b3e592769a"
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "task": 3,
+      "model": "directional_image",
+      "full_rows": 6264,
+      "scored_rows": 2088,
+      "measured": 2088,
+      "observed_with_scan": 2088,
+      "prediction_sha256": "a58b1ace17c253100a7c7b67f7dd8cc807f662930dc8889227143c200d1a08f8",
+      "parent_sha256": "b5b14d71a7414f44a05a739025669fc0902d635e4318cadfc6ddd239aa3aeacc"
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "task": 4,
+      "model": "incumbent",
+      "full_rows": 6480,
+      "scored_rows": 2160,
+      "measured": 2160,
+      "observed_with_scan": 2160,
+      "prediction_sha256": "988f6f49e2fa826044e66ecd2cf1df0b3c2e8736535e2cea73c6107c4515088e",
+      "parent_sha256": "d55f318dfbd5ae36d1bba9e7aab79035999cd9084a10343b3638f1303bce1123"
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "task": 4,
+      "model": "incumbent",
+      "full_rows": 6480,
+      "scored_rows": 2160,
+      "measured": 2160,
+      "observed_with_scan": 2160,
+      "prediction_sha256": "2afac5106a5576f0dcd2fc4f755a84c56afa0d484042fe6e94b43f2dd29803b7",
+      "parent_sha256": "e49e7f7e0d73e5464d78cd7c7107d6e14fcc381aa160a186dd0278167147f7c2"
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "task": 5,
+      "model": "directional_image",
+      "full_rows": 6480,
+      "scored_rows": 2160,
+      "measured": 2160,
+      "observed_with_scan": 2160,
+      "prediction_sha256": "5d3af082a7efc7315a8df5a41b902f3406af27b1928f853b1f6d044cd434e405",
+      "parent_sha256": "ecb7c7a4a9458bd54fd6350d5d51e0632230225e8f92f13031f02d1b954f1b6c"
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "task": 5,
+      "model": "directional_image",
+      "full_rows": 6480,
+      "scored_rows": 2160,
+      "measured": 2160,
+      "observed_with_scan": 2160,
+      "prediction_sha256": "e4167fa32877c9c4f0b68a69b8a12b6d39722dff75dfc5272a0859884e1237c5",
+      "parent_sha256": "fc6f9c863a7ed5b3ff523bed59bf3541f4b5c333399cc66bfe9286619529989f"
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "task": 6,
+      "model": "directional_image",
+      "full_rows": 6264,
+      "scored_rows": 2088,
+      "measured": 2088,
+      "observed_with_scan": 2088,
+      "prediction_sha256": "9512cbafeb9f8d96ed1648f7122927979cb42d8a1925d74b307f186c56bbd5fd",
+      "parent_sha256": "75d59d01faaccf7aa4b84a192a9890263295fbfc0c001a899d167f2f4dc161d5"
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "task": 6,
+      "model": "directional_image",
+      "full_rows": 6264,
+      "scored_rows": 2088,
+      "measured": 2088,
+      "observed_with_scan": 2088,
+      "prediction_sha256": "b57cd929620d84dc964bbfcc74fbd9b84a73b43509792428e11f098b1642728a",
+      "parent_sha256": "c6f8f94f9cf6773a2a81c3fd75a0435382061891e52697c86139ec05a60c5306"
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "task": 7,
+      "model": "incumbent",
+      "full_rows": 6480,
+      "scored_rows": 2160,
+      "measured": 2160,
+      "observed_with_scan": 2160,
+      "prediction_sha256": "39918dc116c3383f9968a3232fef58d35d2e0c1eb3728c2d4713da0b7a5a8a77",
+      "parent_sha256": "7a51ddf8b5d4a53cd11a4597a5e6d165aadf4e3484e170d286d99bc5bdf7f530"
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "task": 7,
+      "model": "incumbent",
+      "full_rows": 6480,
+      "scored_rows": 2160,
+      "measured": 2160,
+      "observed_with_scan": 2160,
+      "prediction_sha256": "a27428bc855a75c190357e5947e541cc71ebb5a014a3a4bbe79f93ba7a006b05",
+      "parent_sha256": "6c632f91814e1a57460ced7770011fbd1d83b34b1226027159fa71b2152281f8"
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "task": 8,
+      "model": "incumbent",
+      "full_rows": 6264,
+      "scored_rows": 2088,
+      "measured": 2088,
+      "observed_with_scan": 2088,
+      "prediction_sha256": "ed0bb9fe337939adc6cff0f0d381a53ccfcc8e8869d645b84f6723981c3015a6",
+      "parent_sha256": "230e277b2daf0604ac188479bf904d173605ac3eaa7047115de1027a56180345"
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "task": 8,
+      "model": "incumbent",
+      "full_rows": 6264,
+      "scored_rows": 2088,
+      "measured": 2088,
+      "observed_with_scan": 2088,
+      "prediction_sha256": "cd3ed1b560959b0ecd4a94da796e39ad68d5d532954b949de0749a018ed2e6cf",
+      "parent_sha256": "b282ce3f35fc8396bc2ffd363db6189e484252bfdf1eb36db7799bc245fb3003"
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "task": 9,
+      "model": "incumbent",
+      "full_rows": 6480,
+      "scored_rows": 2160,
+      "measured": 2160,
+      "observed_with_scan": 2160,
+      "prediction_sha256": "3a456f1594868ab49bffdafc20d0c170640c88048f23239fac51769bc87e4997",
+      "parent_sha256": "6a57f5bdd28fa6f84c0ab408f04ddc31015c9b9417f0e1cf58a34dc2b4da9373"
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "task": 9,
+      "model": "incumbent",
+      "full_rows": 6480,
+      "scored_rows": 2160,
+      "measured": 2160,
+      "observed_with_scan": 2160,
+      "prediction_sha256": "08591f0fedf22a50a0ae64359100f45ac20f3b9e35e12d251660d878283cf69c",
+      "parent_sha256": "f0ec29fb5618d4caf41181b5bbbb7764b8573f5d9b0db3024a337b0b8449e6e7"
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "task": 10,
+      "model": "incumbent",
+      "full_rows": 6480,
+      "scored_rows": 2160,
+      "measured": 2160,
+      "observed_with_scan": 2160,
+      "prediction_sha256": "506bc63083488da423f99454c056c8c64499bc0e695e5279f18407d81099aee0",
+      "parent_sha256": "fe9c61af8cdaa8768163097b4a91bc0a107ca3b7a17228803e642c98a6ac7327"
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "task": 10,
+      "model": "incumbent",
+      "full_rows": 6480,
+      "scored_rows": 2160,
+      "measured": 2160,
+      "observed_with_scan": 2160,
+      "prediction_sha256": "06311d97299cc93b5af300781274453a48c33c5245138e19c445c1718bfa6aae",
+      "parent_sha256": "dde940e026cf3d9bbe417db7caeb1fb1418deb0f21869bf2c2bfe5ed87f081d4"
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "task": 11,
+      "model": "incumbent",
+      "full_rows": 5832,
+      "scored_rows": 1944,
+      "measured": 1944,
+      "observed_with_scan": 1944,
+      "prediction_sha256": "e6b5c871338937de3343c2692596ebe2b6a7bbb8350a8befe628633e8530b103",
+      "parent_sha256": "bf2b3bc80e44f436978dbfb5b59e5e7100f1c97db2ac3f5ab794c623c9751a29"
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "task": 11,
+      "model": "incumbent",
+      "full_rows": 5832,
+      "scored_rows": 1944,
+      "measured": 1944,
+      "observed_with_scan": 1944,
+      "prediction_sha256": "b0436b84ad5024460a2edff514879e1b32611420755fa59d3be9ecd64a26094e",
+      "parent_sha256": "9a385c7479b9ccf1425b6b9f418a7eb5ab620b41abcebb58e620adbb8413d18d"
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "task": 12,
+      "model": "incumbent",
+      "full_rows": 6480,
+      "scored_rows": 2160,
+      "measured": 2160,
+      "observed_with_scan": 2160,
+      "prediction_sha256": "354a959924409ca3f54f7b8b91f8624267e93da3a44ca0ee3819823d643f8a70",
+      "parent_sha256": "71585c08ee7325ac8134b84fd15279022fd3a21eee4426ad08b446596b2b8941"
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "task": 12,
+      "model": "incumbent",
+      "full_rows": 6480,
+      "scored_rows": 2160,
+      "measured": 2160,
+      "observed_with_scan": 2160,
+      "prediction_sha256": "d4b618543f5e0d01825a3c5a0a8c7ff2c00c3daf8cc890117e8083a8767f4c39",
+      "parent_sha256": "23937f29196919fb9484fb3900a41a50364da5eca67e89606cb9b4d85947bc26"
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "task": 13,
+      "model": "incumbent",
+      "full_rows": 6264,
+      "scored_rows": 2088,
+      "measured": 2088,
+      "observed_with_scan": 2088,
+      "prediction_sha256": "d538f84b768d9636e1b6f008839d1883945f2ec6e48d2b1422f4538e2da599ea",
+      "parent_sha256": "af9c4c8f0dd82de76e4a170473b2db4fd2067bd7ef9802644f730e9ef1201f49"
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "task": 13,
+      "model": "incumbent",
+      "full_rows": 6264,
+      "scored_rows": 2088,
+      "measured": 2088,
+      "observed_with_scan": 2088,
+      "prediction_sha256": "8ea15137ccf45e6c2d7cf63ae7520f73e6447518f5494efa4fb1e98cfc9f2e37",
+      "parent_sha256": "92de20d6f0c77ff88913da449b04c332940a27372e21060516ff96bee418d4ea"
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "task": 14,
+      "model": "incumbent",
+      "full_rows": 6480,
+      "scored_rows": 2160,
+      "measured": 2160,
+      "observed_with_scan": 2160,
+      "prediction_sha256": "2c5641b68f8f4b713e8afbe059cd8529e82bce01af339851d9db9884808b335c",
+      "parent_sha256": "d97afe3071391fdb5b09204d3d62d285aaf009ac2770670e0151bb5c2962f7ca"
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "task": 14,
+      "model": "incumbent",
+      "full_rows": 6480,
+      "scored_rows": 2160,
+      "measured": 2160,
+      "observed_with_scan": 2160,
+      "prediction_sha256": "1fe7e5f79e7b1b0240968c02d4ddb832ccbdfbbf7af2ce973a5ed5654735e4b6",
+      "parent_sha256": "5bc809adc30f2ac61aaad2acf5a77f8892d2656c4e48c2ee6b4d454e9076dd5e"
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "official_rolling",
+      "task": 15,
+      "model": "regional_image",
+      "full_rows": 6264,
+      "scored_rows": 2088,
+      "measured": 2088,
+      "observed_with_scan": 2088,
+      "prediction_sha256": "aa7d15e89f97df0749a54a34347bd24bd9a9af4e4a2cb15e519f222b2161bede",
+      "parent_sha256": "9aa658646244ed0da02cd1378d51a09d6a5953e94fd3853644e6dbab87848830"
+    },
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "phase": "delay_sensitivity",
+      "task": 15,
+      "model": "regional_image",
+      "full_rows": 6264,
+      "scored_rows": 2088,
+      "measured": 2088,
+      "observed_with_scan": 2088,
+      "prediction_sha256": "096f48348d65d6ed26df6aa1718a0f031bf7d92e3655fc55d55fb52ce8097d75",
+      "parent_sha256": "d59895757a6ac3c23effdaeb51a2b8b9a76a435c9eceddc540f3655c0990175e"
+    }
+  ]
+}

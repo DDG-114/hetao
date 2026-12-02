@@ -1,0 +1,511 @@
+{
+  "retrospective_subset_of_precontest_image_comparison": true,
+  "daylight_sine_elevation_floor": 0.15,
+  "issue_pairs_sha256": "b49f180c007016e187769ba1146903aff7e03ba0a8f367a4a2ac972dac6bf064",
+  "results": [
+    {
+      "delay_hours": 7,
+      "lead_hours": 1,
+      "method": "all_ir_vis",
+      "scope": "daylight",
+      "observed_dates": 14,
+      "issue_pairs": 22,
+      "points": 550,
+      "brightness_rmse": {
+        "stationary_mse": 9.26468340544966,
+        "image_motion_mse": 7.0902724567587265,
+        "native_motion_mse": 9.484735926872187
+      }
+    },
+    {
+      "delay_hours": 7,
+      "lead_hours": 1,
+      "method": "all_ir_vis",
+      "scope": "low_sun_or_dark",
+      "observed_dates": 14,
+      "issue_pairs": 48,
+      "points": 1200,
+      "brightness_rmse": {
+        "stationary_mse": 11.179354680615514,
+        "image_motion_mse": 6.881331148498641,
+        "native_motion_mse": 8.60429740384475
+      }
+    },
+    {
+      "delay_hours": 7,
+      "lead_hours": 1,
+      "method": "all_ir_vis",
+      "scope": "common_issue_hours",
+      "observed_dates": 14,
+      "issue_pairs": 42,
+      "points": 1050,
+      "brightness_rmse": {
+        "stationary_mse": 7.043474646251022,
+        "image_motion_mse": 5.724633142165614,
+        "native_motion_mse": 6.188702094004311
+      }
+    },
+    {
+      "delay_hours": 7,
+      "lead_hours": 1,
+      "method": "low_ir_vis",
+      "scope": "daylight",
+      "observed_dates": 8,
+      "issue_pairs": 12,
+      "points": 300,
+      "brightness_rmse": {
+        "stationary_mse": 6.617545952428287,
+        "image_motion_mse": 4.617170472608197,
+        "native_motion_mse": 7.125114826311574
+      }
+    },
+    {
+      "delay_hours": 7,
+      "lead_hours": 1,
+      "method": "low_ir_vis",
+      "scope": "low_sun_or_dark",
+      "observed_dates": 8,
+      "issue_pairs": 28,
+      "points": 700,
+      "brightness_rmse": {
+        "stationary_mse": 6.496554980373894,
+        "image_motion_mse": 5.555519257524823,
+        "native_motion_mse": 7.429087986954836
+      }
+    },
+    {
+      "delay_hours": 7,
+      "lead_hours": 1,
+      "method": "low_ir_vis",
+      "scope": "common_issue_hours",
+      "observed_dates": 8,
+      "issue_pairs": 24,
+      "points": 600,
+      "brightness_rmse": {
+        "stationary_mse": 5.674422001108718,
+        "image_motion_mse": 4.468629042558802,
+        "native_motion_mse": 5.916768382775911
+      }
+    },
+    {
+      "delay_hours": 7,
+      "lead_hours": 3,
+      "method": "all_ir_vis",
+      "scope": "daylight",
+      "observed_dates": 14,
+      "issue_pairs": 14,
+      "points": 350,
+      "brightness_rmse": {
+        "stationary_mse": 9.841514826053384,
+        "image_motion_mse": 7.051898595515152,
+        "native_motion_mse": 8.942324659249884
+      }
+    },
+    {
+      "delay_hours": 7,
+      "lead_hours": 3,
+      "method": "all_ir_vis",
+      "scope": "low_sun_or_dark",
+      "observed_dates": 14,
+      "issue_pairs": 56,
+      "points": 1400,
+      "brightness_rmse": {
+        "stationary_mse": 14.073427834854492,
+        "image_motion_mse": 10.675514672245148,
+        "native_motion_mse": 9.993932319787843
+      }
+    },
+    {
+      "delay_hours": 7,
+      "lead_hours": 3,
+      "method": "all_ir_vis",
+      "scope": "common_issue_hours",
+      "observed_dates": 14,
+      "issue_pairs": 42,
+      "points": 1050,
+      "brightness_rmse": {
+        "stationary_mse": 10.302957160643134,
+        "image_motion_mse": 8.108515409079873,
+        "native_motion_mse": 8.43860766464807
+      }
+    },
+    {
+      "delay_hours": 7,
+      "lead_hours": 3,
+      "method": "low_ir_vis",
+      "scope": "daylight",
+      "observed_dates": 8,
+      "issue_pairs": 8,
+      "points": 200,
+      "brightness_rmse": {
+        "stationary_mse": 12.120081509265933,
+        "image_motion_mse": 6.417024319047731,
+        "native_motion_mse": 9.80129409912283
+      }
+    },
+    {
+      "delay_hours": 7,
+      "lead_hours": 3,
+      "method": "low_ir_vis",
+      "scope": "low_sun_or_dark",
+      "observed_dates": 8,
+      "issue_pairs": 32,
+      "points": 800,
+      "brightness_rmse": {
+        "stationary_mse": 10.292253857270525,
+        "image_motion_mse": 9.147085487755787,
+        "native_motion_mse": 8.004214971149576
+      }
+    },
+    {
+      "delay_hours": 7,
+      "lead_hours": 3,
+      "method": "low_ir_vis",
+      "scope": "common_issue_hours",
+      "observed_dates": 8,
+      "issue_pairs": 24,
+      "points": 600,
+      "brightness_rmse": {
+        "stationary_mse": 10.656938954678777,
+        "image_motion_mse": 7.503985633898162,
+        "native_motion_mse": 9.337393810328804
+      }
+    },
+    {
+      "delay_hours": 7,
+      "lead_hours": 4,
+      "method": "all_ir_vis",
+      "scope": "daylight",
+      "observed_dates": 14,
+      "issue_pairs": 14,
+      "points": 350,
+      "brightness_rmse": {
+        "stationary_mse": 11.435872245201562,
+        "image_motion_mse": 9.583323225530902,
+        "native_motion_mse": 10.674625148922091
+      }
+    },
+    {
+      "delay_hours": 7,
+      "lead_hours": 4,
+      "method": "all_ir_vis",
+      "scope": "low_sun_or_dark",
+      "observed_dates": 14,
+      "issue_pairs": 42,
+      "points": 1050,
+      "brightness_rmse": {
+        "stationary_mse": 12.72387858191758,
+        "image_motion_mse": 10.397115846828916,
+        "native_motion_mse": 9.40937067874361
+      }
+    },
+    {
+      "delay_hours": 7,
+      "lead_hours": 4,
+      "method": "all_ir_vis",
+      "scope": "common_issue_hours",
+      "observed_dates": 14,
+      "issue_pairs": 42,
+      "points": 1050,
+      "brightness_rmse": {
+        "stationary_mse": 10.837843246379569,
+        "image_motion_mse": 8.947439063031759,
+        "native_motion_mse": 9.356341627842838
+      }
+    },
+    {
+      "delay_hours": 7,
+      "lead_hours": 4,
+      "method": "low_ir_vis",
+      "scope": "daylight",
+      "observed_dates": 8,
+      "issue_pairs": 8,
+      "points": 200,
+      "brightness_rmse": {
+        "stationary_mse": 13.552249696222026,
+        "image_motion_mse": 8.88410331856851,
+        "native_motion_mse": 12.415660084898828
+      }
+    },
+    {
+      "delay_hours": 7,
+      "lead_hours": 4,
+      "method": "low_ir_vis",
+      "scope": "low_sun_or_dark",
+      "observed_dates": 8,
+      "issue_pairs": 24,
+      "points": 600,
+      "brightness_rmse": {
+        "stationary_mse": 9.967342827412262,
+        "image_motion_mse": 8.446118126961245,
+        "native_motion_mse": 8.087813507627798
+      }
+    },
+    {
+      "delay_hours": 7,
+      "lead_hours": 4,
+      "method": "low_ir_vis",
+      "scope": "common_issue_hours",
+      "observed_dates": 8,
+      "issue_pairs": 24,
+      "points": 600,
+      "brightness_rmse": {
+        "stationary_mse": 11.217220982173645,
+        "image_motion_mse": 8.554487310616576,
+        "native_motion_mse": 10.422071831594554
+      }
+    },
+    {
+      "delay_hours": 12,
+      "lead_hours": 1,
+      "method": "all_ir_vis",
+      "scope": "daylight",
+      "observed_dates": 14,
+      "issue_pairs": 14,
+      "points": 350,
+      "brightness_rmse": {
+        "stationary_mse": 6.369189454766931,
+        "image_motion_mse": 5.532581803733226,
+        "native_motion_mse": 7.264469892713636
+      }
+    },
+    {
+      "delay_hours": 12,
+      "lead_hours": 1,
+      "method": "all_ir_vis",
+      "scope": "low_sun_or_dark",
+      "observed_dates": 14,
+      "issue_pairs": 28,
+      "points": 700,
+      "brightness_rmse": {
+        "stationary_mse": 7.35748024008317,
+        "image_motion_mse": 5.818282066991203,
+        "native_motion_mse": 5.573489840434678
+      }
+    },
+    {
+      "delay_hours": 12,
+      "lead_hours": 1,
+      "method": "all_ir_vis",
+      "scope": "common_issue_hours",
+      "observed_dates": 14,
+      "issue_pairs": 42,
+      "points": 1050,
+      "brightness_rmse": {
+        "stationary_mse": 7.043474646251022,
+        "image_motion_mse": 5.724633142165614,
+        "native_motion_mse": 6.188702094004311
+      }
+    },
+    {
+      "delay_hours": 12,
+      "lead_hours": 1,
+      "method": "low_ir_vis",
+      "scope": "daylight",
+      "observed_dates": 8,
+      "issue_pairs": 8,
+      "points": 200,
+      "brightness_rmse": {
+        "stationary_mse": 6.7347885915223795,
+        "image_motion_mse": 4.222798099157713,
+        "native_motion_mse": 7.775406202813458
+      }
+    },
+    {
+      "delay_hours": 12,
+      "lead_hours": 1,
+      "method": "low_ir_vis",
+      "scope": "low_sun_or_dark",
+      "observed_dates": 8,
+      "issue_pairs": 16,
+      "points": 400,
+      "brightness_rmse": {
+        "stationary_mse": 5.0616112932296575,
+        "image_motion_mse": 4.58660619487601,
+        "native_motion_mse": 4.720566844537847
+      }
+    },
+    {
+      "delay_hours": 12,
+      "lead_hours": 1,
+      "method": "low_ir_vis",
+      "scope": "common_issue_hours",
+      "observed_dates": 8,
+      "issue_pairs": 24,
+      "points": 600,
+      "brightness_rmse": {
+        "stationary_mse": 5.674422001108718,
+        "image_motion_mse": 4.468629042558802,
+        "native_motion_mse": 5.916768382775911
+      }
+    },
+    {
+      "delay_hours": 12,
+      "lead_hours": 3,
+      "method": "all_ir_vis",
+      "scope": "daylight",
+      "observed_dates": 14,
+      "issue_pairs": 14,
+      "points": 350,
+      "brightness_rmse": {
+        "stationary_mse": 9.841514826053384,
+        "image_motion_mse": 7.051898595515152,
+        "native_motion_mse": 8.942324659249884
+      }
+    },
+    {
+      "delay_hours": 12,
+      "lead_hours": 3,
+      "method": "all_ir_vis",
+      "scope": "low_sun_or_dark",
+      "observed_dates": 14,
+      "issue_pairs": 28,
+      "points": 700,
+      "brightness_rmse": {
+        "stationary_mse": 10.526095303832145,
+        "image_motion_mse": 8.58821263757566,
+        "native_motion_mse": 8.175118581468492
+      }
+    },
+    {
+      "delay_hours": 12,
+      "lead_hours": 3,
+      "method": "all_ir_vis",
+      "scope": "common_issue_hours",
+      "observed_dates": 14,
+      "issue_pairs": 42,
+      "points": 1050,
+      "brightness_rmse": {
+        "stationary_mse": 10.302957160643134,
+        "image_motion_mse": 8.108515409079873,
+        "native_motion_mse": 8.43860766464807
+      }
+    },
+    {
+      "delay_hours": 12,
+      "lead_hours": 3,
+      "method": "low_ir_vis",
+      "scope": "daylight",
+      "observed_dates": 8,
+      "issue_pairs": 8,
+      "points": 200,
+      "brightness_rmse": {
+        "stationary_mse": 12.120081509265933,
+        "image_motion_mse": 6.417024319047731,
+        "native_motion_mse": 9.80129409912283
+      }
+    },
+    {
+      "delay_hours": 12,
+      "lead_hours": 3,
+      "method": "low_ir_vis",
+      "scope": "low_sun_or_dark",
+      "observed_dates": 8,
+      "issue_pairs": 16,
+      "points": 400,
+      "brightness_rmse": {
+        "stationary_mse": 9.844152270764608,
+        "image_motion_mse": 7.9922212203491965,
+        "native_motion_mse": 9.096576374933594
+      }
+    },
+    {
+      "delay_hours": 12,
+      "lead_hours": 3,
+      "method": "low_ir_vis",
+      "scope": "common_issue_hours",
+      "observed_dates": 8,
+      "issue_pairs": 24,
+      "points": 600,
+      "brightness_rmse": {
+        "stationary_mse": 10.656938954678777,
+        "image_motion_mse": 7.503985633898162,
+        "native_motion_mse": 9.337393810328804
+      }
+    },
+    {
+      "delay_hours": 12,
+      "lead_hours": 4,
+      "method": "all_ir_vis",
+      "scope": "daylight",
+      "observed_dates": 14,
+      "issue_pairs": 14,
+      "points": 350,
+      "brightness_rmse": {
+        "stationary_mse": 11.435872245201562,
+        "image_motion_mse": 9.583323225530902,
+        "native_motion_mse": 10.674625148922091
+      }
+    },
+    {
+      "delay_hours": 12,
+      "lead_hours": 4,
+      "method": "all_ir_vis",
+      "scope": "low_sun_or_dark",
+      "observed_dates": 14,
+      "issue_pairs": 28,
+      "points": 700,
+      "brightness_rmse": {
+        "stationary_mse": 10.526095303832145,
+        "image_motion_mse": 8.611907840745857,
+        "native_motion_mse": 8.621941889757617
+      }
+    },
+    {
+      "delay_hours": 12,
+      "lead_hours": 4,
+      "method": "all_ir_vis",
+      "scope": "common_issue_hours",
+      "observed_dates": 14,
+      "issue_pairs": 42,
+      "points": 1050,
+      "brightness_rmse": {
+        "stationary_mse": 10.837843246379569,
+        "image_motion_mse": 8.947439063031759,
+        "native_motion_mse": 9.356341627842838
+      }
+    },
+    {
+      "delay_hours": 12,
+      "lead_hours": 4,
+      "method": "low_ir_vis",
+      "scope": "daylight",
+      "observed_dates": 8,
+      "issue_pairs": 8,
+      "points": 200,
+      "brightness_rmse": {
+        "stationary_mse": 13.552249696222026,
+        "image_motion_mse": 8.88410331856851,
+        "native_motion_mse": 12.415660084898828
+      }
+    },
+    {
+      "delay_hours": 12,
+      "lead_hours": 4,
+      "method": "low_ir_vis",
+      "scope": "low_sun_or_dark",
+      "observed_dates": 8,
+      "issue_pairs": 16,
+      "points": 400,
+      "brightness_rmse": {
+        "stationary_mse": 9.844152270764608,
+        "image_motion_mse": 8.384821633985425,
+        "native_motion_mse": 9.265800786899101
+      }
+    },
+    {
+      "delay_hours": 12,
+      "lead_hours": 4,
+      "method": "low_ir_vis",
+      "scope": "common_issue_hours",
+      "observed_dates": 8,
+      "issue_pairs": 24,
+      "points": 600,
+      "brightness_rmse": {
+        "stationary_mse": 11.217220982173645,
+        "image_motion_mse": 8.554487310616576,
+        "native_motion_mse": 10.422071831594554
+      }
+    }
+  ]
+}

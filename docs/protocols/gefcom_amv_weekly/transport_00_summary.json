@@ -1,0 +1,195 @@
+{
+  "cycle_dates": [
+    "20121106",
+    "20121113",
+    "20121120",
+    "20121127",
+    "20130108",
+    "20130115",
+    "20130122",
+    "20130129",
+    "20130205",
+    "20130212",
+    "20130219",
+    "20130226",
+    "20130305",
+    "20130312",
+    "20130319",
+    "20130326"
+  ],
+  "wind_sha256": "77852f49ffefd39c03370859d63992807bed24cb64745e7e4b527cddd7ba22cc",
+  "image_sha256": "a94645c39f5b7abb0be0dbce1fae71c47cb1a0203de00b5d10933c51b1c57799",
+  "registration_sha256": "4b154a4055761c14dd5716f8eba9863268785b6f68fb04ddd2171b6131208174",
+  "point_comparisons_sha256": "b49f180c007016e187769ba1146903aff7e03ba0a8f367a4a2ac972dac6bf064",
+  "summary": [
+    {
+      "delay_hours": 7,
+      "lead_hours": 1,
+      "method": "all_ir_vis",
+      "scans_compared": 70,
+      "eligible_image_pairs": 80,
+      "dates_matched": 14,
+      "points": 1750,
+      "brightness_rmse": {
+        "stationary_mse": 10.584236129754922,
+        "image_motion_mse": 7.136125044009081,
+        "native_motion_mse": 9.13081347034404
+      }
+    },
+    {
+      "delay_hours": 7,
+      "lead_hours": 1,
+      "method": "low_ir_vis",
+      "scans_compared": 40,
+      "eligible_image_pairs": 80,
+      "dates_matched": 8,
+      "points": 1000,
+      "brightness_rmse": {
+        "stationary_mse": 6.787325861944399,
+        "image_motion_mse": 5.395941631215212,
+        "native_motion_mse": 7.613626896192584
+      }
+    },
+    {
+      "delay_hours": 7,
+      "lead_hours": 3,
+      "method": "all_ir_vis",
+      "scans_compared": 70,
+      "eligible_image_pairs": 80,
+      "dates_matched": 14,
+      "points": 1750,
+      "brightness_rmse": {
+        "stationary_mse": 13.334923308088833,
+        "image_motion_mse": 10.055801587850684,
+        "native_motion_mse": 9.792649316322382
+      }
+    },
+    {
+      "delay_hours": 7,
+      "lead_hours": 3,
+      "method": "low_ir_vis",
+      "scans_compared": 40,
+      "eligible_image_pairs": 80,
+      "dates_matched": 8,
+      "points": 1000,
+      "brightness_rmse": {
+        "stationary_mse": 10.682867907480441,
+        "image_motion_mse": 8.670119869912712,
+        "native_motion_mse": 8.394464786225516
+      }
+    },
+    {
+      "delay_hours": 7,
+      "lead_hours": 4,
+      "method": "all_ir_vis",
+      "scans_compared": 56,
+      "eligible_image_pairs": 64,
+      "dates_matched": 14,
+      "points": 1400,
+      "brightness_rmse": {
+        "stationary_mse": 12.414411308142112,
+        "image_motion_mse": 10.199756588320433,
+        "native_motion_mse": 9.741103528099194
+      }
+    },
+    {
+      "delay_hours": 7,
+      "lead_hours": 4,
+      "method": "low_ir_vis",
+      "scans_compared": 32,
+      "eligible_image_pairs": 64,
+      "dates_matched": 8,
+      "points": 800,
+      "brightness_rmse": {
+        "stationary_mse": 10.973914991320754,
+        "image_motion_mse": 8.55771619681886,
+        "native_motion_mse": 9.359310836594004
+      }
+    },
+    {
+      "delay_hours": 12,
+      "lead_hours": 1,
+      "method": "all_ir_vis",
+      "scans_compared": 42,
+      "eligible_image_pairs": 48,
+      "dates_matched": 14,
+      "points": 1050,
+      "brightness_rmse": {
+        "stationary_mse": 7.043474646268652,
+        "image_motion_mse": 5.724633142188374,
+        "native_motion_mse": 6.1887020939794954
+      }
+    },
+    {
+      "delay_hours": 12,
+      "lead_hours": 1,
+      "method": "low_ir_vis",
+      "scans_compared": 24,
+      "eligible_image_pairs": 48,
+      "dates_matched": 8,
+      "points": 600,
+      "brightness_rmse": {
+        "stationary_mse": 5.674422001183054,
+        "image_motion_mse": 4.468629042559012,
+        "native_motion_mse": 5.916768382801435
+      }
+    },
+    {
+      "delay_hours": 12,
+      "lead_hours": 3,
+      "method": "all_ir_vis",
+      "scans_compared": 42,
+      "eligible_image_pairs": 48,
+      "dates_matched": 14,
+      "points": 1050,
+      "brightness_rmse": {
+        "stationary_mse": 10.302957160629292,
+        "image_motion_mse": 8.108515409091455,
+        "native_motion_mse": 8.438607664677358
+      }
+    },
+    {
+      "delay_hours": 12,
+      "lead_hours": 3,
+      "method": "low_ir_vis",
+      "scans_compared": 24,
+      "eligible_image_pairs": 48,
+      "dates_matched": 8,
+      "points": 600,
+      "brightness_rmse": {
+        "stationary_mse": 10.656938954677518,
+        "image_motion_mse": 7.503985633929952,
+        "native_motion_mse": 9.33739381035005
+      }
+    },
+    {
+      "delay_hours": 12,
+      "lead_hours": 4,
+      "method": "all_ir_vis",
+      "scans_compared": 42,
+      "eligible_image_pairs": 48,
+      "dates_matched": 14,
+      "points": 1050,
+      "brightness_rmse": {
+        "stationary_mse": 10.837843246369538,
+        "image_motion_mse": 8.947439063049922,
+        "native_motion_mse": 9.356341627841283
+      }
+    },
+    {
+      "delay_hours": 12,
+      "lead_hours": 4,
+      "method": "low_ir_vis",
+      "scans_compared": 24,
+      "eligible_image_pairs": 48,
+      "dates_matched": 8,
+      "points": 600,
+      "brightness_rmse": {
+        "stationary_mse": 11.217220982168088,
+        "image_motion_mse": 8.554487310652236,
+        "native_motion_mse": 10.422071831571676
+      }
+    }
+  ],
+  "metric": "date-equal-weighted IR1 quicklook temperature-anomaly RMSE in display kelvin"
+}

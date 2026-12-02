@@ -1,0 +1,180 @@
+--- a/acquire_amv.py
++++ b/acquire_amv.py
+@@ -16,0 +17,4 @@
++CYCLE_HOUR = 12
++PRIORITY_DATES = DATES[::2]
++ORDERED_DATES = PRIORITY_DATES + DATES[1::2]
++WALL_LIMIT = 270
+@@ -36 +40 @@
+-    def __init__(self, date):
++    def __init__(self, date, shared_deadline):
+@@ -38 +42 @@
+-        self.path=f'/ncar/gdex/d337000/prepnr/{date[:4]}/prepbufr.gdas.{date}00.nr'
++        self.path=f'/ncar/gdex/d337000/prepnr/{date[:4]}/prepbufr.gdas.{date}{CYCLE_HOUR:02d}.nr'
+@@ -42,2 +46,2 @@
+-        self.deadline=time.monotonic()+95
+-        control=ROOT.parent/'amv-pretest-march2013'/f'prepbufr.gdas.{date}00.nr'
++        self.deadline=min(time.monotonic()+95,shared_deadline)
++        control=ROOT.parent/'amv-pretest-12utc-controls'/f'prepbufr.gdas.{date}{CYCLE_HOUR:02d}.nr'
+@@ -85 +89 @@
+-def snapshot(date):
++def snapshot(date,shared_deadline):
+@@ -94 +98 @@
+-    source=Source(date)
++    source=Source(date,shared_deadline)
+@@ -147,0 +152,3 @@
++    # Keep the exact fetched native spans for an independent local byte audit.
++    (base/'original_prefix.bin').write_bytes(prefix)
++    (base/'original_span.bin').write_bytes(aggregate)
+@@ -149 +156 @@
+-    result={'date':date,'cycle':datetime.strptime(date,'%Y%m%d').replace(tzinfo=timezone.utc).isoformat(),
++    result={'date':date,'cycle':datetime.strptime(date,'%Y%m%d').replace(hour=CYCLE_HOUR,tzinfo=timezone.utc).isoformat(),
+@@ -153,0 +161,2 @@
++        'original_prefix_sha256':sha256(prefix).hexdigest(),'original_span_sha256':sha256(aggregate).hexdigest(),
++        'original_span_offset':i*CHUNK,'frame_offsets_sha256':sha256((base/'frame_offsets.json').read_bytes()).hexdigest(),
+@@ -156 +165,3 @@
+-    done.write_text(json.dumps(result,indent=2)+'\n')
++    tmp=done.with_suffix('.tmp')
++    tmp.write_text(json.dumps(result,indent=2)+'\n')
++    tmp.replace(done)
+@@ -160 +171 @@
+-def work(day):
++def work(day,shared_deadline):
+@@ -162 +173 @@
+-        output=snapshot(day)
++        output=snapshot(day,shared_deadline)
+@@ -174,3 +185,9 @@
+-        results=list(workers.map(work,DATES))
+-    output={'fixed_cycles':list(DATES),'elapsed_seconds':round(time.monotonic()-started,3),'cycles':results}
+-    (ROOT/'acquisition.json').write_text(json.dumps(output,indent=2)+'\n')
++        results=list(workers.map(lambda day:work(day,started+WALL_LIMIT),ORDERED_DATES))
++    results.sort(key=lambda row:row['date'])
++    found={row['date'] for row in results if 'error' not in row}
++    output={'fixed_cycles':list(DATES),'predeclared_alternating_fallback':list(PRIORITY_DATES),
++        'preferred_complete_paired_dates':list(DATES if len(found)==len(DATES) else PRIORITY_DATES if set(PRIORITY_DATES)<=found else ()),
++        'elapsed_seconds':round(time.monotonic()-started,3),'cycles':results}
++    temporary=ROOT/'acquisition.tmp'
++    temporary.write_text(json.dumps(output,indent=2)+'\n')
++    temporary.replace(ROOT/'acquisition.json')
+--- a/aggregate_amv.py
++++ b/aggregate_amv.py
+@@ -13 +13 @@
+-from acquire_amv import DATES, ROOT
++from acquire_amv import CYCLE_HOUR, DATES, ROOT
+@@ -36,0 +37,2 @@
++    if expected.hour!=CYCLE_HOUR:
++        raise ValueError(f'Wrong paired experiment forecast cycle {folder.name}')
+@@ -128 +130 @@
+-            'source_scope':'The Category 105 sorted contiguous span is checked against exact frame headers and two later origin probes. Complete originals are retained for March controls.'}
++            'source_scope':'The Category 105 sorted contiguous span is checked against exact frame headers and two later origin probes. Exact received native byte spans are retained for independent linkage of every compact frame.'}
+--- a/audit_amv.py
++++ b/audit_amv.py
+@@ -1 +1 @@
+-"""Verify staged AMV outputs, timing and byte fidelity against full March controls."""
++"""Verify staged 12 UTC AMVs field-by-field against the captured native bytes."""
+@@ -6 +5,0 @@
+-from collections import Counter
+@@ -11 +10,2 @@
+-from acquire_amv import ROOT, DATES
++import earth2bufr
++from acquire_amv import ROOT, DATES, CYCLE_HOUR
+@@ -15,0 +16,7 @@
++
++
++def radius_from_canberra(lat, lon):
++    latitude0, longitude0 = math.radians(-35.3106), math.radians(149.1970)
++    phi, lam = math.radians(float(lat)), math.radians(float(lon))
++    dot = math.sin(phi) * math.sin(latitude0) + math.cos(phi) * math.cos(latitude0) * math.cos(lam-longitude0)
++    return 6371 * math.acos(min(1, max(-1, dot)))
+@@ -25,0 +33 @@
++    native_expected={}
+@@ -29 +37 @@
+-        assert cycle.strftime('%Y%m%d') in DATES
++        assert cycle.hour==CYCLE_HOUR==12 and cycle.strftime('%Y%m%d') in DATES
+@@ -32,0 +41 @@
++        issue=cycle.replace(hour=23)
+@@ -33,0 +43 @@
++        assert datetime.fromisoformat(row['available_7h_utc']) <= issue < datetime.fromisoformat(row['available_12h_utc'])
+@@ -36,4 +46 @@
+-        latitude0,longitude0=math.radians(-35.3106),math.radians(149.1970)
+-        lat,lon=math.radians(float(row['lat'])),math.radians(float(row['lon']))
+-        dot=math.sin(lat)*math.sin(latitude0)+math.cos(lat)*math.cos(latitude0)*math.cos(lon-longitude0)
+-        distance=6371*math.acos(min(1,max(-1,dot)))
++        distance=radius_from_canberra(row['lat'],row['lon'])
+@@ -44,0 +52,2 @@
++        position=int(row['source_message_byte_offset']),int(row['source_subset_index'])
++        native_expected.setdefault(cycle.strftime('%Y%m%d'),{})[position]=row
+@@ -48 +56,0 @@
+-    controls={}
+@@ -58,3 +65,0 @@
+-        if row['cycle_utc'].startswith('2013-03'):
+-            number=controls.setdefault(row['cycle_utc'][:10],Counter())
+-            number[int(row['radius_km']),row['band']]+=int(row['count'])
+@@ -62,2 +66,0 @@
+-    fixture_base=ROOT.parent/'amv-pretest-march2013'
+-    original=json.loads((fixture_base/'amv_pretest_march2013.json').read_bytes())
+@@ -70,13 +73,48 @@
+-        radius=controls.get(date[:4]+'-'+date[4:6]+'-'+date[6:])
+-        if radius is not None:
+-            reference=next(x for x in original['outcomes'] if x['date']==date)
+-            for distance,counts in reference['observations']['wqm_le2_by_radius_km_and_channel'].items():
+-                assert counts=={kind:radius[int(distance),kind] for kind in ('IR','VIS','WV')}
+-            whole=(fixture_base/reference['file']).read_bytes()
+-            assert sha256(whole).hexdigest()==reference['source']['original_sha256']
+-            expected=b''.join(whole[o:o+n] for o,n in json.loads((c/'frame_offsets.json').read_bytes()))
+-            assert expected==compact
+-        receipts[date]={'receipt_sha256':checksum(c/'receipt.json'),'frame_offsets_sha256':checksum(c/'frame_offsets.json'),
+-            'native_subset_sha256':checksum(c/'satwnd.bufr'),'checked_against_full_original':radius is not None}
+-    final={'feature_group_rows':len(aggregates),'accepted_wind_rows':len(points),'control_cycles':list(controls),
+-          'source_and_offsets':receipts,'staged_table_hashes':status['sha256']}
++        prefix=(c/'original_prefix.bin').read_bytes()
++        span=(c/'original_span.bin').read_bytes()
++        assert sha256(prefix).hexdigest()==receipt['original_prefix_sha256']
++        assert sha256(span).hexdigest()==receipt['original_span_sha256']
++        first=receipt['original_span_offset']
++        for retrieved in receipt['source_ranges']:
++            lo,hi=retrieved['start'],retrieved['end']+1
++            saved=prefix[lo:hi] if hi<=len(prefix) else span[lo-first:hi-first] if 0<=lo-first and hi-first<=len(span) else None
++            if saved is not None:
++                assert sha256(saved).hexdigest()==retrieved['sha256']
++        mapping=(c/'frame_offsets.json').read_bytes()
++        assert sha256(mapping).hexdigest()==receipt['frame_offsets_sha256']
++        offsets=json.loads(mapping)
++        frames=[]
++        for o,n in offsets:
++            original=prefix[o:o+n] if o+n<=len(prefix) else span[o-first:o+n-first]
++            assert original.startswith(b'BUFR') and original.endswith(b'7777') and len(original)==n
++            assert original[16] in (11,105)
++            frames.append(original)
++        assert b''.join(frames)==compact
++        expected=native_expected.get(date,{}).copy()
++        all_admissible=set()
++        with earth2bufr.open_bufr(c/'satwnd.bufr') as reader:
++            for batch in reader.iter_batches(data_category_filter=[105],messages_per_batch=128):
++                for row in earth2bufr.flatten_batch(batch).to_pylist():
++                    original_fields=('SAID','TYP','SID','XOB','YOB','DHR','POB','UOB','VOB','WQM')
++                    if (row['SAID'] in (171,172) and row['TYP'] in (242,250,252)
++                        and all(row[key] is not None for key in original_fields) and 0<=row['WQM']<=2
++                        and radius_from_canberra(row['YOB'],row['XOB'])<=800):
++                        all_admissible.add(tuple(row[key] for key in original_fields[:7]))
++                    index=offsets[int(row['_source_message_index'])][0],int(row['_source_subset_index'])
++                    linked=expected.pop(index,None)
++                    if linked is None:
++                        continue
++                    for raw,published in (('SAID','satellite_id'),('DHR','dhr_hours'),('YOB','lat'),('XOB','lon'),
++                            ('POB','pressure_hpa'),('UOB','u_mps'),('VOB','v_mps'),('WQM','wqm')):
++                        assert float(row[raw])==float(linked[published])
++                    assert row['SID']==linked['report_id']
++                    assert {252:'IR',242:'VIS',250:'WV'}[int(row['TYP'])]==linked['band']
++        assert not expected, (date,len(expected))
++        assert len(all_admissible)==len(native_expected.get(date,{})), (date,len(all_admissible))
++        receipts[date]={'receipt_sha256':checksum(c/'receipt.json'),'frame_offsets_sha256':sha256(mapping).hexdigest(),
++            'native_subset_sha256':checksum(c/'satwnd.bufr'),'original_prefix_sha256':sha256(prefix).hexdigest(),
++            'original_span_sha256':sha256(span).hexdigest(),'joined_observation_rows':len(native_expected.get(date,{}))}
++    final={'feature_group_rows':len(aggregates),'accepted_wind_rows':len(points),'source_and_offsets':receipts,
++           'source_note':'All selected Type105 frames linked to exact retained original range bytes and all output winds reread.',
++           'anti_leakage_clock':'Same-date 23 UTC includes 12 UTC +7 h but precedes 12 UTC +12 h.',
++           'staged_table_hashes':status['sha256']}
+@@ -84 +122 @@
+-    print(f'Verified {len(receipts)} cycle subsets, {len(points)} raw rows, {len(aggregates)} feature rows, {len(controls)} full control archives.')
++    print(f'Verified {len(receipts)} cycle subsets, {len(points)} linked original rows and {len(aggregates)} independent aggregates.')

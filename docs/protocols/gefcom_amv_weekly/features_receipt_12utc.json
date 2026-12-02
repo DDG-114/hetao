@@ -1,0 +1,229 @@
+{
+  "expected_cycles": [
+    "20121106",
+    "20121113",
+    "20121120",
+    "20121127",
+    "20130108",
+    "20130115",
+    "20130122",
+    "20130129",
+    "20130205",
+    "20130212",
+    "20130219",
+    "20130226",
+    "20130305",
+    "20130312",
+    "20130319",
+    "20130326"
+  ],
+  "complete_cycles": [
+    {
+      "date": "20121106",
+      "accepted_wind_rows": 293,
+      "archive_url": "https://osdf-director.osg-htc.org/ncar/gdex/d337000/prepnr/2012/prepbufr.gdas.2012110612.nr",
+      "source_receipt": "cycles/20121106/receipt.json",
+      "native_messages_sha256": "7f8a5e37aaff06acd57dd75fc6776e282a56634c9706b3168e78349564d40455",
+      "raw_rows_source_channel_count": {
+        "IR": 115,
+        "VIS": 0,
+        "WV": 178
+      }
+    },
+    {
+      "date": "20121113",
+      "accepted_wind_rows": 541,
+      "archive_url": "https://osdf-director.osg-htc.org/ncar/gdex/d337000/prepnr/2012/prepbufr.gdas.2012111312.nr",
+      "source_receipt": "cycles/20121113/receipt.json",
+      "native_messages_sha256": "6201ff3b4b40914aea8fce0546c4c696127d86d62668f907f187d6152c1b795e",
+      "raw_rows_source_channel_count": {
+        "IR": 142,
+        "VIS": 29,
+        "WV": 370
+      }
+    },
+    {
+      "date": "20121120",
+      "accepted_wind_rows": 70,
+      "archive_url": "https://osdf-director.osg-htc.org/ncar/gdex/d337000/prepnr/2012/prepbufr.gdas.2012112012.nr",
+      "source_receipt": "cycles/20121120/receipt.json",
+      "native_messages_sha256": "a0725332469cc1348b3d04ca823a9e22ade5fb63a1d30a6e44ec362d82af2a19",
+      "raw_rows_source_channel_count": {
+        "IR": 22,
+        "VIS": 1,
+        "WV": 47
+      }
+    },
+    {
+      "date": "20121127",
+      "accepted_wind_rows": 385,
+      "archive_url": "https://osdf-director.osg-htc.org/ncar/gdex/d337000/prepnr/2012/prepbufr.gdas.2012112712.nr",
+      "source_receipt": "cycles/20121127/receipt.json",
+      "native_messages_sha256": "49574b5e2a9e90c673cd8afd0e08c717e764cccb1407845d66dad5d7226174fc",
+      "raw_rows_source_channel_count": {
+        "IR": 108,
+        "VIS": 0,
+        "WV": 277
+      }
+    },
+    {
+      "date": "20130108",
+      "accepted_wind_rows": 239,
+      "archive_url": "https://osdf-director.osg-htc.org/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013010812.nr",
+      "source_receipt": "cycles/20130108/receipt.json",
+      "native_messages_sha256": "3c954201555a3beb6ddeed774d728ebb25499d35c3a12c078e7588f9fffdb3b8",
+      "raw_rows_source_channel_count": {
+        "IR": 110,
+        "VIS": 33,
+        "WV": 96
+      }
+    },
+    {
+      "date": "20130115",
+      "accepted_wind_rows": 236,
+      "archive_url": "https://osdf-director.osg-htc.org/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013011512.nr",
+      "source_receipt": "cycles/20130115/receipt.json",
+      "native_messages_sha256": "68c9746adc8de1a62bf48da6caa0d6fb193700b2e530ac1cc360fe7b06a473c7",
+      "raw_rows_source_channel_count": {
+        "IR": 58,
+        "VIS": 1,
+        "WV": 177
+      }
+    },
+    {
+      "date": "20130122",
+      "accepted_wind_rows": 259,
+      "archive_url": "https://osdf-director.osg-htc.org/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013012212.nr",
+      "source_receipt": "cycles/20130122/receipt.json",
+      "native_messages_sha256": "c36621579f57632325422555dd729e5c7f599a521d2683140dbd9f5b337dc5e2",
+      "raw_rows_source_channel_count": {
+        "IR": 93,
+        "VIS": 26,
+        "WV": 140
+      }
+    },
+    {
+      "date": "20130129",
+      "accepted_wind_rows": 219,
+      "archive_url": "https://osdf-director.osg-htc.org/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013012912.nr",
+      "source_receipt": "cycles/20130129/receipt.json",
+      "native_messages_sha256": "421359b8c9b0289528ced86d2245dc0aab9bf5232c34d924a8c1c2f6e563e8b7",
+      "raw_rows_source_channel_count": {
+        "IR": 52,
+        "VIS": 46,
+        "WV": 121
+      }
+    },
+    {
+      "date": "20130205",
+      "accepted_wind_rows": 287,
+      "archive_url": "https://osdf-director.osg-htc.org/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013020512.nr",
+      "source_receipt": "cycles/20130205/receipt.json",
+      "native_messages_sha256": "8408e1b3877539eec3be303720db0c6659ea5509fbbabf88e49b7ec3641f40a1",
+      "raw_rows_source_channel_count": {
+        "IR": 7,
+        "VIS": 196,
+        "WV": 84
+      }
+    },
+    {
+      "date": "20130212",
+      "accepted_wind_rows": 529,
+      "archive_url": "https://osdf-director.osg-htc.org/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013021212.nr",
+      "source_receipt": "cycles/20130212/receipt.json",
+      "native_messages_sha256": "389964ea0f483870ce0fa26db6db2bd6019a11b21828014d5a4d7bf11bd32dbf",
+      "raw_rows_source_channel_count": {
+        "IR": 42,
+        "VIS": 316,
+        "WV": 171
+      }
+    },
+    {
+      "date": "20130219",
+      "accepted_wind_rows": 177,
+      "archive_url": "https://osdf-director.osg-htc.org/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013021912.nr",
+      "source_receipt": "cycles/20130219/receipt.json",
+      "native_messages_sha256": "65cee870b1cf723cf9441933c8613a108872df932000978d2b998e7a89bfc068",
+      "raw_rows_source_channel_count": {
+        "IR": 36,
+        "VIS": 25,
+        "WV": 116
+      }
+    },
+    {
+      "date": "20130226",
+      "accepted_wind_rows": 977,
+      "archive_url": "https://osdf-director.osg-htc.org/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013022612.nr",
+      "source_receipt": "cycles/20130226/receipt.json",
+      "native_messages_sha256": "5b565f21cd675afda351f74e14887e99fcd2b7995380612bc0b77192f7208dab",
+      "raw_rows_source_channel_count": {
+        "IR": 375,
+        "VIS": 11,
+        "WV": 591
+      }
+    },
+    {
+      "date": "20130305",
+      "accepted_wind_rows": 336,
+      "archive_url": "https://osdf-director.osg-htc.org/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013030512.nr",
+      "source_receipt": "cycles/20130305/receipt.json",
+      "native_messages_sha256": "3f55e168d4855ed110dfef5d54a1c7d435567f520dd0ca82fb282efd99af55ee",
+      "raw_rows_source_channel_count": {
+        "IR": 39,
+        "VIS": 233,
+        "WV": 64
+      }
+    },
+    {
+      "date": "20130312",
+      "accepted_wind_rows": 242,
+      "archive_url": "https://osdf-director.osg-htc.org/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031212.nr",
+      "source_receipt": "cycles/20130312/receipt.json",
+      "native_messages_sha256": "b4a7901ce3b1d042789dd21120da9c6b089d6a9e4a605f3f8bed0626627eba15",
+      "raw_rows_source_channel_count": {
+        "IR": 2,
+        "VIS": 178,
+        "WV": 62
+      }
+    },
+    {
+      "date": "20130319",
+      "accepted_wind_rows": 332,
+      "archive_url": "https://osdf-director.osg-htc.org/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013031912.nr",
+      "source_receipt": "cycles/20130319/receipt.json",
+      "native_messages_sha256": "3e60dc10590d185550f5699ecf2d86b48f8e65b7be469d158021137ff5f07919",
+      "raw_rows_source_channel_count": {
+        "IR": 44,
+        "VIS": 125,
+        "WV": 163
+      }
+    },
+    {
+      "date": "20130326",
+      "accepted_wind_rows": 286,
+      "archive_url": "https://osdf-director.osg-htc.org/ncar/gdex/d337000/prepnr/2013/prepbufr.gdas.2013032612.nr",
+      "source_receipt": "cycles/20130326/receipt.json",
+      "native_messages_sha256": "07d324fb618a3fe100f2ee796008d4f7aff9cac2f07167e727e2b5c1af26f0bb",
+      "raw_rows_source_channel_count": {
+        "IR": 86,
+        "VIS": 29,
+        "WV": 171
+      }
+    }
+  ],
+  "failed_cycles": [],
+  "wind_rows": 5408,
+  "feature_rows": 432,
+  "sha256": {
+    "amv_winds.csv.gz": "25fe429e5403f0e21ed23aa933e079914fdc71edc8d0801aeafcb58c39630186",
+    "amv_features.csv": "4ad2622a96564f4a82ab770e0e48cba4731b4c2cd7d0fd99f5927e33da0d90c2"
+  },
+  "pressure_layers_hpa": {
+    "high": "<400",
+    "middle": "400 to <700",
+    "low": ">=700"
+  },
+  "quality": "Original MTSAT JMA wind UOB/VOB, WQM<=2. No background/analysis variables.",
+  "availability": "GDAS assimilation cycle +7 h or +12 h under explicit timing scenarios, not individually measured publication clocks.",
+  "source_scope": "The Category 105 sorted contiguous span is checked against exact frame headers and two later origin probes. Exact received native byte spans are retained for independent linkage of every compact frame."
+}

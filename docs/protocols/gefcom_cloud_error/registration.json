@@ -1,0 +1,15 @@
+{
+  "experiment": "Signed GEFCom cloud-error mixture and exogenous-regime balance",
+  "clock": {"CFS_hours":12, "TAF_primary_minutes":60, "TAF_sensitivity_minutes":180, "JMA":"actual archived file availability", "radar_minutes":30, "IR1_minutes":90},
+  "candidates": ["canberra", "direct", "cloud_balanced", "signed_mixture"],
+  "daylight_threshold": 0.09,
+  "clear_scale_floor": 0.22,
+  "minimum_tail_capacity_fraction": 0.12,
+  "minimum_tail_clear_fraction": 0.40,
+  "normalized_residual_cap": 1.55,
+  "physical_inputs": ["band_window_transmission","band_centered_transmission","band_window_transmission_revision","point_transmission","point_weather_revision","point_cloud_spread","six_transmission","flux_spread","taf_cloud_reported","taf_change_cloud_reported"],
+  "regime": {"consensus_transmission_edges":[0.50,0.78],"conflicting_models_absolute":0.22,"recent_revision_absolute":0.18,"balance_weight_clip":[0.75,1.60],"minimum_train_weight_share":0.02},
+  "mixture": {"probability_model":{"max_iter":120,"max_leaf_nodes":11,"learning_rate":0.055,"min_samples_leaf":42,"l2_regularization":9.0,"max_bins":127,"early_stopping":false,"random_state":114},"magnitude_overrides":{"max_iter":95,"max_leaf_nodes":12,"min_samples_leaf":32},"minimum_historical_class_samples":120},
+  "hypothesis": "A unit of squared power error can come from an operational forecast with ordinary signed bias or a distinct severe overforecast or underforecast. Model natural event probabilities and class-conditional error means, then use their signed expectation. The separately matched direct regressor has the same issued weather features. A second matched direct head reweights only exogenous low-frequency storm/cloud-ramp strata within each original historical training segment; it does not deliberately amplify targets by their realized error.",
+  "freeze_policy": "Every model trains within the original train cutoff against the same immutable CFS predecessor. The exact archived Canberra result and three candidates compete with original station-month RMSE on the original validation segment; the existing pairwise 25/50/75 blend grid applies. Freeze all 45 before any test output, replay original score masks for all 15 months and two UTC products plus Sydney day ahead, and keep weights unchanged under original Canberra 180-minute weather sensitivity. Probability calibration and tail metrics are paired diagnostics rather than a release criterion. Never read observed target power at issue time and exclude NSRDB, GDAS and peers' same-target observations."
+}

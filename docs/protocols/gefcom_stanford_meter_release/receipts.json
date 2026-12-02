@@ -1,0 +1,109 @@
+{
+  "checked_date": "2026-12-03",
+  "gefcom2014": {
+    "reference_archive": {
+      "file": "GEFCom2014-S_V2.zip",
+      "publication": "https://doi.org/10.1016/j.ijforecast.2016.02.001",
+      "sha256": "2265b8df7604ab48a14e215045516c309998ac45db7d9464ca62cffc98269797",
+      "native_interval_minutes": 60,
+      "hourly_labels_per_zone": 19704
+    },
+    "target_power_flows": [
+      {"zone": 1, "station_id": 641, "stream": "BMSOLx"},
+      {"zone": 2, "station_id": 642, "stream": "NAMPVx"},
+      {"zone": 3, "station_id": 643, "stream": "WOMPVx"}
+    ],
+    "technical_reports": [
+      {
+        "source": "ARENA",
+        "url": "https://arena.gov.au/assets/2016/07/Aus-Solar-Energy-Forecasting-System-Final-Report.pdf",
+        "download_http_status": 200,
+        "bytes": 5268307,
+        "sha256": "d42ab30d1bad42ba9ab8d04eb13a4d65881c884be278bd906506cd7d20fbffad",
+        "pdf_pages": 45,
+        "pdf_embedded_file_count": 0,
+        "relevant_pages": [33, 34, 44]
+      },
+      {
+        "source": "NREL CRADA CRD-14-541",
+        "url": "https://docs.nlr.gov/docs/fy20osti/77091.pdf",
+        "download_http_status": 200,
+        "bytes": 9322056,
+        "sha256": "2e7b6d1829dfef8a8a058c34bd4b4deecc3e6fe81777eecc91bf0563488ca35b",
+        "pdf_pages": 90,
+        "pdf_embedded_file_count": 0,
+        "relevant_pages": [5, 25],
+        "australia_validation_input": "Measured ground irradiance from nine Bureau of Meteorology stations in 2011"
+      }
+    ],
+    "same_meter_subhourly_target_period_obtained": false
+  },
+  "stanford_skippd": {
+    "raw_meter": {
+      "public_version": 1,
+      "catalogue": "https://purl.stanford.edu/jj716hx9049.xml",
+      "channel": "Huang_E4102_kW",
+      "url": "https://stacks.stanford.edu/file/druid:jj716hx9049/2019_pv_raw.csv",
+      "download_http_status": 200,
+      "bytes": 14394530,
+      "sha256": "b7f39a4a50bf050427be54cc45dc09fb78652593577e27c33f7a26d0302e3157",
+      "finite_power_rows": 431041,
+      "clock": "Local wall time as written in the CSV, without a UTC offset",
+      "first_timestamp": "2019-01-01T00:00:00",
+      "last_timestamp": "2019-10-27T09:00:00",
+      "2019-11": {"power_rows": 0, "complete_15min_intervals": 0},
+      "2019-12": {"power_rows": 0, "complete_15min_intervals": 0}
+    },
+    "official_benchmark_time_indexes": {
+      "catalogue": "https://purl.stanford.edu/dj417rh1007.xml",
+      "clock": "Timestamps as stored in the official NPY files, without a UTC offset",
+      "development": {
+        "url": "https://stacks.stanford.edu/file/druid:dj417rh1007/times_trainval.npy",
+        "download_http_status": 200,
+        "bytes": 10830814,
+        "sha256": "57df8528a32be6686966b2b5c3caf553478af112bb3ebda22335c93eb2483d58",
+        "timestamp_count": 349372,
+        "last_timestamp": "2019-10-26T17:59:20",
+        "2019-11": 0,
+        "2019-12": 0
+      },
+      "test": {
+        "url": "https://stacks.stanford.edu/file/druid:dj417rh1007/times_test.npy",
+        "download_http_status": 200,
+        "bytes": 433703,
+        "sha256": "d63555e441b6bbcf4a6c4e8361eaa476a485869f8eb67af4ffb6e485fdacf00e",
+        "timestamp_count": 14003,
+        "last_timestamp": "2019-10-19T18:15:30",
+        "2019-11": 0,
+        "2019-12": 0
+      }
+    },
+    "solarbench_mirror": {
+      "status": "Public repackaging of the processed benchmark",
+      "repository_api": "https://huggingface.co/api/datasets/solarbench/SKIPPD",
+      "repository_metadata_last_modified": "2026-10-22T16:22:00Z",
+      "revision": "0bace3791604e6dbdd46e9f8e3f110e0d41b5aed",
+      "clock": "Parquet US/Pacific; benchmark sets compared in fixed PST (UTC-08:00)",
+      "train": {
+        "url": "https://huggingface.co/datasets/solarbench/SKIPPD/resolve/0bace3791604e6dbdd46e9f8e3f110e0d41b5aed/ground_no_sky_img/train-00000-of-00001.parquet",
+        "download_http_status": 200,
+        "bytes": 4479986,
+        "sha256": "7133fc2f69e76f3df5fb68e450af03b1aa1040fe42e68bbad554b2b9066f4236",
+        "finite_power_rows": 349372,
+        "same_timestamp_set_as_official": true,
+        "2019-11": 0,
+        "2019-12": 0
+      },
+      "test": {
+        "url": "https://huggingface.co/datasets/solarbench/SKIPPD/resolve/0bace3791604e6dbdd46e9f8e3f110e0d41b5aed/ground_no_sky_img/test-00000-of-00001.parquet",
+        "download_http_status": 200,
+        "bytes": 180755,
+        "sha256": "b3bd6f721dd0ac35579cf32bcd942720ae366c363ee9dd4582f72a8868ce60a0",
+        "finite_power_rows": 14003,
+        "same_timestamp_set_as_official": true,
+        "2019-11": 0,
+        "2019-12": 0
+      }
+    }
+  }
+}

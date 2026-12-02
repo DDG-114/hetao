@@ -460,6 +460,117 @@ def regional_residual_replays(root, titles):
                    config["candidate"],(config["mae_accuracy"],config["rmse_accuracy"]))
 
 
+def cloud_context_replays(root, titles):
+    run = root/"evidence/cloud_context"
+    selection = run/"selection.json"
+    if not selection.is_file():
+        return
+    checks = root/"references/cloud_context"
+    seal = digest(selection)
+    registration = digest(root/"inputs/registrations/cloud_context.md")
+    source = digest(root/"source/cloud_context/gefcom_cloud_context.py")
+    image = digest(root/"inputs/weather/MTSAT/australia_motion.npz")
+    choices = json.loads(selection.read_text())
+    paired = json.loads((checks/"paired.json").read_text())
+    records = {(r["clock"],r["horizon"],r["task"],r["phase"]):r for r in paired["receipts"]}
+    expected = {f"{clock}/gefcom_task_{task:02d}/{horizon}/frozen.json"
+                for clock,horizon in titles for task in range(1,16)}
+    if (set(choices)!=expected or paired["validated_fits"]!=len(expected)
+            or paired["checked_products"]!=2*len(expected) or len(records)!=2*len(expected)
+            or paired["selection_sha256"]!=seal or paired["registration_sha256"]!=registration
+            or paired["image_sha256"]!=image or paired["station_months_sha256"]!=digest(checks/"station_months.csv")):
+        raise ValueError("Incomplete cloud-context replay verification")
+    for key,checksum in choices.items():
+        clock,group,horizon,_ = key.split("/")
+        task = int(group.rsplit("_",1)[1])
+        locked = run/key
+        config = json.loads(locked.read_text())
+        if (digest(locked)!=checksum or config["source_sha256"]!=source or config["image_sha256"]!=image
+                or config["registration_sha256"]!=registration
+                or config["last_training_meter"]>config["first_selection_issue"]
+                or config["validation_sha256"]!=digest(locked.parent/"validation_candidates.csv")
+                or config["model_sha256"]!=digest(locked.parent/"image.joblib")):
+            raise ValueError(f"Cloud-context fit differs from the frozen model in {locked.parent}")
+        for branch,label,minutes in (
+            ("official_rolling","原赛逐月",120),("delay_sensitivity","原赛逐月影像延迟",210),
+        ):
+            folder = run/clock/branch/group/horizon
+            prior = root/"evidence/online_bias"/clock/branch/group/horizon/"test_predictions.csv.gz"
+            result = json.loads((folder/"test.json").read_text())
+            audit = json.loads((folder/"cloud_context_audit.json").read_text())
+            proof = records[clock,horizon,task,branch]
+            if (result["selection_sha256"]!=seal or result["registration_sha256"]!=registration
+                    or audit["image_sha256"]!=image or audit["selection_sha256"]!=seal
+                    or audit["last_history_meter"]!=config["last_history_meter"]
+                    or audit["last_history_meter"]>audit["first_issue_utc"]
+                    or audit["scan_delay_minutes_including_completion"]!=minutes
+                    or not audit["original_mask_preserved"] or proof["model"]!=config["candidate"]
+                    or digest(folder/"test_predictions.csv.gz")!=proof["prediction_sha256"]
+                    or audit["prediction_sha256"]!=proof["prediction_sha256"]
+                    or audit["parent_prediction_sha256"]!=proof["parent_sha256"]
+                    or digest(prior)!=proof["parent_sha256"]):
+                raise ValueError(f"Unmatched cloud-context forecasts or input times in {folder}")
+            yield ("卫星云区形态"+titles[clock,horizon]+label,"GEFCom2014",task,horizon,folder,
+                   config["candidate"],(config["mae_accuracy"],config["rmse_accuracy"]))
+
+
+def cloud_error_replays(root, titles):
+    run = root/"evidence/cloud_error"
+    selection = run/"selection.json"
+    if not selection.is_file():
+        return
+    checks = root/"references/cloud_error"
+    source = root/"source/cloud_error"
+    prior = root/"evidence/canberra_taf"
+    prior_seal = digest(prior/"selection.json")
+    seal = digest(selection)
+    registration = digest(root/"inputs/registrations/cloud_error.json")
+    paired = json.loads((checks/"cloud_error_paired.json").read_text())
+    choices = json.loads(selection.read_text())
+    expected = {f"{clock}/gefcom_task_{task:02d}/{horizon}/frozen.json"
+                for clock,horizon in titles for task in range(1,16)}
+    if (set(choices)!=expected or paired["fit_cases"]!=len(expected)
+            or paired["scoring_cases"]!=3*len(expected) or len(paired["cases"])!=3*len(expected)
+            or paired["prior_sha256"]!=prior_seal or paired["selection_sha256"]!=seal
+            or paired["registration_sha256"]!=registration
+            or paired["station_month_sha256"]!=digest(checks/"cloud_error_station_months.csv")):
+        raise ValueError("Incomplete signed cloud-error comparison")
+    bindings = {"cloud_error_code":digest(source/"cloud_error.py"),
+                "taf_code":digest(source/"gefcom_cloud_error_run.py"),
+                "cloud_error_canberra_selection":prior_seal,
+                "cloud_error_registration":registration,"taf_registration":registration}
+    for key,checksum in choices.items():
+        clock,group,horizon,_ = key.split("/")
+        task = int(group.rsplit("_",1)[1])
+        locked = run/key
+        config = json.loads(locked.read_text())
+        if (digest(locked)!=checksum or any(config["inputs"][name]!=value for name,value in bindings.items())
+                or config["inputs"]["cloud_error_paired_canberra_freeze"]!=digest(prior/key)
+                or config["validation_sha256"]!=digest(locked.parent/"validation_candidates.csv")
+                or config["cloud_error_fit_sha256"]!=digest(locked.parent/"cloud_error_fit.json")
+                or any(digest(locked.parent/name)!=value for name,value in config["models"].items())):
+            raise ValueError(f"Cloud-error fit or reference changed in {locked.parent}")
+        for branch,phase,label,minutes in (
+            ("","original_test","任务测试段",60),
+            ("official_rolling","official_rolling","原赛逐月",60),
+            ("delay_sensitivity","delay_sensitivity","原赛逐月机场延迟180分钟",180),
+        ):
+            folder = run/clock/branch/group/horizon
+            reference = prior/clock/branch/group/horizon/"test_predictions.csv.gz"
+            check = paired["cases"][f"{phase}/{clock}/{horizon}/{task}"]
+            weather = json.loads((folder/"band_audit.json").read_text())
+            result = json.loads((folder/"test.json").read_text())
+            if (result["selection_sha256"]!=seal or result["registration_sha256"]!=registration
+                    or weather["taf_buffer_minutes"]!=minutes or weather["interval_receipt_delay_hours"]!=12
+                    or not weather["taf_sources_replayed"] or not weather["same_cycle_native_window_verified"]
+                    or check["new_prediction_sha256"]!=digest(folder/"test_predictions.csv.gz")
+                    or check["old_prediction_sha256"]!=digest(reference)
+                    or check["probability_trace_sha256"]!=digest(folder/"cloud_error_probabilities.csv.gz")):
+                raise ValueError(f"Cloud-error weather clock, probabilities or forecast alignment changed in {folder}")
+            yield ("云况大幅误差混合"+titles[clock,horizon]+label,"GEFCom2014",task,horizon,folder,
+                   config["candidate"],(config["mae_accuracy"],config["rmse_accuracy"]))
+
+
 def main(root,public=None):
     details, monthly, files, groups = [], [], {}, {}
     order={"near":"1", "4h":"2", "d1":"3"}
@@ -1188,6 +1299,10 @@ def main(root,public=None):
         record(*replay)
     for replay in regional_residual_replays(root, titles):
         record(*replay)
+    for replay in cloud_context_replays(root, titles):
+        record(*replay)
+    for replay in cloud_error_replays(root, titles):
+        record(*replay)
     for variant, label, archive_name, prefix, member_key, member_count in (
         ("jma_eps1", "日本月集合", "canberra_jma_eps.npz", "eps", "ensemble_members", 50),
         ("jma_epsw", "日本周集合", "canberra_epsw.npz", "epsw", "sampled_members", 11),
@@ -1289,7 +1404,7 @@ def main(root,public=None):
         if clocks:
             write_csv(public/"GEFCom原赛天气发布时间对照.csv",clocks)
         write_csv(public/"验收汇总.csv",summary)
-        by_contest=[r for r in monthly if r["数据集"]=="GEFCom2014" and (r["切分或复核"].startswith(("NOAA多周期短波","近红外云图","可见光云图","扩展可见光云图","CFS短波窗口","CFS长波水汽","堪培拉机场预报","悉尼来流条件","近月电表偏差订正","MTSAT逐星校准","日本月集合","日本周集合","时间顺序融合","三站区域残差"))
+        by_contest=[r for r in monthly if r["数据集"]=="GEFCom2014" and (r["切分或复核"].startswith(("NOAA多周期短波","近红外云图","可见光云图","扩展可见光云图","CFS短波窗口","CFS长波水汽","堪培拉机场预报","悉尼来流条件","近月电表偏差订正","MTSAT逐星校准","日本月集合","日本周集合","时间顺序融合","三站区域残差","卫星云区形态","云况大幅误差混合"))
                     and "原赛逐月" in r["切分或复核"] or r["切分或复核"] in
                     ("原赛逐月外推","公开站点坐标第4小时原赛逐月","公开站点坐标UTC日前原赛逐月","公开站点坐标当地日前原赛逐月","日本业务预报原赛逐月","卫星云图原赛逐月","PPT历史窗口原赛逐月","原始雷达回波原赛逐月","双雷达逐扫描面积原赛逐月","东澳当地零点原赛逐月","东澳当地零点多周期原赛逐月","UTC六小时更新业务预报原赛逐月","东澳当地六小时更新预报原赛逐月"))]
         by_stanford=[r for r in monthly if r["数据集"]=="SKIPP’D" and r["任务或年份"]==2019 and

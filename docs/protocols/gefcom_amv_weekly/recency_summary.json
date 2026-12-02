@@ -1,0 +1,109 @@
+{
+  "registered_dates": [
+    "20121106",
+    "20121113",
+    "20121120",
+    "20121127",
+    "20130108",
+    "20130115",
+    "20130122",
+    "20130129",
+    "20130205",
+    "20130212",
+    "20130219",
+    "20130226",
+    "20130305",
+    "20130312",
+    "20130319",
+    "20130326"
+  ],
+  "received_12utc_dates": [
+    "20121106",
+    "20121113",
+    "20121120",
+    "20121127",
+    "20130108",
+    "20130115",
+    "20130122",
+    "20130129",
+    "20130205",
+    "20130212",
+    "20130219",
+    "20130226",
+    "20130305",
+    "20130312",
+    "20130319",
+    "20130326"
+  ],
+  "winds_00_sha256": "77852f49ffefd39c03370859d63992807bed24cb64745e7e4b527cddd7ba22cc",
+  "winds_12_sha256": "25fe429e5403f0e21ed23aa933e079914fdc71edc8d0801aeafcb58c39630186",
+  "image_sha256": "a94645c39f5b7abb0be0dbce1fae71c47cb1a0203de00b5d10933c51b1c57799",
+  "registration_sha256": "dac95ad73dbcac0545a502593dc32a675c25c0126aaa893105bf7295ab34e195",
+  "daylight_pairs_sha256": "e7cbac0978c2bf873449a045b0e544639fedc5c49ca12f47bd60d4c9ad5d75dc",
+  "pairs": 230,
+  "results": [
+    {
+      "lead_hours": 1,
+      "available_pairs": 70,
+      "matched_pair_count": 60,
+      "matched_date_count": 14,
+      "matched_pixels": 1500,
+      "brightness_rmse": {
+        "stationary": 7.1414751489935595,
+        "image_motion": 6.368540191739573,
+        "native_00utc": 7.462607002165599,
+        "native_12utc": 7.091174384493618
+      },
+      "delta_vs_image_motion_95_k": [
+        -0.39770861431952864,
+        1.6098795310062703
+      ],
+      "delta_vs_old_cycle_95_k": [
+        -2.257851114120313,
+        1.7350402462204368
+      ]
+    },
+    {
+      "lead_hours": 3,
+      "available_pairs": 80,
+      "matched_pair_count": 70,
+      "matched_date_count": 14,
+      "matched_pixels": 1750,
+      "brightness_rmse": {
+        "stationary": 8.708248789538114,
+        "image_motion": 7.5940127691672,
+        "native_00utc": 9.528725510345234,
+        "native_12utc": 7.072789686826269
+      },
+      "delta_vs_image_motion_95_k": [
+        -1.5938881263992386,
+        0.5237834727532381
+      ],
+      "delta_vs_old_cycle_95_k": [
+        -5.444613322339237,
+        0.21904149678844087
+      ]
+    },
+    {
+      "lead_hours": 4,
+      "available_pairs": 80,
+      "matched_pair_count": 70,
+      "matched_date_count": 14,
+      "matched_pixels": 1750,
+      "brightness_rmse": {
+        "stationary": 9.902892168285998,
+        "image_motion": 8.43620829861346,
+        "native_00utc": 10.34388650435723,
+        "native_12utc": 7.478252504587356
+      },
+      "delta_vs_image_motion_95_k": [
+        -2.1741619879415555,
+        0.36570689341173557
+      ],
+      "delta_vs_old_cycle_95_k": [
+        -6.153931319008929,
+        0.08752117858019742
+      ]
+    }
+  ]
+}
