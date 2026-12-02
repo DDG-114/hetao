@@ -8,6 +8,8 @@ Stanford 按数据作者的 30.1 kW-DC 额定装机计算，15 分钟月均 MAE 
 
 GEFCom 三个匿名区域的原始电表按小时记录。在 15 个互不重叠的原赛月，加入每 6 小时更新的天气预报后，第 4 小时为 **91.94%**，UTC 日前为 **91.58%**。按东澳当地零点回放，日前从最初的 89.31% 提高到 **91.28%**，距离 95% 还差 3.72 个百分点。[逐站逐月结果](results/GEFCom原赛逐站逐月.csv)
 
+![Stanford 两个有实测月份相对门槛的差距，以及 GEFCom 15 个原赛月的三站平均准确率](results/光伏月度精度.png)
+
 ## 数据与评分
 
 | 数据 | 输入和时间约定 | 短临 | 第 4 小时 | 日前 |
@@ -513,4 +515,10 @@ for phase in fit seal test official; do
     --registration docs/protocols/gefcom_station_weather_clock.md --output "$RUN/station_clock"
 done
 python -m open_solar.contest_clock_pair --run "$RUN/station_clock" --output "$RUN/station_clock_paired_outputs.json"
+~~~
+
+文首的逐月图可从随库发布的两张成绩表重新绘制。环境需安装 Matplotlib 和 NumPy。程序会使用系统已安装的中文字体，指定其他字体时可加 `--font`。
+
+~~~bash
+python -m open_solar.plot_months --tables docs/results --output monthly_solar_scores.png
 ~~~
