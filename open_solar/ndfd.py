@@ -73,18 +73,32 @@ def read_clock(message, prefix):
     return issued_timestamp(f"{day:08d}{hhmm:04d}")
 
 
+def packed_point_index(position, nx, alternate_rows):
+    """Convert ecCodes' geometrical nearest-point index into the GRIB values scan order."""
+    row, column = divmod(position, nx)
+    if alternate_rows and row % 2:
+        column = nx - 1 - column
+    return row * nx + column
+
+
 def locations(handle):
     geometry = tuple(ec.codes_get(handle, k) for k in GRID_KEYS)
     if geometry not in GRID:
-        if geometry[0] != "lambert":
-            raise ValueError("Unexpected Pacific Southwest grid")
+        if geometry[0] != "lambert" or tuple(geometry[-4:-1]) != (0, 1, 0):
+            raise ValueError("Unexpected Pacific Southwest grid or scan direction")
+        nx, alternate_rows = int(geometry[1]), bool(geometry[-1])
         points = []
         for site, (lat, lon) in SITES.items():
             point = ec.codes_grib_find_nearest(handle, lat, lon)[0]
             if float(point.distance) > 5.:
                 raise ValueError(f"Forecast grid does not contain {site}")
-            points.append(dict(site=site, index=int(point.index), latitude=float(point.lat),
-                               longitude=(float(point.lon) + 180) % 360 - 180, distance_km=float(point.distance)))
+            packed = packed_point_index(int(point.index), nx, alternate_rows)
+            decoded = ec.codes_get_elements(handle, "values", [packed])[0]
+            if not np.isclose(decoded, point.value, rtol=0, atol=1e-6, equal_nan=True):
+                raise ValueError(f"Packed storage and geographical lookup disagree for {site}")
+            points.append(dict(site=site, index=int(point.index), packed_index=packed,
+                               latitude=float(point.lat), longitude=(float(point.lon) + 180) % 360 - 180,
+                               distance_km=float(point.distance)))
         GRID[geometry] = points
     return GRID[geometry]
 
@@ -139,7 +153,7 @@ def read_bulletin(path, stamp):
                 else:
                     fields[key]["available"] = max(fields[key]["available"], inner)
                 continue
-            vals = ec.codes_get_elements(handle, "values", [x["index"] for x in points])
+            vals = ec.codes_get_elements(handle, "values", [x["packed_index"] for x in points])
             cloud = [None if not 0. <= value <= 100. else float(value)/100. for value in vals]
             fields[key] = dict(issued=stamp, reference=ref, available=max(stamp, inner, ref), valid=target,
                                cloud=cloud, grid_sha256=grid_hash, message_sha256=digest)

@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse
 import csv
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
+from datetime import date, datetime
 import io
 import json
 from pathlib import Path
@@ -18,14 +18,15 @@ from .ndfd import SERVER
 from .run import file_hash, save_json
 
 DATES = ("2018-09-01", "2019-01-15", "2019-06-20", "2019-09-17", "2019-10-23")
-CHECK_SITES = ("roof", "halfmoon", "sanjose")
+CHECK_SITES = tuple(SITES)
 
 
 def sample(job):
     file, site, positions, expected, raw, evidence = job
     url = SERVER + "/ncss/grid/" + file["url"]
-    lat, lon = SITES[site]
-    params = {"var":"Total_cloud_cover_surface", "latitude":lat, "longitude":lon, "time":"all", "accept":"csv"}
+    grid = positions[site]
+    params = {"var":"Total_cloud_cover_surface", "latitude":grid["latitude"], "longitude":grid["longitude"],
+              "time":"all", "accept":"csv"}
     name = file["url"].rsplit("/", 1)[-1]
     source = raw / name
     if file_hash(source) != file["sha256"]:
@@ -46,7 +47,6 @@ def sample(job):
             time.sleep(2 + 2 * attempt)
     rows = list(csv.DictReader(io.StringIO(path.read_text())))
     value_key = 'Total_cloud_cover_surface[unit="%"]'
-    grid = positions[site]
     errors = []
     for row in rows:
         t = int(datetime.fromisoformat(row["time"].replace("Z","+00:00")).timestamp())
@@ -74,10 +74,18 @@ def verify(folder, evidence):
             or file_hash(folder/"inventory.json") != source["inventory_sha256"]):
         raise ValueError("Local archive differs from source receipt")
     jobs = []
+    sampled_dates = {}
     with np.load(folder/"stanford_ndfd.npz") as z:
         issued, reference, valid, values = (z[k] for k in ("issued","reference","valid","cloud"))
-        for day in DATES:
-            item = next(i for i in inv if i["date"] == day)
+        for requested in DATES:
+            anchor = date.fromisoformat(requested)
+            usable = [item for item in inv if item["date"][:7] == requested[:7]
+                      and any("sha256" in f and not f["conflicting_valid_times"] for f in item["files"])]
+            if not usable:
+                raise ValueError(f"No issued bulletin to audit in the month of {requested}")
+            item = min(usable, key=lambda d: (abs((date.fromisoformat(d["date"]) - anchor).days), d["date"]))
+            day = item["date"]
+            sampled_dates[requested] = day
             for file in item["files"]:
                 if "sha256" not in file or file["conflicting_valid_times"]:
                     continue
@@ -98,6 +106,8 @@ def verify(folder, evidence):
     with ThreadPoolExecutor(4) as pool:
         results = list(pool.map(sample, jobs))
     save_json(evidence/"independent_checks.json", {"method":"NCEI NCSS NetCDF-Java compared with the original GRIB",
+              "dates_requested_and_used":sampled_dates,
+              "date_rule":"Use the closest day with a native pre-issue bulletin in the requested month, then the earlier day",
               "original_bulletins":len(DATES), "site_series":len(results),
               "matched_cloud_values":sum(i["matched_times"] for i in results),
               "maximum_difference_percentage_points":max(i["maximum_difference_percentage_points"] for i in results),

@@ -11,6 +11,13 @@ from open_solar.ndfd_inputs import GridSky
 
 
 class GridSkyTests(unittest.TestCase):
+    def test_native_packed_index_on_alternating_rows(self):
+        self.assertEqual(ndfd.packed_point_index(54342, 312, True), 54342)  # Stanford roof, row 174
+        self.assertEqual(ndfd.packed_point_index(53410, 312, True), 171 * 312 + 253)  # San Jose, row 171
+        self.assertEqual(ndfd.packed_point_index(53410, 312, False), 53410)
+        self.assertEqual([ndfd.packed_point_index(i, 3, True) for i in range(9)],
+                         [0, 1, 2, 5, 4, 3, 6, 7, 8])
+
     def test_empty_original_requires_confirmation_from_byte_range(self):
         empty = Mock(status_code=200, content=b"")
         confirmed = Mock(status_code=206, headers={"Content-Range":"bytes 0--1/0"})
