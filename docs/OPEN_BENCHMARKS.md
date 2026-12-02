@@ -322,3 +322,79 @@ for phase in fit test delay; do
     --guidance "$WEATHER/MOS" --registration docs/protocols/skippd_station_guidance.md --output "$RUN/mos"
 done
 ~~~
+
+## Stanford 前一晚的天气讨论和历年同类云况
+
+旧金山湾区预报办公室的 AFDMTR 原始档案含 9,392 份预报员讨论，其中 8,992 份的发报时间、报文版本和可用正文通过核对。每个起报只选已发出至少半小时的最近一份报文。模型从历年讨论和电表中学习云层、海洋层和降雨描述与六个白昼时段出力的关系。所有 4,164 个有实测的首日评分点都匹配到前一晚的讨论，最短发报间隔为 35 分钟。验证选出的权重为原辐射模型 75%、联合文本与天气的模型 25%。另一个对照方法用 56,060 个较早的 15 分钟观测拟合天气条件下的功率分位数，在 2018 年剩余的 14,004 个观测上校准边界。[天气讨论登记](protocols/skippd_regional_discussion.md) · [历史分位数登记](protocols/skippd_cloud_bounds.md) · [NWS 文本档案接口](https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?help=)
+
+| 日前 RMSE 准确率 | 9 月，17 个实测日 | 10 月，27 个实测日 | 有实测月份均值 |
+|---|---:|---:|---:|
+| 逐小时辐射与偏差校正 | 94.3720% | 95.6985% | 95.0353% |
+| 历史同类云况的功率分位数约束 | 93.5131% | 95.7537% | 94.6334% |
+| 前一晚天气讨论与数值预报 | 94.3412% | 95.7973% | 95.0692% |
+
+天气讨论的月均提升为 0.0340 个百分点，按连续三个当地日做 5,000 次配对重采样，95% 区间为 −0.0922 至 0.1707 个百分点。将讨论延迟改为两小时，月均为 95.0687%。9 月的逐月门槛仍差 0.659 个百分点。11 月、12 月原表缺测。15 分钟和第 4 小时的两个月成绩均已逐月通过，第 4 小时的 9 月成绩为 95.0061%。[逐月成绩](results/Stanford日前逐月.csv) · [配对重采样](results/天气讨论与直接预测配对区间.csv)
+
+用上一节相同的 Stanford 输入路径与前序冻结模型运行以下两个模块。天气讨论路径与注册文件按模型分别传入。
+
+~~~bash
+python -m open_solar.discussion --output "$WEATHER/AFD"
+common=(--data "$DATA" --weather "$WEATHER/GFS" --regional "$WEATHER/HRRR_2019/stanford_hrrr.csv.gz"
+  --flux "$WEATHER/HRRR_shortwave/stanford_shortwave.csv" --hourly "$WEATHER/HRRR_hourly/stanford_hourly_shortwave.csv"
+  --incumbent "$RUN/regional/skippd_2019/d1" --previous "$RUN/shortwave/skippd_2019/d1"
+  --calibrated "$RUN/hourly/skippd_2019/d1" --guidance "$WEATHER/MOS")
+for phase in fit test delay; do
+  python -m open_solar.cloud_bounds --phase "$phase" "${common[@]}" \
+    --registration docs/protocols/skippd_cloud_bounds.md --output "$RUN/bounds"
+  python -m open_solar.discussion_model --phase "$phase" "${common[@]}" --discussions "$WEATHER/AFD" \
+    --registration docs/protocols/skippd_regional_discussion.md --output "$RUN/discussion"
+done
+~~~
+
+## GEFCom 东澳两部雷达的逐次回波面积
+
+澳大利亚气象局的 AURA 档案提供独立体扫的回波面积。Captains Flat 和 Yarrawonga 共 1,591 份日文件，包括 151,574 和 110,351 次有时间戳的有效扫描。模型只使用起报前已经完成并预留传输时间的扫描行。两站各抽 10 个不同时期的原始 HDF5 检查雷达标识和第二仰角结束时间，最晚比文件名的标称时刻迟 44 秒。主实验预留 20 分钟扫描、30 分钟传输。档案缺少逐次接收日志。训练以原卫星预测为对照，固定全部 45 个模型后，在两套日期上逐点核对前轮预测，再从原始电表打分。[方法登记](protocols/gefcom_radar_area.md) · [AURA 数据集](https://doi.org/10.25914/508x-9a12) · [官方逐体扫字段说明](https://thredds.nci.org.au/thredds/fileServer/licenses/rq0_level1_readme.pdf)
+
+| RMSE 准确率 | 15 个任务的 30% 测试段 | 15 个不重叠原赛月 | 原卫星模型，原赛月 | 原赛月增幅 |
+|---|---:|---:|---:|---:|
+| 1 小时 | 94.1025% | 94.2328% | 94.2168% | +0.0161 |
+| 第 4 小时 | 91.8787% | 91.9158% | 91.8765% | +0.0392 |
+| 日前 | 91.5097% | 91.5693% | 91.5449% | +0.0244 |
+
+主测试的 1 小时 MAE 准确率为 97.3379%，原赛月是 97.4275%。15 个原赛月的第 4 小时和日前均有 0 个月达到 95%。日前增幅的三个月分块重采样 95% 区间为 0.0040 至 0.0456 个百分点。延长雷达传输假设到 60 分钟，主测试的三个 RMSE 准确率分别为 94.0993%、91.8797% 和 91.5111%。[分站逐月结果](results/GEFCom原赛逐站逐月.csv) · [配对区间](results/天气讨论与雷达面积配对区间.csv) · [波动时段误差](results/GEFCom雷达面积逐月波动误差.csv)
+
+~~~bash
+python -m pip install h5py==3.12.1
+python -m open_solar.radar_area --output "$WEATHER/AURA_area"
+common=(--data "$DATA" --archive "$WEATHER/CFS/australia_cfs.npz" --airport "$WEATHER/METAR/australia_metar.csv"
+  --regional "$RUN/regional" --cfs "$RUN/cfs" --panel "$RUN/panel" --panel-registration docs/protocols/gefcom_panel_metar.md
+  --jma "$WEATHER/JMA/australia_jma.npz" --prior-jma "$RUN/jma" --jma-registration docs/protocols/gefcom_japan_forecast.md
+  --motion "$WEATHER/MTSAT/australia_motion.npz" --raw-images "$WEATHER/MTSAT/australia_ir1.npz"
+  --previous-sat "$RUN/satellite" --sat-registration docs/protocols/gefcom_satellite.md)
+for phase in fit seal test official delay; do
+  python -m open_solar.radar_model --phase "$phase" "${common[@]}" --source-kind area \
+    --echo "$WEATHER/AURA_area/echo_area.npz" --provenance "$WEATHER/AURA_area/source.json" \
+    --registration docs/protocols/gefcom_radar_area.md --output "$RUN/radar_area"
+done
+~~~
+
+## 当地零点和竞赛时钟的日前复核
+
+GEFCom 发布的是 UTC 时间戳，竞赛论文保留了场站的精确地点。沿用训练段中东澳天气代理的位置，另以 Australia/Sydney 的当地时间检查部署情景，包含夏令时转换。每次起报都是首日当地零点前一小时，输出接下来 72 个真实小时，评分前 24 个。两次重放使用相同的已冻结模型和电表。每个任务先逐点复现 UTC 版预测，再改变起报和目标时刻。两种时钟下可取得的天气预报和实际评分日期随之改变。[实验登记](protocols/gefcom_civil_day.md) · [竞赛论文](https://robjhyndman.com/papers/gefcom2014.pdf)
+
+| 日前 RMSE 准确率 | 15 个任务的测试段 | 15 个原赛月 | 原赛首日天气覆盖 |
+|---|---:|---:|---|
+| UTC 次日零点 | 91.5097% | 91.5693% | 原卫星与双雷达模型 |
+| 东澳当地次日零点 | 89.2428% | 89.3068% | 日本预报 13,776 / 31,752 小时，CFS 13,650 / 31,752 小时，雷达 31,752 / 31,752 小时 |
+
+当地时钟下，原日本 12 UTC 天气预报仅覆盖原赛首日实测点的 43.39%。主测试的相应覆盖为 81,672 / 186,408。分别保留了每个任务的原始真值摘要、预报时刻和天气覆盖。[月度成绩](results/GEFCom原赛逐站逐月.csv)
+
+~~~bash
+civil=(--data "$DATA" --archive "$WEATHER/CFS/australia_cfs.npz" --airport "$WEATHER/METAR/australia_metar.csv"
+  --regional "$RUN/regional" --cfs "$RUN/cfs" --panel "$RUN/panel" --panel-registration docs/protocols/gefcom_panel_metar.md
+  --jma "$WEATHER/JMA/australia_jma.npz" --prior-jma "$RUN/jma" --jma-registration docs/protocols/gefcom_japan_forecast.md
+  --motion "$WEATHER/MTSAT/australia_motion.npz" --raw-images "$WEATHER/MTSAT/australia_ir1.npz"
+  --previous-sat "$RUN/satellite" --area "$RUN/radar_area" --area-registration docs/protocols/gefcom_radar_area.md
+  --echo "$WEATHER/AURA_area/echo_area.npz" --provenance "$WEATHER/AURA_area/source.json")
+python -m open_solar.civil_day "${civil[@]}" --registration docs/protocols/gefcom_civil_day.md --output "$RUN/civil"
+~~~
