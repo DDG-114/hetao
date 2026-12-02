@@ -4,7 +4,7 @@
 
 ## 当前复核结果
 
-Stanford 按数据作者的 30.1 kW-DC 额定装机计算，15 分钟月均 MAE / RMSE 准确率为 **99.18% / 97.41%**，第 4 小时为 **95.55%**，两项均在 9 月和 10 月分别达标。日前用前一晚的天气讨论与逐时辐射得到 9 月 **94.36%**、10 月 **95.81%**。9 月仍差 0.64 个百分点。正文历史实验保留原先 30.0 kW 的比较口径。[逐月装机容量复核](results/Stanford按额定容量逐月.csv) · [数据作者论文，第 5 页](https://arxiv.org/pdf/2207.00913)
+Stanford 按数据作者的 30.1 kW-DC 额定装机计算，15 分钟月均 MAE / RMSE 准确率为 **99.18% / 97.41%**，第 4 小时为 **95.55%**，两项均在 9 月和 10 月分别达标。日前用七地辐射和前一晚的天气讨论得到 9 月 **94.37%**、10 月 **95.84%**。9 月仍差 0.63 个百分点，达到门槛需要当月平方误差减少 21.16%。正文历史实验保留原先 30.0 kW 的比较口径。[逐月装机容量复核](results/Stanford按额定容量逐月.csv) · [逐站逐月误差缺口](results/逐站逐月达标还需降低的误差.csv) · [数据作者论文，第 5 页](https://arxiv.org/pdf/2207.00913)
 
 GEFCom 三个匿名区域的原始电表按小时记录。在 15 个互不重叠的原赛月，加入每 6 小时更新的天气预报后，第 4 小时为 **91.94%**，UTC 日前为 **91.58%**。按东澳当地零点回放，日前从最初的 89.31% 提高到 **91.28%**，距离 95% 还差 3.72 个百分点。[逐站逐月结果](results/GEFCom原赛逐站逐月.csv)
 
@@ -471,4 +471,27 @@ for phase in fit seal test official; do
     --four-weather "$WEATHER/JMA_operational/australia_six_hourly.npz" --four-source "$WEATHER/JMA_operational/source.json" \
     --registration docs/protocols/gefcom_sixhour_cycle.md --output "$RUN/operational"
 done
+~~~
+
+东澳夏令时每次转换会使当地一天变成 23 或 25 小时。保持 72 小时整段预测不变，另按当地零点到次日零点评分，两个秋季转换分别补进 3 个站的深夜小时，春季转换剔除 3 个重复实测时刻。原固定 24 小时口径共 31,752 个有实测的预测点，按当地日为 31,755 点，15 个月平均准确率分别为 91.27745% 和 91.27792%。[按站按月核查](results/东澳夏令时两种首日窗口.csv)
+
+## Stanford 海岸、屋顶和内陆的日前云况与辐射
+
+从 2018 年 8 月至 2019 年 12 月的 1,036 个 NOAA HRRR 周期提取七个地点的低云、总云量、边界层高度、云幂高及风。20,590 份原始地面向下短波 GRIB 提供当地日间辐射，取最近格点和周围 3 × 3 均值。抽取 168 个云况或风场数值从原始 GRIB 独立核对，并和上一轮归档的 7,665 个屋顶辐射值逐小时比较，最大差异为 0.000025 W/m²。[实验登记](protocols/skippd_coastal_cloud.md) · [HRRR 业务预报原档](https://registry.opendata.aws/noaa-hrrr-pds/)
+
+验证段选择将七地区域辐射修正和前一晚预报员讨论各占一半。4,164 个有实测的测试点均有区域预报，其中 3,284 点有区域短波辐射，最短模式年龄为 6 小时 45 分钟。按 30.1 kW 评分，9 月 94.3687%，10 月 95.8431%，月均 95.1059%。将天气发布延迟从 4 小时改为 6 小时，输出相同。较讨论模型的月均增幅为 0.0203 个百分点，连续三天分块的 95% 区间是 −0.0751 至 +0.0730。[各月精度](results/Stanford按额定容量逐月.csv) · [配对区间](results/Stanford海岸到内陆配对区间.csv)
+
+9 月的 1,632 个实测点评分 RMSE 为 1.6950 kW，95% 门槛对应 1.5050 kW。9 月 18 日占当月平方误差的 46.97%。GEFCom 以每个站每个月分别计算，第 4 小时、UTC 日前和当地日前要达到 95%，所需平方误差降幅的站月中位数分别为 60.66%、65.06% 和 65.89%。[逐站逐月误差缺口](results/逐站逐月达标还需降低的误差.csv)
+
+~~~bash
+python -m open_solar.coastal_weather --folder "$WEATHER/HRRR_coastal"
+python -m open_solar.coastal_flux --folder "$WEATHER/HRRR_coastal_flux" --hourly "$WEATHER/HRRR_hourly/stanford_hourly_shortwave.csv"
+python -m open_solar.coastal_check --folder "$WEATHER/HRRR_coastal" --output "$RUN/native_cloud_checks.json"
+for phase in fit test delay; do
+  python -m open_solar.coastal_model "${common[@]}" --phase "$phase" --discussions "$WEATHER/AFD" \
+    --discussion-fit "$RUN/discussion/skippd_2019/d1" --discussion-registration docs/protocols/skippd_regional_discussion.md \
+    --coastal "$WEATHER/HRRR_coastal" --native-flux "$WEATHER/HRRR_coastal_flux" \
+    --registration docs/protocols/skippd_coastal_cloud.md --output "$RUN/coastal"
+done
+python -m open_solar.threshold_gap --root "$DELIVERY" --output threshold_gap.csv --local-midnight-output local_day_windows.csv
 ~~~
