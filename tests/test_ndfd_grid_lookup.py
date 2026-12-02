@@ -1,0 +1,49 @@
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import Mock, patch
+
+import numpy as np
+
+from open_solar.coastal_weather import SITES
+from open_solar import ndfd
+from open_solar.ndfd_inputs import GridSky
+
+
+class GridSkyTests(unittest.TestCase):
+    def test_empty_original_requires_confirmation_from_byte_range(self):
+        empty = Mock(status_code=200, content=b"")
+        confirmed = Mock(status_code=206, headers={"Content-Range":"bytes 0--1/0"})
+        with TemporaryDirectory() as tmp, patch.object(ndfd.HTTP, "get", side_effect=[empty,confirmed]) as get:
+            path = Path(tmp)/"native"
+            self.assertEqual(ndfd.fetch("https://example.invalid/archive", path), b"")
+            self.assertEqual(get.call_args.kwargs["headers"], {"Range":"bytes=0-0"})
+            self.assertFalse(path.exists())
+
+    def archive(self):
+        sky = GridSky.__new__(GridSky)
+        issued = np.repeat([10000, 14000], 3)
+        ref = np.repeat([10500, 15500], 3)
+        ready = np.array([10500, 10500, 10500, 15500, 15500, 19000])
+        targets = np.tile([20000, 30800, 52400], 2)
+        values = np.repeat(np.array([[.1], [.3], [.8], [.5], [.7], [.9]]), len(SITES), axis=1)
+        sky.index(issued, ref, ready, targets, values)
+        return sky
+
+    def test_inner_reference_time_can_exclude_newer_bulletin(self):
+        sky = self.archive()
+        y, times = sky.lookup([16500, 18000], [25400, 25400], 30)
+        np.testing.assert_allclose(y[:, 0], [.2, .6])
+        self.assertEqual(times.tolist(), [[10000, 10500, 10500], [14000, 15500, 15500]])
+
+    def test_large_gap_and_forecasts_outside_valid_times_stay_missing(self):
+        sky = self.archive()
+        y, times = sky.lookup([20000] * 3, [19000, 45000, 53000], 30)
+        self.assertTrue(np.isnan(y).all())
+        self.assertTrue((times == -1).all())
+
+    def test_native_field_with_later_release_falls_back_to_earlier_version(self):
+        sky = self.archive()
+        y, times = sky.lookup([20000], [52400], 30)
+        self.assertAlmostEqual(float(y[0, 0]), .8, places=6)
+        self.assertEqual(int(times[0, 0]), 10000)

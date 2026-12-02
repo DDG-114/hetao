@@ -51,7 +51,10 @@ def station_months(folder, zone_clock, capacity, dataset, product, model, task):
 def write(root, output):
     forecasts = root / "evidence"
     rows = []
-    for method, label in (("discussion", "前一晚预报员天气讨论"), ("coastal", "七地云况和短波辐射")):
+    methods = [("discussion", "前一晚预报员天气讨论"), ("coastal", "七地云况和短波辐射")]
+    if (forecasts / "ndfd/skippd_2019/d1/audit_monthly.csv").is_file():
+        methods.append(("ndfd", "屋顶所在网格的数字云量预报"))
+    for method, label in methods:
         rows.extend(station_months(forecasts / method / "skippd_2019/d1", "America/Los_Angeles", CAPACITY,
                                    "SKIPP’D", "日前 D+1", label, "2019"))
     for clock, timezone, name, label in (("utc", "UTC", "4h", "第 4 小时"),
