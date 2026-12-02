@@ -279,3 +279,46 @@ python -m open_solar.score_uncertainty \
   --stanford-labels '逐小时辐射与历史偏差校正' '午夜最新短程辐射' \
   --gefcom-labels '日本气象厅业务预报' '卫星云图与日本预报' --output "$RUN/paired_intervals.csv"
 ~~~
+
+## GEFCom 第 7 页的历史窗口
+
+三站功率共同进入一组一维卷积，每次起报的历史长度分别固定为 24、48、240 小时。各预测时效共用起报前的信息。过去 240 小时的模型训练时直接输出次日 24 个小时，并按同一组起报输入导出后续 48 个小时。每次日前预测同时保留第 7 页的 24 行和第 2 页小时版本的 72 行。学校服务器使用 PyTorch 2.11.0、CUDA 12.8 和一张 H20。所有 45 个模型先按验证段冻结。用相同的起报逐条核对两组模型的实测、时效和覆盖。[预登记](protocols/gefcom_sequence.md)
+
+| RMSE 准确率 | 原测试 15 个任务 | 原赛 15 个独立月份 | 前轮卫星模型原赛 15 个月 |
+|---|---:|---:|---:|
+| 1 小时 | 93.8116% | 93.8912% | 94.2168% |
+| 第 4 小时 | 91.2852% | 91.3253% | 91.8765% |
+| 日前 | 90.7006% | 90.8246% | 91.5449% |
+
+严格窗口模型的 1 小时 MAE 准确率在主测试是 97.0190%，在原赛月是 97.0802%。用于后续优化的对照仍采用前轮卫星模型。[验收汇总](results/验收汇总.csv)
+
+~~~bash
+for phase in fit seal test official; do
+  python -m open_solar.sequence --phase "$phase" --device cuda --data "$DATA" \
+    --archive "$WEATHER/CFS/australia_cfs.npz" --jma "$WEATHER/JMA/australia_jma.npz" \
+    --registration docs/protocols/gefcom_sequence.md --reference "$RUN/satellite" --output "$RUN/sequence"
+done
+~~~
+
+## Stanford 三个邻近机场的数值天气预报
+
+下载 Palo Alto、Moffett 和 San José 的历史业务预报。三个机场均有 NAM、GFS 的站点指导预报，Moffett 和 San José 另有 National Blend 的短程预报。全时段共用到 484,306 条有效时间记录，San José 有 34 条重复且内容冲突的记录被剔除。51 份下载原件和生成的数组在三台学校服务器都完成了校验。预报插值仅在同一起报周期内进行，两个端点相隔最多 3 小时。2017、2018 年共有 70,064 个具有完整电表实测的训练点，2019 年训练段另有 20,256 个。冻结后的验证选择是按 75% 和 25% 混合的物理修正和误差回归。实测测试的 4,164 个 15 分钟点全部可匹配八个站点与数值模式组合。[方法登记](protocols/skippd_station_guidance.md) · [IEM 预报档案](https://mesonet.agron.iastate.edu/mos/) · [NWS GFS MOS](https://www.weather.gov/lzk/mosdata.htm?myMOS=MAVAID) · [NWS NBM 云量定义](https://vlab.noaa.gov/web/mdl/nbm-textcard-v3.1)
+
+| 日前 RMSE 准确率 | 2019 年 9 月测试段 | 2019 年 10 月测试段 | 有实测月份均值 |
+|---|---:|---:|---:|
+| 逐小时辐射与偏差校正 | 94.3720% | 95.6985% | 95.0353% |
+| 邻站天气预报，预留 6 小时 | 94.0722% | 95.7877% | 94.9299% |
+
+将预报发布延迟增至 12 小时后，邻站模型的月均值为 95.0029%。主实验仍用预登记的 6 小时，实测最短周期年龄为 6 小时 45 分钟。9 月 18 日，Palo Alto 机场从当地 9 时到 15 时的八份有效云况报告均有 BKN 云层，云幂高为 2,300 至 2,500 英尺。当日原模型的平方误差为 2,280.02 kW²，邻站模型降到 1,783.91 kW²，减少 21.76%。当天 13 时实测小时平均为 5.25 kW，两者分别预测 17.64 和 17.55 kW。当日之后公布的机场实况仅用于误差复核。[逐月成绩](results/Stanford日前逐月.csv) · [IEM 机场实况](https://mesonet.agron.iastate.edu/request/download.phtml)
+
+~~~bash
+python -m open_solar.mos_fetch --output "$WEATHER/MOS"
+python -m open_solar.mos --folder "$WEATHER/MOS"
+for phase in fit test delay; do
+  python -m open_solar.mos_model --phase "$phase" --data "$DATA" --weather "$WEATHER/GFS" \
+    --regional "$WEATHER/HRRR_2019/stanford_hrrr.csv.gz" --flux "$WEATHER/HRRR_shortwave/stanford_shortwave.csv" \
+    --hourly "$WEATHER/HRRR_hourly/stanford_hourly_shortwave.csv" --incumbent "$RUN/regional/skippd_2019/d1" \
+    --previous "$RUN/shortwave/skippd_2019/d1" --calibrated "$RUN/hourly/skippd_2019/d1" \
+    --guidance "$WEATHER/MOS" --registration docs/protocols/skippd_station_guidance.md --output "$RUN/mos"
+done
+~~~
