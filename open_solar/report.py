@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+from datetime import datetime
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -19,12 +20,12 @@ def digest(path):
 
 def write_csv(path, rows):
     with path.open("w",newline="",encoding="utf-8-sig") as f:
-        w=csv.DictWriter(f,fieldnames=list(rows[0]))
+        w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
 
 
-def main(root):
+def main(root,public=None):
     details, monthly, files, groups = [], [], {}, {}
     order={"near":"1", "4h":"2", "d1":"3"}
 
@@ -91,6 +92,34 @@ def main(root):
             raise ValueError("Stanford hourly irradiance or correction timing does not match its freeze")
         record("逐小时辐射与偏差校正","SKIPP’D",2019,"d1",hourly,saved["candidate"],
                (saved["mae_accuracy"],saved["rmse_accuracy"]))
+    for method,label,variants in (
+        ("taf","湾区机场低云预报",(("","",20),("延迟90分钟","delay90",90))),
+        ("roof","历年屋顶晴空出力",(("", "",0),)),
+        ("recent","午夜最新逐时辐射",(("","",4),("延迟六小时","delay6",6)))):
+        parent=root/"evidence"/method
+        freeze=parent/"skippd_2019/d1/frozen.json"
+        if not freeze.is_file():
+            continue
+        saved=json.loads(freeze.read_text())
+        if (saved["validation_sha256"]!=digest(freeze.parent/"validation_candidates.csv") or
+                any(digest(freeze.parent/f)!=h for f,h in saved["models"].items())):
+            raise ValueError(f"Changed Stanford validation selection {method}")
+        for extra,branch,delay in variants:
+            folder=parent/branch/"skippd_2019/d1"
+            audit_file="revision_audit.json" if method=="recent" else method+"_audit.json"
+            timing=json.loads((folder/audit_file).read_text())
+            sel=json.loads((folder/"test.json").read_text())["selection_sha256"]
+            if not timing["previous_reproduced"] or sel!=digest(freeze):
+                raise ValueError(f"Stanford incumbent or selection differs in {folder}")
+            if method=="taf" and (timing["buffer_minutes"]!=delay or timing["minimum_bulletin_age_minutes"]<delay):
+                raise ValueError(f"Invalid airport bulletin delay in {folder}")
+            if method=="roof" and (datetime.fromisoformat(timing["latest_historical_interval_end_utc"])>
+                    datetime.fromisoformat("2019-01-01T08:00:00+00:00") or timing["roof_rows"]!=timing["rows"]):
+                raise ValueError("A rooftop power interval postdates the historical training period")
+            if method=="recent" and (timing["delay_hours"]!=delay or (timing["minimum_short_cycle_age_hours"] is not None
+                                            and timing["minimum_short_cycle_age_hours"]<delay)):
+                raise ValueError(f"Short HRRR cycle missed the simulated release rule in {folder}")
+            record(label+extra,"SKIPP’D",2019,"d1",folder,saved["candidate"],(saved["mae_accuracy"],saved["rmse_accuracy"]))
     cfs=root/"evidence/cfs"
     for folder in sorted(cfs.glob("gefcom_task_*/*")):
         if (folder/"audit.json").is_file():
@@ -147,6 +176,30 @@ def main(root):
                 if when["earliest_hours_from_archive_to_issue"]<0 or when["checked_cycle_delay_hours"]!=6:
                     raise ValueError(f"JMA archive availability failed in {folder}")
                 record(label,"GEFCom2014",int(group.split("_")[-1]),name,folder,selected["candidate"],validation)
+    satellite=root/"evidence/satellite"
+    if (satellite/"selection.json").is_file():
+        matrix=json.loads((satellite/"selection.json").read_text())
+        expected={f"gefcom_task_{t:02d}/{k}/frozen.json" for t in range(1,16) for k in order}
+        if set(matrix)!=expected:
+            raise ValueError("Incomplete satellite validation matrix")
+        for key,h in matrix.items():
+            freeze=satellite/key
+            selected=json.loads(freeze.read_text())
+            if (digest(freeze)!=h or digest(freeze.parent/"validation_candidates.csv")!=selected["validation_sha256"]
+                or any(digest(freeze.parent/f)!=v for f,v in selected["models"].items())):
+                raise ValueError(f"Changed cloud-motion fit {freeze}")
+            group,name=freeze.parent.parent.name,freeze.parent.name
+            for label,branch,delay in (("卫星云图追加","",90),("卫星云图原赛逐月","official_rolling",90),
+                                      ("卫星云图延迟三小时","delay180",180)):
+                folder=satellite/branch/group/name
+                timing=json.loads((folder/"satellite_audit.json").read_text())
+                sel=json.loads((folder/"test.json").read_text())["selection_sha256"]
+                if (sel!=digest(satellite/"selection.json") or not timing["paired_jma_reproduced"] or
+                    timing["buffer_minutes"]!=delay or timing["minimum_age_minutes"] is None or
+                    timing["minimum_age_minutes"]<delay or timing["checked_jma_cycle_hours"]!=6):
+                    raise ValueError(f"Satellite forecast timing or preceding forecast differs in {folder}")
+                record(label,"GEFCom2014",int(group.split("_")[-1]),name,folder,selected["candidate"],
+                       (selected["mae_accuracy"],selected["rmse_accuracy"]))
     summary=[]
     for (protocol,ds,_,name),rows in sorted(groups.items()):
         threshold=96 if name=="near" else 95
@@ -164,10 +217,22 @@ def main(root):
     write_csv(root/"验收汇总.csv",summary)
     write_csv(root/"逐任务成绩.csv",details)
     write_csv(root/"逐站逐月成绩.csv",monthly)
+    if public is not None:
+        public.mkdir(parents=True,exist_ok=True)
+        write_csv(public/"验收汇总.csv",summary)
+        by_contest=[r for r in monthly if r["数据集"]=="GEFCom2014" and r["切分或复核"] in
+                    ("原赛逐月外推","日本业务预报原赛逐月","卫星云图原赛逐月")]
+        by_stanford=[r for r in monthly if r["数据集"]=="SKIPP’D" and r["任务或年份"]==2019 and
+                     r["预测时域"]=="日前 D+1" and r["切分或复核"]!="观测区间切分"]
+        for file,rows in (("GEFCom原赛逐站逐月.csv",by_contest),("Stanford日前逐月.csv",by_stanford)):
+            if rows:
+                write_csv(public/file,rows)
     for folder in (root/"evidence",root/"inputs",root/"references",root/"source"):
         for path in folder.rglob("*"):
             if path.is_file() and not path.name.startswith("."):
                 files[path]=digest(path)
+    for path in root.glob("*.csv"):
+        files[path]=digest(path)
     (root/"证据文件.sha256").write_text("".join(f"{h}  {p.relative_to(root)}\n" for p,h in sorted(files.items())))
     print(f"{len(details)} audited products, {len(monthly)} station-month records, {len(files)} evidence files")
 
@@ -175,4 +240,6 @@ def main(root):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root",type=Path)
-    main(parser.parse_args().root)
+    parser.add_argument("--public",type=Path,help="Also export compact shareable aggregate and monthly scores")
+    args=parser.parse_args()
+    main(args.root,args.public)

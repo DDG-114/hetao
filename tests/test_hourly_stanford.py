@@ -7,9 +7,30 @@ import pandas as pd
 
 from open_solar.hourly_flux import HourlyFlux
 from open_solar.stanford_hourly import local_slot, past_bias
+from open_solar.recent_flux import ShortFlux
 
 
 class HourlyIrradianceContract(unittest.TestCase):
+    def test_short_cycle_updates_stop_at_forecast_end_and_respect_release(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/"short.csv"
+            hour=3600
+            rows=[{"cycle_utc":c*hour,"lead_h":h,"flux_point":value+h,
+                   "flux_area_mean":value+h,"flux_area_sd":5.}
+                  for c,value in ((1,100),(2,200),(3,300)) for h in range(9,19)]
+            pd.DataFrame(rows).to_csv(path,index=False)
+            archive=ShortFlux(path)
+            issue=np.array([6*hour-1,6*hour,6*hour,6*hour,6*hour,7*hour])
+            targets=np.array([17,17,20,21,27,18])*hour
+            values,cycle,direct,valid,extra=archive.lookup(issue,targets,4)
+            np.testing.assert_equal(values[:,0],[116,215,218,218,np.nan,315])
+            np.testing.assert_equal(cycle,np.array([1,2,2,2,0,3])*hour+[0,0,0,0,-1,0])
+            np.testing.assert_equal(direct,[True,True,True,False,False,True])
+            self.assertEqual(valid[3],20*hour)
+            self.assertEqual(extra[3],1.)
+            slower=archive.lookup(np.array([6*hour+2700,7*hour+2700]),np.array([16,16])*hour,6)
+            np.testing.assert_equal(slower[1],[-1,hour])
+
     def test_interpolation_cannot_use_a_future_cycle(self):
         with tempfile.TemporaryDirectory() as tmp:
             f = Path(tmp)/"wx.csv"

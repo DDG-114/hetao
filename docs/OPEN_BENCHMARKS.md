@@ -13,6 +13,12 @@
 
 每个任务使用时间顺序 60% / 10% / 30%。SKIPP’D 主实验以 2019 自然年确定切分边界，实测最后一个完整区间从当地 10 月 27 日 08:45 开始。缺少真值的时段仍出预测，逐月列明计划和有效评分点。另做只在实际观测区间划分的敏感性实验。晴空曲线的电站参数在训练段校准，模型和混合权重在验证段选定，独立命令导出测试预测。
 
+逐文件核对 GEFCom 光伏原包，17 份 CSV 有功率列，其中任务 15 的气象文件也附有重复的历史功率。去重后每站均有 19,704 个实测整点，所有相邻记录间隔都为 60 分钟。原始电表分辨率可用下列命令复查。[原赛附件](https://doi.org/10.1016/j.ijforecast.2016.02.001)
+
+~~~bash
+python -m open_solar.meter_resolution GEFCom2014-S_V2.zip gefcom_meter_resolution.json
+~~~
+
 GEFCom 的天气只读 12 个预报变量。单次 00 UTC 预报只覆盖当日 24 小时，跨天时复用起报前已知的气象曲线作为历史参考。竞赛文件提供模式起报时刻，实际到站时刻缺失，按竞赛零时周期可用的约定回放。Stanford 气象使用原始 GFS 和 HRRR 同一个起报周期内的预报值。按模式起报后分别延迟 6 小时和 4 小时可用来模拟传输。导出文件保留起报时间、历史功率截止时间、气象周期、目标区间、预测、实测以及评分标记。SKIPP’D 的夜间待机功率保留实测值。
 
 ## 准备环境与公开数据
@@ -181,3 +187,95 @@ python -m open_solar.contest_errors --data "$DATA" --before "$RUN/panel/official
 ~~~
 
 实际取得 821 天共 4,105 份文件。15 个任务的小时短临 MAE / RMSE 为 97.35% / 94.07%，第 4 小时和日前的 RMSE 为 91.76% 和 91.36%。连续 15 个原赛月的对应 RMSE 为 94.20%、91.79%、91.44%。其中约 11.21% 的日前时点相较前一天同小时的实测功率变化至少达装机容量的 20%，贡献 50.33% 的日前平方误差。这项事后分组只用于分析预测误差。
+
+## Stanford 湾区低云预报与屋顶晴天出力
+
+机场实验读取旧金山、圣何塞、奥克兰和蒙特雷的原始低云预报。8,979 个独立发报时刻中，8,969 个具有可用报文。程序按发报、修订和有效期取值，逐点导出所用的最新报文时间。屋顶实验用 2017、2018 两年同一块电表的 70,064 个完整区间，按太阳方位和高度估计无厚云时屋顶能产生多少功率，再结合日前天气预测。两项实验均先在验证月份冻结选择。[美国国家气象局航空预报说明](https://aviationweather.gov/help/data/) · [机场原报文档案](https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?help=) · [Stanford 数据论文](https://www.sciencedirect.com/science/article/pii/S0038092X23002037)
+
+| 冻结的日前方案 | 验证月平均 RMSE 准确率 | 9 月 | 10 月 | 测试月等权平均 |
+|---|---:|---:|---:|---:|
+| 逐小时辐射与偏差校正 | 95.4360% | 94.3720% | 95.6985% | 95.0353% |
+| 机场低云，预报发布 20 分钟后可用 | 95.7447% | 93.4414% | 95.7105% | 94.5759% |
+| 机场低云，固定上述权重，延迟 90 分钟 | 同上 | 93.4971% | 95.7049% | 94.6010% |
+| 加入跨年屋顶曲面后，验证集仍选原模型 | 95.4360% | 94.3720% | 95.6985% | 95.0353% |
+
+机场实验 20 分钟和 90 分钟两种设定分别覆盖 4,164 和 3,992 个实测评分点，分母均为 4,164。原模型 9 月有 17 个实测日，9 月 18 日一天占当月平方误差的 49.01%，整个 9 月的 09:00–15:59 占 85.98%。机场低云方案使 9 月的平方误差增加 35.81%，10 月下降 0.56%。这些比较复用了同一测试期。下列程序接续已训练的逐小时辐射模型与历年原始电表。[机场实验登记](protocols/skippd_bay_taf.md) · [屋顶实验登记](protocols/skippd_rooftop_envelope.md)
+
+~~~bash
+python -m open_solar.taf "$WEATHER/TAF"
+stanford=(--data "$DATA" --weather "$WEATHER/GFS" --regional "$WEATHER/HRRR/stanford_hrrr.csv.gz"
+  --flux "$WEATHER/HRRR_shortwave/stanford_shortwave.csv"
+  --hourly "$WEATHER/hourly_shortwave/stanford_hourly_shortwave.csv"
+  --incumbent "$RUN/regional/skippd_2019/d1" --previous "$RUN/shortwave/skippd_2019/d1"
+  --calibrated "$RUN/hourly/skippd_2019/d1")
+for phase in fit test delay; do
+  python -m open_solar.taf_model --phase "$phase" "${stanford[@]}" --terminal "$WEATHER/TAF" \
+    --registration docs/protocols/skippd_bay_taf.md --output "$RUN/taf"
+done
+for phase in fit test; do
+  python -m open_solar.roof_model --phase "$phase" "${stanford[@]}" \
+    --registration docs/protocols/skippd_rooftop_envelope.md --output "$RUN/roof"
+done
+python -m open_solar.stanford_errors --baseline "$RUN/hourly/skippd_2019/d1/test_predictions.csv.gz" \
+  --additional "$RUN/taf/skippd_2019/d1/test_predictions.csv.gz" --output "$RUN/stanford_daily_errors.csv"
+~~~
+
+## Stanford 午夜可用的最新辐射预报
+
+在当地 23:45 起报时，HRRR 除 00 UTC 的长时效预报外，还发布了更新的短时效预报。学校服务器实际取得 492 个周期、4,920 个逐小时辐射场，包含屋顶格点和附近 9×9 个格点。4 小时发布延迟下，其中 1,568 个实测评分点由短周期直接覆盖，1,979 个评分点可计算辐射修订量及其短时延伸。[NOAA HRRR 档案](https://registry.opendata.aws/noaa-hrrr-pds/) · [实验登记](protocols/skippd_latest_irradiance.md)
+
+验证集选择了用岭回归校正日前辐射修订量的模型。验证平均 RMSE 准确率从 95.4360% 升至 95.4605%，测试从 95.0353% 降至 94.9657%。9 月为 94.2777%，10 月为 95.6538%。固定模型后将延迟延长到 6 小时，9 月和 10 月有真值的日期只有原 00 UTC 周期可用，逐点复现原结果。当前采用逐小时辐射与历史偏差校正。
+
+~~~bash
+python -m open_solar.recent_flux --output "$WEATHER/HRRR_recent" --jobs 6
+for phase in fit test delay; do
+  python -m open_solar.recent_model --phase "$phase" "${stanford[@]}" \
+    --recent "$WEATHER/HRRR_recent/stanford_recent_shortwave.csv" \
+    --registration docs/protocols/skippd_latest_irradiance.md --output "$RUN/recent"
+done
+~~~
+
+## GEFCom 东澳卫星云图与短时云层移动
+
+千叶大学保存了 MTSAT-2 的历史逐次扫描。采集器提取澳大利亚东部的红外亮温图，并保存每幅原图的校验值。2012 年 6 月、7 月和 2013 年 5 月的三个样本，用原始辐射定标值逐格比较，空间相关系数为 0.9941、0.9938 和 0.9979，平均绝对偏差分别为 1.83、1.88 和 1.51 K。每次扫描的时间由原始卫星头文件复核。档案缺少逐次接收时间，主实验设为标称扫描开始 90 分钟后可用，另以 180 分钟复核。[千叶大学卫星档案说明](https://www.cr.chiba-u.ac.jp/japanese/database-himawari.html) · [日本气象厅扫描和传输时序](https://www.data.jma.go.jp/mscweb/en/himawari89/himawari_cast/note/HimawariCast_dataset_20150624_en.pdf) · [实验登记](protocols/gefcom_satellite.md)
+
+每站仅使用训练期配对电量与云图选择代理位置。程序用起报前两幅云图估计云层移动，加入当前位置、上游云场和短时外推特征。日前较远时效主要由数值天气预报提供信息。45 个任务与时域组合全部冻结后再导出测试。主测试与原赛各月分别逐点复现上一轮的日本气象厅模型，并从原始功率文件重新评分。
+
+~~~bash
+python -m open_solar.satellite --output "$WEATHER/MTSAT" --jobs 4
+python -m open_solar.satellite_check --cache "$WEATHER/MTSAT" --folder "$WEATHER/MTSAT_reference" --verify-inventory
+python -m open_solar.cloud_motion --source "$WEATHER/MTSAT/australia_ir1.npz" \
+  --output "$WEATHER/MTSAT/australia_motion.npz"
+for phase in fit seal test official delay; do
+  python -m open_solar.satellite_model --phase "$phase" --data "$DATA" \
+    --archive "$WEATHER/CFS/australia_cfs.npz" --airport "$WEATHER/METAR/australia_metar.csv" \
+    --regional "$RUN/regional" --cfs "$RUN/cfs" --panel "$RUN/panel" \
+    --panel-registration docs/protocols/gefcom_panel_metar.md --jma "$WEATHER/JMA/australia_jma.npz" \
+    --prior-jma "$RUN/jma" --jma-registration docs/protocols/gefcom_japan_forecast.md \
+    --motion "$WEATHER/MTSAT/australia_motion.npz" --raw-images "$WEATHER/MTSAT/australia_ir1.npz" \
+    --registration docs/protocols/gefcom_satellite.md --output "$RUN/satellite"
+done
+python -m open_solar.contest_errors --before "$RUN/jma/official_rolling" --after "$RUN/satellite/official_rolling" \
+  --data "$DATA" --output "$RUN/contest_ir_errors.csv"
+~~~
+
+共取得 823 天的 14,783 幅扫描，计划 14,814 幅。每幅原图都重新校验了 SHA-256，另从 41 幅原图重算裁剪，像元值完全一致。机场观测沿用独立的 60 分钟延迟。每次测试均先复现上一轮的逐点预测，再用原始功率计分。
+
+| GEFCom RMSE 准确率 | 原日本预报模型，15 个任务均值 | 加入卫星，15 个任务均值 | 卫星延迟 180 分钟 | 加入卫星，15 个不重叠原赛月 |
+|---|---:|---:|---:|---:|
+| 1 小时 | 94.0720% | 94.0842% | 94.0753% | 94.2168% |
+| 第 4 小时 | 91.7614% | 91.8340% | 91.8085% | 91.8765% |
+| 日前 D+1 | 91.3632% | 91.4787% | 91.4757% | 91.5449% |
+
+主实验 1 小时 MAE 准确率为 97.3408%。在原赛月中，日前大幅变动时点的分组 RMSE 由装机容量的 18.36% 降至 18.10%。这些时点占 11.21%，仍贡献了 50.09% 的平方误差。15 个原赛月中，第 4 小时和日前各有 0 个月通过 95% 门槛。[逐站逐月结果](results/GEFCom原赛逐站逐月.csv) · [按出力变化幅度配对的误差](results/GEFCom卫星逐月波动误差.csv)
+
+用连续三个原赛月为一组做 5,000 次配对重采样，卫星相对日本预报的第 4 小时平均增幅为 0.089 个百分点，95% 区间为 0.045 至 0.128。日前增幅为 0.104，区间为 0.080 至 0.126。Stanford 在每个有观测的月份内按连续三个当地日重新抽样，原模型日前分数的 95% 区间为 93.81% 至 96.42%。区间仅描述这些已观测日期。[配对复算](results/预测差异配对区间.csv) · [验收汇总](results/验收汇总.csv)
+
+~~~bash
+python -m open_solar.score_uncertainty \
+  --stanford-old "$RUN/hourly/skippd_2019/d1/test_predictions.csv.gz" \
+  --stanford-new "$RUN/recent/skippd_2019/d1/test_predictions.csv.gz" \
+  --gefcom-old "$RUN/jma/official_rolling" --gefcom-new "$RUN/satellite/official_rolling" \
+  --stanford-labels '逐小时辐射与历史偏差校正' '午夜最新短程辐射' \
+  --gefcom-labels '日本气象厅业务预报' '卫星云图与日本预报' --output "$RUN/paired_intervals.csv"
+~~~

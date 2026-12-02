@@ -8,3 +8,4 @@ pyarrow==20.0.0
 catboost==1.2.8
 requests==2.34.2
 blosc==1.11.3
+Pillow==12.3.0
