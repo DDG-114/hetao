@@ -57,7 +57,9 @@ def draw(tables, path, font=None):
             color=(blue,orange)[j]
             left.plot(margin,y,"o" if j==0 else "s",color=color,markersize=6,
                       label=(label("9 月","September"),label("10 月","October"))[j] if index==0 else None)
-            left.annotate(f"{accuracy:.2f}%",(margin,y),xytext=(6,0),textcoords="offset points",va="center",fontsize=8.7,color=color)
+            offset,align = (-6,"right") if margin<0 else (6,"left")
+            left.annotate(f"{accuracy:.2f}%",(margin,y),xytext=(offset,0),textcoords="offset points",
+                          va="center",ha=align,fontsize=8.7,color=color)
     left.set_title("Stanford SKIPP’D · 2019",loc="left",fontsize=16,fontfamily="DejaVu Sans",weight="bold",pad=14,color="#143643")
     left.set_yticks([3,2,1,0],labels)
     left.tick_params(axis="y",length=0,pad=8,labelsize=9)
