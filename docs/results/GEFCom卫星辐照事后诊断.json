@@ -1,0 +1,296 @@
+{
+  "requires_hindsight_target_hour_radiation": true,
+  "may_be_used_as_issued_benchmark": false,
+  "meter_sha256": "2265b8df7604ab48a14e215045516c309998ac45db7d9464ca62cffc98269797",
+  "acdb_cross_processing_check": {
+    "url": "https://exemplary.com.au/download/data/RTYs.zip",
+    "zip_sha256": "317edc39af1a84ee893b7c5ca46ae060458d73894bb10af575c9e6ca488d32ee",
+    "member": "CA_ACDB_2012-2013_20130701_(C)_Exemplary.TXT",
+    "member_sha256": "3cf54810931d411570a8a4d8c1e6b654bda74d1b6eb792fea6892cd602035aa0",
+    "rows": 8760,
+    "first_utc": "2012-06-30 14:00:00+00:00",
+    "last_utc": "2013-06-30 13:00:00+00:00",
+    "paired_daylight_hours": 4064,
+    "pearson_ghi_for_paired_daylight": 0.8757942197282204,
+    "rmse_w_m2_paired_daylight": 147.96089804371147,
+    "published_satellite_operations": "https://www.data.jma.go.jp/mscweb/en/operation/mtsat.html",
+    "calendar_stratified": {
+      "MTSAT_1R_period_2012": {
+        "points": 876,
+        "rmse_w_m2": 263.76240854621506,
+        "pearson_ghi": 0.7638858550407198
+      },
+      "rest_of_common_sample": {
+        "points": 3188,
+        "rmse_w_m2": 93.76244710344113,
+        "pearson_ghi": 0.9456471323971736
+      }
+    }
+  },
+  "published_2013_backup_strata": {
+    "source": "https://www.data.jma.go.jp/mscweb/en/operation/mtsat.html",
+    "checked_from_utc": "2013-10-23",
+    "checked_until_exclusive_utc": "2013-12-19",
+    "results": [
+      {
+        "clock": "local",
+        "horizon": "d1",
+        "inside_published_2013_backup": false,
+        "points": 27792,
+        "points_with_nsrdb_fill_flag": 27720,
+        "pooled_same_points_accuracy": {
+          "prediction": 91.30191465613261,
+          "retrospective_ghi": 91.96586085137703,
+          "retrospective_three_components": 91.64860926214622,
+          "retrospective_geometry_calibration": 91.90158849433226
+        },
+        "pooled_same_points_squared_error": {
+          "prediction": 210.26506909385876,
+          "retrospective_ghi": 179.39011145574474,
+          "retrospective_three_components": 193.83732519073646,
+          "retrospective_geometry_calibration": 182.27180016893416
+        }
+      },
+      {
+        "clock": "local",
+        "horizon": "d1",
+        "inside_published_2013_backup": true,
+        "points": 3960,
+        "points_with_nsrdb_fill_flag": 153,
+        "pooled_same_points_accuracy": {
+          "prediction": 91.62053314300003,
+          "retrospective_ghi": 81.7545720590417,
+          "retrospective_three_components": 81.3544701042553,
+          "retrospective_geometry_calibration": 83.70321821092428
+        },
+        "pooled_same_points_squared_error": {
+          "prediction": 27.805324063794068,
+          "retrospective_ghi": 131.8266737364858,
+          "retrospective_three_components": 137.67169089687138,
+          "retrospective_geometry_calibration": 105.17169828557697
+        }
+      },
+      {
+        "clock": "utc",
+        "horizon": "4h",
+        "inside_published_2013_backup": false,
+        "points": 28611,
+        "points_with_nsrdb_fill_flag": 28539,
+        "pooled_same_points_accuracy": {
+          "prediction": 91.90990873079339,
+          "retrospective_ghi": 92.01714946086045,
+          "retrospective_three_components": 91.7029946571239,
+          "retrospective_geometry_calibration": 91.9545387017242
+        },
+        "pooled_same_points_squared_error": {
+          "prediction": 187.25778402252445,
+          "retrospective_ghi": 182.32618030149115,
+          "retrospective_three_components": 196.95897563420942,
+          "retrospective_geometry_calibration": 185.1974222481261
+        }
+      },
+      {
+        "clock": "utc",
+        "horizon": "4h",
+        "inside_published_2013_backup": true,
+        "points": 4086,
+        "points_with_nsrdb_fill_flag": 167,
+        "pooled_same_points_accuracy": {
+          "prediction": 92.22994774787139,
+          "retrospective_ghi": 82.00496953394871,
+          "retrospective_three_components": 81.59004228836831,
+          "retrospective_geometry_calibration": 83.89140806026846
+        },
+        "pooled_same_points_squared_error": {
+          "prediction": 24.668698723530536,
+          "retrospective_ghi": 132.3133102343229,
+          "retrospective_three_components": 138.48538544694597,
+          "retrospective_geometry_calibration": 106.02627962712835
+        }
+      },
+      {
+        "clock": "utc",
+        "horizon": "d1",
+        "inside_published_2013_backup": false,
+        "points": 28728,
+        "points_with_nsrdb_fill_flag": 28656,
+        "pooled_same_points_accuracy": {
+          "prediction": 91.54915740449,
+          "retrospective_ghi": 91.97417027560853,
+          "retrospective_three_components": 91.66060303251453,
+          "retrospective_geometry_calibration": 91.91747940043604
+        },
+        "pooled_same_points_squared_error": {
+          "prediction": 205.1660123212348,
+          "retrospective_ghi": 185.04837477507832,
+          "retrospective_three_components": 199.79043242933525,
+          "retrospective_geometry_calibration": 187.67180561549682
+        }
+      },
+      {
+        "clock": "utc",
+        "horizon": "d1",
+        "inside_published_2013_backup": true,
+        "points": 4104,
+        "points_with_nsrdb_fill_flag": 169,
+        "pooled_same_points_accuracy": {
+          "prediction": 91.74327410987216,
+          "retrospective_ghi": 82.03499629261398,
+          "retrospective_three_components": 81.60748708582769,
+          "retrospective_geometry_calibration": 83.91865031518587
+        },
+        "pooled_same_points_squared_error": {
+          "prediction": 27.978413603099884,
+          "retrospective_ghi": 132.4530534079039,
+          "retrospective_three_components": 138.8319716446975,
+          "retrospective_geometry_calibration": 106.1334650740354
+        }
+      }
+    ]
+  },
+  "baseline_forecasts_sha256": {
+    "evidence/canberra_taf/utc/official_rolling/gefcom_task_01/4h/test_predictions.csv.gz": "801014c5c2ddc4156e086f1fe77f3d53755951c3d5d24a90febe64e9b506dbfd",
+    "evidence/canberra_taf/utc/official_rolling/gefcom_task_01/d1/test_predictions.csv.gz": "9ebb53769a7eeaebcad418c3385aeac1d0796b457f98232be12d39ddbeb32767",
+    "evidence/canberra_taf/local/official_rolling/gefcom_task_01/d1/test_predictions.csv.gz": "1484b5f449de8efcbb35763396d5b4a586992984c47ca9e3ac116987190558d8",
+    "evidence/canberra_taf/utc/official_rolling/gefcom_task_02/4h/test_predictions.csv.gz": "04e93332952453bc4d65db3c65e5ca2584e8ed43c93c20359dca185fb6492cd6",
+    "evidence/canberra_taf/utc/official_rolling/gefcom_task_02/d1/test_predictions.csv.gz": "6de6ac6c657076074a8b2f9929be7f001c3863b495b41f416c6b110da0514871",
+    "evidence/canberra_taf/local/official_rolling/gefcom_task_02/d1/test_predictions.csv.gz": "2837e0ac6288d2fdaa3a52e763a130a13d1ca9538a4c8d2430624b039c42166b",
+    "evidence/canberra_taf/utc/official_rolling/gefcom_task_03/4h/test_predictions.csv.gz": "56d3fe241bc500a1aa51e89dc272240c5f8704e06d8cb77a6c90cf344536c612",
+    "evidence/canberra_taf/utc/official_rolling/gefcom_task_03/d1/test_predictions.csv.gz": "cff07e9252a379bfad438dc429e5c3f18f3993a4d8b73b8ee0342e20f88bb833",
+    "evidence/canberra_taf/local/official_rolling/gefcom_task_03/d1/test_predictions.csv.gz": "d6fae7c972df52862045d8bc25fc84301f919d6c8aa3669ffdab7c073bbf0dad",
+    "evidence/canberra_taf/utc/official_rolling/gefcom_task_04/4h/test_predictions.csv.gz": "1f0f47b82dd538b17eb3778cc5d025585f9d5f744484daee1e77f54de9bad9b8",
+    "evidence/canberra_taf/utc/official_rolling/gefcom_task_04/d1/test_predictions.csv.gz": "1c6eb07f80f3d640739f60008184c87a28dce97c91e9b5f1eefca5cafa6ed906",
+    "evidence/canberra_taf/local/official_rolling/gefcom_task_04/d1/test_predictions.csv.gz": "568d684310b352aa9372b5ffdf0a8483080d04bc0133f11c5541286f2449f8de",
+    "evidence/canberra_taf/utc/official_rolling/gefcom_task_05/4h/test_predictions.csv.gz": "39633be49eaceac68487c1811a0b5e777fa9039a9d5f828ee2f4dfc6e0dbe024",
+    "evidence/canberra_taf/utc/official_rolling/gefcom_task_05/d1/test_predictions.csv.gz": "411b8ba216f1fd6edff77a37d74190a32fe2c9f7decb7bad9221781a578f8c45",
+    "evidence/canberra_taf/local/official_rolling/gefcom_task_05/d1/test_predictions.csv.gz": "45afce88c4dd83f2ff3839ac79af3c199645f9e98c3dc262dcf12164e3c38373",
+    "evidence/canberra_taf/utc/official_rolling/gefcom_task_06/4h/test_predictions.csv.gz": "753dc70fc9a39f09f8b43c1a728bc163ca1f0a68f6c242e41818c529023d5882",
+    "evidence/canberra_taf/utc/official_rolling/gefcom_task_06/d1/test_predictions.csv.gz": "8f566323042d60ca2e1f935371a7e4c0df5a29ff71588b482513a221e1b65730",
+    "evidence/canberra_taf/local/official_rolling/gefcom_task_06/d1/test_predictions.csv.gz": "34a640b721fd3978037ae6389920540dfc3fef8dfc9020c8f529696be117bbd7",
+    "evidence/canberra_taf/utc/official_rolling/gefcom_task_07/4h/test_predictions.csv.gz": "f0d6827229a61cd8364dedabac9c7516908e26ca698afcae5609a1d378cd4ee9",
+    "evidence/canberra_taf/utc/official_rolling/gefcom_task_07/d1/test_predictions.csv.gz": "2ecf075f2bafd796d055774d43c3d389e4c4f2796eafcbae99a46ab7d504a0fe",
+    "evidence/canberra_taf/local/official_rolling/gefcom_task_07/d1/test_predictions.csv.gz": "429be79bcdaa3abb491ba9ea3a17da39aaca0bd1a798a11789ecf65a59109d64",
+    "evidence/canberra_taf/utc/official_rolling/gefcom_task_08/4h/test_predictions.csv.gz": "216a2a15ad19f6bcaac43e897cccc24bf66bb55ab2c99eaeafab974490addef0",
+    "evidence/canberra_taf/utc/official_rolling/gefcom_task_08/d1/test_predictions.csv.gz": "41ee615c7ca4d007b134d21dfe251e1cd5f567e3ebbf6efa9120bea7d1c639af",
+    "evidence/canberra_taf/local/official_rolling/gefcom_task_08/d1/test_predictions.csv.gz": "03b66c2b84366fd61560e219caf127c8493fb577ebbc79da18c272a65d1b9c5d",
+    "evidence/canberra_taf/utc/official_rolling/gefcom_task_09/4h/test_predictions.csv.gz": "05b84e5b3aa0808bc3bfc1ac41f9475fa8767c26d64a128129616d711723340a",
+    "evidence/canberra_taf/utc/official_rolling/gefcom_task_09/d1/test_predictions.csv.gz": "115574e3d9c817e44a8f9efe805f77f4d1663cfba78a1283c8ca082494ec7600",
+    "evidence/canberra_taf/local/official_rolling/gefcom_task_09/d1/test_predictions.csv.gz": "a3cb76b0ed47d0a4bef97cd46761f34b6285c7dbae09c77419173fc7020c4ebc",
+    "evidence/canberra_taf/utc/official_rolling/gefcom_task_10/4h/test_predictions.csv.gz": "cda6e3a8a173455fe55c8379549506ce02976861c127da5c9e6fb342dcba9663",
+    "evidence/canberra_taf/utc/official_rolling/gefcom_task_10/d1/test_predictions.csv.gz": "9dea8ca1049a23e9ff079f076b87f207c6ddc3d9df8877763c015c0a8cbada98",
+    "evidence/canberra_taf/local/official_rolling/gefcom_task_10/d1/test_predictions.csv.gz": "4fa89c3ac400fa2de974a38f5a3f650b0f4a13f916ae3f017e8d527ca40a71b5",
+    "evidence/canberra_taf/utc/official_rolling/gefcom_task_11/4h/test_predictions.csv.gz": "146053a0d5011eef680be807a5fe34dd914621d35156f642350678d188929ab2",
+    "evidence/canberra_taf/utc/official_rolling/gefcom_task_11/d1/test_predictions.csv.gz": "b4832687a9d9c63c9c59f406c45154dff24948864c6fcfea33d52510066f032b",
+    "evidence/canberra_taf/local/official_rolling/gefcom_task_11/d1/test_predictions.csv.gz": "6108b9656a0ccc8b88f7fcfc2b96c43fbe56397c3021ac1d6fcac066857c9414",
+    "evidence/canberra_taf/utc/official_rolling/gefcom_task_12/4h/test_predictions.csv.gz": "4aba355bfcb59d0b77587f8d3c3cff8c265ea9bcaf8fde73eb45efbd2bb18fab",
+    "evidence/canberra_taf/utc/official_rolling/gefcom_task_12/d1/test_predictions.csv.gz": "a484e02ad440d46e01c4f2fe94f4bcf7930c2366dc1629e95d2e517d792518ed",
+    "evidence/canberra_taf/local/official_rolling/gefcom_task_12/d1/test_predictions.csv.gz": "7c2820043def82b7651fb519399adc930101401bddb5ce50bdd6c323a973ebdd",
+    "evidence/canberra_taf/utc/official_rolling/gefcom_task_13/4h/test_predictions.csv.gz": "287911f7ed7434dd5296c4bddd491354eac61265ceb3d14cbd640f6b81cdb46c",
+    "evidence/canberra_taf/utc/official_rolling/gefcom_task_13/d1/test_predictions.csv.gz": "e5a99e6e7a5f7d9b602bf8ffab9c0e0c0034ba7b68bf0a7b442ddce71b799295",
+    "evidence/canberra_taf/local/official_rolling/gefcom_task_13/d1/test_predictions.csv.gz": "30ed808804b07c9810cbe7566013e4bd689ad7095a3e06c1737fb10f55a736c9",
+    "evidence/canberra_taf/utc/official_rolling/gefcom_task_14/4h/test_predictions.csv.gz": "167bbb9d4ccd7f210e4fc1832751c963c2cfeaf79665dc062e86b6f8859d33cc",
+    "evidence/canberra_taf/utc/official_rolling/gefcom_task_14/d1/test_predictions.csv.gz": "0b1a25bc8999c70d926c3eaec5c97e69182b148536622cbe766b0607ba1ae1d1",
+    "evidence/canberra_taf/local/official_rolling/gefcom_task_14/d1/test_predictions.csv.gz": "596f78c13baccfee848a1dac8c6b6200bab303f5740fd113ab323652f7c4a5b0",
+    "evidence/canberra_taf/utc/official_rolling/gefcom_task_15/4h/test_predictions.csv.gz": "ea33f394e8d57872cae9ae9b1a6c967861f5093cb48a08ffc175e63cea59d02e",
+    "evidence/canberra_taf/utc/official_rolling/gefcom_task_15/d1/test_predictions.csv.gz": "64d965281e6c439708ba81dbcde5fd751a20218a3931b7e15152601208f89da5",
+    "evidence/canberra_taf/local/official_rolling/gefcom_task_15/d1/test_predictions.csv.gz": "0f52d723c12fffc473259ae9594598c903ca9717ad12f45d277d65282d2b14f6"
+  },
+  "results": [
+    {
+      "clock": "local",
+      "horizon": "d1",
+      "measured_points": 31752,
+      "methods": {
+        "prediction": {
+          "mean_accuracy": 91.47777816966997,
+          "months_at_95": 0,
+          "months_improved": 0,
+          "total_same_points_sse": 238.07039315765277
+        },
+        "retrospective_ghi": {
+          "mean_accuracy": 90.69539452389607,
+          "months_at_95": 0,
+          "months_improved": 10,
+          "total_same_points_sse": 311.2167851922306
+        },
+        "retrospective_three_components": {
+          "mean_accuracy": 90.35299390297611,
+          "months_at_95": 0,
+          "months_improved": 9,
+          "total_same_points_sse": 331.5090160876079
+        },
+        "retrospective_geometry_calibration": {
+          "mean_accuracy": 90.92042614104432,
+          "months_at_95": 0,
+          "months_improved": 10,
+          "total_same_points_sse": 287.44349845451103
+        }
+      },
+      "baseline_sse_reduction_needed_fraction": 0.6665692069175787
+    },
+    {
+      "clock": "utc",
+      "horizon": "4h",
+      "measured_points": 32697,
+      "methods": {
+        "prediction": {
+          "mean_accuracy": 92.08412200038323,
+          "months_at_95": 0,
+          "months_improved": 0,
+          "total_same_points_sse": 211.92648274605497
+        },
+        "retrospective_ghi": {
+          "mean_accuracy": 90.77064974380461,
+          "months_at_95": 0,
+          "months_improved": 8,
+          "total_same_points_sse": 314.6394905358141
+        },
+        "retrospective_three_components": {
+          "mean_accuracy": 90.42886730989709,
+          "months_at_95": 0,
+          "months_improved": 4,
+          "total_same_points_sse": 335.4443610811555
+        },
+        "retrospective_geometry_calibration": {
+          "mean_accuracy": 90.98781651094052,
+          "months_at_95": 0,
+          "months_improved": 8,
+          "total_same_points_sse": 291.22370187525445
+        }
+      },
+      "baseline_sse_reduction_needed_fraction": 0.6142884129401158
+    },
+    {
+      "clock": "utc",
+      "horizon": "d1",
+      "measured_points": 32832,
+      "methods": {
+        "prediction": {
+          "mean_accuracy": 91.69020974893081,
+          "months_at_95": 0,
+          "months_improved": 0,
+          "total_same_points_sse": 233.14442592433466
+        },
+        "retrospective_ghi": {
+          "mean_accuracy": 90.73972934921953,
+          "months_at_95": 0,
+          "months_improved": 8,
+          "total_same_points_sse": 317.5014281829822
+        },
+        "retrospective_three_components": {
+          "mean_accuracy": 90.39667589355909,
+          "months_at_95": 0,
+          "months_improved": 5,
+          "total_same_points_sse": 338.6224040740327
+        },
+        "retrospective_geometry_calibration": {
+          "mean_accuracy": 90.9614721053939,
+          "months_at_95": 0,
+          "months_improved": 8,
+          "total_same_points_sse": 293.8052706895323
+        }
+      },
+      "baseline_sse_reduction_needed_fraction": 0.647943545402889
+    }
+  ]
+}

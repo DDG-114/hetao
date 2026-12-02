@@ -1,0 +1,74 @@
+--- a/open_solar/aus_taf_stations.py
++++ b/open_solar/aus_taf_stations.py
+@@ -1 +1 @@
+-"""Archive and query Canberra Airport's as-issued aerodrome forecasts."""
++"""Archive and query Australian airports' as-issued aerodrome forecasts."""
+@@ -16,0 +17,3 @@
++YSSY = (-33 - 56/60 - 46/3600, 151 + 10/60 + 38/3600)
++STATIONS = {"YSCB": ("canberra", YSCB, "Australian Bureau of Meteorology site 070351"),
++            "YSSY": ("sydney", YSSY, "Airservices Australia AIP SSYAD02-183") }
+@@ -23 +26,2 @@
+-HEADER = re.compile(r"^(?:TAF(?:\s+(AMD|COR))?\s+)?YSCB(?:\s+(\d{6})Z)?\s+(.*)$")
++HEADERS = {station:re.compile(r"^(?:TAF(?:\s+(AMD|COR))?\s+)?" + station + r"(?:\s+(\d{6})Z)?\s+(.*)$")
++           for station in STATIONS}
+@@ -86 +90 @@
+-def parse(archive, exact):
++def parse(archive, exact, station="YSCB"):
+@@ -88 +92 @@
+-    head = HEADER.fullmatch(body)
++    head = HEADERS[station].fullmatch(body)
+@@ -149 +153 @@
+-def rows(source):
++def rows(source, station="YSCB"):
+@@ -156 +160 @@
+-            if len(record) != 7 or record[0] != "YSCB":
++            if len(record) != 7 or record[0] != station:
+@@ -160 +164 @@
+-                result = parse(archive, record[6])
++                result = parse(archive, record[6], station)
+@@ -168,2 +172,14 @@
+-def seal(source, output):
+-    all_rows = list(rows(source))
++def seal(source, output, station="YSCB", collection=None):
++    short_name, location, authority = STATIONS[station]
++    read_source = []
++    if collection:
++        manifest = json.loads(collection.read_text())
++        if (manifest["station"] != station or manifest["merged"]["sha256"] != filehash(source)
++                or manifest["merged"]["bytes"] != source.stat().st_size):
++            raise ValueError("Merged source bytes or pre-declared station differ from the receipt")
++        read_source = manifest["parts"]
++    if station != "YSCB" and not collection:
++        raise ValueError("Supply the exact collection receipt for the requested airport")
++    all_rows = list(rows(source, station))
++    if collection and len(all_rows) != manifest["merged"]["records"]:
++        raise ValueError("Raw report count and collection receipt differ")
+@@ -194,2 +210,2 @@
+-    npz = output/"canberra_taf.npz"
+-    np.savez_compressed(npz, station="YSCB", location=YSCB, fields=FIELDS,
++    npz = output/(short_name+"_taf.npz")
++    np.savez_compressed(npz, station=station, location=location, fields=FIELDS,
+@@ -213 +229,4 @@
+-        "raw_source": SOURCE, "request": {"icao":"YSCB","begin":"201203260000","end":"201406302359","lang":"eng","header":"yes"},
++        "raw_source": SOURCE, "station": station,
++        "request": {"icao":station,"begin":"201203260000","end":"201406302359","lang":"eng","header":"yes"}
++                   if not collection else read_source,
++        "collection_receipt_sha256":filehash(collection) if collection else None,
+@@ -220 +239 @@
+-        "coordinate": {"latitude":YSCB[0],"longitude":YSCB[1],"authority":"Australian Bureau of Meteorology site 070351"},
++        "coordinate": {"latitude":location[0],"longitude":location[1],"authority":authority},
+@@ -239 +258 @@
+-    def __init__(self, path):
++    def __init__(self, path, station="YSCB"):
+@@ -241,2 +260,3 @@
+-            if str(archive["station"]) != "YSCB" or tuple(archive["fields"]) != FIELDS:
+-                raise ValueError("Invalid Canberra Weather forecast cache")
++            if (str(archive["station"]) != station or tuple(archive["fields"]) != FIELDS
++                    or not np.array_equal(archive["location"], STATIONS[station][1])):
++                raise ValueError("TAF cache station, coordinates or fields differ from the explicitly requested airport")
+@@ -298,0 +319,2 @@
++    p.add_argument("--station", choices=tuple(STATIONS), default="YSCB")
++    p.add_argument("--collection", type=Path)
+@@ -300 +322 @@
+-    print(json.dumps(seal(args.source,args.output),indent=2))
++    print(json.dumps(seal(args.source,args.output,args.station,args.collection),indent=2))

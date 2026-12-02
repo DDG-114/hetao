@@ -1,0 +1,101 @@
+[
+  {
+    "clock": "utc",
+    "product": "4h",
+    "station_month_rows": 45,
+    "tasks": 15,
+    "scored_points": 32697,
+    "station_months_at_95": 0,
+    "tasks_at_95": 0,
+    "average_rmse_accuracy": {
+      "validation_frozen": 92.08505439736156,
+      "previous_operational": 92.04768473366617,
+      "matched_proxy": 92.09970367968576,
+      "matched_location": 92.10233874279692
+    },
+    "comparisons": {
+      "validation_frozen minus previous_operational": {
+        "delta_pp": 0.037369663695386635,
+        "95pct": [
+          0.004596616884625959,
+          0.08126781522359786
+        ],
+        "months_improved": 11
+      },
+      "matched_location minus matched_proxy": {
+        "delta_pp": 0.00263506311115691,
+        "95pct": [
+          -0.0011726912940883238,
+          0.007318111255131754
+        ],
+        "months_improved": 8
+      }
+    }
+  },
+  {
+    "clock": "utc",
+    "product": "d1",
+    "station_month_rows": 45,
+    "tasks": 15,
+    "scored_points": 32832,
+    "station_months_at_95": 0,
+    "tasks_at_95": 0,
+    "average_rmse_accuracy": {
+      "validation_frozen": 91.68996806180955,
+      "previous_operational": 91.67198490085539,
+      "matched_proxy": 91.7057845430214,
+      "matched_location": 91.7084828252934
+    },
+    "comparisons": {
+      "validation_frozen minus previous_operational": {
+        "delta_pp": 0.017983160954159416,
+        "95pct": [
+          -0.0036849751492390222,
+          0.04435120446713583
+        ],
+        "months_improved": 8
+      },
+      "matched_location minus matched_proxy": {
+        "delta_pp": 0.002698282272007191,
+        "95pct": [
+          0.00014650060245138265,
+          0.006041080054800219
+        ],
+        "months_improved": 5
+      }
+    }
+  },
+  {
+    "clock": "local",
+    "product": "d1",
+    "station_month_rows": 45,
+    "tasks": 15,
+    "scored_points": 31752,
+    "station_months_at_95": 0,
+    "tasks_at_95": 0,
+    "average_rmse_accuracy": {
+      "validation_frozen": 91.47842799646983,
+      "previous_operational": 91.43774228095474,
+      "matched_proxy": 91.48695700388296,
+      "matched_location": 91.48628761016053
+    },
+    "comparisons": {
+      "validation_frozen minus previous_operational": {
+        "delta_pp": 0.04068571551509592,
+        "95pct": [
+          0.001011778854532608,
+          0.08346845508211585
+        ],
+        "months_improved": 11
+      },
+      "matched_location minus matched_proxy": {
+        "delta_pp": -0.0006693937224326874,
+        "95pct": [
+          -0.004664257272794003,
+          0.001970568629916158
+        ],
+        "months_improved": 6
+      }
+    }
+  }
+]

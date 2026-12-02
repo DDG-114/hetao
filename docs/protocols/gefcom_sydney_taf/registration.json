@@ -1,0 +1,69 @@
+{
+  "experiment": "GEFCom Sydney TAF under incoming northeast winds",
+  "source_only_selection_receipt_sha256": "1c5dc08dbffd9da32ef81db1e5d01a7febf5476a1a04a8edc664c9e3fdcedf40",
+  "source_selection_data": "Earliest original Task 1 training only, target end no later than 2012-11-06 00:00 UTC and observed daylight mask only. Sydney was the geographic coastal contingency, with 309 or 288 covered hours under directional restriction for 60 or 180 minutes. No held-out outcome determines the rule.",
+  "source": {
+    "station": "YSSY",
+    "coordinates": [
+      -33.94611111111111,
+      151.1772222222222
+    ],
+    "airport_bearing_from_canberra_deg": 51,
+    "raw_sha256": "1c127048a1a15b2b82c98afb70977fe18f02280b65bb4371bed8abca48cae587",
+    "archive_sha256": "888c7c9350fc75b63f3691406fa31b9d0c836dddb6f3e0b9eb4efa0ebf43b340",
+    "independent_clocks_sha256": "85973a75fcf03d2c01c3f61777c9d5df72b0f21d35073e2a92fa493cfae17d97"
+  },
+  "direction_rule": {
+    "airport_forecast_wind_from_min_deg": 35,
+    "airport_forecast_wind_from_max_exclusive_deg": 120,
+    "max_angular_separation_from_source_deg": 45,
+    "minimum_forecast_wind_kt": 3
+  },
+  "gating": "Only positive solar elevation at the target hour midpoint, the preregistered incoming wind from the as-issued Canberra forecast, and an independently valid Sydney original forecast covering the entire target hour with finite cloud. Require both airports to pass the same issue buffer. All new predictors are absent and the Sydney correction is exactly zero outside the gate.",
+  "forecast_clocks": {
+    "main_taf_delay_minutes": 60,
+    "sensitivity_taf_delay_minutes": 180,
+    "shortwave_interval_delay_hours": 12
+  },
+  "model": "Use identical previously published Canberra residual specification, age buffers and training weights for the control. Add Sydney fields only inside the fixed geography/daylight gate and train with the same regressor settings. Compare added model to same-spec Canberra-only refit. Apply the gated matched-model difference to the sealed Canberra validation-frozen ensemble, clipping to the same range. Fit both arms only on the original training split. Freeze blend choice for each product/clock using preceding original validation data and score actual masks across the 15 official months.",
+  "blend_weights": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "validation_min_gated_scored_points": 24,
+  "validation_min_gated_target_utc_dates": 8,
+  "tie_break": "Smaller weight first",
+  "horizons": [
+    [
+      "utc",
+      "4h"
+    ],
+    [
+      "utc",
+      "d1"
+    ],
+    [
+      "local",
+      "d1"
+    ]
+  ],
+  "evaluation": "One exact official and one delay-sensitivity replay with same freeze. Compare identical target masks, all observed pairs, and daylight sector-qualified rows. For uncertainty use paired bootstrap over 15 successive issue months with block length three.",
+  "sydney_features": [
+    "cloud_5000ft",
+    "cloud_reported",
+    "ceiling_kft",
+    "cavok",
+    "rain",
+    "fog",
+    "thunder",
+    "change_cloud_5000ft",
+    "change_cloud_reported",
+    "change_probability",
+    "change_rain_probability",
+    "hours_since_issue",
+    "hours_left_valid"
+  ]
+}

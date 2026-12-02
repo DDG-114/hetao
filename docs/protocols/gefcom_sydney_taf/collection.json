@@ -1,0 +1,22 @@
+{
+  "station": "YSSY",
+  "source": "https://www.ogimet.com/cgi-bin/gettafor",
+  "minimum_gap_after_each_request_seconds": 22,
+  "maximum_attempts": 5,
+  "parts": [
+    {
+      "begin": "201203260000",
+      "end": "201211060000",
+      "file": "yssy_20120326_20121106_early.ogimet",
+      "expected_sha256": "1c8f7083c3686c79094ec7713965dca6ff6b0d9b766ed4257aa3f39f0b4cc830",
+      "origin": "Reused exact bytes of chronological development-only pilot"
+    },
+    {
+      "begin": "201211060001",
+      "end": "201406302359",
+      "file": "yssy_20121106_20140630_tail.ogimet",
+      "origin": "One bounded request on school server; exact raw response retained"
+    }
+  ],
+  "output": "sydney_yssy_20120326_20140630.ogimet"
+}

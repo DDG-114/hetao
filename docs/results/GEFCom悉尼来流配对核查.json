@@ -1,0 +1,2718 @@
+{
+  "previous_canberra_selection_sha256": "860e807efa795965513e0052d669786bc8cabc61447fcdc9e36aa5089e35021a",
+  "sydney_selection_sha256": "b41087ddd0c104bdbdc3ccff1262e89d638e05a776232e4bed18a4a47f5e0962",
+  "registration_sha256": "5607c3dfcf6c3897048fe9c18f2eb8d9749afa5b6d1d7f24732abeb84b2b3e24",
+  "same_spec_control_model_sha256_exact": 45,
+  "checked_cases": 135,
+  "nonzero_weights": {
+    "utc/4h": 5,
+    "utc/d1": 4,
+    "local/d1": 4
+  },
+  "paired_station_month_csv_sha256": "b9e4c0b8e762cdfc03ec95580a618109e1b835dcdee069fb7afec4fb3f930bba",
+  "all_new_predictions_exact_off_gate": true,
+  "cases": {
+    "original_test/utc/4h/1": {
+      "forecast_output_sha256": "3fab603bae4e3e7814d3338f1877495133ac367e2d30b98d11f449b38c279347",
+      "prior_forecast_sha256": "466b2ef7e5a0cf4eccbcb55610380e5db539eccc184010a1b317012aebe072d5",
+      "observed": 7875,
+      "gate_rows": 1112,
+      "sector_rows": 1172,
+      "daylight_rows": 4358,
+      "changed_observed_rows": 1112,
+      "canberra_sse": 50.54191347687428,
+      "canberra_sse_on_gate": 10.430983818849906,
+      "rows_canberra_source": 7122,
+      "rows_sydney_source": 7059
+    },
+    "original_test/utc/4h/2": {
+      "forecast_output_sha256": "58c045877f79f29305e580fb321a76ab80d3b1407f4cfc49ed5ecb4cd656909b",
+      "prior_forecast_sha256": "f6e9be17ce40b0e80d3c73a0dc3f34d530d190066dd36247c7f6381a920fc5ae",
+      "observed": 8523,
+      "gate_rows": 1013,
+      "sector_rows": 1073,
+      "daylight_rows": 4475,
+      "changed_observed_rows": 0,
+      "canberra_sse": 51.913098164993976,
+      "canberra_sse_on_gate": 10.585131764380222,
+      "rows_canberra_source": 7653,
+      "rows_sydney_source": 7587
+    },
+    "original_test/utc/4h/3": {
+      "forecast_output_sha256": "2ead401afc03a0e2e21d8ef43931f0e137fb92c405b015fd61c023ab59b716f2",
+      "prior_forecast_sha256": "91ba30bcba5894b6dec895ac49dc65f9de93a5b210d62dc120da55ca4c158b13",
+      "observed": 9195,
+      "gate_rows": 809,
+      "sector_rows": 869,
+      "daylight_rows": 4487,
+      "changed_observed_rows": 809,
+      "canberra_sse": 52.32845959814455,
+      "canberra_sse_on_gate": 8.465104245523008,
+      "rows_canberra_source": 8199,
+      "rows_sydney_source": 8106
+    },
+    "original_test/utc/4h/4": {
+      "forecast_output_sha256": "cd2ff91f5ba40daebd7f81e98d2540e63b0c8f6baa776428dea219d73ef101e5",
+      "prior_forecast_sha256": "345386cc4a7c21971c678b23b3a4b42a7c6a4d3b539c4b48c66db2b335036aaf",
+      "observed": 9843,
+      "gate_rows": 622,
+      "sector_rows": 679,
+      "daylight_rows": 4531,
+      "changed_observed_rows": 622,
+      "canberra_sse": 53.91153176335294,
+      "canberra_sse_on_gate": 5.572290202081117,
+      "rows_canberra_source": 8739,
+      "rows_sydney_source": 8640
+    },
+    "original_test/utc/4h/5": {
+      "forecast_output_sha256": "67b2a5bde329fff3fb9fdc1def7d562e7e09060f53aa10ff57a999699ae2e912",
+      "prior_forecast_sha256": "dd91e6de854d66fda502702a667f1abc0374dcd1c4c92f8859d08264bf851138",
+      "observed": 10512,
+      "gate_rows": 391,
+      "sector_rows": 433,
+      "daylight_rows": 4624,
+      "changed_observed_rows": 0,
+      "canberra_sse": 61.26922561009768,
+      "canberra_sse_on_gate": 4.015178958980192,
+      "rows_canberra_source": 9255,
+      "rows_sydney_source": 9171
+    },
+    "original_test/utc/4h/6": {
+      "forecast_output_sha256": "62bc49982c8a5bc2b4b3d3667bcbb52de767fdcc3f5b2cd2ed92e3b2b1004e8c",
+      "prior_forecast_sha256": "0cb56fc890a72dc2704d985f47018808bd19bd2ca66c6ebf7b88b433380d2051",
+      "observed": 11181,
+      "gate_rows": 198,
+      "sector_rows": 222,
+      "daylight_rows": 4811,
+      "changed_observed_rows": 0,
+      "canberra_sse": 80.52897630875952,
+      "canberra_sse_on_gate": 2.1232041086928497,
+      "rows_canberra_source": 9879,
+      "rows_sydney_source": 9714
+    },
+    "original_test/utc/4h/7": {
+      "forecast_output_sha256": "f17c60f3b10dc9e10f78da564ee2507548461d6bae2daa4132eb97109d63d491",
+      "prior_forecast_sha256": "95fdd3269006bf2465a2a1dbde4ac1b5c02c79dee84dc8827c760832e487b72e",
+      "observed": 11829,
+      "gate_rows": 183,
+      "sector_rows": 201,
+      "daylight_rows": 5150,
+      "changed_observed_rows": 0,
+      "canberra_sse": 83.0656223445001,
+      "canberra_sse_on_gate": 1.4923419525749027,
+      "rows_canberra_source": 10389,
+      "rows_sydney_source": 10290
+    },
+    "original_test/utc/4h/8": {
+      "forecast_output_sha256": "bb7d7a0709b069d8a60197f4ff90fd9adf701b8c352e1aca156f70f37221b001",
+      "prior_forecast_sha256": "e31c9dff6598c286c85d812d9e090fe0e24fdd3b54d65dd8081fe3e563dd916b",
+      "observed": 12498,
+      "gate_rows": 147,
+      "sector_rows": 159,
+      "daylight_rows": 5663,
+      "changed_observed_rows": 147,
+      "canberra_sse": 89.24260651964772,
+      "canberra_sse_on_gate": 2.0354281731434365,
+      "rows_canberra_source": 10893,
+      "rows_sydney_source": 10932
+    },
+    "original_test/utc/4h/9": {
+      "forecast_output_sha256": "aa158b7d50c9ea378909404c479449773e883348842c68a140e4aa850f8bdf80",
+      "prior_forecast_sha256": "b301406126b8645e0dce57703b3f89f22821ac7d3c84f3306f5332b8156a4837",
+      "observed": 13146,
+      "gate_rows": 249,
+      "sector_rows": 261,
+      "daylight_rows": 6287,
+      "changed_observed_rows": 0,
+      "canberra_sse": 96.05785631453243,
+      "canberra_sse_on_gate": 2.0952626811771724,
+      "rows_canberra_source": 11424,
+      "rows_sydney_source": 11550
+    },
+    "original_test/utc/4h/10": {
+      "forecast_output_sha256": "e4202aa65e7536b4e69512cec2fe4b5a25a855ad1e45854c6f68a90dd2c7a5ad",
+      "prior_forecast_sha256": "e3ca39416e915eb299d915bb1ab03b9aeec697f6904e9f8d133f9dd794949024",
+      "observed": 13815,
+      "gate_rows": 471,
+      "sector_rows": 507,
+      "daylight_rows": 6941,
+      "changed_observed_rows": 0,
+      "canberra_sse": 99.14751767864061,
+      "canberra_sse_on_gate": 5.781780602299413,
+      "rows_canberra_source": 12003,
+      "rows_sydney_source": 12174
+    },
+    "original_test/utc/4h/11": {
+      "forecast_output_sha256": "5641681a074ddde2c9bfddb419c2531d680200a07b68d9d9724ea560053e10b9",
+      "prior_forecast_sha256": "e34bfbb1ebf2bf32d7414fe4d8d56c348756a5d7a42986b50f2469ea25d93165",
+      "observed": 14487,
+      "gate_rows": 738,
+      "sector_rows": 783,
+      "daylight_rows": 7601,
+      "changed_observed_rows": 738,
+      "canberra_sse": 104.81607172496453,
+      "canberra_sse_on_gate": 8.569358267957377,
+      "rows_canberra_source": 12594,
+      "rows_sydney_source": 12807
+    },
+    "original_test/utc/4h/12": {
+      "forecast_output_sha256": "5ae2daf49b87263b2887fe54e7b16fc7dd90c8b17222210d2927b5b51b54f875",
+      "prior_forecast_sha256": "e18fe8fc78ff2172fe5eac3d468549a14ee4ac9782e5dcae2198ea6baae64960",
+      "observed": 15090,
+      "gate_rows": 981,
+      "sector_rows": 1041,
+      "daylight_rows": 8106,
+      "changed_observed_rows": 0,
+      "canberra_sse": 108.9596788733817,
+      "canberra_sse_on_gate": 10.486270593014178,
+      "rows_canberra_source": 13149,
+      "rows_sydney_source": 13398
+    },
+    "original_test/utc/4h/13": {
+      "forecast_output_sha256": "aed07187c8cf41d85f3ea0999ff7f5d6fb8a0e3c9ab9b74945ec0be8d00624cc",
+      "prior_forecast_sha256": "d5da6d6149750b33113397768cc47f2f850c23922f89f95773a084cb3ca06b14",
+      "observed": 15759,
+      "gate_rows": 1245,
+      "sector_rows": 1335,
+      "daylight_rows": 8582,
+      "changed_observed_rows": 0,
+      "canberra_sse": 105.69676266915576,
+      "canberra_sse_on_gate": 15.168920971321985,
+      "rows_canberra_source": 13638,
+      "rows_sydney_source": 14046
+    },
+    "original_test/utc/4h/14": {
+      "forecast_output_sha256": "37254dce058acb80358b6ea76b11b26614dc9ec0e7f97e629af6d4206db2e3b8",
+      "prior_forecast_sha256": "f13a0391b4a9f0fd80eac53e81fadb7c3001c7e5588412048c12f962019be8e3",
+      "observed": 16407,
+      "gate_rows": 1248,
+      "sector_rows": 1341,
+      "daylight_rows": 8843,
+      "changed_observed_rows": 0,
+      "canberra_sse": 105.70565753558343,
+      "canberra_sse_on_gate": 16.25828462309668,
+      "rows_canberra_source": 14256,
+      "rows_sydney_source": 14598
+    },
+    "original_test/utc/4h/15": {
+      "forecast_output_sha256": "75afb3494e999432f9da033fcdbb2651617f180b2418c7530496e895ee7eed67",
+      "prior_forecast_sha256": "8218815ad94f55c040e6d70bfe644b42b9501c0299e89b9cb2385af3ef98ae44",
+      "observed": 17079,
+      "gate_rows": 1263,
+      "sector_rows": 1365,
+      "daylight_rows": 9002,
+      "changed_observed_rows": 0,
+      "canberra_sse": 102.40833818487042,
+      "canberra_sse_on_gate": 15.85834446566005,
+      "rows_canberra_source": 14934,
+      "rows_sydney_source": 15174
+    },
+    "original_test/utc/d1/1": {
+      "forecast_output_sha256": "14b0194be241ee25839903a6b1a010111ec09465eebbb3ddb5f8b6b8b02f2528",
+      "prior_forecast_sha256": "3eb8db732318f78d3b5465876b113b05d7128436c912ce8e02409f53612c62cb",
+      "observed": 7848,
+      "gate_rows": 850,
+      "sector_rows": 850,
+      "daylight_rows": 4343,
+      "changed_observed_rows": 0,
+      "canberra_sse": 62.010171906467725,
+      "canberra_sse_on_gate": 10.551623568223473,
+      "rows_canberra_source": 5778,
+      "rows_sydney_source": 7848
+    },
+    "original_test/utc/d1/2": {
+      "forecast_output_sha256": "b413d2b80fa878e19466c26729a91d42ce1fe78f3d9daffd775887c16580f30b",
+      "prior_forecast_sha256": "c686a40b5cc5119977038e217cacd45ede70e56ca91c5a9ccbafbe36a40bfb70",
+      "observed": 8496,
+      "gate_rows": 847,
+      "sector_rows": 847,
+      "daylight_rows": 4460,
+      "changed_observed_rows": 847,
+      "canberra_sse": 59.58258818826836,
+      "canberra_sse_on_gate": 10.094429440319338,
+      "rows_canberra_source": 6282,
+      "rows_sydney_source": 8493
+    },
+    "original_test/utc/d1/3": {
+      "forecast_output_sha256": "9fe06b9b4feb40b050823e47369079af63cfdb585c4151d570323bee0e62ac72",
+      "prior_forecast_sha256": "4fe3d0d48db8f0aee9da193ee65d7bba803e32acd0640cdc6cc507a567369f92",
+      "observed": 9144,
+      "gate_rows": 727,
+      "sector_rows": 727,
+      "daylight_rows": 4466,
+      "changed_observed_rows": 727,
+      "canberra_sse": 59.9590162710612,
+      "canberra_sse_on_gate": 9.298259191097033,
+      "rows_canberra_source": 6804,
+      "rows_sydney_source": 9105
+    },
+    "original_test/utc/d1/4": {
+      "forecast_output_sha256": "cbac88f6488aa7bc8dd5ded08d7a73abe29bbda808487be08a673599c972a9a1",
+      "prior_forecast_sha256": "f6d14d1a346568194adabec234a46bc702a04b203e61abeee8e9a4f20a37c1b8",
+      "observed": 9792,
+      "gate_rows": 595,
+      "sector_rows": 595,
+      "daylight_rows": 4513,
+      "changed_observed_rows": 595,
+      "canberra_sse": 55.54596373842341,
+      "canberra_sse_on_gate": 5.7333671652077545,
+      "rows_canberra_source": 7290,
+      "rows_sydney_source": 9753
+    },
+    "original_test/utc/d1/5": {
+      "forecast_output_sha256": "432f5725b7327fc7df3f2de886f166074a09754f1a13ef317812ea84c9d9c511",
+      "prior_forecast_sha256": "92c85ffac762c97abbd5fa7c61f5baaeeffabbd969fe4d418932f8ceaeece243",
+      "observed": 10512,
+      "gate_rows": 394,
+      "sector_rows": 394,
+      "daylight_rows": 4624,
+      "changed_observed_rows": 0,
+      "canberra_sse": 62.132325857753756,
+      "canberra_sse_on_gate": 4.260596661644492,
+      "rows_canberra_source": 7848,
+      "rows_sydney_source": 10473
+    },
+    "original_test/utc/d1/6": {
+      "forecast_output_sha256": "316a5c9eadc3b06e4f24af30a7b50a9c83f672735c69874ee5e3545810db9462",
+      "prior_forecast_sha256": "d087cca487dd429bb6467ebfead85123ad708378f5e3c0540b677664c40cf0d2",
+      "observed": 11160,
+      "gate_rows": 201,
+      "sector_rows": 201,
+      "daylight_rows": 4799,
+      "changed_observed_rows": 0,
+      "canberra_sse": 78.35929304177472,
+      "canberra_sse_on_gate": 1.7040753928700187,
+      "rows_canberra_source": 8334,
+      "rows_sydney_source": 11085
+    },
+    "original_test/utc/d1/7": {
+      "forecast_output_sha256": "a620afb799143f3716cef1af233a8e22c0861082a3251670c6d941814ac1d10b",
+      "prior_forecast_sha256": "8e10099abf9d5a6ffaf9809ff36cc43816d7266d0f5f8fa0d47867477d58b7d2",
+      "observed": 11808,
+      "gate_rows": 159,
+      "sector_rows": 159,
+      "daylight_rows": 5141,
+      "changed_observed_rows": 0,
+      "canberra_sse": 83.81727965815179,
+      "canberra_sse_on_gate": 0.9110814648628742,
+      "rows_canberra_source": 8820,
+      "rows_sydney_source": 11736
+    },
+    "original_test/utc/d1/8": {
+      "forecast_output_sha256": "e972dd53a1be3593a6c4f6d06dd90038935c17aaadae55b1db5d605f28e8dc68",
+      "prior_forecast_sha256": "52257900b9b8ad2eb17761e4f0ab67393ec6012128687824b3dcfa0be57dac1e",
+      "observed": 12456,
+      "gate_rows": 132,
+      "sector_rows": 132,
+      "daylight_rows": 5654,
+      "changed_observed_rows": 132,
+      "canberra_sse": 93.25521130683235,
+      "canberra_sse_on_gate": 1.2633654492886466,
+      "rows_canberra_source": 9306,
+      "rows_sydney_source": 12420
+    },
+    "original_test/utc/d1/9": {
+      "forecast_output_sha256": "65d2d91fcccd683ce386e2c751f7110e18eb3798a8c0d88f635041727a56017a",
+      "prior_forecast_sha256": "b7cf9d172e326419c16fb9e9ee95bf7a8b94b90739d5720850a2081548ca5c75",
+      "observed": 13104,
+      "gate_rows": 180,
+      "sector_rows": 180,
+      "daylight_rows": 6278,
+      "changed_observed_rows": 0,
+      "canberra_sse": 98.73785456984623,
+      "canberra_sse_on_gate": 1.39350943906418,
+      "rows_canberra_source": 9792,
+      "rows_sydney_source": 13068
+    },
+    "original_test/utc/d1/10": {
+      "forecast_output_sha256": "a355ff505b3da4501f5dd68f59e6ae973e79ce5a812cdf482e4e3584c3c28f3a",
+      "prior_forecast_sha256": "7f3a463e5d836b12666f4e1c7baf369931057a4c45338b0bbdd41ba92142656c",
+      "observed": 13824,
+      "gate_rows": 366,
+      "sector_rows": 366,
+      "daylight_rows": 6950,
+      "changed_observed_rows": 0,
+      "canberra_sse": 105.80485827920145,
+      "canberra_sse_on_gate": 4.756269546717547,
+      "rows_canberra_source": 10350,
+      "rows_sydney_source": 13788
+    },
+    "original_test/utc/d1/11": {
+      "forecast_output_sha256": "9b088109a95ca9046a35eb0c9919b02bb0ea8e3cd4e74bd5f93ed5ffdec57ea4",
+      "prior_forecast_sha256": "7b6e958ee835b46d4bab1dff2e74bb7a9770c5c8a8e8bb35d89a88334f7ed385",
+      "observed": 14472,
+      "gate_rows": 546,
+      "sector_rows": 546,
+      "daylight_rows": 7592,
+      "changed_observed_rows": 0,
+      "canberra_sse": 111.48953894308491,
+      "canberra_sse_on_gate": 7.296387488769138,
+      "rows_canberra_source": 10818,
+      "rows_sydney_source": 14436
+    },
+    "original_test/utc/d1/12": {
+      "forecast_output_sha256": "f0e37df8cff85d859550d3ab0aca4fb696e34be2391ff1c902247a43114834ae",
+      "prior_forecast_sha256": "078cfc88f530ab3d8e7ca9462e60c403d0b951d9d019414e80b3c4f21aabbf30",
+      "observed": 15048,
+      "gate_rows": 792,
+      "sector_rows": 792,
+      "daylight_rows": 8097,
+      "changed_observed_rows": 0,
+      "canberra_sse": 117.42238482287286,
+      "canberra_sse_on_gate": 9.219985747566678,
+      "rows_canberra_source": 11268,
+      "rows_sydney_source": 14976
+    },
+    "original_test/utc/d1/13": {
+      "forecast_output_sha256": "14a2289843e40da48bd8b4b87d7ad0b0035b3dc8f7824d412711d7bcedfb2a4a",
+      "prior_forecast_sha256": "ed5699bce02ed1f2335b2a53a6aa7402229f2bb60b787a2c17a591b9b21e735a",
+      "observed": 15768,
+      "gate_rows": 1084,
+      "sector_rows": 1084,
+      "daylight_rows": 8591,
+      "changed_observed_rows": 0,
+      "canberra_sse": 116.26319823125094,
+      "canberra_sse_on_gate": 12.462448190780627,
+      "rows_canberra_source": 11844,
+      "rows_sydney_source": 15732
+    },
+    "original_test/utc/d1/14": {
+      "forecast_output_sha256": "105591a6e10ecfbb354203087b1c2a93bd6d1f6cefd41554f124436f339f5106",
+      "prior_forecast_sha256": "34e716b97d89d45f3a30025ac935ca87bda2fc1c91bc946aac8d2a0f338e4758",
+      "observed": 16416,
+      "gate_rows": 1114,
+      "sector_rows": 1114,
+      "daylight_rows": 8852,
+      "changed_observed_rows": 0,
+      "canberra_sse": 121.63583886038435,
+      "canberra_sse_on_gate": 15.643655034020306,
+      "rows_canberra_source": 12330,
+      "rows_sydney_source": 16380
+    },
+    "original_test/utc/d1/15": {
+      "forecast_output_sha256": "b696147d82b0e61c8b616dd3fae5a410e73eff324e3dadd7958715c25e8ff9a8",
+      "prior_forecast_sha256": "eb5129e326173e93228a837fa3202abd5cac07c4fc702dbac59f71d461d1e5ca",
+      "observed": 17064,
+      "gate_rows": 1123,
+      "sector_rows": 1123,
+      "daylight_rows": 8990,
+      "changed_observed_rows": 0,
+      "canberra_sse": 114.8192571110426,
+      "canberra_sse_on_gate": 14.312865502929842,
+      "rows_canberra_source": 12762,
+      "rows_sydney_source": 17028
+    },
+    "original_test/local/d1/1": {
+      "forecast_output_sha256": "85d0ddac2c20269952d79d9ef03a19bd1fd397f3d1d4cebbad2171e7cda8dfeb",
+      "prior_forecast_sha256": "180289c0b5473622eb0bfa99f5a9d66f3d454b26827cad63af701864cb4a4912",
+      "observed": 7848,
+      "gate_rows": 135,
+      "sector_rows": 429,
+      "daylight_rows": 4346,
+      "changed_observed_rows": 0,
+      "canberra_sse": 61.010501321467245,
+      "canberra_sse_on_gate": 3.3176385632459677,
+      "rows_canberra_source": 2610,
+      "rows_sydney_source": 2091
+    },
+    "original_test/local/d1/2": {
+      "forecast_output_sha256": "731b376ef92297f254c19d090f235fa203c72589121c8ff8be2687aa8dcd523b",
+      "prior_forecast_sha256": "e6c1c3cc8470179c160126b51f9a0e4be0a365b023360ef4435e1db5acc88242",
+      "observed": 8496,
+      "gate_rows": 213,
+      "sector_rows": 492,
+      "daylight_rows": 4466,
+      "changed_observed_rows": 0,
+      "canberra_sse": 56.83703681012898,
+      "canberra_sse_on_gate": 4.392231422768022,
+      "rows_canberra_source": 3753,
+      "rows_sydney_source": 3195
+    },
+    "original_test/local/d1/3": {
+      "forecast_output_sha256": "b5631960efd6beb09689054ed57cfe9d0b07bbf35a91bcffc59feb37093087ca",
+      "prior_forecast_sha256": "2de7c5fb4fb4d34b0708042da22c63f2b5118d0ad7c7d5decf97191850e7ea89",
+      "observed": 9144,
+      "gate_rows": 156,
+      "sector_rows": 384,
+      "daylight_rows": 4472,
+      "changed_observed_rows": 0,
+      "canberra_sse": 60.74808713390201,
+      "canberra_sse_on_gate": 2.8743825921700132,
+      "rows_canberra_source": 5217,
+      "rows_sydney_source": 4734
+    },
+    "original_test/local/d1/4": {
+      "forecast_output_sha256": "23612083e0d304e7576c354bd50ce776b7b3af7030319dfba92fc3119182095f",
+      "prior_forecast_sha256": "0f5bdc9e36eef6902f21e982bb18f2f216c5fcf6591f342d889c9d33a0f43bf8",
+      "observed": 9792,
+      "gate_rows": 213,
+      "sector_rows": 348,
+      "daylight_rows": 4516,
+      "changed_observed_rows": 0,
+      "canberra_sse": 63.21644475002586,
+      "canberra_sse_on_gate": 3.5868431777272685,
+      "rows_canberra_source": 6633,
+      "rows_sydney_source": 6756
+    },
+    "original_test/local/d1/5": {
+      "forecast_output_sha256": "1db6e120f5613fbbf2d371e5c5a8792c2ce837b7dc9a32886785850fac850baa",
+      "prior_forecast_sha256": "c08446eb0d4aaa48f7267325fc42580a08d2d811fa2fe234b290c483fbd22897",
+      "observed": 10440,
+      "gate_rows": 231,
+      "sector_rows": 309,
+      "daylight_rows": 4590,
+      "changed_observed_rows": 0,
+      "canberra_sse": 67.59479491988438,
+      "canberra_sse_on_gate": 3.5080678151255227,
+      "rows_canberra_source": 8001,
+      "rows_sydney_source": 8562
+    },
+    "original_test/local/d1/6": {
+      "forecast_output_sha256": "5be702610d8c626df385084a7b64b518ac26ea5d2993419da5176bc0d5985f65",
+      "prior_forecast_sha256": "652ce01b20eb68175635172ae2385cb485438c27941490d2e294ffdee59af261",
+      "observed": 11088,
+      "gate_rows": 246,
+      "sector_rows": 270,
+      "daylight_rows": 4763,
+      "changed_observed_rows": 0,
+      "canberra_sse": 88.61542279714111,
+      "canberra_sse_on_gate": 3.2005052111070214,
+      "rows_canberra_source": 9636,
+      "rows_sydney_source": 10584
+    },
+    "original_test/local/d1/7": {
+      "forecast_output_sha256": "be7527c37ca60cc7cd47a213df7c1fb5ca6f9732c53a4661ef374fecfeee7067",
+      "prior_forecast_sha256": "7693847a67de2d8a2a1d2ae5953b99a104f68f0fc3a1e43cc2bc9d77f73bcc98",
+      "observed": 11808,
+      "gate_rows": 291,
+      "sector_rows": 291,
+      "daylight_rows": 5138,
+      "changed_observed_rows": 0,
+      "canberra_sse": 90.45626808195269,
+      "canberra_sse_on_gate": 3.333903911112873,
+      "rows_canberra_source": 10470,
+      "rows_sydney_source": 11808
+    },
+    "original_test/local/d1/8": {
+      "forecast_output_sha256": "80daa2e81474419c6641520592146e7b4b68d7391ba04a1c073f466720d5998a",
+      "prior_forecast_sha256": "d8c93df8bc42a30f7f4c370c603721bb58e47e1fa61606e703719fec06fdcd75",
+      "observed": 12456,
+      "gate_rows": 222,
+      "sector_rows": 243,
+      "daylight_rows": 5648,
+      "changed_observed_rows": 0,
+      "canberra_sse": 98.92377722517512,
+      "canberra_sse_on_gate": 2.3137043674469338,
+      "rows_canberra_source": 9912,
+      "rows_sydney_source": 11007
+    },
+    "original_test/local/d1/9": {
+      "forecast_output_sha256": "0768738ce11274b645be0230546e370571ef54861bbb1d898ad93c8983bc4d9d",
+      "prior_forecast_sha256": "1bdff3a8acd1c732a9e728da900824d68bb1ededa2c20ae74caaf017421f5ff5",
+      "observed": 13104,
+      "gate_rows": 210,
+      "sector_rows": 258,
+      "daylight_rows": 6272,
+      "changed_observed_rows": 210,
+      "canberra_sse": 102.46252406321415,
+      "canberra_sse_on_gate": 1.5510138637571833,
+      "rows_canberra_source": 9366,
+      "rows_sydney_source": 10257
+    },
+    "original_test/local/d1/10": {
+      "forecast_output_sha256": "71448da7c54b117fdb9bdc5e2aa206527fe7880b48c53087d2b1314b3cc9988f",
+      "prior_forecast_sha256": "58a276ab3a2489970e856decbc0b739554b536c907e1665a01e03acbdd830d81",
+      "observed": 13752,
+      "gate_rows": 192,
+      "sector_rows": 339,
+      "daylight_rows": 6914,
+      "changed_observed_rows": 192,
+      "canberra_sse": 115.71444032044651,
+      "canberra_sse_on_gate": 1.8352459624733415,
+      "rows_canberra_source": 8718,
+      "rows_sydney_source": 9099
+    },
+    "original_test/local/d1/11": {
+      "forecast_output_sha256": "cf59b1a750fe225ea772c363712a03a13d2053549a6056eee74af17eb6c392b8",
+      "prior_forecast_sha256": "922ba5f1b55252df49b9344884c52cae4e9bf6c7116df84d1b434a2666e67e2b",
+      "observed": 14400,
+      "gate_rows": 159,
+      "sector_rows": 408,
+      "daylight_rows": 7556,
+      "changed_observed_rows": 159,
+      "canberra_sse": 118.37783986402827,
+      "canberra_sse_on_gate": 1.5991490319206294,
+      "rows_canberra_source": 8013,
+      "rows_sydney_source": 8079
+    },
+    "original_test/local/d1/12": {
+      "forecast_output_sha256": "119e1630b8d94f5784a13cd0a9e9d1eacc06f8a0c8f370af63734d4fec31820d",
+      "prior_forecast_sha256": "4386ec5eb51c5afb7eeb79bd5c8c40eb66affe7855f70aa410edb2b89fef423b",
+      "observed": 15048,
+      "gate_rows": 210,
+      "sector_rows": 573,
+      "daylight_rows": 8094,
+      "changed_observed_rows": 210,
+      "canberra_sse": 127.18924079642537,
+      "canberra_sse_on_gate": 2.453406581057927,
+      "rows_canberra_source": 7563,
+      "rows_sydney_source": 7131
+    },
+    "original_test/local/d1/13": {
+      "forecast_output_sha256": "5de4a38664c931e03678671e22d8742e9465a3706ebb3694ad7ab36bed77f314",
+      "prior_forecast_sha256": "a2470ded9c9ecb55e4bc219fd39ce8018de8a12a9af1b4b519ed518b4a799b3c",
+      "observed": 15696,
+      "gate_rows": 240,
+      "sector_rows": 663,
+      "daylight_rows": 8555,
+      "changed_observed_rows": 0,
+      "canberra_sse": 116.01868619378402,
+      "canberra_sse_on_gate": 2.7266159741248304,
+      "rows_canberra_source": 6813,
+      "rows_sydney_source": 6516
+    },
+    "original_test/local/d1/14": {
+      "forecast_output_sha256": "36b070cda99ecde52266a2d5afc3d002ba208ddf8fe979695374e72b0c7930b8",
+      "prior_forecast_sha256": "079012a3dc75cfe40f86ceca06eb62b72a9799f6fbe76231f2acba90b65d669f",
+      "observed": 16344,
+      "gate_rows": 186,
+      "sector_rows": 615,
+      "daylight_rows": 8819,
+      "changed_observed_rows": 0,
+      "canberra_sse": 121.89656059128089,
+      "canberra_sse_on_gate": 4.803375649234399,
+      "rows_canberra_source": 7299,
+      "rows_sydney_source": 6801
+    },
+    "original_test/local/d1/15": {
+      "forecast_output_sha256": "348c1b5847eaa5dce45627c250b86df4ed1a227cb45b822884f935268d9bb6c7",
+      "prior_forecast_sha256": "c740467e3ec8b24bd3c3c9110e3f215be04e7e84694b685fc2c760e36ddc37ad",
+      "observed": 16992,
+      "gate_rows": 213,
+      "sector_rows": 642,
+      "daylight_rows": 8957,
+      "changed_observed_rows": 0,
+      "canberra_sse": 118.50421786795012,
+      "canberra_sse_on_gate": 4.702768954563672,
+      "rows_canberra_source": 8040,
+      "rows_sydney_source": 7452
+    },
+    "official_rolling/utc/4h/1": {
+      "forecast_output_sha256": "9f4d173d75ac43f7b8d2320a1e65e31b5b038f5549aad493bdb5ec9acdfd45ff",
+      "prior_forecast_sha256": "801014c5c2ddc4156e086f1fe77f3d53755951c3d5d24a90febe64e9b506dbfd",
+      "observed": 2151,
+      "gate_rows": 90,
+      "sector_rows": 102,
+      "daylight_rows": 990,
+      "changed_observed_rows": 90,
+      "canberra_sse": 13.69314836843894,
+      "canberra_sse_on_gate": 1.2646162902973297,
+      "rows_canberra_source": 1908,
+      "rows_sydney_source": 1884
+    },
+    "official_rolling/utc/4h/2": {
+      "forecast_output_sha256": "dc1e124d990e27e04be10046855b3f53e78af8dd7bc4e5f13b008a125151c4c7",
+      "prior_forecast_sha256": "04e93332952453bc4d65db3c65e5ca2584e8ed43c93c20359dca185fb6492cd6",
+      "observed": 2223,
+      "gate_rows": 57,
+      "sector_rows": 63,
+      "daylight_rows": 921,
+      "changed_observed_rows": 0,
+      "canberra_sse": 9.350578941524116,
+      "canberra_sse_on_gate": 0.5168575679338354,
+      "rows_canberra_source": 1965,
+      "rows_sydney_source": 1929
+    },
+    "official_rolling/utc/4h/3": {
+      "forecast_output_sha256": "4f0bc5f1702dbfecd6aac61c4d87742064adaa16532f5fc90789c1027d1977fe",
+      "prior_forecast_sha256": "56d3fe241bc500a1aa51e89dc272240c5f8704e06d8cb77a6c90cf344536c612",
+      "observed": 2151,
+      "gate_rows": 36,
+      "sector_rows": 42,
+      "daylight_rows": 891,
+      "changed_observed_rows": 36,
+      "canberra_sse": 11.51789495381033,
+      "canberra_sse_on_gate": 0.2691360036862368,
+      "rows_canberra_source": 1908,
+      "rows_sydney_source": 1869
+    },
+    "official_rolling/utc/4h/4": {
+      "forecast_output_sha256": "02ba552cb2bf4d03d1d8be78a774da0041a8a054d6c65c512cae814591051b40",
+      "prior_forecast_sha256": "1f0f47b82dd538b17eb3778cc5d025585f9d5f744484daee1e77f54de9bad9b8",
+      "observed": 2223,
+      "gate_rows": 9,
+      "sector_rows": 9,
+      "daylight_rows": 921,
+      "changed_observed_rows": 9,
+      "canberra_sse": 13.561358247303136,
+      "canberra_sse_on_gate": 0.0223912811203201,
+      "rows_canberra_source": 1932,
+      "rows_sydney_source": 1923
+    },
+    "official_rolling/utc/4h/5": {
+      "forecast_output_sha256": "60087d7da2b87dee604d12a139c44291b7f412f3d9f6c629af34ee4817a3fdec",
+      "prior_forecast_sha256": "39633be49eaceac68487c1811a0b5e777fa9039a9d5f828ee2f4dfc6e0dbe024",
+      "observed": 2223,
+      "gate_rows": 6,
+      "sector_rows": 6,
+      "daylight_rows": 959,
+      "changed_observed_rows": 0,
+      "canberra_sse": 27.292947573130917,
+      "canberra_sse_on_gate": 0.16935669467989314,
+      "rows_canberra_source": 1971,
+      "rows_sydney_source": 1914
+    },
+    "official_rolling/utc/4h/6": {
+      "forecast_output_sha256": "8e4f9327c5c4f8b9724c4cf5aec43b81f6c598b5d0d26d629bb043b74b827ac3",
+      "prior_forecast_sha256": "753dc70fc9a39f09f8b43c1a728bc163ca1f0a68f6c242e41818c529023d5882",
+      "observed": 2151,
+      "gate_rows": 69,
+      "sector_rows": 72,
+      "daylight_rows": 1071,
+      "changed_observed_rows": 0,
+      "canberra_sse": 14.338119378072332,
+      "canberra_sse_on_gate": 0.7883598427178854,
+      "rows_canberra_source": 1863,
+      "rows_sydney_source": 1917
+    },
+    "official_rolling/utc/4h/7": {
+      "forecast_output_sha256": "249c1f8383223e1dcc819f2b9589a47f87ff566eecca7dc0aabf8ac24dde1328",
+      "prior_forecast_sha256": "f0d6827229a61cd8364dedabac9c7516908e26ca698afcae5609a1d378cd4ee9",
+      "observed": 2223,
+      "gate_rows": 15,
+      "sector_rows": 15,
+      "daylight_rows": 1167,
+      "changed_observed_rows": 0,
+      "canberra_sse": 13.040770200208026,
+      "canberra_sse_on_gate": 0.39933408019945643,
+      "rows_canberra_source": 1863,
+      "rows_sydney_source": 1977
+    },
+    "official_rolling/utc/4h/8": {
+      "forecast_output_sha256": "04196381171aa4d7050a24851582614ae85a363fee7e2a9260bec016ceda3bb1",
+      "prior_forecast_sha256": "216a2a15ad19f6bcaac43e897cccc24bf66bb55ab2c99eaeafab974490addef0",
+      "observed": 2151,
+      "gate_rows": 114,
+      "sector_rows": 117,
+      "daylight_rows": 1245,
+      "changed_observed_rows": 114,
+      "canberra_sse": 13.2297305182142,
+      "canberra_sse_on_gate": 1.0109216781367545,
+      "rows_canberra_source": 1851,
+      "rows_sydney_source": 1923
+    },
+    "official_rolling/utc/4h/9": {
+      "forecast_output_sha256": "a4015db88070a714785c3f796862909694bcc901aed50183044faf97a961403d",
+      "prior_forecast_sha256": "05b84e5b3aa0808bc3bfc1ac41f9475fa8767c26d64a128129616d711723340a",
+      "observed": 2223,
+      "gate_rows": 234,
+      "sector_rows": 261,
+      "daylight_rows": 1293,
+      "changed_observed_rows": 0,
+      "canberra_sse": 14.319143760119665,
+      "canberra_sse_on_gate": 3.3672872702187453,
+      "rows_canberra_source": 1956,
+      "rows_sydney_source": 1971
+    },
+    "official_rolling/utc/4h/10": {
+      "forecast_output_sha256": "d45a6121226ac00a4cee1bafea5ed7773b3d215826d7baccd20871c9bf9f3a17",
+      "prior_forecast_sha256": "cda6e3a8a173455fe55c8379549506ce02976861c127da5c9e6fb342dcba9663",
+      "observed": 2223,
+      "gate_rows": 291,
+      "sector_rows": 303,
+      "daylight_rows": 1293,
+      "changed_observed_rows": 0,
+      "canberra_sse": 16.685464031783685,
+      "canberra_sse_on_gate": 2.7959223351165887,
+      "rows_canberra_source": 1947,
+      "rows_sydney_source": 1980
+    },
+    "official_rolling/utc/4h/11": {
+      "forecast_output_sha256": "da3058a6c0badf55cd314e472f4df5dab2a7e9d10723bc29050d3151b42d6907",
+      "prior_forecast_sha256": "146053a0d5011eef680be807a5fe34dd914621d35156f642350678d188929ab2",
+      "observed": 2007,
+      "gate_rows": 234,
+      "sector_rows": 249,
+      "daylight_rows": 1096,
+      "changed_observed_rows": 234,
+      "canberra_sse": 10.667552523301246,
+      "canberra_sse_on_gate": 1.2311645775050537,
+      "rows_canberra_source": 1788,
+      "rows_sydney_source": 1800
+    },
+    "official_rolling/utc/4h/12": {
+      "forecast_output_sha256": "da0664af10cc8ac0449c5790603a51965972665620eefd86799290f71a1fca4a",
+      "prior_forecast_sha256": "4aba355bfcb59d0b77587f8d3c3cff8c265ea9bcaf8fde73eb45efbd2bb18fab",
+      "observed": 2223,
+      "gate_rows": 261,
+      "sector_rows": 291,
+      "daylight_rows": 1129,
+      "changed_observed_rows": 0,
+      "canberra_sse": 18.347514655344007,
+      "canberra_sse_on_gate": 5.625778865229482,
+      "rows_canberra_source": 1881,
+      "rows_sydney_source": 1998
+    },
+    "official_rolling/utc/4h/13": {
+      "forecast_output_sha256": "6d04118d65f2164793559644b9e2e13ea54d9104a741684dc4ae2c59774cc057",
+      "prior_forecast_sha256": "287911f7ed7434dd5296c4bddd491354eac61265ceb3d14cbd640f6b81cdb46c",
+      "observed": 2151,
+      "gate_rows": 39,
+      "sector_rows": 45,
+      "daylight_rows": 990,
+      "changed_observed_rows": 0,
+      "canberra_sse": 13.173803489145378,
+      "canberra_sse_on_gate": 1.635758111798055,
+      "rows_canberra_source": 1911,
+      "rows_sydney_source": 1869
+    },
+    "official_rolling/utc/4h/14": {
+      "forecast_output_sha256": "9a8e723319ab6e2da7a124287bd2b54994c3c7f68c365da4972195b56fe7e0b0",
+      "prior_forecast_sha256": "167bbb9d4ccd7f210e4fc1832751c963c2cfeaf79665dc062e86b6f8859d33cc",
+      "observed": 2223,
+      "gate_rows": 54,
+      "sector_rows": 63,
+      "daylight_rows": 921,
+      "changed_observed_rows": 0,
+      "canberra_sse": 8.047619510407374,
+      "canberra_sse_on_gate": 0.4239934123855065,
+      "rows_canberra_source": 2001,
+      "rows_sydney_source": 1950
+    },
+    "official_rolling/utc/4h/15": {
+      "forecast_output_sha256": "3ff073ad28050e54dbb548b4943a012fb0039c790a1dc5175e18e3e4d3fb917d",
+      "prior_forecast_sha256": "ea33f394e8d57872cae9ae9b1a6c967861f5093cb48a08ffc175e63cea59d02e",
+      "observed": 2151,
+      "gate_rows": 3,
+      "sector_rows": 3,
+      "daylight_rows": 891,
+      "changed_observed_rows": 0,
+      "canberra_sse": 14.660836522286631,
+      "canberra_sse_on_gate": 0.0069180279499926,
+      "rows_canberra_source": 1893,
+      "rows_sydney_source": 1872
+    },
+    "official_rolling/utc/d1/1": {
+      "forecast_output_sha256": "38e9fb8d4617736d159d2f58e7dd7d9efeaaf89bdbeda75d91a3cc6b0ad46c2f",
+      "prior_forecast_sha256": "9ebb53769a7eeaebcad418c3385aeac1d0796b457f98232be12d39ddbeb32767",
+      "observed": 2160,
+      "gate_rows": 111,
+      "sector_rows": 111,
+      "daylight_rows": 999,
+      "changed_observed_rows": 0,
+      "canberra_sse": 15.25039762565347,
+      "canberra_sse_on_gate": 1.2185665724330579,
+      "rows_canberra_source": 1620,
+      "rows_sydney_source": 2157
+    },
+    "official_rolling/utc/d1/2": {
+      "forecast_output_sha256": "743276f7be191fdd09eab7e961bdf83b312a97bdc4675a36604b4af82394810b",
+      "prior_forecast_sha256": "6de6ac6c657076074a8b2f9929be7f001c3863b495b41f416c6b110da0514871",
+      "observed": 2232,
+      "gate_rows": 42,
+      "sector_rows": 42,
+      "daylight_rows": 930,
+      "changed_observed_rows": 42,
+      "canberra_sse": 10.08167317177105,
+      "canberra_sse_on_gate": 0.41141911529290853,
+      "rows_canberra_source": 1674,
+      "rows_sydney_source": 2196
+    },
+    "official_rolling/utc/d1/3": {
+      "forecast_output_sha256": "f262cae50147bbb4f7dc7ad14495c7007c0be1a9d90868a4cfb9e5301093807f",
+      "prior_forecast_sha256": "cff07e9252a379bfad438dc429e5c3f18f3993a4d8b73b8ee0342e20f88bb833",
+      "observed": 2160,
+      "gate_rows": 48,
+      "sector_rows": 48,
+      "daylight_rows": 900,
+      "changed_observed_rows": 48,
+      "canberra_sse": 12.474631459339804,
+      "canberra_sse_on_gate": 0.2529040349613061,
+      "rows_canberra_source": 1602,
+      "rows_sydney_source": 2160
+    },
+    "official_rolling/utc/d1/4": {
+      "forecast_output_sha256": "8831f6975aa67b118f333be2126f9422d44543f2a1fbd6e649714d0b2580e00f",
+      "prior_forecast_sha256": "1c6eb07f80f3d640739f60008184c87a28dce97c91e9b5f1eefca5cafa6ed906",
+      "observed": 2232,
+      "gate_rows": 0,
+      "sector_rows": 0,
+      "daylight_rows": 930,
+      "changed_observed_rows": 0,
+      "canberra_sse": 14.237083222251012,
+      "canberra_sse_on_gate": 0.0,
+      "rows_canberra_source": 1656,
+      "rows_sydney_source": 2232
+    },
+    "official_rolling/utc/d1/5": {
+      "forecast_output_sha256": "35fff1afc91e7e3af0b244e0f5d192b210ed4621c8401b6153c75b3cedaf813e",
+      "prior_forecast_sha256": "411b8ba216f1fd6edff77a37d74190a32fe2c9f7decb7bad9221781a578f8c45",
+      "observed": 2232,
+      "gate_rows": 0,
+      "sector_rows": 0,
+      "daylight_rows": 968,
+      "changed_observed_rows": 0,
+      "canberra_sse": 27.124803036682167,
+      "canberra_sse_on_gate": 0.0,
+      "rows_canberra_source": 1674,
+      "rows_sydney_source": 2196
+    },
+    "official_rolling/utc/d1/6": {
+      "forecast_output_sha256": "9fbb3a4e3bdf9e352d1aa51b3c88c0d9a1d9426df7b7eaba1a12904d1892ca68",
+      "prior_forecast_sha256": "8f566323042d60ca2e1f935371a7e4c0df5a29ff71588b482513a221e1b65730",
+      "observed": 2160,
+      "gate_rows": 69,
+      "sector_rows": 69,
+      "daylight_rows": 1080,
+      "changed_observed_rows": 0,
+      "canberra_sse": 15.848292460151544,
+      "canberra_sse_on_gate": 0.5794360406477554,
+      "rows_canberra_source": 1620,
+      "rows_sydney_source": 2160
+    },
+    "official_rolling/utc/d1/7": {
+      "forecast_output_sha256": "0f4efda30f2b6d1890cebac58f6f07a99ac574918ef958a4437f8031c547e33c",
+      "prior_forecast_sha256": "2ecf075f2bafd796d055774d43c3d389e4c4f2796eafcbae99a46ab7d504a0fe",
+      "observed": 2232,
+      "gate_rows": 9,
+      "sector_rows": 9,
+      "daylight_rows": 1176,
+      "changed_observed_rows": 0,
+      "canberra_sse": 15.121166737300829,
+      "canberra_sse_on_gate": 0.40926306419456165,
+      "rows_canberra_source": 1674,
+      "rows_sydney_source": 2232
+    },
+    "official_rolling/utc/d1/8": {
+      "forecast_output_sha256": "573dd0014e6adf6924edb6479dcf33ac4153b202a6a17382960507611c316104",
+      "prior_forecast_sha256": "41ee615c7ca4d007b134d21dfe251e1cd5f567e3ebbf6efa9120bea7d1c639af",
+      "observed": 2160,
+      "gate_rows": 54,
+      "sector_rows": 54,
+      "daylight_rows": 1254,
+      "changed_observed_rows": 54,
+      "canberra_sse": 15.308271575840973,
+      "canberra_sse_on_gate": 0.24407308598781968,
+      "rows_canberra_source": 1620,
+      "rows_sydney_source": 2160
+    },
+    "official_rolling/utc/d1/9": {
+      "forecast_output_sha256": "dd2f77b6559b202406d5314405c622836fff522cbbfb5833d9a4de805b3d64bb",
+      "prior_forecast_sha256": "115574e3d9c817e44a8f9efe805f77f4d1663cfba78a1283c8ca082494ec7600",
+      "observed": 2232,
+      "gate_rows": 216,
+      "sector_rows": 216,
+      "daylight_rows": 1302,
+      "changed_observed_rows": 0,
+      "canberra_sse": 15.483331144185446,
+      "canberra_sse_on_gate": 3.4780446917564514,
+      "rows_canberra_source": 1674,
+      "rows_sydney_source": 2232
+    },
+    "official_rolling/utc/d1/10": {
+      "forecast_output_sha256": "8f51e6f555562d6b3234ae0cfe2f3b411ba61cfdef3b94bacf80e8a9877fbeed",
+      "prior_forecast_sha256": "9dea8ca1049a23e9ff079f076b87f207c6ddc3d9df8877763c015c0a8cbada98",
+      "observed": 2232,
+      "gate_rows": 198,
+      "sector_rows": 198,
+      "daylight_rows": 1302,
+      "changed_observed_rows": 0,
+      "canberra_sse": 18.519990810217962,
+      "canberra_sse_on_gate": 2.9580586892375136,
+      "rows_canberra_source": 1656,
+      "rows_sydney_source": 2232
+    },
+    "official_rolling/utc/d1/11": {
+      "forecast_output_sha256": "5003e881c4d6c82f3eaffa3082d08ef7ac6f5dc36f492baf76064f3136365f72",
+      "prior_forecast_sha256": "b4832687a9d9c63c9c59f406c45154dff24948864c6fcfea33d52510066f032b",
+      "observed": 2016,
+      "gate_rows": 246,
+      "sector_rows": 246,
+      "daylight_rows": 1105,
+      "changed_observed_rows": 0,
+      "canberra_sse": 14.066225616571575,
+      "canberra_sse_on_gate": 1.7662101066380682,
+      "rows_canberra_source": 1512,
+      "rows_sydney_source": 1980
+    },
+    "official_rolling/utc/d1/12": {
+      "forecast_output_sha256": "f0a7b6e9de4ee59f88bcaae860b49011b003bab26e8ca2a7c326301c76f4f2fa",
+      "prior_forecast_sha256": "a484e02ad440d46e01c4f2fe94f4bcf7930c2366dc1629e95d2e517d792518ed",
+      "observed": 2232,
+      "gate_rows": 292,
+      "sector_rows": 292,
+      "daylight_rows": 1138,
+      "changed_observed_rows": 0,
+      "canberra_sse": 20.708372092455228,
+      "canberra_sse_on_gate": 5.383643702769175,
+      "rows_canberra_source": 1710,
+      "rows_sydney_source": 2232
+    },
+    "official_rolling/utc/d1/13": {
+      "forecast_output_sha256": "c8f2b4889415f23e317b95b72f7781f024f9c26243215c114ea4aaf8645ef193",
+      "prior_forecast_sha256": "e5a99e6e7a5f7d9b602bf8ffab9c0e0c0034ba7b68bf0a7b442ddce71b799295",
+      "observed": 2160,
+      "gate_rows": 51,
+      "sector_rows": 51,
+      "daylight_rows": 999,
+      "changed_observed_rows": 0,
+      "canberra_sse": 15.865346552740593,
+      "canberra_sse_on_gate": 2.0334979475001873,
+      "rows_canberra_source": 1620,
+      "rows_sydney_source": 2160
+    },
+    "official_rolling/utc/d1/14": {
+      "forecast_output_sha256": "e441b40a54ec5926331a7765f75ac25480a09f8cfcef332f9ea1debf901efcb6",
+      "prior_forecast_sha256": "0b1a25bc8999c70d926c3eaec5c97e69182b148536622cbe766b0607ba1ae1d1",
+      "observed": 2232,
+      "gate_rows": 57,
+      "sector_rows": 57,
+      "daylight_rows": 930,
+      "changed_observed_rows": 0,
+      "canberra_sse": 8.391243064746154,
+      "canberra_sse_on_gate": 0.6395928456774412,
+      "rows_canberra_source": 1620,
+      "rows_sydney_source": 2232
+    },
+    "official_rolling/utc/d1/15": {
+      "forecast_output_sha256": "f027c3da8caa79ed42865b115c50bc75f5447028fd65044ccfd13837b500f3b0",
+      "prior_forecast_sha256": "64d965281e6c439708ba81dbcde5fd751a20218a3931b7e15152601208f89da5",
+      "observed": 2160,
+      "gate_rows": 21,
+      "sector_rows": 21,
+      "daylight_rows": 900,
+      "changed_observed_rows": 0,
+      "canberra_sse": 14.663597318337374,
+      "canberra_sse_on_gate": 0.04866826239408131,
+      "rows_canberra_source": 1620,
+      "rows_sydney_source": 2160
+    },
+    "official_rolling/local/d1/1": {
+      "forecast_output_sha256": "f5fc29b4be7629a78249c9ce88d1a730ed1ff06ba58f9010cc22dbd871a8fb59",
+      "prior_forecast_sha256": "1484b5f449de8efcbb35763396d5b4a586992984c47ca9e3ac116987190558d8",
+      "observed": 2088,
+      "gate_rows": 78,
+      "sector_rows": 102,
+      "daylight_rows": 966,
+      "changed_observed_rows": 0,
+      "canberra_sse": 15.453932185347988,
+      "canberra_sse_on_gate": 1.6931507231936815,
+      "rows_canberra_source": 1689,
+      "rows_sydney_source": 1656
+    },
+    "official_rolling/local/d1/2": {
+      "forecast_output_sha256": "3dad250678c2268710826bc117b9c612052023ba44aacd7f580d742a3c09b943",
+      "prior_forecast_sha256": "2837e0ac6288d2fdaa3a52e763a130a13d1ca9538a4c8d2430624b039c42166b",
+      "observed": 2160,
+      "gate_rows": 63,
+      "sector_rows": 63,
+      "daylight_rows": 900,
+      "changed_observed_rows": 0,
+      "canberra_sse": 10.80849130136054,
+      "canberra_sse_on_gate": 1.5036692139991668,
+      "rows_canberra_source": 1962,
+      "rows_sydney_source": 2160
+    },
+    "official_rolling/local/d1/3": {
+      "forecast_output_sha256": "68911d5923ed5164f144f41223fb51c785915d6afdba7832545d1576e9bbffb5",
+      "prior_forecast_sha256": "d6fae7c972df52862045d8bc25fc84301f919d6c8aa3669ffdab7c073bbf0dad",
+      "observed": 2088,
+      "gate_rows": 72,
+      "sector_rows": 72,
+      "daylight_rows": 870,
+      "changed_observed_rows": 0,
+      "canberra_sse": 12.281809877126742,
+      "canberra_sse_on_gate": 0.628710672531788,
+      "rows_canberra_source": 1896,
+      "rows_sydney_source": 2088
+    },
+    "official_rolling/local/d1/4": {
+      "forecast_output_sha256": "93ae1babea4b80c9357bf9e5d3e791225ef9dfde3389cd840c3ed83b715c4ac0",
+      "prior_forecast_sha256": "568d684310b352aa9372b5ffdf0a8483080d04bc0133f11c5541286f2449f8de",
+      "observed": 2160,
+      "gate_rows": 18,
+      "sector_rows": 18,
+      "daylight_rows": 900,
+      "changed_observed_rows": 0,
+      "canberra_sse": 14.984917952194953,
+      "canberra_sse_on_gate": 0.05858051472335001,
+      "rows_canberra_source": 1812,
+      "rows_sydney_source": 2160
+    },
+    "official_rolling/local/d1/5": {
+      "forecast_output_sha256": "42f616e8e24a6e12227085444e9bddf0ec75951716b24bc234e001fa3a8bb144",
+      "prior_forecast_sha256": "45afce88c4dd83f2ff3839ac79af3c199645f9e98c3dc262dcf12164e3c38373",
+      "observed": 2160,
+      "gate_rows": 15,
+      "sector_rows": 15,
+      "daylight_rows": 935,
+      "changed_observed_rows": 0,
+      "canberra_sse": 30.013508282189562,
+      "canberra_sse_on_gate": 0.1484776676417931,
+      "rows_canberra_source": 1962,
+      "rows_sydney_source": 2160
+    },
+    "official_rolling/local/d1/6": {
+      "forecast_output_sha256": "87b786a6b707421771f5bc2b603a97f3288ae772dd2a78791f7ceee96ec8c0aa",
+      "prior_forecast_sha256": "34a640b721fd3978037ae6389920540dfc3fef8dfc9020c8f529696be117bbd7",
+      "observed": 2088,
+      "gate_rows": 105,
+      "sector_rows": 105,
+      "daylight_rows": 1044,
+      "changed_observed_rows": 0,
+      "canberra_sse": 13.828256455087303,
+      "canberra_sse_on_gate": 0.7327423540151384,
+      "rows_canberra_source": 1782,
+      "rows_sydney_source": 2088
+    },
+    "official_rolling/local/d1/7": {
+      "forecast_output_sha256": "71ee44f4f18c468275153a5b167b98f17977911d3f393d160084fa0b35d4758e",
+      "prior_forecast_sha256": "429be79bcdaa3abb491ba9ea3a17da39aaca0bd1a798a11789ecf65a59109d64",
+      "observed": 2160,
+      "gate_rows": 0,
+      "sector_rows": 21,
+      "daylight_rows": 1137,
+      "changed_observed_rows": 0,
+      "canberra_sse": 13.589836890541434,
+      "canberra_sse_on_gate": 0.0,
+      "rows_canberra_source": 828,
+      "rows_sydney_source": 711
+    },
+    "official_rolling/local/d1/8": {
+      "forecast_output_sha256": "b3c9652fddd151e85668e493c2a16ec804e6a5e70303d912696ba9b83efe533c",
+      "prior_forecast_sha256": "03b66c2b84366fd61560e219caf127c8493fb577ebbc79da18c272a65d1b9c5d",
+      "observed": 2088,
+      "gate_rows": 0,
+      "sector_rows": 27,
+      "daylight_rows": 1215,
+      "changed_observed_rows": 0,
+      "canberra_sse": 15.909825796346961,
+      "canberra_sse_on_gate": 0.0,
+      "rows_canberra_source": 822,
+      "rows_sydney_source": 762
+    },
+    "official_rolling/local/d1/9": {
+      "forecast_output_sha256": "d1341dff9fe59220d636ce12ad6bfd9f9265bc65b737d10f999154132345d908",
+      "prior_forecast_sha256": "a3cb76b0ed47d0a4bef97cd46761f34b6285c7dbae09c77419173fc7020c4ebc",
+      "observed": 2160,
+      "gate_rows": 33,
+      "sector_rows": 132,
+      "daylight_rows": 1260,
+      "changed_observed_rows": 33,
+      "canberra_sse": 17.021642948980656,
+      "canberra_sse_on_gate": 0.7724196884660351,
+      "rows_canberra_source": 786,
+      "rows_sydney_source": 426
+    },
+    "official_rolling/local/d1/10": {
+      "forecast_output_sha256": "04ab8b4279d869cd6c093aecd648e56e3c41108c09bd16fc0870e9a55fc38ca7",
+      "prior_forecast_sha256": "4fa89c3ac400fa2de974a38f5a3f650b0f4a13f916ae3f017e8d527ca40a71b5",
+      "observed": 2160,
+      "gate_rows": 0,
+      "sector_rows": 102,
+      "daylight_rows": 1260,
+      "changed_observed_rows": 0,
+      "canberra_sse": 17.467076258187213,
+      "canberra_sse_on_gate": 0.0,
+      "rows_canberra_source": 546,
+      "rows_sydney_source": 495
+    },
+    "official_rolling/local/d1/11": {
+      "forecast_output_sha256": "58832f53a85501a78b443649538cbcf535ff3a5a5e19d3def85df7e3685492d3",
+      "prior_forecast_sha256": "6108b9656a0ccc8b88f7fcfc2b96c43fbe56397c3021ac1d6fcac066857c9414",
+      "observed": 1944,
+      "gate_rows": 51,
+      "sector_rows": 150,
+      "daylight_rows": 1066,
+      "changed_observed_rows": 51,
+      "canberra_sse": 13.612867492538609,
+      "canberra_sse_on_gate": 0.43188327749835753,
+      "rows_canberra_source": 735,
+      "rows_sydney_source": 420
+    },
+    "official_rolling/local/d1/12": {
+      "forecast_output_sha256": "8ccdaeaf97218e5abd3b5ff07ce10caaad972c4f21198e48e05d239f5738d9f9",
+      "prior_forecast_sha256": "7c2820043def82b7651fb519399adc930101401bddb5ce50bdd6c323a973ebdd",
+      "observed": 2160,
+      "gate_rows": 18,
+      "sector_rows": 78,
+      "daylight_rows": 1099,
+      "changed_observed_rows": 18,
+      "canberra_sse": 22.044467809450914,
+      "canberra_sse_on_gate": 0.805563998972748,
+      "rows_canberra_source": 633,
+      "rows_sydney_source": 900
+    },
+    "official_rolling/local/d1/13": {
+      "forecast_output_sha256": "cd90115d956dee0a92f857bd44eb2df0e299a5d55c6520009f0a5be92d237fd1",
+      "prior_forecast_sha256": "30ed808804b07c9810cbe7566013e4bd689ad7095a3e06c1737fb10f55a736c9",
+      "observed": 2088,
+      "gate_rows": 27,
+      "sector_rows": 33,
+      "daylight_rows": 966,
+      "changed_observed_rows": 0,
+      "canberra_sse": 15.707155537496778,
+      "canberra_sse_on_gate": 2.31668245024503,
+      "rows_canberra_source": 1806,
+      "rows_sydney_source": 1797
+    },
+    "official_rolling/local/d1/14": {
+      "forecast_output_sha256": "d5b343cf686c7a613902bccc0172830a2d804b285ec890f56bec447f4ced0f3c",
+      "prior_forecast_sha256": "596f78c13baccfee848a1dac8c6b6200bab303f5740fd113ab323652f7c4a5b0",
+      "observed": 2160,
+      "gate_rows": 66,
+      "sector_rows": 66,
+      "daylight_rows": 900,
+      "changed_observed_rows": 0,
+      "canberra_sse": 8.682453727106878,
+      "canberra_sse_on_gate": 0.5902467877539803,
+      "rows_canberra_source": 1980,
+      "rows_sydney_source": 2160
+    },
+    "official_rolling/local/d1/15": {
+      "forecast_output_sha256": "2e8355b08f0d241c86536e178db37969eae2ab49a4b1087924f6cdaa7dec8d74",
+      "prior_forecast_sha256": "0f52d723c12fffc473259ae9594598c903ca9717ad12f45d277d65282d2b14f6",
+      "observed": 2088,
+      "gate_rows": 18,
+      "sector_rows": 18,
+      "daylight_rows": 870,
+      "changed_observed_rows": 0,
+      "canberra_sse": 16.66415061856947,
+      "canberra_sse_on_gate": 0.356803563429104,
+      "rows_canberra_source": 1848,
+      "rows_sydney_source": 2082
+    },
+    "delay_sensitivity/utc/4h/1": {
+      "forecast_output_sha256": "3f956572456b3a931400c8cb91a85390c4395da5459413127ccb105dd6ba87df",
+      "prior_forecast_sha256": "04b68d228502672b51f267749d6e7049a35896cc51c6834650550d0951330499",
+      "observed": 2151,
+      "gate_rows": 102,
+      "sector_rows": 114,
+      "daylight_rows": 990,
+      "changed_observed_rows": 102,
+      "canberra_sse": 13.69314836843894,
+      "canberra_sse_on_gate": 1.7445392249879985,
+      "rows_canberra_source": 1908,
+      "rows_sydney_source": 1884
+    },
+    "delay_sensitivity/utc/4h/2": {
+      "forecast_output_sha256": "3373a0b53b1d9f898013b98c045949457946bbeffad69915296f08567aa62c65",
+      "prior_forecast_sha256": "f6adb2da1799666d3296b59042be72b5c1fb03801d87545cae9081496d54e804",
+      "observed": 2223,
+      "gate_rows": 57,
+      "sector_rows": 63,
+      "daylight_rows": 921,
+      "changed_observed_rows": 0,
+      "canberra_sse": 9.350578941524116,
+      "canberra_sse_on_gate": 0.5093773646302673,
+      "rows_canberra_source": 1965,
+      "rows_sydney_source": 1929
+    },
+    "delay_sensitivity/utc/4h/3": {
+      "forecast_output_sha256": "bb6677fef3f1483ff0d15a1ec9ede39930226f782d3a15dea63fe186921ec5ce",
+      "prior_forecast_sha256": "a1813c4935ed6650ac59ea1b2340be1e923a201bcc1c1a842892d27abb01134a",
+      "observed": 2151,
+      "gate_rows": 54,
+      "sector_rows": 60,
+      "daylight_rows": 891,
+      "changed_observed_rows": 54,
+      "canberra_sse": 11.51789495381033,
+      "canberra_sse_on_gate": 0.43680495394311575,
+      "rows_canberra_source": 1908,
+      "rows_sydney_source": 1869
+    },
+    "delay_sensitivity/utc/4h/4": {
+      "forecast_output_sha256": "f6d7b0533760216f61ff894d322cf71a24a896e4e558a3986be31b4b18b3a4cb",
+      "prior_forecast_sha256": "7210ae63082c0967425cac6baa9ec9b6127cbc898c021b6c3d928d1872d1f80e",
+      "observed": 2223,
+      "gate_rows": 15,
+      "sector_rows": 15,
+      "daylight_rows": 921,
+      "changed_observed_rows": 15,
+      "canberra_sse": 13.596183027582228,
+      "canberra_sse_on_gate": 0.05657709169436209,
+      "rows_canberra_source": 1932,
+      "rows_sydney_source": 1923
+    },
+    "delay_sensitivity/utc/4h/5": {
+      "forecast_output_sha256": "7f0e71e9288b08759a6c7b5c0e08ea9dd79b003b77e3d72cf4d32837537bbbd9",
+      "prior_forecast_sha256": "e1095cf95651b0b9d46e275eebdc11d8e1dc14dd5293b9fc9bff7f32932f0e9c",
+      "observed": 2223,
+      "gate_rows": 6,
+      "sector_rows": 6,
+      "daylight_rows": 959,
+      "changed_observed_rows": 0,
+      "canberra_sse": 27.13510436902599,
+      "canberra_sse_on_gate": 0.08094779635747681,
+      "rows_canberra_source": 1971,
+      "rows_sydney_source": 1914
+    },
+    "delay_sensitivity/utc/4h/6": {
+      "forecast_output_sha256": "85b2dbad931438c2289b8c1485e8c4efc43135a2230ab9525f107d4fb73ae54f",
+      "prior_forecast_sha256": "67752102c2a9163908c9449c7dacede8a6c134bb98a809404e9d01cd0a3472cf",
+      "observed": 2151,
+      "gate_rows": 72,
+      "sector_rows": 75,
+      "daylight_rows": 1071,
+      "changed_observed_rows": 0,
+      "canberra_sse": 14.344424242356226,
+      "canberra_sse_on_gate": 0.8028137605618204,
+      "rows_canberra_source": 1863,
+      "rows_sydney_source": 1917
+    },
+    "delay_sensitivity/utc/4h/7": {
+      "forecast_output_sha256": "27946589910391927f87739eae8a5871fec22849345613313d83ff6e6e59e833",
+      "prior_forecast_sha256": "2c89fc381ee0aed2c58731300453a50323d551800d0ecf4d64d2a4e246cfc78f",
+      "observed": 2223,
+      "gate_rows": 15,
+      "sector_rows": 15,
+      "daylight_rows": 1167,
+      "changed_observed_rows": 0,
+      "canberra_sse": 13.040770200208026,
+      "canberra_sse_on_gate": 0.37172246198149567,
+      "rows_canberra_source": 1863,
+      "rows_sydney_source": 1977
+    },
+    "delay_sensitivity/utc/4h/8": {
+      "forecast_output_sha256": "d3b7502d9e2177a3a09c4a39a0c3164551fbd20553796d579aeac5748bf543c5",
+      "prior_forecast_sha256": "080b876af94905dff69aace146157d52310a791a519489b375278cadb7d9f7ad",
+      "observed": 2151,
+      "gate_rows": 117,
+      "sector_rows": 117,
+      "daylight_rows": 1245,
+      "changed_observed_rows": 117,
+      "canberra_sse": 13.2297305182142,
+      "canberra_sse_on_gate": 0.7702910497475253,
+      "rows_canberra_source": 1851,
+      "rows_sydney_source": 1923
+    },
+    "delay_sensitivity/utc/4h/9": {
+      "forecast_output_sha256": "99eb3f60bf91dced08368270d13322decc8344035758d233789e614d908aed68",
+      "prior_forecast_sha256": "33739a24e52323c73a478f5c62b0fb99d3145d1113f23c6eb9fdb25e1917d15a",
+      "observed": 2223,
+      "gate_rows": 261,
+      "sector_rows": 282,
+      "daylight_rows": 1293,
+      "changed_observed_rows": 0,
+      "canberra_sse": 14.319143760119665,
+      "canberra_sse_on_gate": 3.5940774046601094,
+      "rows_canberra_source": 1956,
+      "rows_sydney_source": 1971
+    },
+    "delay_sensitivity/utc/4h/10": {
+      "forecast_output_sha256": "a96e17d97496b2b0f8554e05db3df6c39a15416e3f68417869ca72f7aefb8314",
+      "prior_forecast_sha256": "4c8ca4afbf5ecfd21514f9dc693708346b25b8be845b70dfc36c69110ee912ee",
+      "observed": 2223,
+      "gate_rows": 297,
+      "sector_rows": 309,
+      "daylight_rows": 1293,
+      "changed_observed_rows": 0,
+      "canberra_sse": 16.727450701407307,
+      "canberra_sse_on_gate": 2.9922292537943878,
+      "rows_canberra_source": 1947,
+      "rows_sydney_source": 1980
+    },
+    "delay_sensitivity/utc/4h/11": {
+      "forecast_output_sha256": "f5279843744e05f043e8aaf23265c2154ccf20f2b9cf5f688de9037199f0d011",
+      "prior_forecast_sha256": "25be30f93d4dbf1462b584436b8b577caf4a5500267e20767ef4030763bcca41",
+      "observed": 2007,
+      "gate_rows": 243,
+      "sector_rows": 255,
+      "daylight_rows": 1096,
+      "changed_observed_rows": 243,
+      "canberra_sse": 10.665551938562878,
+      "canberra_sse_on_gate": 1.078109536434737,
+      "rows_canberra_source": 1788,
+      "rows_sydney_source": 1800
+    },
+    "delay_sensitivity/utc/4h/12": {
+      "forecast_output_sha256": "6520d9853051e048545e9deaec5c2c9009aa598ebe3b3d1eabe0006b147ede2b",
+      "prior_forecast_sha256": "ab99caf7259e72ff5cae8a32da4caa1ff30ca724d24e1f40c127681e7cdff23c",
+      "observed": 2223,
+      "gate_rows": 301,
+      "sector_rows": 319,
+      "daylight_rows": 1129,
+      "changed_observed_rows": 0,
+      "canberra_sse": 18.361872510390633,
+      "canberra_sse_on_gate": 5.896386552050527,
+      "rows_canberra_source": 1881,
+      "rows_sydney_source": 1998
+    },
+    "delay_sensitivity/utc/4h/13": {
+      "forecast_output_sha256": "a19d3c72c1a40c9c442c530bbb54bb3779ad47ffcbd521a01c630f43b2b7f3a1",
+      "prior_forecast_sha256": "526393568acd7d47f866bd9f2d2c35ab8ed4b434f0a574fd3336dad5990a6e64",
+      "observed": 2151,
+      "gate_rows": 45,
+      "sector_rows": 48,
+      "daylight_rows": 990,
+      "changed_observed_rows": 0,
+      "canberra_sse": 13.367713305056842,
+      "canberra_sse_on_gate": 1.899558633742619,
+      "rows_canberra_source": 1911,
+      "rows_sydney_source": 1869
+    },
+    "delay_sensitivity/utc/4h/14": {
+      "forecast_output_sha256": "d468c2e989320e11d97027ed1efb48b5e0d3ffbe8639161e5736b620ac905cba",
+      "prior_forecast_sha256": "d9a399c4ea064559d1f2e0593bf00718d430dd1d3ecb5dba8eda409f470d6b14",
+      "observed": 2223,
+      "gate_rows": 60,
+      "sector_rows": 69,
+      "daylight_rows": 921,
+      "changed_observed_rows": 0,
+      "canberra_sse": 8.061517380719442,
+      "canberra_sse_on_gate": 0.5977455690275097,
+      "rows_canberra_source": 2001,
+      "rows_sydney_source": 1950
+    },
+    "delay_sensitivity/utc/4h/15": {
+      "forecast_output_sha256": "b7c7f7354ba821f17dae76ec651c58ec158063b6653c0c7673e33927ea5f3a2d",
+      "prior_forecast_sha256": "596bc5993c3587171b7657c656edf39bd42d2e2ca123a1677cdd59d39566463a",
+      "observed": 2151,
+      "gate_rows": 12,
+      "sector_rows": 12,
+      "daylight_rows": 891,
+      "changed_observed_rows": 0,
+      "canberra_sse": 14.682521583791264,
+      "canberra_sse_on_gate": 0.13974128751409842,
+      "rows_canberra_source": 1893,
+      "rows_sydney_source": 1872
+    },
+    "delay_sensitivity/utc/d1/1": {
+      "forecast_output_sha256": "ecb368c8cb2580641b13c109f2b36b4861a245408869d3b39aa827802d57abc9",
+      "prior_forecast_sha256": "82f892c2175f034f1f7aa610a5f151da18060377b9fe2c0334e87f2e67b338ce",
+      "observed": 2160,
+      "gate_rows": 99,
+      "sector_rows": 99,
+      "daylight_rows": 999,
+      "changed_observed_rows": 0,
+      "canberra_sse": 15.230861480791011,
+      "canberra_sse_on_gate": 1.2064624256080125,
+      "rows_canberra_source": 1620,
+      "rows_sydney_source": 2157
+    },
+    "delay_sensitivity/utc/d1/2": {
+      "forecast_output_sha256": "13ba382c0d8668d4842564da985e3ee1b2caf3066fe749aae75d82c9e9b7c673",
+      "prior_forecast_sha256": "1aad56804a9261ab95735bdc1bf52c75695757963250342ee49bd84c643cfb89",
+      "observed": 2232,
+      "gate_rows": 48,
+      "sector_rows": 48,
+      "daylight_rows": 930,
+      "changed_observed_rows": 48,
+      "canberra_sse": 10.08167317177105,
+      "canberra_sse_on_gate": 0.45583676916472676,
+      "rows_canberra_source": 1674,
+      "rows_sydney_source": 2196
+    },
+    "delay_sensitivity/utc/d1/3": {
+      "forecast_output_sha256": "172e4dc0e61e406197811c1c89e3207c966a339258a05363bf289bcab7bed0ef",
+      "prior_forecast_sha256": "6b0da5be714a3dd14ea2537d6062613bbf386e237fbe3bee8f403e98023512e5",
+      "observed": 2160,
+      "gate_rows": 69,
+      "sector_rows": 69,
+      "daylight_rows": 900,
+      "changed_observed_rows": 69,
+      "canberra_sse": 12.498695883915907,
+      "canberra_sse_on_gate": 0.4247278830177608,
+      "rows_canberra_source": 1602,
+      "rows_sydney_source": 2160
+    },
+    "delay_sensitivity/utc/d1/4": {
+      "forecast_output_sha256": "b2d42904394ddf4745201ac4a34c42d2db3c15bf7d5b82a9c02e69ff6539670d",
+      "prior_forecast_sha256": "91f6fb3d26c086e7229de5fe601481d8e63f9e048ed260a2bdc8c1284435e9e7",
+      "observed": 2232,
+      "gate_rows": 0,
+      "sector_rows": 0,
+      "daylight_rows": 930,
+      "changed_observed_rows": 0,
+      "canberra_sse": 14.208800297666345,
+      "canberra_sse_on_gate": 0.0,
+      "rows_canberra_source": 1656,
+      "rows_sydney_source": 2232
+    },
+    "delay_sensitivity/utc/d1/5": {
+      "forecast_output_sha256": "293177090b6820538c9be80a48a5779cba6bf2aa2bb265c6d66bd9a1b78e49b3",
+      "prior_forecast_sha256": "4dd4cd2a997454bc5416d3a5062c93c01926373c0e76d69567ec7dcda1c80245",
+      "observed": 2232,
+      "gate_rows": 0,
+      "sector_rows": 0,
+      "daylight_rows": 968,
+      "changed_observed_rows": 0,
+      "canberra_sse": 27.1147360361765,
+      "canberra_sse_on_gate": 0.0,
+      "rows_canberra_source": 1674,
+      "rows_sydney_source": 2196
+    },
+    "delay_sensitivity/utc/d1/6": {
+      "forecast_output_sha256": "f627ea5e3f27aeb9b6b2f0cc2607a4b157f5fa06fb06fb4f3ac43dd7907a2876",
+      "prior_forecast_sha256": "8b9e38792846fb79c4b4a0df3cf2862d9d75a55e7b30e80cc93d53d5063cb3bd",
+      "observed": 2160,
+      "gate_rows": 54,
+      "sector_rows": 54,
+      "daylight_rows": 1080,
+      "changed_observed_rows": 0,
+      "canberra_sse": 15.844973073959084,
+      "canberra_sse_on_gate": 0.48436544647566804,
+      "rows_canberra_source": 1620,
+      "rows_sydney_source": 2160
+    },
+    "delay_sensitivity/utc/d1/7": {
+      "forecast_output_sha256": "1f31e13efff1f77ff15e9f8619c986a8461cb6d46146b1408d86d035a857bd0f",
+      "prior_forecast_sha256": "87b9580e05b59f9798a893280fc81a6187babdaea970a81d779ac4c3e40c03eb",
+      "observed": 2232,
+      "gate_rows": 9,
+      "sector_rows": 9,
+      "daylight_rows": 1176,
+      "changed_observed_rows": 0,
+      "canberra_sse": 15.121166737300829,
+      "canberra_sse_on_gate": 0.40926306419456165,
+      "rows_canberra_source": 1674,
+      "rows_sydney_source": 2232
+    },
+    "delay_sensitivity/utc/d1/8": {
+      "forecast_output_sha256": "9a716e7c758b43a475d7a249ee33db793583093ebfa5d73069c486dc5fa7763d",
+      "prior_forecast_sha256": "e082d7c1a229284160d5a7696ac8526239e023be70b4a920005472c6b79d2d35",
+      "observed": 2160,
+      "gate_rows": 54,
+      "sector_rows": 54,
+      "daylight_rows": 1254,
+      "changed_observed_rows": 54,
+      "canberra_sse": 15.308271575840973,
+      "canberra_sse_on_gate": 0.24407308598781968,
+      "rows_canberra_source": 1620,
+      "rows_sydney_source": 2160
+    },
+    "delay_sensitivity/utc/d1/9": {
+      "forecast_output_sha256": "d286c85501be172a812be3d807c4c75012ce555ad86bf0f2630d8051c93dadb5",
+      "prior_forecast_sha256": "45ff8d820db0d24aa3942f63eb1ed9e9bb69300112f09dcfeef10b5f0f34c7c9",
+      "observed": 2232,
+      "gate_rows": 210,
+      "sector_rows": 210,
+      "daylight_rows": 1302,
+      "changed_observed_rows": 0,
+      "canberra_sse": 15.483331144185446,
+      "canberra_sse_on_gate": 3.468595676122864,
+      "rows_canberra_source": 1674,
+      "rows_sydney_source": 2232
+    },
+    "delay_sensitivity/utc/d1/10": {
+      "forecast_output_sha256": "79e69cb05f2e38dc6fc14e7616abccd2b20d593a5cfaa5a4fb2626a66319a859",
+      "prior_forecast_sha256": "68d8f52940dfeadec44ef836748ae25fb951513a7a1fea8189b698577594a6f3",
+      "observed": 2232,
+      "gate_rows": 207,
+      "sector_rows": 207,
+      "daylight_rows": 1302,
+      "changed_observed_rows": 0,
+      "canberra_sse": 18.527282207372018,
+      "canberra_sse_on_gate": 3.1735163609517905,
+      "rows_canberra_source": 1656,
+      "rows_sydney_source": 2232
+    },
+    "delay_sensitivity/utc/d1/11": {
+      "forecast_output_sha256": "4a1c5547079c045258281eb282e745d158373245fb02d72f65de3b9fcd77a816",
+      "prior_forecast_sha256": "9897ba41a449da79331f98518f05be0f9bdf53a0ad3c0bd282b6a86d9bdbb58a",
+      "observed": 2016,
+      "gate_rows": 210,
+      "sector_rows": 210,
+      "daylight_rows": 1105,
+      "changed_observed_rows": 0,
+      "canberra_sse": 14.066225616571575,
+      "canberra_sse_on_gate": 1.466266241243158,
+      "rows_canberra_source": 1512,
+      "rows_sydney_source": 1980
+    },
+    "delay_sensitivity/utc/d1/12": {
+      "forecast_output_sha256": "429403adee4bbec016cc56214fd46838ec76da305de9217196f7ff29eed57e4e",
+      "prior_forecast_sha256": "2f168e240f06fccac598fed7dcfc6dd285e85454de45e1edeb0312b8077f1db4",
+      "observed": 2232,
+      "gate_rows": 289,
+      "sector_rows": 289,
+      "daylight_rows": 1138,
+      "changed_observed_rows": 0,
+      "canberra_sse": 20.72727841128804,
+      "canberra_sse_on_gate": 5.386297991440722,
+      "rows_canberra_source": 1674,
+      "rows_sydney_source": 2232
+    },
+    "delay_sensitivity/utc/d1/13": {
+      "forecast_output_sha256": "b765b461e629b475d6c5efae48bde90dd89b30c7e6b6e381deca8741fc88e862",
+      "prior_forecast_sha256": "91dda6f6da52e3d6d3f045da3d5418be0bd328966d34d19719b7ef27bf740e54",
+      "observed": 2160,
+      "gate_rows": 48,
+      "sector_rows": 48,
+      "daylight_rows": 999,
+      "changed_observed_rows": 0,
+      "canberra_sse": 15.927655680332565,
+      "canberra_sse_on_gate": 2.0332188090263856,
+      "rows_canberra_source": 1620,
+      "rows_sydney_source": 2160
+    },
+    "delay_sensitivity/utc/d1/14": {
+      "forecast_output_sha256": "2e5195a54a48f274cc05778e3fd2c0cc5bf41fab6de3bb3d2146dc9dd6da4c61",
+      "prior_forecast_sha256": "10fd5052e3e2a22abe82a45beae65af2ac817577d40d5898155bc3373da6eab4",
+      "observed": 2232,
+      "gate_rows": 54,
+      "sector_rows": 54,
+      "daylight_rows": 930,
+      "changed_observed_rows": 0,
+      "canberra_sse": 8.378661831846657,
+      "canberra_sse_on_gate": 0.574306602996087,
+      "rows_canberra_source": 1620,
+      "rows_sydney_source": 2232
+    },
+    "delay_sensitivity/utc/d1/15": {
+      "forecast_output_sha256": "7b019b5ed947e35cc9ebf08a7733993fa5e8f898597a306420daad2d6c3f0bbb",
+      "prior_forecast_sha256": "edad0f93faf0475a1c6486e0de279bfded7ebc36bab7fa56366f155b44e544bc",
+      "observed": 2160,
+      "gate_rows": 21,
+      "sector_rows": 21,
+      "daylight_rows": 900,
+      "changed_observed_rows": 0,
+      "canberra_sse": 14.662611085237351,
+      "canberra_sse_on_gate": 0.04866826239408131,
+      "rows_canberra_source": 1620,
+      "rows_sydney_source": 2160
+    },
+    "delay_sensitivity/local/d1/1": {
+      "forecast_output_sha256": "ba5effdcd86ea43ff26b693a7ef3a03a1d12e015724f4d185fe8a83626880c89",
+      "prior_forecast_sha256": "da2e06a62d995fb1005e6316132a5e7b47ad543c198c30257f091136b8d2a3cd",
+      "observed": 2088,
+      "gate_rows": 105,
+      "sector_rows": 105,
+      "daylight_rows": 966,
+      "changed_observed_rows": 0,
+      "canberra_sse": 15.46551396051175,
+      "canberra_sse_on_gate": 2.523504161889775,
+      "rows_canberra_source": 1410,
+      "rows_sydney_source": 1932
+    },
+    "delay_sensitivity/local/d1/2": {
+      "forecast_output_sha256": "2d8d574a7ba8f7d59fa2d3065041dcbef497a1c49f6f651e05769b767ccafa3c",
+      "prior_forecast_sha256": "f2a010c83384772e5aa6cfdd75da850e05da7591d9e356392a7460bbdae4529f",
+      "observed": 2160,
+      "gate_rows": 39,
+      "sector_rows": 39,
+      "daylight_rows": 900,
+      "changed_observed_rows": 0,
+      "canberra_sse": 10.780125632897613,
+      "canberra_sse_on_gate": 0.8860567892347613,
+      "rows_canberra_source": 1440,
+      "rows_sydney_source": 1962
+    },
+    "delay_sensitivity/local/d1/3": {
+      "forecast_output_sha256": "695bdb6d1afcd6fc7574e732b9d0b8e919a432658a504c6219035de108ce65db",
+      "prior_forecast_sha256": "d37ca09e38c1684d0a32eb28c29552cadeda35613b61e10160dfbf79e434c7ab",
+      "observed": 2088,
+      "gate_rows": 42,
+      "sector_rows": 42,
+      "daylight_rows": 870,
+      "changed_observed_rows": 0,
+      "canberra_sse": 12.318446445871572,
+      "canberra_sse_on_gate": 0.34882523452868663,
+      "rows_canberra_source": 1392,
+      "rows_sydney_source": 1914
+    },
+    "delay_sensitivity/local/d1/4": {
+      "forecast_output_sha256": "daa3fd86412a9b5d46b4a6b5fc5ac0b2847cad5cb448eace3d1aa883392dad87",
+      "prior_forecast_sha256": "65685a884dd37f55ed93fc95eeb5efb286394e9945b48a09debe9002ecaab830",
+      "observed": 2160,
+      "gate_rows": 24,
+      "sector_rows": 24,
+      "daylight_rows": 900,
+      "changed_observed_rows": 0,
+      "canberra_sse": 14.984917952194953,
+      "canberra_sse_on_gate": 0.12804395418006387,
+      "rows_canberra_source": 1458,
+      "rows_sydney_source": 1980
+    },
+    "delay_sensitivity/local/d1/5": {
+      "forecast_output_sha256": "084f9ec2c8a26abd7720f762c997f929aaa948528265e47e14435e57682dd67b",
+      "prior_forecast_sha256": "2776dcc2aacc4b35313e3f89fec5b2c80548b02fe760e15e1510fb40fc398957",
+      "observed": 2160,
+      "gate_rows": 9,
+      "sector_rows": 9,
+      "daylight_rows": 935,
+      "changed_observed_rows": 0,
+      "canberra_sse": 29.999644769722156,
+      "canberra_sse_on_gate": 0.1440230680053292,
+      "rows_canberra_source": 1440,
+      "rows_sydney_source": 1980
+    },
+    "delay_sensitivity/local/d1/6": {
+      "forecast_output_sha256": "ef28d5aa81cacb473387268ba2ce3eb362b7fd4812af834567c2e239f18a38f5",
+      "prior_forecast_sha256": "b8d9b9788925123945bd3f3bc5be616747d1c540ce9500807e6e092146eb7c70",
+      "observed": 2088,
+      "gate_rows": 78,
+      "sector_rows": 78,
+      "daylight_rows": 1044,
+      "changed_observed_rows": 0,
+      "canberra_sse": 13.71456776388095,
+      "canberra_sse_on_gate": 0.7083181313607103,
+      "rows_canberra_source": 1392,
+      "rows_sydney_source": 1914
+    },
+    "delay_sensitivity/local/d1/7": {
+      "forecast_output_sha256": "3757773afd85b99191f25e52048981eb28edae5d0adcc5dce423cb0ba6550770",
+      "prior_forecast_sha256": "55ec75d7166a4a80b2468321263f19ae488b84a6a35ff19dd7ceae8758a5e3c2",
+      "observed": 2160,
+      "gate_rows": 21,
+      "sector_rows": 21,
+      "daylight_rows": 1137,
+      "changed_observed_rows": 0,
+      "canberra_sse": 13.589836890541434,
+      "canberra_sse_on_gate": 0.4307775713678151,
+      "rows_canberra_source": 1467,
+      "rows_sydney_source": 2037
+    },
+    "delay_sensitivity/local/d1/8": {
+      "forecast_output_sha256": "e1f93976b7fa69c0464155e7285d7d7f0d19e730f74c557001bf0c09f99432c5",
+      "prior_forecast_sha256": "8bef6dad03c47c7115c80521dcaf944ae6815cd89f80524beff75d182d47bb21",
+      "observed": 2088,
+      "gate_rows": 36,
+      "sector_rows": 36,
+      "daylight_rows": 1215,
+      "changed_observed_rows": 0,
+      "canberra_sse": 15.909825796346961,
+      "canberra_sse_on_gate": 0.38782735469332374,
+      "rows_canberra_source": 1479,
+      "rows_sydney_source": 2001
+    },
+    "delay_sensitivity/local/d1/9": {
+      "forecast_output_sha256": "9670bd7284057f7fd0eca63f5e5798f4d26f7f0fb4016b19fae6cbc2f5f5ee8c",
+      "prior_forecast_sha256": "d90c2b5e48edd3301040a5728bc8da2564176b27f49e11b57fdaa88815204f6e",
+      "observed": 2160,
+      "gate_rows": 201,
+      "sector_rows": 201,
+      "daylight_rows": 1260,
+      "changed_observed_rows": 201,
+      "canberra_sse": 17.021642948980656,
+      "canberra_sse_on_gate": 4.371329270182381,
+      "rows_canberra_source": 1530,
+      "rows_sydney_source": 2070
+    },
+    "delay_sensitivity/local/d1/10": {
+      "forecast_output_sha256": "64705a269ace3778ca5f8f3133270aacef9efa854f829edb366fbad053174342",
+      "prior_forecast_sha256": "96aec35ec9a84ae4254da999a56b40223b1caa383d363fc83a17c41fb605fd1c",
+      "observed": 2160,
+      "gate_rows": 261,
+      "sector_rows": 261,
+      "daylight_rows": 1260,
+      "changed_observed_rows": 261,
+      "canberra_sse": 17.40733899975249,
+      "canberra_sse_on_gate": 4.152838439589864,
+      "rows_canberra_source": 1530,
+      "rows_sydney_source": 2070
+    },
+    "delay_sensitivity/local/d1/11": {
+      "forecast_output_sha256": "465dd57fd21b30ebe87dff19856be6f31489c03140462ec2bbc2fdec2792426e",
+      "prior_forecast_sha256": "6db2f11caff4cd0ad2d88d529540bb55b1ca195fccdf060cada28e4ac6de056b",
+      "observed": 1944,
+      "gate_rows": 210,
+      "sector_rows": 210,
+      "daylight_rows": 1066,
+      "changed_observed_rows": 210,
+      "canberra_sse": 13.690269685113797,
+      "canberra_sse_on_gate": 2.377867584866152,
+      "rows_canberra_source": 1377,
+      "rows_sydney_source": 1863
+    },
+    "delay_sensitivity/local/d1/12": {
+      "forecast_output_sha256": "411d885d662350528587117db84ca2dfb87867468b6455976c8922e0c8579ffb",
+      "prior_forecast_sha256": "65ec99d79d465c9d01bddec055805c4d98de281ca6296621b47491a6e0a573b4",
+      "observed": 2160,
+      "gate_rows": 228,
+      "sector_rows": 228,
+      "daylight_rows": 1099,
+      "changed_observed_rows": 228,
+      "canberra_sse": 22.044467809450914,
+      "canberra_sse_on_gate": 6.5360888504530426,
+      "rows_canberra_source": 1479,
+      "rows_sydney_source": 2070
+    },
+    "delay_sensitivity/local/d1/13": {
+      "forecast_output_sha256": "4d94a8b5c6eb544d2d5235584d585d4b376e96f2ab43c7e2174bc6d809d99f3a",
+      "prior_forecast_sha256": "1a7ec5daf7cb7254c44e0975f8b8fce6c5e042624925ff67e431f39746243773",
+      "observed": 2088,
+      "gate_rows": 48,
+      "sector_rows": 48,
+      "daylight_rows": 966,
+      "changed_observed_rows": 0,
+      "canberra_sse": 16.074869120113863,
+      "canberra_sse_on_gate": 2.525984000453436,
+      "rows_canberra_source": 1425,
+      "rows_sydney_source": 1929
+    },
+    "delay_sensitivity/local/d1/14": {
+      "forecast_output_sha256": "b7278409673f7962b34c56e47ceb93ff5c14d9334005484b52afde36eadf70b8",
+      "prior_forecast_sha256": "cccaa316e1d2668f2b5e2a7f93070d973e4c991786bbc2e6c3645c2d1c1d744b",
+      "observed": 2160,
+      "gate_rows": 66,
+      "sector_rows": 66,
+      "daylight_rows": 900,
+      "changed_observed_rows": 0,
+      "canberra_sse": 8.52697291830414,
+      "canberra_sse_on_gate": 0.44653749171502016,
+      "rows_canberra_source": 1440,
+      "rows_sydney_source": 1980
+    },
+    "delay_sensitivity/local/d1/15": {
+      "forecast_output_sha256": "e65f8165801c9192a5fdda522ced760f150471f7ec7b79cd59be35141895f038",
+      "prior_forecast_sha256": "990bcf215ab05c4e06d9b8c84d5f7fc731869afc8703d61734b6ad0b29e8f188",
+      "observed": 2088,
+      "gate_rows": 15,
+      "sector_rows": 15,
+      "daylight_rows": 870,
+      "changed_observed_rows": 0,
+      "canberra_sse": 17.26122068607509,
+      "canberra_sse_on_gate": 0.38035592703075355,
+      "rows_canberra_source": 1446,
+      "rows_sydney_source": 1914
+    }
+  },
+  "scores": [
+    {
+      "branch": "original_test",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "official_all",
+      "months": 15,
+      "observed": 187239,
+      "score": {
+        "sydney_frozen": 92.00116389812756,
+        "canberra_frozen": 92.0020302295914,
+        "sydney_matched": 92.02045254452584,
+        "canberra_matched": 92.02061061843693,
+        "base_cfs": 91.98977222407306,
+        "perfect_gate_only_canberra": 92.44026257469235
+      },
+      "months_at_95": 0,
+      "paired": {
+        "sydney_frozen_minus_canberra_frozen": {
+          "delta_pp": -0.0008663314638302685,
+          "month_wins": 1,
+          "95pct_contiguous_month_block": [
+            -0.0019365989370896842,
+            5.727372926382183e-05
+          ]
+        },
+        "sydney_matched_minus_canberra_matched": {
+          "delta_pp": -0.00015807391108542865,
+          "month_wins": 5,
+          "95pct_contiguous_month_block": [
+            -0.0027846812378087313,
+            0.0027613925520067065
+          ]
+        }
+      }
+    },
+    {
+      "branch": "original_test",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "available_sector_daylight",
+      "months": 15,
+      "observed": 10670,
+      "score": {
+        "sydney_frozen": 89.24176505887995,
+        "canberra_frozen": 89.26076577086316,
+        "sydney_matched": 89.34114432417678,
+        "canberra_matched": 89.34110444045714,
+        "base_cfs": 89.21175475244549,
+        "perfect_gate_only_canberra": 100.0
+      },
+      "months_at_95": 0,
+      "paired": {
+        "sydney_frozen_minus_canberra_frozen": {
+          "delta_pp": -0.019000711983231135,
+          "month_wins": 0,
+          "95pct_contiguous_month_block": [
+            -0.04428414409826757,
+            -0.00374394536927601
+          ]
+        },
+        "sydney_matched_minus_canberra_matched": {
+          "delta_pp": 3.9883719655146406e-05,
+          "month_wins": 6,
+          "95pct_contiguous_month_block": [
+            -0.059046697752935036,
+            0.04758913281555346
+          ]
+        }
+      }
+    },
+    {
+      "branch": "original_test",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "sector_daylight",
+      "months": 15,
+      "observed": 11441,
+      "score": {
+        "sydney_frozen": 89.166602890726,
+        "canberra_frozen": 89.18346896431952,
+        "sydney_matched": 89.26218977164845,
+        "canberra_matched": 89.25996322168608,
+        "base_cfs": 89.13223515971191,
+        "perfect_gate_only_canberra": 97.9053232715415
+      },
+      "months_at_95": 0,
+      "paired": {
+        "sydney_frozen_minus_canberra_frozen": {
+          "delta_pp": -0.01686607359350584,
+          "month_wins": 0,
+          "95pct_contiguous_month_block": [
+            -0.03809084662164253,
+            -0.003782072678384907
+          ]
+        },
+        "sydney_matched_minus_canberra_matched": {
+          "delta_pp": 0.0022265499623595514,
+          "month_wins": 6,
+          "95pct_contiguous_month_block": [
+            -0.051289661680068904,
+            0.04596852430994335
+          ]
+        }
+      }
+    },
+    {
+      "branch": "original_test",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "official_all",
+      "months": 15,
+      "observed": 186912,
+      "score": {
+        "sydney_frozen": 91.63137422514359,
+        "canberra_frozen": 91.6330276755757,
+        "sydney_matched": 91.63780577492938,
+        "canberra_matched": 91.63871035554544,
+        "base_cfs": 91.63395369967672,
+        "perfect_gate_only_canberra": 92.00570399767297
+      },
+      "months_at_95": 0,
+      "paired": {
+        "sydney_frozen_minus_canberra_frozen": {
+          "delta_pp": -0.0016534504321242594,
+          "month_wins": 1,
+          "95pct_contiguous_month_block": [
+            -0.004674076452201348,
+            0.00011267181248892181
+          ]
+        },
+        "sydney_matched_minus_canberra_matched": {
+          "delta_pp": -0.0009045806160353702,
+          "month_wins": 7,
+          "95pct_contiguous_month_block": [
+            -0.003971351934590975,
+            0.0015431493250526523
+          ]
+        }
+      }
+    },
+    {
+      "branch": "original_test",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "available_sector_daylight",
+      "months": 15,
+      "observed": 9110,
+      "score": {
+        "sydney_frozen": 89.43394617087331,
+        "canberra_frozen": 89.43861772401588,
+        "sydney_matched": 89.53908282474622,
+        "canberra_matched": 89.5411500827766,
+        "base_cfs": 89.41778368658268,
+        "perfect_gate_only_canberra": 100.0
+      },
+      "months_at_95": 0,
+      "paired": {
+        "sydney_frozen_minus_canberra_frozen": {
+          "delta_pp": -0.0046715531425746805,
+          "month_wins": 2,
+          "95pct_contiguous_month_block": [
+            -0.03572130573167366,
+            0.024652697417283775
+          ]
+        },
+        "sydney_matched_minus_canberra_matched": {
+          "delta_pp": -0.002067258030390917,
+          "month_wins": 9,
+          "95pct_contiguous_month_block": [
+            -0.038682471449532345,
+            0.03372453832564613
+          ]
+        }
+      }
+    },
+    {
+      "branch": "original_test",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "sector_daylight",
+      "months": 15,
+      "observed": 9110,
+      "score": {
+        "sydney_frozen": 89.43394617087331,
+        "canberra_frozen": 89.43861772401588,
+        "sydney_matched": 89.53908282474622,
+        "canberra_matched": 89.5411500827766,
+        "base_cfs": 89.41778368658268,
+        "perfect_gate_only_canberra": 100.0
+      },
+      "months_at_95": 0,
+      "paired": {
+        "sydney_frozen_minus_canberra_frozen": {
+          "delta_pp": -0.0046715531425746805,
+          "month_wins": 2,
+          "95pct_contiguous_month_block": [
+            -0.03572130573167366,
+            0.024652697417283775
+          ]
+        },
+        "sydney_matched_minus_canberra_matched": {
+          "delta_pp": -0.002067258030390917,
+          "month_wins": 9,
+          "95pct_contiguous_month_block": [
+            -0.038682471449532345,
+            0.03372453832564613
+          ]
+        }
+      }
+    },
+    {
+      "branch": "original_test",
+      "clock": "local",
+      "product": "d1",
+      "scope": "official_all",
+      "months": 15,
+      "observed": 186408,
+      "score": {
+        "sydney_frozen": 91.43976401781568,
+        "canberra_frozen": 91.44026614291126,
+        "sydney_matched": 91.4657950039721,
+        "canberra_matched": 91.46486725054976,
+        "base_cfs": 91.42399586385456,
+        "perfect_gate_only_canberra": 91.60361129400857
+      },
+      "months_at_95": 0,
+      "paired": {
+        "sydney_frozen_minus_canberra_frozen": {
+          "delta_pp": -0.0005021250955782838,
+          "month_wins": 0,
+          "95pct_contiguous_month_block": [
+            -0.0012951121188156851,
+            0.0
+          ]
+        },
+        "sydney_matched_minus_canberra_matched": {
+          "delta_pp": 0.000927753422333429,
+          "month_wins": 9,
+          "95pct_contiguous_month_block": [
+            -0.0012509976316197207,
+            0.0034957592646889654
+          ]
+        }
+      }
+    },
+    {
+      "branch": "original_test",
+      "clock": "local",
+      "product": "d1",
+      "scope": "available_sector_daylight",
+      "months": 15,
+      "observed": 3117,
+      "score": {
+        "sydney_frozen": 88.83952855614295,
+        "canberra_frozen": 88.87817087080984,
+        "sydney_matched": 88.89653799941493,
+        "canberra_matched": 88.93467714963774,
+        "base_cfs": 88.93809872514497,
+        "perfect_gate_only_canberra": 100.0
+      },
+      "months_at_95": 0,
+      "paired": {
+        "sydney_frozen_minus_canberra_frozen": {
+          "delta_pp": -0.038642314666893184,
+          "month_wins": 0,
+          "95pct_contiguous_month_block": [
+            -0.08902627692856792,
+            0.0
+          ]
+        },
+        "sydney_matched_minus_canberra_matched": {
+          "delta_pp": -0.03813915022281833,
+          "month_wins": 7,
+          "95pct_contiguous_month_block": [
+            -0.14714068940452765,
+            0.07489915060332034
+          ]
+        }
+      }
+    },
+    {
+      "branch": "original_test",
+      "clock": "local",
+      "product": "d1",
+      "scope": "sector_daylight",
+      "months": 15,
+      "observed": 6264,
+      "score": {
+        "sydney_frozen": 88.5439859166886,
+        "canberra_frozen": 88.56030433343658,
+        "sydney_matched": 88.67143119558474,
+        "canberra_matched": 88.66103619296048,
+        "base_cfs": 88.58982767858261,
+        "perfect_gate_only_canberra": 94.0453657594649
+      },
+      "months_at_95": 0,
+      "paired": {
+        "sydney_frozen_minus_canberra_frozen": {
+          "delta_pp": -0.01631841674798314,
+          "month_wins": 0,
+          "95pct_contiguous_month_block": [
+            -0.0450645580435643,
+            0.0
+          ]
+        },
+        "sydney_matched_minus_canberra_matched": {
+          "delta_pp": 0.010395002624269978,
+          "month_wins": 8,
+          "95pct_contiguous_month_block": [
+            -0.035493809435744934,
+            0.05731137254252217
+          ]
+        }
+      }
+    },
+    {
+      "branch": "official_rolling",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "official_all",
+      "months": 15,
+      "observed": 32697,
+      "score": {
+        "sydney_frozen": 92.08505439736156,
+        "canberra_frozen": 92.08412200181424,
+        "sydney_matched": 92.10233874279692,
+        "canberra_matched": 92.09970367968576,
+        "base_cfs": 92.04768473366616,
+        "perfect_gate_only_canberra": 92.47190833445052
+      },
+      "months_at_95": 0,
+      "paired": {
+        "sydney_frozen_minus_canberra_frozen": {
+          "delta_pp": 0.0009323955473377055,
+          "month_wins": 4,
+          "95pct_contiguous_month_block": [
+            -0.002643520238593548,
+            0.004061146709445514
+          ]
+        },
+        "sydney_matched_minus_canberra_matched": {
+          "delta_pp": 0.002635063111139857,
+          "month_wins": 8,
+          "95pct_contiguous_month_block": [
+            -0.0011726912941242063,
+            0.0073181112551462014
+          ]
+        }
+      }
+    },
+    {
+      "branch": "official_rolling",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "available_sector_daylight",
+      "months": 15,
+      "observed": 1512,
+      "score": {
+        "sydney_frozen": 89.14637760269645,
+        "canberra_frozen": 89.11304802503332,
+        "sydney_matched": 89.2224055816341,
+        "canberra_matched": 89.13375435396925,
+        "base_cfs": 89.04507820802338,
+        "perfect_gate_only_canberra": 100.0
+      },
+      "months_at_95": 2,
+      "paired": {
+        "sydney_frozen_minus_canberra_frozen": {
+          "delta_pp": 0.03332957766313408,
+          "month_wins": 4,
+          "95pct_contiguous_month_block": [
+            -0.03501485884643974,
+            0.09882529376825934
+          ]
+        },
+        "sydney_matched_minus_canberra_matched": {
+          "delta_pp": 0.08865122766484129,
+          "month_wins": 10,
+          "95pct_contiguous_month_block": [
+            0.015084249406235983,
+            0.16667225686410822
+          ]
+        }
+      }
+    },
+    {
+      "branch": "official_rolling",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "sector_daylight",
+      "months": 15,
+      "observed": 1641,
+      "score": {
+        "sydney_frozen": 89.04442176258512,
+        "canberra_frozen": 89.01284863553425,
+        "sydney_matched": 89.11147834030936,
+        "canberra_matched": 89.02844327056003,
+        "base_cfs": 88.9448722950668,
+        "perfect_gate_only_canberra": 97.51466695394755
+      },
+      "months_at_95": 2,
+      "paired": {
+        "sydney_frozen_minus_canberra_frozen": {
+          "delta_pp": 0.03157312705085076,
+          "month_wins": 4,
+          "95pct_contiguous_month_block": [
+            -0.03455872461648255,
+            0.0955976395683526
+          ]
+        },
+        "sydney_matched_minus_canberra_matched": {
+          "delta_pp": 0.083035069749342,
+          "month_wins": 10,
+          "95pct_contiguous_month_block": [
+            0.013078261570008678,
+            0.15605458833838878
+          ]
+        }
+      }
+    },
+    {
+      "branch": "official_rolling",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "official_all",
+      "months": 15,
+      "observed": 32832,
+      "score": {
+        "sydney_frozen": 91.68996806180955,
+        "canberra_frozen": 91.69020974963324,
+        "sydney_matched": 91.7084828252934,
+        "canberra_matched": 91.7057845430214,
+        "base_cfs": 91.67198490085539,
+        "perfect_gate_only_canberra": 92.04811758518339
+      },
+      "months_at_95": 0,
+      "paired": {
+        "sydney_frozen_minus_canberra_frozen": {
+          "delta_pp": -0.00024168782370945034,
+          "month_wins": 1,
+          "95pct_contiguous_month_block": [
+            -0.0007290979836180137,
+            0.0002083818830698192
+          ]
+        },
+        "sydney_matched_minus_canberra_matched": {
+          "delta_pp": 0.0026982822720024537,
+          "month_wins": 5,
+          "95pct_contiguous_month_block": [
+            0.00014942981946385704,
+            0.005945721895416985
+          ]
+        }
+      }
+    },
+    {
+      "branch": "official_rolling",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "available_sector_daylight",
+      "months": 13,
+      "observed": 1414,
+      "score": {
+        "sydney_frozen": 88.85002188732493,
+        "canberra_frozen": 88.86044266977464,
+        "sydney_matched": 88.91369438846237,
+        "canberra_matched": 88.88963503509123,
+        "base_cfs": 88.87630356941403,
+        "perfect_gate_only_canberra": 100.0
+      },
+      "months_at_95": 1,
+      "paired": {
+        "sydney_frozen_minus_canberra_frozen": {
+          "delta_pp": -0.01042078244971597,
+          "month_wins": 1,
+          "95pct_contiguous_month_block": [
+            -0.03426082783160448,
+            0.014703326622776559
+          ]
+        },
+        "sydney_matched_minus_canberra_matched": {
+          "delta_pp": 0.0240593533711575,
+          "month_wins": 5,
+          "95pct_contiguous_month_block": [
+            -0.03710061282219542,
+            0.08107919281371356
+          ]
+        }
+      }
+    },
+    {
+      "branch": "official_rolling",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "sector_daylight",
+      "months": 13,
+      "observed": 1414,
+      "score": {
+        "sydney_frozen": 88.85002188732493,
+        "canberra_frozen": 88.86044266977464,
+        "sydney_matched": 88.91369438846237,
+        "canberra_matched": 88.88963503509123,
+        "base_cfs": 88.87630356941403,
+        "perfect_gate_only_canberra": 100.0
+      },
+      "months_at_95": 1,
+      "paired": {
+        "sydney_frozen_minus_canberra_frozen": {
+          "delta_pp": -0.01042078244971597,
+          "month_wins": 1,
+          "95pct_contiguous_month_block": [
+            -0.03426082783160448,
+            0.014703326622776559
+          ]
+        },
+        "sydney_matched_minus_canberra_matched": {
+          "delta_pp": 0.0240593533711575,
+          "month_wins": 5,
+          "95pct_contiguous_month_block": [
+            -0.03710061282219542,
+            0.08107919281371356
+          ]
+        }
+      }
+    },
+    {
+      "branch": "official_rolling",
+      "clock": "local",
+      "product": "d1",
+      "scope": "official_all",
+      "months": 15,
+      "observed": 31752,
+      "score": {
+        "sydney_frozen": 91.47842799646982,
+        "canberra_frozen": 91.47777817023312,
+        "sydney_matched": 91.48628761016053,
+        "canberra_matched": 91.48695700388296,
+        "base_cfs": 91.43774228095474,
+        "perfect_gate_only_canberra": 91.67417991932825
+      },
+      "months_at_95": 0,
+      "paired": {
+        "sydney_frozen_minus_canberra_frozen": {
+          "delta_pp": 0.0006498262366809134,
+          "month_wins": 2,
+          "95pct_contiguous_month_block": [
+            0.0,
+            0.0015595159767978354
+          ]
+        },
+        "sydney_matched_minus_canberra_matched": {
+          "delta_pp": -0.0006693937224506878,
+          "month_wins": 6,
+          "95pct_contiguous_month_block": [
+            -0.004567508671531518,
+            0.0019705686298834495
+          ]
+        }
+      }
+    },
+    {
+      "branch": "official_rolling",
+      "clock": "local",
+      "product": "d1",
+      "scope": "available_sector_daylight",
+      "months": 12,
+      "observed": 564,
+      "score": {
+        "sydney_frozen": 86.85443920968741,
+        "canberra_frozen": 86.81197044911461,
+        "sydney_matched": 86.69869424963066,
+        "canberra_matched": 86.76855632606123,
+        "base_cfs": 86.74904911217156,
+        "perfect_gate_only_canberra": 100.0
+      },
+      "months_at_95": 0,
+      "paired": {
+        "sydney_frozen_minus_canberra_frozen": {
+          "delta_pp": 0.04246876057278589,
+          "month_wins": 2,
+          "95pct_contiguous_month_block": [
+            0.0,
+            0.1132500281940957
+          ]
+        },
+        "sydney_matched_minus_canberra_matched": {
+          "delta_pp": -0.0698620764305602,
+          "month_wins": 6,
+          "95pct_contiguous_month_block": [
+            -0.24087955051547763,
+            0.09030916928911974
+          ]
+        }
+      }
+    },
+    {
+      "branch": "official_rolling",
+      "clock": "local",
+      "product": "d1",
+      "scope": "sector_daylight",
+      "months": 15,
+      "observed": 1002,
+      "score": {
+        "sydney_frozen": 87.47488111571374,
+        "canberra_frozen": 87.46579543481234,
+        "sydney_matched": 87.40246244705848,
+        "canberra_matched": 87.48891653344133,
+        "base_cfs": 87.34426218119899,
+        "perfect_gate_only_canberra": 94.93357599561001
+      },
+      "months_at_95": 0,
+      "paired": {
+        "sydney_frozen_minus_canberra_frozen": {
+          "delta_pp": 0.009085680901391887,
+          "month_wins": 2,
+          "95pct_contiguous_month_block": [
+            0.0,
+            0.023156170930188107
+          ]
+        },
+        "sydney_matched_minus_canberra_matched": {
+          "delta_pp": -0.08645408638283338,
+          "month_wins": 6,
+          "95pct_contiguous_month_block": [
+            -0.22893539403115423,
+            0.014509248416140015
+          ]
+        }
+      }
+    },
+    {
+      "branch": "delay_sensitivity",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "official_all",
+      "months": 15,
+      "observed": 32697,
+      "score": {
+        "sydney_frozen": 92.08024825281686,
+        "canberra_frozen": 92.0800568701947,
+        "sydney_matched": 92.0938325569114,
+        "canberra_matched": 92.09176820967096,
+        "base_cfs": 92.04768473366616,
+        "perfect_gate_only_canberra": 92.49888000265257
+      },
+      "months_at_95": 0,
+      "paired": {
+        "sydney_frozen_minus_canberra_frozen": {
+          "delta_pp": 0.00019138262215392387,
+          "month_wins": 4,
+          "95pct_contiguous_month_block": [
+            -0.001779969423606076,
+            0.0017491998752982832
+          ]
+        },
+        "sydney_matched_minus_canberra_matched": {
+          "delta_pp": 0.0020643472404401563,
+          "month_wins": 8,
+          "95pct_contiguous_month_block": [
+            -0.0007980679764661621,
+            0.00544216041864999
+          ]
+        }
+      }
+    },
+    {
+      "branch": "delay_sensitivity",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "available_sector_daylight",
+      "months": 15,
+      "observed": 1657,
+      "score": {
+        "sydney_frozen": 89.04205577693968,
+        "canberra_frozen": 89.01385195879993,
+        "sydney_matched": 89.07707720563822,
+        "canberra_matched": 89.02641845630424,
+        "base_cfs": 89.00749166827389,
+        "perfect_gate_only_canberra": 100.0
+      },
+      "months_at_95": 0,
+      "paired": {
+        "sydney_frozen_minus_canberra_frozen": {
+          "delta_pp": 0.028203818139738247,
+          "month_wins": 4,
+          "95pct_contiguous_month_block": [
+            -0.030317516650231368,
+            0.10181734179181963
+          ]
+        },
+        "sydney_matched_minus_canberra_matched": {
+          "delta_pp": 0.05065874933397367,
+          "month_wins": 8,
+          "95pct_contiguous_month_block": [
+            -0.018885519922857405,
+            0.12302282361919196
+          ]
+        }
+      }
+    },
+    {
+      "branch": "delay_sensitivity",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "sector_daylight",
+      "months": 15,
+      "observed": 1759,
+      "score": {
+        "sydney_frozen": 89.12925783298961,
+        "canberra_frozen": 89.10157551145585,
+        "sydney_matched": 89.16840125331835,
+        "canberra_matched": 89.1190719639802,
+        "base_cfs": 89.09372307145722,
+        "perfect_gate_only_canberra": 98.47131001077135
+      },
+      "months_at_95": 0,
+      "paired": {
+        "sydney_frozen_minus_canberra_frozen": {
+          "delta_pp": 0.027682321533751518,
+          "month_wins": 4,
+          "95pct_contiguous_month_block": [
+            -0.030719450352722787,
+            0.10139833902081913
+          ]
+        },
+        "sydney_matched_minus_canberra_matched": {
+          "delta_pp": 0.04932928933813704,
+          "month_wins": 8,
+          "95pct_contiguous_month_block": [
+            -0.018501711555930528,
+            0.12029268695030387
+          ]
+        }
+      }
+    },
+    {
+      "branch": "delay_sensitivity",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "official_all",
+      "months": 15,
+      "observed": 32832,
+      "score": {
+        "sydney_frozen": 91.68861511598696,
+        "canberra_frozen": 91.6895313667852,
+        "sydney_matched": 91.70634779136189,
+        "canberra_matched": 91.70586622422415,
+        "base_cfs": 91.67198490085539,
+        "perfect_gate_only_canberra": 92.04592975562893
+      },
+      "months_at_95": 0,
+      "paired": {
+        "sydney_frozen_minus_canberra_frozen": {
+          "delta_pp": -0.0009162507982504545,
+          "month_wins": 0,
+          "95pct_contiguous_month_block": [
+            -0.0021726285705142346,
+            0.0
+          ]
+        },
+        "sydney_matched_minus_canberra_matched": {
+          "delta_pp": 0.00048156713773816285,
+          "month_wins": 4,
+          "95pct_contiguous_month_block": [
+            -0.0031051909452306835,
+            0.004642340115804912
+          ]
+        }
+      }
+    },
+    {
+      "branch": "delay_sensitivity",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "available_sector_daylight",
+      "months": 13,
+      "observed": 1372,
+      "score": {
+        "sydney_frozen": 88.69117591410051,
+        "canberra_frozen": 88.72884550969852,
+        "sydney_matched": 88.72834373205657,
+        "canberra_matched": 88.76678603189507,
+        "base_cfs": 88.72381338665448,
+        "perfect_gate_only_canberra": 100.0
+      },
+      "months_at_95": 1,
+      "paired": {
+        "sydney_frozen_minus_canberra_frozen": {
+          "delta_pp": -0.03766959559800398,
+          "month_wins": 0,
+          "95pct_contiguous_month_block": [
+            -0.08774123919304865,
+            0.0
+          ]
+        },
+        "sydney_matched_minus_canberra_matched": {
+          "delta_pp": -0.03844229983850657,
+          "month_wins": 4,
+          "95pct_contiguous_month_block": [
+            -0.0992536112846022,
+            0.011558581403310033
+          ]
+        }
+      }
+    },
+    {
+      "branch": "delay_sensitivity",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "sector_daylight",
+      "months": 13,
+      "observed": 1372,
+      "score": {
+        "sydney_frozen": 88.69117591410051,
+        "canberra_frozen": 88.72884550969852,
+        "sydney_matched": 88.72834373205657,
+        "canberra_matched": 88.76678603189507,
+        "base_cfs": 88.72381338665448,
+        "perfect_gate_only_canberra": 100.0
+      },
+      "months_at_95": 1,
+      "paired": {
+        "sydney_frozen_minus_canberra_frozen": {
+          "delta_pp": -0.03766959559800398,
+          "month_wins": 0,
+          "95pct_contiguous_month_block": [
+            -0.08774123919304865,
+            0.0
+          ]
+        },
+        "sydney_matched_minus_canberra_matched": {
+          "delta_pp": -0.03844229983850657,
+          "month_wins": 4,
+          "95pct_contiguous_month_block": [
+            -0.0992536112846022,
+            0.011558581403310033
+          ]
+        }
+      }
+    },
+    {
+      "branch": "delay_sensitivity",
+      "clock": "local",
+      "product": "d1",
+      "scope": "official_all",
+      "months": 15,
+      "observed": 31752,
+      "score": {
+        "sydney_frozen": 91.46901517973818,
+        "canberra_frozen": 91.4657634534132,
+        "sydney_matched": 91.4597528899921,
+        "canberra_matched": 91.45339226984791,
+        "base_cfs": 91.43774228095474,
+        "perfect_gate_only_canberra": 91.97353968650825
+      },
+      "months_at_95": 0,
+      "paired": {
+        "sydney_frozen_minus_canberra_frozen": {
+          "delta_pp": 0.0032517263249748868,
+          "month_wins": 2,
+          "95pct_contiguous_month_block": [
+            -0.0012587939022182582,
+            0.010134118171855751
+          ]
+        },
+        "sydney_matched_minus_canberra_matched": {
+          "delta_pp": 0.006360620144189018,
+          "month_wins": 10,
+          "95pct_contiguous_month_block": [
+            0.0004169859682290423,
+            0.014638361529690976
+          ]
+        }
+      }
+    },
+    {
+      "branch": "delay_sensitivity",
+      "clock": "local",
+      "product": "d1",
+      "scope": "available_sector_daylight",
+      "months": 15,
+      "observed": 1383,
+      "score": {
+        "sydney_frozen": 87.141631770999,
+        "canberra_frozen": 87.12392707613189,
+        "sydney_matched": 86.99313504768544,
+        "canberra_matched": 86.9875141310997,
+        "base_cfs": 87.09760451593478,
+        "perfect_gate_only_canberra": 100.0
+      },
+      "months_at_95": 0,
+      "paired": {
+        "sydney_frozen_minus_canberra_frozen": {
+          "delta_pp": 0.017704694867083502,
+          "month_wins": 2,
+          "95pct_contiguous_month_block": [
+            -0.007874780471108995,
+            0.057449220258392115
+          ]
+        },
+        "sydney_matched_minus_canberra_matched": {
+          "delta_pp": 0.005620916585736306,
+          "month_wins": 10,
+          "95pct_contiguous_month_block": [
+            -0.15972915174652372,
+            0.11444461354210204
+          ]
+        }
+      }
+    },
+    {
+      "branch": "delay_sensitivity",
+      "clock": "local",
+      "product": "d1",
+      "scope": "sector_daylight",
+      "months": 15,
+      "observed": 1383,
+      "score": {
+        "sydney_frozen": 87.141631770999,
+        "canberra_frozen": 87.12392707613189,
+        "sydney_matched": 86.99313504768544,
+        "canberra_matched": 86.9875141310997,
+        "base_cfs": 87.09760451593478,
+        "perfect_gate_only_canberra": 100.0
+      },
+      "months_at_95": 0,
+      "paired": {
+        "sydney_frozen_minus_canberra_frozen": {
+          "delta_pp": 0.017704694867083502,
+          "month_wins": 2,
+          "95pct_contiguous_month_block": [
+            -0.007874780471108995,
+            0.057449220258392115
+          ]
+        },
+        "sydney_matched_minus_canberra_matched": {
+          "delta_pp": 0.005620916585736306,
+          "month_wins": 10,
+          "95pct_contiguous_month_block": [
+            -0.15972915174652372,
+            0.11444461354210204
+          ]
+        }
+      }
+    }
+  ]
+}

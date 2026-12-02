@@ -134,6 +134,82 @@ def polar_source_hashes(root):
             "radar_registration": digest(root / "inputs/registrations/radar.md")}
 
 
+def sydney_weather_replays(root, titles):
+    run = root/"evidence/sydney_taf"
+    selection = run/"selection.json"
+    if not selection.is_file():
+        return
+    verification = root/"references/sydney_taf"
+    weather = root/"inputs/weather/YSSY_TAF"
+    source = root/"source/sydney_taf"
+    incumbent = root/"evidence/canberra_taf"
+    registration = digest(root/"inputs/registrations/sydney_taf.json")
+    seal = digest(selection)
+    manifest = json.loads((weather/"source.json").read_text())
+    bindings = {key: digest(path) for key, path in {
+        "sydney_manifest": weather/"source.json",
+        "sydney_native_checks": verification/"native_checks.json",
+        "sydney_data": weather/"sydney_taf.npz",
+        "sydney_raw": weather/manifest["raw_file"],
+        "sydney_ledger": weather/"taf_source_rows.jsonl",
+        "sydney_merged_receipt": weather/"yssy_collection_receipt.json",
+        "sydney_decoder": source/"aus_taf_stations.py",
+        "sydney_code": source/"conditional_sydney.py",
+        "taf_code": source/"gefcom_ir4.py",
+        "sydney_incumbent_selection": incumbent/"selection.json",
+    }.items()}
+    bindings.update(sydney_registration=registration, taf_registration=registration)
+    paired = json.loads((verification/"sydney_paired.json").read_text())
+    choices = json.loads(selection.read_text())
+    expected = {f"{clock}/gefcom_task_{task:02d}/{product}/frozen.json"
+                for clock, product in titles for task in range(1,16)}
+    if (set(choices) != expected or paired["checked_cases"] != len(expected)*3
+            or len(paired["cases"]) != len(expected)*3 or not paired["all_new_predictions_exact_off_gate"]
+            or paired["same_spec_control_model_sha256_exact"] != len(expected)
+            or paired["sydney_selection_sha256"] != seal
+            or paired["previous_canberra_selection_sha256"] != bindings["sydney_incumbent_selection"]
+            or paired["registration_sha256"] != registration
+            or paired["paired_station_month_csv_sha256"] != digest(verification/"sydney_paired_station_months.csv")):
+        raise ValueError("Incomplete condition-gated Sydney replay or paired Canberra verification")
+    for path, checksum in choices.items():
+        clock, group, horizon, _ = path.split("/")
+        task = int(group.rsplit("_",1)[1])
+        freeze = run/path
+        config = json.loads(freeze.read_text())
+        prior_config = incumbent/path
+        prior = json.loads(prior_config.read_text())
+        validation = freeze.parent/"validation_candidates.csv"
+        if (digest(freeze) != checksum or digest(validation) != config["validation_sha256"]
+                or not config["refitted_canberra_trees_and_predictions_exact"]
+                or config["inputs"]["sydney_paired_canberra_freeze"] != digest(prior_config)
+                or config["models"]["sydney_yscb_control.joblib"] != prior["models"]["taf_at_station.joblib"]
+                or any(config["inputs"][name] != value for name,value in bindings.items())
+                or any(digest(freeze.parent/name) != value for name,value in config["models"].items())):
+            raise ValueError(f"Unmatched source or frozen Canberra control in {freeze.parent}")
+        with validation.open() as f:
+            chosen, = [row for row in csv.DictReader(f) if float(row["weight"]) == config["sydney_weight"]]
+        for branch, case, label, minutes in (
+            ("", "original_test", "任务测试段", 60),
+            ("official_rolling", "official_rolling", "原赛逐月", 60),
+            ("delay_sensitivity", "delay_sensitivity", "原赛逐月延迟180分钟", 180),
+        ):
+            folder = run/clock/branch/group/horizon
+            authority = incumbent/clock/branch/group/horizon
+            checked = paired["cases"][f"{case}/{clock}/{horizon}/{task}"]
+            audit = json.loads((folder/"band_audit.json").read_text())
+            result = json.loads((folder/"test.json").read_text())
+            if (result["selection_sha256"] != seal or result["registration_sha256"] != registration
+                    or audit["sydney_delay_minutes"] != minutes or audit["taf_buffer_minutes"] != minutes
+                    or audit["interval_receipt_delay_hours"] != 12 or not audit["taf_sources_replayed"]
+                    or not audit["sydney_nongated_forecast_exact_match"] or not audit["sydney_recomputed_gate"]
+                    or audit["sydney_gated_observed"] != checked["gate_rows"]
+                    or checked["forecast_output_sha256"] != digest(folder/"test_predictions.csv.gz")
+                    or checked["prior_forecast_sha256"] != digest(authority/"test_predictions.csv.gz")):
+                raise ValueError(f"Unreadable Sydney and Canberra matched forecast in {folder}")
+            yield ("悉尼来流条件"+titles[clock,horizon]+label,"GEFCom2014",task,horizon,folder,
+                   config["candidate"],(float(chosen["mae_accuracy"]),float(chosen["rmse_accuracy"])))
+
+
 def main(root,public=None):
     details, monthly, files, groups = [], [], {}, {}
     order={"near":"1", "4h":"2", "d1":"3"}
@@ -852,6 +928,8 @@ def main(root,public=None):
                     raise ValueError(f"Forecast coverage or paired times are invalid in {folder}")
                 record(label+titles[clock,horizon]+name,"GEFCom2014",int(group.rsplit("_",1)[1]),horizon,
                        folder,cfg["candidate"],(cfg["mae_accuracy"],cfg["rmse_accuracy"]))
+    for replay in sydney_weather_replays(root, titles):
+        record(*replay)
     for variant, label, archive_name, prefix, member_key, member_count in (
         ("jma_eps1", "日本月集合", "canberra_jma_eps.npz", "eps", "ensemble_members", 50),
         ("jma_epsw", "日本周集合", "canberra_epsw.npz", "epsw", "sampled_members", 11),
@@ -953,7 +1031,7 @@ def main(root,public=None):
         if clocks:
             write_csv(public/"GEFCom原赛天气发布时间对照.csv",clocks)
         write_csv(public/"验收汇总.csv",summary)
-        by_contest=[r for r in monthly if r["数据集"]=="GEFCom2014" and (r["切分或复核"].startswith(("NOAA多周期短波","近红外云图","可见光云图","扩展可见光云图","CFS短波窗口","CFS长波水汽","堪培拉机场预报","日本月集合","日本周集合"))
+        by_contest=[r for r in monthly if r["数据集"]=="GEFCom2014" and (r["切分或复核"].startswith(("NOAA多周期短波","近红外云图","可见光云图","扩展可见光云图","CFS短波窗口","CFS长波水汽","堪培拉机场预报","悉尼来流条件","日本月集合","日本周集合"))
                     and "原赛逐月" in r["切分或复核"] or r["切分或复核"] in
                     ("原赛逐月外推","公开站点坐标第4小时原赛逐月","公开站点坐标UTC日前原赛逐月","公开站点坐标当地日前原赛逐月","日本业务预报原赛逐月","卫星云图原赛逐月","PPT历史窗口原赛逐月","原始雷达回波原赛逐月","双雷达逐扫描面积原赛逐月","东澳当地零点原赛逐月","东澳当地零点多周期原赛逐月","UTC六小时更新业务预报原赛逐月","东澳当地六小时更新预报原赛逐月"))]
         by_stanford=[r for r in monthly if r["数据集"]=="SKIPP’D" and r["任务或年份"]==2019 and

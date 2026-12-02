@@ -1,0 +1,61 @@
+--- a/open_solar/gefcom_ir4.py
++++ b/open_solar/gefcom_ir4.py
+@@ -22,0 +23 @@
++from . import conditional_sydney as sydney_gate
+@@ -76 +77 @@
+-def predict(args, sites, sources, mode, rel, meter, task, zone, name, frozen, references, taf=None):
++def predict(args, sites, sources, mode, rel, meter, task, zone, name, frozen, references, taf=None, sydney=None, incumbent_taf=None):
+@@ -85 +85,0 @@
+-    new = civil_weather_model.ensemble(folder,frozen,x,r)
+@@ -88,3 +88,8 @@
+-    for label, feature in (("proxy_prediction",f"comparable_without_{channel}"),
+-                           ("point_prediction",f"{channel}_at_station")):
+-        meta[label] = model_prediction(joblib.load(folder/(feature+".joblib")),x,r)
++    if sydney:
++        old_taf_export = sydney.incumbent/zone/branch/rel/"test_predictions.csv.gz"
++        new = sydney_gate.predict(folder,frozen,incumbent_taf,meta,x,r,old_taf_export,sites[0].capacity)
++    else:
++        new = civil_weather_model.ensemble(folder,frozen,x,r)
++        for label, feature in (("proxy_prediction",f"comparable_without_{channel}"),
++                               ("point_prediction",f"{channel}_at_station")):
++            meta[label] = model_prediction(joblib.load(folder/(feature+".joblib")),x,r)
+@@ -118,0 +124,2 @@
++            if sydney:
++                extra.update(sydney.audit_pair(frame,issue,minutes))
+@@ -172,0 +180 @@
++    sydney = None
+@@ -194,0 +203,7 @@
++            if args.sydney_weather:
++                sydney = sydney_gate.Sydney(args.sydney_weather,args.sydney_registration,args.sydney_proof,args.sydney_incumbent)
++                registered=sydney.config["forecast_clocks"]
++                if (registered["main_taf_delay_minutes"]!=airport_taf.MAIN_DELAY
++                        or registered["sensitivity_taf_delay_minutes"]!=airport_taf.SENSITIVITY_DELAY
++                        or registered["shortwave_interval_delay_hours"]!=args.delay_hours):
++                    raise ValueError("Sydney replay clocks differ from registration")
+@@ -215,0 +231,7 @@
++            previous_canberra=sydney.previous(zone,rel) if sydney else None
++            if previous_canberra:
++                previous_signature=previous_canberra[1]["inputs"]
++                if any(previous_signature[k]!=value for k,value in signed.items() if k not in {"taf_code","taf_registration"}):
++                    raise ValueError("Earlier Canberra core input receipt differs")
++                signed.update(sydney.signatures)
++                signed["sydney_paired_canberra_freeze"]=file_hash(previous_canberra[0]/"frozen.json")
+@@ -230,0 +253,2 @@
++                        if sydney:
++                            fitted=sydney.inputs(fitted,minutes)
+@@ -253 +277,4 @@
+-                fit(folder,sources,name,references,signed,channel)
++                if sydney:
++                    sydney_gate.fit(folder,sources,name,references,signed,sydney,previous_canberra)
++                else:
++                    fit(folder,sources,name,references,signed,channel)
+@@ -263 +290 @@
+-            predict(args,sites,sources,args.phase,rel,meter,task,zone,name,config,references,taf)
++            predict(args,sites,sources,args.phase,rel,meter,task,zone,name,config,references,taf,sydney,previous_canberra)
+@@ -281,0 +309,2 @@
++    for name in ("weather","registration","proof","incumbent"):
++        p.add_argument("--sydney-"+name,type=Path)
+@@ -296,0 +326,3 @@
++    if args.sydney_weather and (not args.canberra_taf or
++            not all((args.sydney_registration,args.sydney_proof,args.sydney_incumbent))):
++        p.error("Sydney conditions require the verified Canberra and Sydney archives")
