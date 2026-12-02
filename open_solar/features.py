@@ -50,8 +50,9 @@ def finite_or(a, fallback):
 
 
 class Inputs:
-    def __init__(self, site):
+    def __init__(self, site, peers=()):
         self.s = site
+        self.peers = tuple(p for p in peers if p.zone != site.zone)
         self.unix = utc_seconds(site.time)
         self.p = site.power
         self.clear = site.solar[:, 4]
@@ -105,6 +106,12 @@ class Inputs:
             profile = np.nanmedian(scaled, axis=1)
             f["recent3"] = np.nanmean(scaled[:, :3], axis=1)
             f["slot_std"] = np.nanstd(scaled, axis=1)
+            ordered = np.sort(scaled, axis=1)
+            quantile = .8*np.maximum(np.isfinite(scaled).sum(axis=1)-1, 0)
+            lower = np.floor(quantile).astype(int)
+            upper = np.ceil(quantile).astype(int)
+            rows = np.arange(len(quantile))
+            f["slot_q80"] = ordered[rows,lower] + (quantile-lower)*(ordered[rows,upper]-ordered[rows,lower])
         reference = finite_or(profile, clear)
         recent = finite_or(f["recent3"], reference)
         ratio_now = p[last]/np.maximum(self.clear[last], .04)
@@ -130,6 +137,7 @@ class Inputs:
         if site.minute_features is not None:
             baseline["minute_persistence"] = finite_or(f["smart_minute"], smart)
         vintage = np.full(len(ix), -1, dtype=np.int64)
+        regional_vintage = np.full(len(ix), -1, dtype=np.int64)
         if site.ecmwf is not None:
             target_cycle = tx//DAY
             cycle = np.minimum(target_cycle, ix//DAY)
@@ -155,6 +163,13 @@ class Inputs:
             bias = p[last]-self.clear[last]*np.clip(past_fraction/.76, .02, 1.20)
             f["wx_last_pv_error"] = bias
             baseline["weather_bias"] = finite_or(expected + bias*np.exp(-lead/3), recent)
+            for peer in self.peers:
+                prefix = f"peer{peer.zone}_"
+                f[prefix+"latest"] = peer.power[last]
+                f[prefix+"ramp"] = peer.power[last]-peer.power[last-1]
+                f[prefix+"clear_ratio"] = peer.power[last]/np.maximum(peer.solar[last, 4],.04)
+                f["wx_"+prefix+"flux"] = peer.ecmwf[wrow, 8]
+                f["wx_"+prefix+"cloud"] = peer.ecmwf[wrow, 4]
         elif site.gfs is not None:
             w, vintage = site.gfs.lookup(ix, tx)
             for j, k in enumerate(GFS_COLS):
@@ -166,12 +181,38 @@ class Inputs:
             cloud = np.clip(w[:, 1]/100, 0, 1)
             expected = clear*(.60*np.clip(fraction/.76,.05,1.15) + .40*(1-.73*cloud**2))
             baseline["weather_physics"] = finite_or(expected, recent)
+        if site.hrrr is not None:
+            local, regional_vintage = site.hrrr.interpolated(ix, tx, site.step)
+            for j, k in enumerate(site.hrrr.columns):
+                f["wx_regional_"+k] = local[:, j]
+            for hours in (-2, -1, 1, 2):
+                adjacent, _ = site.hrrr.interpolated(ix, tx+hours*3600, site.step)
+                f[f"wx_adj_cloud{hours}"] = adjacent[:, 1]
+                f[f"wx_adj_low{hours}"] = adjacent[:, 4]
+            fraction = np.clip(local[:, 1]/100, 0, 1)
+            transmission = 1-.75*fraction**2.4
+            f["wx_regional_transmission"] = transmission
+            f["wx_regional_age_h"] = np.where(regional_vintage>=0, (ix-regional_vintage)/3600, np.nan)
+            ref = finite_or(f["slot_q80"], recent)
+            baseline["regional_cloud"] = finite_or(ref*transmission, recent)
+            # Compare the same lead and slot on previous days, using those days' own archived cycles.
+            change = []
+            for back in range(3):
+                days = lookback+back
+                past, _ = site.hrrr.interpolated(ix-days*DAY, tx-days*DAY, site.step)
+                past_fraction = np.clip(past[:,1]/100, 0, 1)
+                change.append(scaled[:,back] + ref*(transmission-(1-.75*past_fraction**2.4)))
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", RuntimeWarning)
+                baseline["regional_change"] = finite_or(np.nanmedian(change, axis=0), recent)
+            f["wx_regional_change"] = baseline["regional_change"]
         if np.any(vintage>ix):
             raise AssertionError("Forecast vintage after issue")
         if "weather_physics" in baseline:
             f["wx_physics"] = baseline["weather_physics"]
         meta = pd.DataFrame({"zone": site.zone, "issue_utc": ix, "target_start_utc": tx,
-                             "history_end_utc": ix, "weather_cycle_utc": vintage, "step": offsets+1,
+                             "history_end_utc": ix, "weather_cycle_utc": vintage,
+                             "regional_cycle_utc": regional_vintage, "step": offsets+1,
                              "month": np.asarray(site.time.year)[target]*100+np.asarray(site.time.month)[target],
                              "truth": p[target]})
         predictors = pd.DataFrame(f, dtype=np.float32)

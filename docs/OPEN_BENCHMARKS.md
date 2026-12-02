@@ -1,0 +1,110 @@
+# GEFCom2014 光伏与 Stanford SKIPP’D 回测
+
+本目录按预测发布时间回放电站功率，输出逐点预测、逐站逐月精度、模型配置与原始真值复核结果。国网 12 卡程序有独立入口。
+
+## 数据与评分
+
+| 数据 | 输入和时间约定 | 短临 | 第 4 小时 | 日前 |
+|---|---|---|---|---|
+| SKIPP’D | 30 kW 屋顶电站。当地功率分钟记录表示从该分钟开始的平均值，连续 15 条生成一个标签 | 输出 1 点 | 输出 16 点，评第 13–16 点 | 当地前日 23:45 起报，次日零时开始输出 288 点，评前 96 点 |
+| GEFCom2014 Solar | 三个匿名区域的归一化功率，小时记录按区间结束时刻处理。15 个逐渐延长的任务各自按时间切分 | 按原始分辨率输出 1 小时 | 输出 4 个小时值，评第 4 个 | 前日 23:00 UTC 起报，次日 00:00 UTC 开始输出 72 个小时值，评前 24 个 |
+
+在每站每个目标月计算 `100 × (1 − MAE / 装机容量)` 和 `100 × (1 − RMSE / 装机容量)`，先对有观测的月份等权，再对站点等权。GEFCom 各任务分别评分，报告另列 15 个任务的均值。短临门槛为 MAE 准确率 97% 且 RMSE 准确率 96%，第 4 小时和日前的 RMSE 准确率门槛均为 95%。GEFCom 附报小时 MAE 97% 对照。其逐小时功率不能验证 15 分钟误差。
+
+每个任务使用时间顺序 60% / 10% / 30%。SKIPP’D 主实验以 2019 自然年确定切分边界，实测最后一个完整区间从当地 10 月 27 日 08:45 开始。缺少真值的时段仍出预测，逐月列明计划和有效评分点。另做只在实际观测区间划分的敏感性实验。晴空曲线的电站参数在训练段校准，模型和混合权重在验证段选定，独立命令导出测试预测。
+
+GEFCom 的天气只读 12 个预报变量。单次 00 UTC 预报只覆盖当日 24 小时，跨天时复用起报前已知的气象曲线作为历史参考。竞赛文件提供模式起报时刻，实际到站时刻缺失，按竞赛零时周期可用的约定回放。Stanford 气象使用原始 GFS 和 HRRR 同一个起报周期内的预报值。按模式起报后分别延迟 6 小时和 4 小时可用来模拟传输。导出文件保留起报时间、历史功率截止时间、气象周期、目标区间、预测、实测以及评分标记。SKIPP’D 的夜间待机功率保留实测值。
+
+## 准备环境与公开数据
+
+核心运行依赖在 `open_solar/requirements.txt`。以下命令使用 Linux、Python 3.11 或 3.12，所用模型为 CPU 梯度提升树和 CatBoost。天气下载另需 `requests` 和 `blosc`，已在同一依赖文件中列出。
+
+~~~bash
+python -m pip install -r open_solar/requirements.txt
+DATA="$PWD/data/public"
+WEATHER="$PWD/data/weather"
+RUN="$PWD/runs/public-solar"
+mkdir -p "$DATA/gefcom2014_solar" "$DATA/skippd/raw_pv" "$WEATHER/GFS" "$RUN/catalogs"
+~~~
+
+将比赛论文补充材料中的 `GEFCom2014 Data/GEFCom2014-S_V2.zip` 解压到 `$DATA/gefcom2014_solar`。目录应包含 `Solar/Task 1/train1.csv` 和 `Solar/Solution to Task 15/Solution to Task 15.csv`。子压缩包的 SHA-256 为 `2265b8df7604ab48a14e215045516c309998ac45db7d9464ca62cffc98269797`。[比赛论文与数据附件](https://doi.org/10.1016/j.ijforecast.2016.02.001)
+
+以下命令获取 2019 功率、逐个起报周期的 GFS 预报与 Stanford 附近的 HRRR 云量、气温。HRRR 默认日期覆盖 2018-12-30 至 2019-12-31，保留单个周期缓存和格点坐标。[Stanford 原始功率](https://purl.stanford.edu/jj716hx9049) · [作者发布的 GFS 数据](https://huggingface.co/datasets/skyimagenet/SKIPPD) · [HRRR 档案](https://mesowest.utah.edu/html/hrrr/)
+
+~~~bash
+curl -fL --retry 3 https://stacks.stanford.edu/file/druid:jj716hx9049/2019_pv_raw.csv \
+  -o "$DATA/skippd/raw_pv/2019_pv_raw.csv"
+REV=0bace3791604e6dbdd46e9f8e3f110e0d41b5aed
+for part in train test; do
+  file="$part-00000-of-00001.parquet"
+  curl -fL --retry 3 "https://huggingface.co/datasets/skyimagenet/SKIPPD/resolve/$REV/GFS/$file" -o "$WEATHER/GFS/$file"
+done
+python -m open_solar.hrrr --output "$WEATHER/HRRR" --jobs 12
+~~~
+
+## 训练、冻结与独立复算
+
+先运行增强模型。两个数据集的运行目录共用，任务和站点数据按各自的时间边界处理。
+
+~~~bash
+python -m open_solar.run --dataset gefcom --tasks 1-15 --phase fit --extended --catboost \
+  --data "$DATA" --run "$RUN/regional" --jobs 3 --threads 3
+python -m open_solar.run --dataset skippd --phase fit --extended --catboost \
+  --data "$DATA" --weather "$WEATHER/GFS" --regional "$WEATHER/HRRR/stanford_hrrr.csv.gz" \
+  --run "$RUN/regional" --threads 3
+python -m open_solar.release catalog --variant regional --run "$RUN/regional" > "$RUN/catalogs/regional.json"
+python -m open_solar.release freeze --coverage calendar --catalogs "$RUN/catalogs/regional.json" \
+  --output "$RUN/selection_calendar.json"
+python -m open_solar.release score --manifest "$RUN/selection_calendar.json" --variant regional \
+  --run "$RUN/regional" --data "$DATA" --weather "$WEATHER/GFS" \
+  --regional "$WEATHER/HRRR/stanford_hrrr.csv.gz" --jobs 3 --threads 3
+~~~
+
+复现同时比较两轮的实验时，在冻结之前加跑经典版本。用 `git worktree add --detach ../hetao-classic f190283` 取出经典版，复制本版的 `open_solar/release.py` 和 `open_solar/audit.py` 到其同名目录。在该工作目录下用 `--phase fit --extended` 分别训练两数据集，名称设为 `classic`，SKIPP’D 传入 `--weather`。经典版模型输入为其对应版本的三个核心源文件。将两个 catalog 路径同时传给 freeze（经典版在前），再各自在训练时的代码目录用相同 manifest 和对应 variant 执行 score。评分会校验输入、特征代码和模型权重的摘要。复算既可在增强模型运行内自动完成，也可通过 `python -m open_solar.audit --data "$DATA" --run "$RUN/regional" --dataset skippd --product d1` 单独运行。
+
+`--phase baseline` 输出持续性、上一日曲线、最近功率和晴空修正等验证基准。`--coverage available` 在 SKIPP’D 上独立按有观测的时间跨度重做训练、验证和测试。其 catalog 单独用 `--coverage available` 冻结。每个 `frozen.json` 记录训练版本、候选得分、最终权重及文件摘要。
+
+## 外推与多年数据
+
+`python -m open_solar.official_month --data "$DATA" --manifest "$RUN/selection_calendar.json" --run "$RUN/regional" --output "$RUN/official_june"` 使用与任务 15 冻结记录一致的训练代码和模型，在官方单独发布的 2014 年 6 月逐次起报。模拟电站能获得起报前已结束的六月观测，模型参数固定。用官方真值文件独立复算三项小时精度。
+
+`open_solar.multiyear` 用更早年份的相近季节和历史气象再做日前实验。另从 Stanford 下载 [2017 年功率](https://purl.stanford.edu/sm043zf7254) 和 [2018 年功率](https://purl.stanford.edu/fb002mq9407)，放入 `$DATA/skippd/raw_pv`。用 `open_solar.hrrr --from-date 2018-06-01 --through 2018-12-29` 生成更早的临近预报（与主程序相同，使用 `python -m` 执行）。将两个不重叠时段的 HRRR CSV 按行合并并保留一个表头。按两个目标年独立选模，先同时封存两个选择，再分别外推。重复且缺少时钟标记的当地秋季小时按缺测记录。
+
+~~~bash
+printf '%s\n' '2018 和 2019 各按自然年切分并独立训练，冻结两年模型后再评分。' > "$RUN/registration.md"
+for yr in 2018 2019; do
+  python -m open_solar.multiyear --phase fit --year "$yr" --output "$RUN/multiyear" \
+    --data "$DATA" --weather "$WEATHER/GFS" --regional "$WEATHER/regional_2018_2019.csv.gz" \
+    --registration "$RUN/registration.md"
+done
+python -m open_solar.multiyear --phase seal --output "$RUN/multiyear"
+for yr in 2018 2019; do
+  python -m open_solar.multiyear --phase test --year "$yr" --output "$RUN/multiyear" \
+    --data "$DATA" --weather "$WEATHER/GFS" --regional "$WEATHER/regional_2018_2019.csv.gz" \
+    --registration "$RUN/registration.md"
+done
+~~~
+
+本轮汇总使用 `open_solar.report`。输入目录按 `selection_calendar.json`、`selection_available.json` 和 `evidence/<variant>/<任务>/<时域>/` 组织，可选 `evidence/official_june` 和 `evidence/multiyear`。它重新校验冻结记录和模型摘要，生成验收汇总、逐任务与逐站逐月 CSV，并为预测和证据文件计算 SHA-256。
+
+~~~bash
+python -m unittest discover -s tests -p test_open_solar.py -v
+~~~
+
+## 区域辐射追加回测
+
+`open_solar.irradiance` 从 NOAA 公开 GRIB2 索引找到地面向下短波辐射，只取该字段的字节范围。程序检查起报日期、时效、格点、物理单位和数据完整性，保存每条原始消息摘要、站点值与周围 9×9 格平均值、标准差。固定取每日 00 UTC、F12 至 F32 的偶数时效。`open_solar.flux_model` 在同一已发布周期内插值，比较辐射修正与已经冻结的 2019 日前模型。[NOAA HRRR 原始档案](https://registry.opendata.aws/noaa-hrrr-pds/)
+
+~~~bash
+python -m pip install eccodes
+python -m open_solar.irradiance --output "$WEATHER/HRRR_shortwave" --jobs 6
+printf '%s\n' '2019 自然年 6∶1∶3，冻结验证选择后进行区域辐射追加测试。' > "$RUN/shortwave-registration.md"
+for phase in fit test; do
+  python -m open_solar.flux_model --phase "$phase" --data "$DATA" --weather "$WEATHER/GFS" \
+    --regional "$WEATHER/HRRR/stanford_hrrr.csv.gz" --flux "$WEATHER/HRRR_shortwave/stanford_shortwave.csv" \
+    --incumbent "$RUN/regional/skippd_2019/d1" --output "$RUN/shortwave" \
+    --registration "$RUN/shortwave-registration.md"
+done
+~~~
+
+附加试验占用同一 2019 测试时期，报告保留首轮冻结结果与追加实验的时间顺序。

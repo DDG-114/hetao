@@ -45,7 +45,7 @@ class GFS:
     def lookup(self, issue_time, target_start):
         valid_hour_end = (target_start // 3600 + 1) * 3600
         last = np.searchsorted(self.cycles, issue_time - self.latency, side="right") - 1
-        out = np.full((len(last), len(GFS_COLS)), np.nan, np.float32)
+        out = np.full((len(last), self.data.shape[2]), np.nan, np.float32)
         vintage = np.full(len(last), -1, np.int64)
         # An older cycle can fill an isolated missing forecast from a newer cycle.
         for back in range(6):
@@ -60,8 +60,30 @@ class GFS:
             out[ids] = values[good]
             vintage[ids] = self.cycles[safe[ids]]
         if np.any((vintage >= 0) & (vintage + self.latency > issue_time)):
-            raise AssertionError("GFS availability violation")
+            raise AssertionError("Weather cycle availability violation")
         return out, vintage
+
+
+class HRRR(GFS):
+    """Regional forecast cycles. Reserve four hours from initialization for model delivery."""
+    def __init__(self, file, latency_hours=4):
+        d = pd.read_csv(file)
+        self.columns = [f"{v}_{s}" for v in ("tcdc", "lcdc", "hcdc", "temperature")
+                        for s in ("point", "area_mean", "area_sd")]
+        if d.duplicated(["cycle_utc", "lead_h"]).any():
+            raise ValueError("Duplicate HRRR vintage")
+        self.cycles, rows = np.unique(d.cycle_utc.to_numpy(np.int64), return_inverse=True)
+        leads = d.lead_h.to_numpy(int)
+        self.data = np.full((len(self.cycles), int(leads.max())+1, len(self.columns)), np.nan, np.float32)
+        self.data[rows, leads] = d[self.columns].to_numpy(np.float32)
+        self.latency = latency_hours*3600
+
+    def interpolated(self, issue_time, target_start, step):
+        right, vintage = self.lookup(issue_time, target_start)
+        left, previous = self.lookup(issue_time, target_start-3600)
+        fraction = ((target_start%3600 + step/2)/3600)[:, None]
+        both = ((previous==vintage) & (vintage>=0))[:, None] & np.isfinite(left)
+        return np.where(both, left*(1-fraction)+right*fraction, right), vintage
 
 
 def sun_position(index, step, latitude, longitude):
@@ -143,6 +165,7 @@ class Site:
     ecmwf: np.ndarray | None = None
     gfs: GFS | None = None
     minute_features: np.ndarray | None = None
+    hrrr: HRRR | None = None
 
     @property
     def day(self):
@@ -157,7 +180,7 @@ def _padded(index):
     return index.append(pd.date_range(start=index[-1]+index.freq, periods=3*DAY//int((index[1]-index[0]).total_seconds())+2, freq=index.freq))
 
 
-def load_sites(root, dataset, task=1, weather_dir=None):
+def load_sites(root, dataset, task=1, weather_dir=None, regional=None, coverage="calendar"):
     root = Path(root)
     if dataset == "skippd":
         raw = pd.read_csv(root / "skippd/raw_pv/2019_pv_raw.csv", parse_dates=["Date"]).set_index("Date")
@@ -173,12 +196,16 @@ def load_sites(root, dataset, task=1, weather_dir=None):
         p = minute.mean(axis=1)
         extra = np.column_stack((minute[:, -1], minute[:, -3:].mean(axis=1), minute[:, -5:].mean(axis=1),
                                  minute[:, -1]-minute[:, -5], minute.std(axis=1), minute.max(axis=1)-minute.min(axis=1)))
+        if coverage == "available":
+            end = np.flatnonzero(np.isfinite(p))[-1]+1
+            idx, p, extra = idx[:end], p[:end], extra[:end]
         idx_all = _padded(idx)
         y = np.pad(p, (0, len(idx_all)-len(idx)), constant_values=np.nan)
         extra = np.pad(extra, ((0, len(y)-len(p)), (0, 0)), constant_values=np.nan)
         gfs = GFS(Path(weather_dir)) if weather_dir else None
         return [Site(dataset, 1, 30., idx_all, y, len(idx), 900,
-                     geometry(idx_all, 900, y, int(len(idx)*.6), None), gfs=gfs, minute_features=extra)]
+                     geometry(idx_all, 900, y, int(len(idx)*.6), None), gfs=gfs, minute_features=extra,
+                     hrrr=HRRR(regional) if regional else None)]
 
     if dataset != "gefcom" or not 1 <= task <= 15:
         raise ValueError("Expected skippd or a GEFCom2014 task number 1–15")
