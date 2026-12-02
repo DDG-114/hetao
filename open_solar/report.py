@@ -571,6 +571,123 @@ def cloud_error_replays(root, titles):
                    config["candidate"],(config["mae_accuracy"],config["rmse_accuracy"]))
 
 
+def amv_power_replays(root, titles):
+    run = root/"evidence/amv_power"
+    freeze = run/"freeze.json"
+    if not freeze.is_file():
+        return
+    selection = digest(freeze)
+    checks = root/"references/amv_power"
+    dataset = root/"inputs/weather/GDAS_MTSAT_AMV/power12"
+    registration = digest(root/"inputs/registrations/amv_power.md")
+    source = digest(root/"source/amv_power/gefcom_amv_power.py")
+    image = digest(root/"inputs/weather/MTSAT/australia_motion.npz")
+    winds = digest(dataset/"formal_amv_winds.csv.gz")
+    config = json.loads(freeze.read_text())
+    pair = json.loads((checks/"paired.json").read_text())
+    cases = {(r["stage"],r["task"]):r for r in pair["receipts"]}
+    if (pair["validated_products"]!=45 or len(cases)!=45 or pair["freeze_sha256"]!=selection
+            or pair["scoring_winds_sha256"]!=winds or pair["coefficient"]!=config["coefficient"]
+            or pair["station_month_sha256"]!=digest(checks/"station_months.csv")
+            or config["registration_sha256"]!=registration or config["source_sha256"]!=source
+            or config["image_sha256"]!=image
+            or config["development_winds_sha256"]!=digest(dataset/"development_amv_winds.csv.gz")
+            or config["development_trace_sha256"]!=digest(run/"development_trace.csv.gz")
+            or config["candidate_sha256"]!=digest(run/"development_candidates.csv")):
+        raise ValueError("Incomplete GEFCom issued-AMV audit or changed training inputs")
+    for name,checksum in config["upstream_history"].items():
+        if digest(root/name)!=checksum:
+            raise ValueError(f"Changed AMV upstream history {name}")
+    with (run/"development_candidates.csv").open(newline="") as file:
+        validation = next(row for row in csv.DictReader(file) if float(row["multiplier"])==config["chosen_multiplier"])
+    for task in range(1,16):
+        rel=Path(f"gefcom_task_{task:02d}","4h")
+        for phase,branch,label,lag,buffer in (
+            ("official_rolling","official_rolling","原赛逐月",7,120),
+            ("amv_delay_sensitivity","official_rolling","原赛逐月报文延迟12小时",12,120),
+            ("delay_sensitivity","delay_sensitivity","原赛逐月全链路延迟",12,210),
+        ):
+            folder=run/"utc"/phase/rel
+            predecessor=root/"evidence/online_bias/utc"/branch/rel/"test_predictions.csv.gz"
+            audit=json.loads((folder/"wind_audit.json").read_text())
+            result=json.loads((folder/"test.json").read_text())
+            proof=cases[phase,task]
+            if (result["selection_sha256"]!=selection or result["registration_sha256"]!=registration
+                    or audit["selection_sha256"]!=selection or audit["image_sha256"]!=image
+                    or audit["wind_sha256"]!=winds or audit["coefficient"]!=config["coefficient"]
+                    or audit["source_lag_hours"]!=lag or audit["minimum_image_age_minutes"]!=buffer
+                    or audit["first_formal_issue_utc"]<=config["latest_selection_meter"]
+                    or not audit["original_power_available"] or audit["parent_sha256"]!=proof["parent_sha256"]
+                    or digest(predecessor)!=proof["parent_sha256"]
+                    or audit["output_sha256"]!=proof["prediction_sha256"]
+                    or digest(folder/"test_predictions.csv.gz")!=proof["prediction_sha256"]):
+                raise ValueError(f"AMV availability, freeze or power comparison differs in {folder}")
+            yield ("原始云运动定向订正"+titles["utc","4h"]+label,"GEFCom2014",task,"4h",folder,
+                   f"{config['coefficient']:g}",(float(validation["mae_accuracy"]),float(validation["rmse_accuracy"])))
+
+
+def prequential_tail_replays(root, titles):
+    run = root/"evidence/prequential_tail"
+    selection = run/"selection.json"
+    if not selection.is_file():
+        return
+    checks = root/"references/prequential_tail"
+    source = digest(root/"source/prequential_tail/prequential_tail.py")
+    snapshot = digest(checks/"prior_snapshot.sha256")
+    registration = digest(root/"inputs/registrations/prequential_tail.json")
+    case_archive = root/"evidence/online_bias"
+    seal = digest(selection)
+    pair = json.loads((checks/"tail_paired.json").read_text())
+    choices = json.loads(selection.read_text())
+    cases = pair["cases"]
+    expected = {f"{clock}/gefcom_task_{task:02d}/{horizon}/frozen.json"
+                for clock,horizon in titles for task in range(1,16)}
+    if (set(choices)!=expected or pair["historical_fits"]!=len(expected)
+            or pair["formal_cases"]!=2*len(expected) or len(cases)!=2*len(expected)
+            or pair["snapshot_sha256"]!=snapshot or pair["selection_sha256"]!=seal
+            or pair["registration_sha256"]!=registration
+            or pair["station_month_sha256"]!=digest(checks/"tail_station_months.csv")):
+        raise ValueError("Incomplete signed prequential tail audit")
+    for key,checksum in choices.items():
+        clock,task_name,horizon,_ = key.split("/")
+        task=int(task_name.rsplit("_",1)[1])
+        rel=Path(task_name,horizon)
+        freeze=run/key
+        cfg=json.loads(freeze.read_text())
+        if (digest(freeze)!=checksum or cfg["source_code_sha256"]!=source
+                or cfg["registration_sha256"]!=registration or cfg["archive_snapshot_sha256"]!=snapshot
+                or cfg["validation_sha256"]!=digest(freeze.parent/"selection_candidates.csv")
+                or cfg["model_sha256"]!=digest(freeze.parent/"model.joblib")
+                or cfg["history_embargo_utc"]!=cfg["formal_first_issue_utc"]-36*3600
+                or cfg["historical_predecessors"]["online_frozen"]!=digest(case_archive/key)
+                or cfg["historical_predecessors"]["online_forecast"]!=
+                   digest(case_archive/clock/rel/"test_predictions.csv.gz")):
+            raise ValueError(f"Prequential calibration differs from its archived forecast in {freeze.parent}")
+        for branch,phase,label in (
+            ("official_rolling","official","原赛逐月"),
+            ("delay_sensitivity","delay","原赛逐月输入延迟"),
+        ):
+            folder=run/clock/branch/rel
+            predecessor=case_archive/clock/branch/rel/"test_predictions.csv.gz"
+            proof=cases[f"{phase}/{clock}/{horizon}/{task}"]
+            audit=json.loads((folder/"prequential_tail_audit.json").read_text())
+            exported=json.loads((folder/"test.json").read_text())
+            training_clocks=(audit["train_latest_meter"],audit["calibration_latest_meter"],audit["selection_latest_meter"])
+            if (exported["selection_sha256"]!=seal or exported["registration_sha256"]!=registration
+                    or audit["candidate"]!=cfg["candidate"]
+                    or audit["actual_first_formal_issue"]!=cfg["formal_first_issue_utc"]
+                    or any(value is not None and value>cfg["history_embargo_utc"] for value in training_clocks)
+                    or audit["input_receipts"]["online_forecast"]!=proof["original_online_sha256"]
+                    or digest(predecessor)!=proof["original_online_sha256"]
+                    or audit["forecast_sha256"]!=proof["output_prediction_sha256"]
+                    or digest(folder/"test_predictions.csv.gz")!=proof["output_prediction_sha256"]
+                    or audit["trace_sha256"]!=proof["weather_probability_trace_sha256"]
+                    or digest(folder/"prequential_tail_trace.csv.gz")!=proof["weather_probability_trace_sha256"]):
+                raise ValueError(f"Prequential calibration crossed a formal issue or changed forecasts in {folder}")
+            yield ("样本外大幅误差校准"+titles[clock,horizon]+label,"GEFCom2014",task,horizon,folder,
+                   cfg["candidate"],(cfg["mae_accuracy"],cfg["rmse_accuracy"]))
+
+
 def main(root,public=None):
     details, monthly, files, groups = [], [], {}, {}
     order={"near":"1", "4h":"2", "d1":"3"}
@@ -1303,6 +1420,10 @@ def main(root,public=None):
         record(*replay)
     for replay in cloud_error_replays(root, titles):
         record(*replay)
+    for replay in amv_power_replays(root, titles):
+        record(*replay)
+    for replay in prequential_tail_replays(root, titles):
+        record(*replay)
     for variant, label, archive_name, prefix, member_key, member_count in (
         ("jma_eps1", "日本月集合", "canberra_jma_eps.npz", "eps", "ensemble_members", 50),
         ("jma_epsw", "日本周集合", "canberra_epsw.npz", "epsw", "sampled_members", 11),
@@ -1404,7 +1525,7 @@ def main(root,public=None):
         if clocks:
             write_csv(public/"GEFCom原赛天气发布时间对照.csv",clocks)
         write_csv(public/"验收汇总.csv",summary)
-        by_contest=[r for r in monthly if r["数据集"]=="GEFCom2014" and (r["切分或复核"].startswith(("NOAA多周期短波","近红外云图","可见光云图","扩展可见光云图","CFS短波窗口","CFS长波水汽","堪培拉机场预报","悉尼来流条件","近月电表偏差订正","MTSAT逐星校准","日本月集合","日本周集合","时间顺序融合","三站区域残差","卫星云区形态","云况大幅误差混合"))
+        by_contest=[r for r in monthly if r["数据集"]=="GEFCom2014" and (r["切分或复核"].startswith(("NOAA多周期短波","近红外云图","可见光云图","扩展可见光云图","CFS短波窗口","CFS长波水汽","堪培拉机场预报","悉尼来流条件","近月电表偏差订正","MTSAT逐星校准","日本月集合","日本周集合","时间顺序融合","三站区域残差","卫星云区形态","云况大幅误差混合","原始云运动定向订正","样本外大幅误差校准"))
                     and "原赛逐月" in r["切分或复核"] or r["切分或复核"] in
                     ("原赛逐月外推","公开站点坐标第4小时原赛逐月","公开站点坐标UTC日前原赛逐月","公开站点坐标当地日前原赛逐月","日本业务预报原赛逐月","卫星云图原赛逐月","PPT历史窗口原赛逐月","原始雷达回波原赛逐月","双雷达逐扫描面积原赛逐月","东澳当地零点原赛逐月","东澳当地零点多周期原赛逐月","UTC六小时更新业务预报原赛逐月","东澳当地六小时更新预报原赛逐月"))]
         by_stanford=[r for r in monthly if r["数据集"]=="SKIPP’D" and r["任务或年份"]==2019 and

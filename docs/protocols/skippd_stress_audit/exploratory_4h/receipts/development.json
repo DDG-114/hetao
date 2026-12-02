@@ -1,0 +1,571 @@
+{
+  "registration_sha256": "291e7b323c23bc7f487b8d90cd51b651eb3af024c0b24b0158009861dd09667b",
+  "source_code_sha256": "8b748a7542ac90a7fc818ad0f05f5490c8e7e79e22b6c4074175a88dc04e2a50",
+  "validation_archive_sha256": "3b12da959e3740ba6c57111039139910547b528d3a117451f6ed968fa2ca051e",
+  "training_residuals": 860,
+  "clip_kw": 1.9740474541533362,
+  "validation_monthly_control": {
+    "2019-08": {
+      "planned": 3018,
+      "observed": 3018,
+      "sse_kw2": 4346.3499070320795,
+      "rmse_accuracy": 95.99980216092298,
+      "mae_accuracy": 98.33355626005721
+    },
+    "2019-09": {
+      "planned": 4810,
+      "observed": 4810,
+      "sse_kw2": 8594.806602494431,
+      "rmse_accuracy": 95.54421464769844,
+      "mae_accuracy": 98.29518050087522
+    }
+  },
+  "required_worst_month_gain_pp": 0.02,
+  "validation_first_issue_local": "2019-08-24T00:00:00-07:00",
+  "validation_last_issue_local": "2019-09-13T09:00:00-07:00",
+  "validation_scoring_rows": 7828,
+  "candidates": [
+    {
+      "window_minutes": 180,
+      "weight": 0.5,
+      "monthly": {
+        "15": {
+          "2019-08": {
+            "planned": 3018,
+            "observed": 3018,
+            "sse_kw2": 4638.592763414402,
+            "rmse_accuracy": 95.86750581985437,
+            "mae_accuracy": 98.1815439500271
+          },
+          "2019-09": {
+            "planned": 4810,
+            "observed": 4810,
+            "sse_kw2": 7952.799922090001,
+            "rmse_accuracy": 95.71386115588703,
+            "mae_accuracy": 98.33885889624027
+          }
+        },
+        "60": {
+          "2019-08": {
+            "planned": 3018,
+            "observed": 3018,
+            "sse_kw2": 4563.54539520533,
+            "rmse_accuracy": 95.90107176130077,
+            "mae_accuracy": 98.18546080039073
+          },
+          "2019-09": {
+            "planned": 4810,
+            "observed": 4810,
+            "sse_kw2": 7950.204223546571,
+            "rmse_accuracy": 95.71456068513592,
+            "mae_accuracy": 98.33119523900925
+          }
+        }
+      },
+      "worst_gain_by_latency_pp": {
+        "15": 0.16964650818859184,
+        "60": 0.17034603743748278
+      },
+      "min_accuracy": 95.71386115588703,
+      "no_monthly_degradation": false,
+      "passed_gate": false
+    },
+    {
+      "window_minutes": 120,
+      "weight": 0.5,
+      "monthly": {
+        "15": {
+          "2019-08": {
+            "planned": 3018,
+            "observed": 3018,
+            "sse_kw2": 4646.193433988146,
+            "rmse_accuracy": 95.86412150997154,
+            "mae_accuracy": 98.2003876793867
+          },
+          "2019-09": {
+            "planned": 4810,
+            "observed": 4810,
+            "sse_kw2": 8088.866610365777,
+            "rmse_accuracy": 95.67735028538681,
+            "mae_accuracy": 98.33228726348428
+          }
+        },
+        "60": {
+          "2019-08": {
+            "planned": 3018,
+            "observed": 3018,
+            "sse_kw2": 4637.256347524828,
+            "rmse_accuracy": 95.86810116514665,
+            "mae_accuracy": 98.16363514513299
+          },
+          "2019-09": {
+            "planned": 4810,
+            "observed": 4810,
+            "sse_kw2": 8071.58884106795,
+            "rmse_accuracy": 95.6819693298616,
+            "mae_accuracy": 98.3169628756494
+          }
+        }
+      },
+      "worst_gain_by_latency_pp": {
+        "15": 0.133135637688369,
+        "60": 0.13775468216316256
+      },
+      "min_accuracy": 95.67735028538681,
+      "no_monthly_degradation": false,
+      "passed_gate": false
+    },
+    {
+      "window_minutes": 180,
+      "weight": 0.25,
+      "monthly": {
+        "15": {
+          "2019-08": {
+            "planned": 3018,
+            "observed": 3018,
+            "sse_kw2": 4441.085407549655,
+            "rmse_accuracy": 95.95644187643921,
+            "mae_accuracy": 98.27791926714437
+          },
+          "2019-09": {
+            "planned": 4810,
+            "observed": 4810,
+            "sse_kw2": 8205.664049479363,
+            "rmse_accuracy": 95.64625415195142,
+            "mae_accuracy": 98.33793916926389
+          }
+        },
+        "60": {
+          "2019-08": {
+            "planned": 3018,
+            "observed": 3018,
+            "sse_kw2": 4411.019244286854,
+            "rmse_accuracy": 95.97015257231357,
+            "mae_accuracy": 98.27891280420658
+          },
+          "2019-09": {
+            "planned": 4810,
+            "observed": 4810,
+            "sse_kw2": 8210.433451867337,
+            "rmse_accuracy": 95.64498906546335,
+            "mae_accuracy": 98.33184033377856
+          }
+        }
+      },
+      "worst_gain_by_latency_pp": {
+        "15": 0.10203950425298558,
+        "60": 0.10077441776491014
+      },
+      "min_accuracy": 95.64498906546335,
+      "no_monthly_degradation": false,
+      "passed_gate": false
+    },
+    {
+      "window_minutes": 120,
+      "weight": 0.25,
+      "monthly": {
+        "15": {
+          "2019-08": {
+            "planned": 3018,
+            "observed": 3018,
+            "sse_kw2": 4436.031843553349,
+            "rmse_accuracy": 95.95874313776558,
+            "mae_accuracy": 98.28776099659
+          },
+          "2019-09": {
+            "planned": 4810,
+            "observed": 4810,
+            "sse_kw2": 8268.62285713642,
+            "rmse_accuracy": 95.62958378406323,
+            "mae_accuracy": 98.33665269812748
+          }
+        },
+        "60": {
+          "2019-08": {
+            "planned": 3018,
+            "observed": 3018,
+            "sse_kw2": 4436.372671713506,
+            "rmse_accuracy": 95.95858789229686,
+            "mae_accuracy": 98.27303106014078
+          },
+          "2019-09": {
+            "planned": 4810,
+            "observed": 4810,
+            "sse_kw2": 8265.357331206416,
+            "rmse_accuracy": 95.63044687318242,
+            "mae_accuracy": 98.32659003186133
+          }
+        }
+      },
+      "worst_gain_by_latency_pp": {
+        "15": 0.08536913636478971,
+        "60": 0.08623222548398246
+      },
+      "min_accuracy": 95.62958378406323,
+      "no_monthly_degradation": false,
+      "passed_gate": false
+    },
+    {
+      "window_minutes": 180,
+      "weight": 0.125,
+      "monthly": {
+        "15": {
+          "2019-08": {
+            "planned": 3018,
+            "observed": 3018,
+            "sse_kw2": 4380.871175372475,
+            "rmse_accuracy": 95.98394761771559,
+            "mae_accuracy": 98.31330817418784
+          },
+          "2019-09": {
+            "planned": 4810,
+            "observed": 4810,
+            "sse_kw2": 8383.200522783683,
+            "rmse_accuracy": 95.5994077020425,
+            "mae_accuracy": 98.32251979894718
+          }
+        },
+        "60": {
+          "2019-08": {
+            "planned": 3018,
+            "observed": 3018,
+            "sse_kw2": 4367.702473951499,
+            "rmse_accuracy": 95.98998819684017,
+            "mae_accuracy": 98.31293708659759
+          },
+          "2019-09": {
+            "planned": 4810,
+            "observed": 4810,
+            "sse_kw2": 8387.102036892593,
+            "rmse_accuracy": 95.59838381052516,
+            "mae_accuracy": 98.31867319926843
+          }
+        }
+      },
+      "worst_gain_by_latency_pp": {
+        "15": 0.05519305434405908,
+        "60": 0.05416916282672446
+      },
+      "min_accuracy": 95.59838381052516,
+      "no_monthly_degradation": false,
+      "passed_gate": false
+    },
+    {
+      "window_minutes": 60,
+      "weight": 0.5,
+      "monthly": {
+        "15": {
+          "2019-08": {
+            "planned": 3018,
+            "observed": 3018,
+            "sse_kw2": 4696.818609304079,
+            "rmse_accuracy": 95.84165017831987,
+            "mae_accuracy": 98.20600194970918
+          },
+          "2019-09": {
+            "planned": 4810,
+            "observed": 4810,
+            "sse_kw2": 8396.287657176365,
+            "rmse_accuracy": 95.59597412774161,
+            "mae_accuracy": 98.3113840838402
+          }
+        },
+        "60": {
+          "2019-08": {
+            "planned": 3018,
+            "observed": 3018,
+            "sse_kw2": 4685.60803861437,
+            "rmse_accuracy": 95.84661580813328,
+            "mae_accuracy": 98.15076553658575
+          },
+          "2019-09": {
+            "planned": 4810,
+            "observed": 4810,
+            "sse_kw2": 8240.874994016127,
+            "rmse_accuracy": 95.63692307280543,
+            "mae_accuracy": 98.3057333552235
+          }
+        }
+      },
+      "worst_gain_by_latency_pp": {
+        "15": 0.05175948004317377,
+        "60": 0.0927084251069914
+      },
+      "min_accuracy": 95.59597412774161,
+      "no_monthly_degradation": false,
+      "passed_gate": false
+    },
+    {
+      "window_minutes": 60,
+      "weight": 0.25,
+      "monthly": {
+        "15": {
+          "2019-08": {
+            "planned": 3018,
+            "observed": 3018,
+            "sse_kw2": 4451.757284715797,
+            "rmse_accuracy": 95.95158647971769,
+            "mae_accuracy": 98.29581434704988
+          },
+          "2019-09": {
+            "planned": 4810,
+            "observed": 4810,
+            "sse_kw2": 8412.054099538653,
+            "rmse_accuracy": 95.5918411551081,
+            "mae_accuracy": 98.3300683284212
+          }
+        },
+        "60": {
+          "2019-08": {
+            "planned": 3018,
+            "observed": 3018,
+            "sse_kw2": 4448.43711981353,
+            "rmse_accuracy": 95.95309643485874,
+            "mae_accuracy": 98.26859844901449
+          },
+          "2019-09": {
+            "planned": 4810,
+            "observed": 4810,
+            "sse_kw2": 8342.04820144227,
+            "rmse_accuracy": 95.61022203118628,
+            "mae_accuracy": 98.32383858663553
+          }
+        }
+      },
+      "worst_gain_by_latency_pp": {
+        "15": 0.047626507409660235,
+        "60": 0.06600738348784319
+      },
+      "min_accuracy": 95.5918411551081,
+      "no_monthly_degradation": false,
+      "passed_gate": false
+    },
+    {
+      "window_minutes": 120,
+      "weight": 0.125,
+      "monthly": {
+        "15": {
+          "2019-08": {
+            "planned": 3018,
+            "observed": 3018,
+            "sse_kw2": 4376.130918553517,
+            "rmse_accuracy": 95.98612096080473,
+            "mae_accuracy": 98.31882779928853
+          },
+          "2019-09": {
+            "planned": 4810,
+            "observed": 4810,
+            "sse_kw2": 8413.411292491997,
+            "rmse_accuracy": 95.59148556533428,
+            "mae_accuracy": 98.32276643782055
+          }
+        },
+        "60": {
+          "2019-08": {
+            "planned": 3018,
+            "observed": 3018,
+            "sse_kw2": 4377.50367548155,
+            "rmse_accuracy": 95.98549144944953,
+            "mae_accuracy": 98.31192926218891
+          },
+          "2019-09": {
+            "planned": 4810,
+            "observed": 4810,
+            "sse_kw2": 8413.12186920672,
+            "rmse_accuracy": 95.59156139294211,
+            "mae_accuracy": 98.31709888034047
+          }
+        }
+      },
+      "worst_gain_by_latency_pp": {
+        "15": 0.047270917635842125,
+        "60": 0.04734674524367222
+      },
+      "min_accuracy": 95.59148556533428,
+      "no_monthly_degradation": false,
+      "passed_gate": false
+    },
+    {
+      "window_minutes": 30,
+      "weight": 0.25,
+      "monthly": {
+        "15": {
+          "2019-08": {
+            "planned": 3018,
+            "observed": 3018,
+            "sse_kw2": 4473.307816820146,
+            "rmse_accuracy": 95.94179931837648,
+            "mae_accuracy": 98.29397238797047
+          },
+          "2019-09": {
+            "planned": 4810,
+            "observed": 4810,
+            "sse_kw2": 8479.713679748176,
+            "rmse_accuracy": 95.57414887412867,
+            "mae_accuracy": 98.31896493476991
+          }
+        },
+        "60": {
+          "2019-08": {
+            "planned": 3018,
+            "observed": 3018,
+            "sse_kw2": 4456.994449708042,
+            "rmse_accuracy": 95.94920584931018,
+            "mae_accuracy": 98.27003054544296
+          },
+          "2019-09": {
+            "planned": 4810,
+            "observed": 4810,
+            "sse_kw2": 8380.505602569812,
+            "rmse_accuracy": 95.60011508094546,
+            "mae_accuracy": 98.31934350867301
+          }
+        }
+      },
+      "worst_gain_by_latency_pp": {
+        "15": 0.02993422643022825,
+        "60": 0.0559004332470181
+      },
+      "min_accuracy": 95.57414887412867,
+      "no_monthly_degradation": false,
+      "passed_gate": false
+    },
+    {
+      "window_minutes": 60,
+      "weight": 0.125,
+      "monthly": {
+        "15": {
+          "2019-08": {
+            "planned": 3018,
+            "observed": 3018,
+            "sse_kw2": 4381.596852510869,
+            "rmse_accuracy": 95.9836150084462,
+            "mae_accuracy": 98.32295743283922
+          },
+          "2019-09": {
+            "planned": 4810,
+            "observed": 4810,
+            "sse_kw2": 8482.557093442347,
+            "rmse_accuracy": 95.57340689914035,
+            "mae_accuracy": 98.3200782032315
+          }
+        },
+        "60": {
+          "2019-08": {
+            "planned": 3018,
+            "observed": 3018,
+            "sse_kw2": 4380.508050170382,
+            "rmse_accuracy": 95.98411406406787,
+            "mae_accuracy": 98.30998751565991
+          },
+          "2019-09": {
+            "planned": 4810,
+            "observed": 4810,
+            "sse_kw2": 8449.479252765108,
+            "rmse_accuracy": 95.58204610795858,
+            "mae_accuracy": 98.31643446780373
+          }
+        }
+      },
+      "worst_gain_by_latency_pp": {
+        "15": 0.02919225144191273,
+        "60": 0.037831460260136396
+      },
+      "min_accuracy": 95.57340689914035,
+      "no_monthly_degradation": false,
+      "passed_gate": false
+    },
+    {
+      "window_minutes": 30,
+      "weight": 0.125,
+      "monthly": {
+        "15": {
+          "2019-08": {
+            "planned": 3018,
+            "observed": 3018,
+            "sse_kw2": 4390.838296286089,
+            "rmse_accuracy": 95.97938166082096,
+            "mae_accuracy": 98.32225839840173
+          },
+          "2019-09": {
+            "planned": 4810,
+            "observed": 4810,
+            "sse_kw2": 8514.358931260154,
+            "rmse_accuracy": 95.56511682235036,
+            "mae_accuracy": 98.31542834734611
+          }
+        },
+        "60": {
+          "2019-08": {
+            "planned": 3018,
+            "observed": 3018,
+            "sse_kw2": 4383.198459783633,
+            "rmse_accuracy": 95.9828810199139,
+            "mae_accuracy": 98.31108612273216
+          },
+          "2019-09": {
+            "planned": 4810,
+            "observed": 4810,
+            "sse_kw2": 8466.981770705654,
+            "rmse_accuracy": 95.5774727305445,
+            "mae_accuracy": 98.31522359560816
+          }
+        }
+      },
+      "worst_gain_by_latency_pp": {
+        "15": 0.020902174651922678,
+        "60": 0.03325808284606069
+      },
+      "min_accuracy": 95.56511682235036,
+      "no_monthly_degradation": false,
+      "passed_gate": false
+    },
+    {
+      "window_minutes": 30,
+      "weight": 0.5,
+      "monthly": {
+        "15": {
+          "2019-08": {
+            "planned": 3018,
+            "observed": 3018,
+            "sse_kw2": 4752.190251728428,
+            "rmse_accuracy": 95.81721023065894,
+            "mae_accuracy": 98.19916241294851
+          },
+          "2019-09": {
+            "planned": 4810,
+            "observed": 4810,
+            "sse_kw2": 8547.830435891272,
+            "rmse_accuracy": 95.55640820366936,
+            "mae_accuracy": 98.28421985679286
+          }
+        },
+        "60": {
+          "2019-08": {
+            "planned": 3018,
+            "observed": 3018,
+            "sse_kw2": 4715.428741075427,
+            "rmse_accuracy": 95.83342004018849,
+            "mae_accuracy": 98.1522387167665
+          },
+          "2019-09": {
+            "planned": 4810,
+            "observed": 4810,
+            "sse_kw2": 8331.59925725706,
+            "rmse_accuracy": 95.6129721302142,
+            "mae_accuracy": 98.29205947876119
+          }
+        }
+      },
+      "worst_gain_by_latency_pp": {
+        "15": 0.012193555970924308,
+        "60": 0.06875748251576397
+      },
+      "min_accuracy": 95.55640820366936,
+      "no_monthly_degradation": false,
+      "passed_gate": false
+    }
+  ],
+  "selected": null,
+  "official_forecasts_opened_in_selection": false
+}

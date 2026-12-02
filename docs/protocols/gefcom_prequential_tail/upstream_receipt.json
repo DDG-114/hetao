@@ -1,0 +1,19 @@
+{
+  "base_commit": "da3ead729e4f94fed15eaf29c07b8ec7f3d8b435",
+  "canonical_release_snapshot": {"path": "references/issue_blend/baseline_snapshot.sha256", "sha256": "b19fa609e015d007fa9174eefe6855c537b21dca93e53e26a4450de5710a9b09"},
+  "release_evidence": {
+    "evidence/online_bias/selection.json": "4df02d94004402e4adfd80a04c24c8be6466c1b97dbef8fcc302dfa914654435",
+    "evidence/canberra_taf/selection.json": "860e807efa795965513e0052d669786bc8cabc61447fcdc9e36aa5089e35021a"
+  },
+  "weather": {
+    "CFS_four/shortwave_cycles.npz": "1ece2c5b906dc89fe22c6667f85e462931ac5efa63b90a7f90c222678abefe99",
+    "CFS_four/shortwave_source.json": "891fcafa608113ae5803c2149c5a242fcf9bd5ad44292df5abc331319603ef93",
+    "JMA_operational/australia_six_hourly.npz": "a8fb522c8acfa3f1e2f822214bacdb342619683a65bd8f2bd11df65a09a36f30",
+    "YSCB_TAF/canberra_taf.npz": "f65263ad59e24e065da0c83ffdee48c2169250099d34f306a633957556ed83c6",
+    "YSCB_TAF/source.json": "45de0c61a0d46a8e9f61ab0e997d5008774b4c689ae2d6cb8680794d9b2cc8d0"
+  },
+  "shared_independent_checkers": {
+    "docs/protocols/gefcom_regional_residual/paired_audit.py": "8499cec707537c07142d0127e055399fc9697fd18a17cda2ec54baacfb3e9b3e",
+    "docs/protocols/gefcom_sydney_taf/paired.py": "841b452deb0a5bdf78660f4d57e7ddd1f2e8991b842393183ff01ff36467b78f"
+  }
+}

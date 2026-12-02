@@ -70,9 +70,12 @@ def draw(tables, path, font=None):
     left.legend(loc="upper left",bbox_to_anchor=(-.02,-.28),ncol=2,frameon=False,handletextpad=.3)
     cases = {row["切分或复核"] for row in gefcom}
     prefix = "近月电表偏差订正" if "近月电表偏差订正第4小时原赛逐月" in cases else "堪培拉机场预报"
+    tail = "样本外大幅误差校准"
+    utc_day = tail if tail+"UTC日前原赛逐月" in cases else prefix
+    local_day = tail if tail+"当地日前原赛逐月" in cases else prefix
     series=[(prefix+"第4小时原赛逐月","第 4 小时",label("第 4 小时","4th hour"),blue,"-","o"),
-            (prefix+"UTC日前原赛逐月","日前 D+1",label("UTC 日前","UTC day ahead"),orange,"--","s"),
-            (prefix+"当地日前原赛逐月","日前 D+1",label("东澳当地日前","Local day ahead"),green,"-.","^")]
+            (utc_day+"UTC日前原赛逐月","日前 D+1",label("UTC 日前","UTC day ahead"),orange,"--","s"),
+            (local_day+"当地日前原赛逐月","日前 D+1",label("东澳当地日前","Local day ahead"),green,"-.","^")]
     shared=None
     for model,horizon,title,color,line,marker in series:
         by_month={}

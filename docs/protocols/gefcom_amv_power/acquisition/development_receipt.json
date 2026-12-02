@@ -1,0 +1,277 @@
+{
+  "registration_sha256": "a0506343ff3d4a85d0f2280ab742ed70fc8e77d93bd780a9c218909e8a62ab1e",
+  "cohort": "A development before 2013-04-01",
+  "requested_dates": [
+    "20121106",
+    "20121113",
+    "20121120",
+    "20121127",
+    "20130103",
+    "20130108",
+    "20130110",
+    "20130115",
+    "20130117",
+    "20130122",
+    "20130124",
+    "20130129",
+    "20130131",
+    "20130205",
+    "20130207",
+    "20130212",
+    "20130214",
+    "20130219",
+    "20130221",
+    "20130226",
+    "20130228",
+    "20130305",
+    "20130307",
+    "20130312",
+    "20130314",
+    "20130319",
+    "20130321",
+    "20130326",
+    "20130328"
+  ],
+  "available_dates": [
+    "20121106",
+    "20121113",
+    "20121120",
+    "20121127",
+    "20130103",
+    "20130108",
+    "20130110",
+    "20130115",
+    "20130117",
+    "20130122",
+    "20130124",
+    "20130129",
+    "20130131",
+    "20130205",
+    "20130207",
+    "20130212",
+    "20130214",
+    "20130219",
+    "20130221",
+    "20130226",
+    "20130228",
+    "20130305",
+    "20130307",
+    "20130312",
+    "20130314",
+    "20130319",
+    "20130321",
+    "20130326",
+    "20130328"
+  ],
+  "fallback_only": {},
+  "accepted_wind_rows": 9122,
+  "wind_artifact": "development_amv_winds.csv.gz",
+  "wind_artifact_sha256": "07facf903b1c8f84ad4b47c6063203741e3ed49db242ac24d6b8ebcb75591d4c",
+  "source_proof": [
+    {
+      "date": "20121106",
+      "wind_rows": 293,
+      "native_messages_sha256": "7f8a5e37aaff06acd57dd75fc6776e282a56634c9706b3168e78349564d40455",
+      "native_receipt_sha256": "c8017f32bbd5a1a4fc8bc9ee99f37f01da59bf74dbf92a61b74b734380ab645f",
+      "phase": "A_signed_reuse"
+    },
+    {
+      "date": "20121113",
+      "wind_rows": 541,
+      "native_messages_sha256": "6201ff3b4b40914aea8fce0546c4c696127d86d62668f907f187d6152c1b795e",
+      "native_receipt_sha256": "266424f153d90bbc8f1d33981ce0f502dab7deea013ea5dbb9c3c24dfb004854",
+      "phase": "A_signed_reuse"
+    },
+    {
+      "date": "20121120",
+      "wind_rows": 70,
+      "native_messages_sha256": "a0725332469cc1348b3d04ca823a9e22ade5fb63a1d30a6e44ec362d82af2a19",
+      "native_receipt_sha256": "bdb9cc2d949b203742cb8a20643cdf1a99d3b8171b95432eca77050dd2527045",
+      "phase": "A_signed_reuse"
+    },
+    {
+      "date": "20121127",
+      "wind_rows": 385,
+      "native_messages_sha256": "49574b5e2a9e90c673cd8afd0e08c717e764cccb1407845d66dad5d7226174fc",
+      "native_receipt_sha256": "ab15570b057498ebb50e7453a126af5838a7fda8eb20d408d424af14bcf085a1",
+      "phase": "A_signed_reuse"
+    },
+    {
+      "date": "20130103",
+      "wind_rows": 10,
+      "native_messages_sha256": "7bac19afdaf54c2a58188a29f03ab7225a28416dab8ab23d0eff3d1668e100d7",
+      "native_receipt_sha256": "d6b64b988dc2311561d3e596af0b9024076ef787b4ab97f2a4e1e1fc962a9b18",
+      "phase": "A_new_thursday"
+    },
+    {
+      "date": "20130108",
+      "wind_rows": 239,
+      "native_messages_sha256": "3c954201555a3beb6ddeed774d728ebb25499d35c3a12c078e7588f9fffdb3b8",
+      "native_receipt_sha256": "8aa3c428e0b3e3f1310fdf955027cce7773a7848bd3d45f4ab4b9a149755625a",
+      "phase": "A_signed_reuse"
+    },
+    {
+      "date": "20130110",
+      "wind_rows": 534,
+      "native_messages_sha256": "707e276fe8feba18ef9534b07987c0f49262a467abbf0553289461d4d3eeb9b9",
+      "native_receipt_sha256": "ec6a44ca66fcf5c14c5343347d2e304df5ca4ff9d66112a55fb2b15f7f44100c",
+      "phase": "A_new_thursday"
+    },
+    {
+      "date": "20130115",
+      "wind_rows": 236,
+      "native_messages_sha256": "68c9746adc8de1a62bf48da6caa0d6fb193700b2e530ac1cc360fe7b06a473c7",
+      "native_receipt_sha256": "07b7c4fe37fca70472c01d37494843acdbc261057a8fb5ff0e75a47a6171454d",
+      "phase": "A_signed_reuse"
+    },
+    {
+      "date": "20130117",
+      "wind_rows": 91,
+      "native_messages_sha256": "3802eff16d0ea2be242dffa84f0934ef1375cd8c1b4142d5b3fe10b000c72601",
+      "native_receipt_sha256": "bf2ea6a5b08b4ada92d1769e35d024f97eecf473a3647571342fcf000eb93a87",
+      "phase": "A_new_thursday"
+    },
+    {
+      "date": "20130122",
+      "wind_rows": 259,
+      "native_messages_sha256": "c36621579f57632325422555dd729e5c7f599a521d2683140dbd9f5b337dc5e2",
+      "native_receipt_sha256": "1498d12c6d8be4d0b58f616b8b76e9f8993f703c8dc86cd1bf70cac7d8d346b6",
+      "phase": "A_signed_reuse"
+    },
+    {
+      "date": "20130124",
+      "wind_rows": 180,
+      "native_messages_sha256": "d6e88013dcbe657352e0e51df3a5638500fc8c8c16def7802b8c20b384c088d0",
+      "native_receipt_sha256": "59f23098aa32df35821391a9404da13de3558c3ff452841b04397b9647fb8cf5",
+      "phase": "A_new_thursday"
+    },
+    {
+      "date": "20130129",
+      "wind_rows": 219,
+      "native_messages_sha256": "421359b8c9b0289528ced86d2245dc0aab9bf5232c34d924a8c1c2f6e563e8b7",
+      "native_receipt_sha256": "66711ba1b3ab61dfec5d0b187c6f3a787f58697795de85c0e75d6d98c5e03797",
+      "phase": "A_signed_reuse"
+    },
+    {
+      "date": "20130131",
+      "wind_rows": 209,
+      "native_messages_sha256": "a70cc5b80d04f8d68a202cdcd7d92cde873ce97672e9cc12d129e8383da701ea",
+      "native_receipt_sha256": "2c75881a9f409d7ffede4bd0a15d61ea49588206893f48b59a3e3c8742630d2e",
+      "phase": "A_new_thursday"
+    },
+    {
+      "date": "20130205",
+      "wind_rows": 287,
+      "native_messages_sha256": "8408e1b3877539eec3be303720db0c6659ea5509fbbabf88e49b7ec3641f40a1",
+      "native_receipt_sha256": "37a4392c734e201a2e1da81ac0024758a598418e0cb9574fd88642b249825496",
+      "phase": "A_signed_reuse"
+    },
+    {
+      "date": "20130207",
+      "wind_rows": 316,
+      "native_messages_sha256": "65557726d9ce94d43c6e3bbc5832ade97e3fea1d6711074a43d4975370d66cfb",
+      "native_receipt_sha256": "baf623e88d67da05075a8107b23a37978bf52044241a903901a909869b97375c",
+      "phase": "A_new_thursday"
+    },
+    {
+      "date": "20130212",
+      "wind_rows": 529,
+      "native_messages_sha256": "389964ea0f483870ce0fa26db6db2bd6019a11b21828014d5a4d7bf11bd32dbf",
+      "native_receipt_sha256": "09242ac82c460c99f775858f392045c3955824052d5e88bd7480508a895a3119",
+      "phase": "A_signed_reuse"
+    },
+    {
+      "date": "20130214",
+      "wind_rows": 163,
+      "native_messages_sha256": "380b94c956d97d7b1c37f43d47ccbe1a4af4fafc9cfc7e039cca0195dad5d4e2",
+      "native_receipt_sha256": "fba7719088fc058b138a316d5d800c77efd2f10f3fa15e6f08e8e2c565a38c57",
+      "phase": "A_new_thursday"
+    },
+    {
+      "date": "20130219",
+      "wind_rows": 177,
+      "native_messages_sha256": "65cee870b1cf723cf9441933c8613a108872df932000978d2b998e7a89bfc068",
+      "native_receipt_sha256": "8def39b895fca03644727d8910a6e744bf83b7c8b0d829235f5be38be812e27b",
+      "phase": "A_signed_reuse"
+    },
+    {
+      "date": "20130221",
+      "wind_rows": 476,
+      "native_messages_sha256": "4759fff3bb0285c1c43fddb1db08b8b2564b0991d2d15cc54226b9b4258423f8",
+      "native_receipt_sha256": "a51731d0d0777bc22ab840aa2b85eafe4faf1499c2b595e68a3a8558c18db9ee",
+      "phase": "A_new_thursday"
+    },
+    {
+      "date": "20130226",
+      "wind_rows": 977,
+      "native_messages_sha256": "5b565f21cd675afda351f74e14887e99fcd2b7995380612bc0b77192f7208dab",
+      "native_receipt_sha256": "b6346712368e7fca1d00ba374638d840074c9d136c17e2e59db952989fa46ca2",
+      "phase": "A_signed_reuse"
+    },
+    {
+      "date": "20130228",
+      "wind_rows": 519,
+      "native_messages_sha256": "f6b6bdc0a49ee926de2b1a6f8c369dd04a26ed9e0767a4ccf31eb9dd0c8d2ab4",
+      "native_receipt_sha256": "32c89faf4f3c9ef9712f38c93a182e3a949b6d9a1ccb552277b7e792c539ee6a",
+      "phase": "A_new_thursday"
+    },
+    {
+      "date": "20130305",
+      "wind_rows": 336,
+      "native_messages_sha256": "3f55e168d4855ed110dfef5d54a1c7d435567f520dd0ca82fb282efd99af55ee",
+      "native_receipt_sha256": "781f902f34364231347174adf3df3eca4535fdcef3049a0f10d4e584179c6ab2",
+      "phase": "A_signed_reuse"
+    },
+    {
+      "date": "20130307",
+      "wind_rows": 283,
+      "native_messages_sha256": "93d90519a46cb407cf9cdedb2a7b8ccd4c4a23b56459f84d41375123aed687d2",
+      "native_receipt_sha256": "edf2045c4c675772c956cabd33c960b4845b2db7d4288bdd66ec7282adbbd3b6",
+      "phase": "A_new_thursday"
+    },
+    {
+      "date": "20130312",
+      "wind_rows": 242,
+      "native_messages_sha256": "b4a7901ce3b1d042789dd21120da9c6b089d6a9e4a605f3f8bed0626627eba15",
+      "native_receipt_sha256": "6a963994ca03326d5390fafeffcfe9ff1ea8dc228b25b626ca0c0f1fcc2b41e8",
+      "phase": "A_signed_reuse"
+    },
+    {
+      "date": "20130314",
+      "wind_rows": 177,
+      "native_messages_sha256": "7764d11b98b28638aaf1d6b95f0188de7af79370bf8c567cfba8193f2a812ba9",
+      "native_receipt_sha256": "322f5c3363329d2d618281117552ce09b82221dbe8efd212b79aea6ab112af4c",
+      "phase": "A_new_thursday"
+    },
+    {
+      "date": "20130319",
+      "wind_rows": 332,
+      "native_messages_sha256": "3e60dc10590d185550f5699ecf2d86b48f8e65b7be469d158021137ff5f07919",
+      "native_receipt_sha256": "123c1b956eb298e422a592daac83c90f56860148e502fb209447c9a3ae83ece8",
+      "phase": "A_signed_reuse"
+    },
+    {
+      "date": "20130321",
+      "wind_rows": 512,
+      "native_messages_sha256": "13b03b085659989462b867ee4525f6dc3cf8987dc387e6c69a3bb480ba5c59ff",
+      "native_receipt_sha256": "75b046ac18a8ebc4d5407a28238b3b335abd2d0c98cc00890b67798e96c4df96",
+      "phase": "A_new_thursday"
+    },
+    {
+      "date": "20130326",
+      "wind_rows": 286,
+      "native_messages_sha256": "07d324fb618a3fe100f2ee796008d4f7aff9cac2f07167e727e2b5c1af26f0bb",
+      "native_receipt_sha256": "230feb7aa1d51cfed0dafe371b33fa4274a8164de92e08cd4faf1687d274718b",
+      "phase": "A_signed_reuse"
+    },
+    {
+      "date": "20130328",
+      "wind_rows": 244,
+      "native_messages_sha256": "97d931cc89d4514ef1ad001cd44721308934a911a06753d836047766993cc127",
+      "native_receipt_sha256": "28c213603d10d746f6984c38256f4e5eb24948f5012944ac9eb29100dfbdf9d1",
+      "phase": "A_new_thursday"
+    }
+  ],
+  "power_outputs_read": false,
+  "issue_clock": "12Z native cycle +7h eligible; +12h ineligible for same-date 23Z under the declared release scenarios"
+}

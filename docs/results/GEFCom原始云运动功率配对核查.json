@@ -1,0 +1,650 @@
+{
+  "validated_products": 45,
+  "coefficient": 0.0,
+  "freeze_sha256": "66812e213473d9169d657212c82c027de0e48bf730fa2401165bd049deae68e9",
+  "scoring_winds_sha256": "a06fb85fd78c839930a8c71e00899fff2c9f4f71d453ab6253d74702f03ddf54",
+  "station_month_sha256": "58a4a7ddb63ffa8bee77ff2b17b535c2690e06ed7908a9b23b5289a03721acb7",
+  "comparisons": [
+    {
+      "stage": "amv_delay_sensitivity",
+      "scope": "all",
+      "points": 32697,
+      "months": 15,
+      "days": 456,
+      "scores": {
+        "incumbent": {
+          "accuracy": 92.11617905462523,
+          "at_95": 0
+        },
+        "frozen": {
+          "accuracy": 92.11617905462523,
+          "at_95": 0
+        },
+        "unit": {
+          "accuracy": 92.07299123838256,
+          "at_95": 0
+        }
+      },
+      "paired_day_95_pp_frozen": [
+        0.0,
+        0.0
+      ],
+      "paired_day_95_pp_unit": [
+        -0.07290989663869814,
+        -0.014131551338369757
+      ],
+      "retrospective_zero_error_on_supported_points": {
+        "uses_test_meter": true,
+        "mean_accuracy": 92.22577477905945,
+        "tasks_at_95": 0
+      }
+    },
+    {
+      "stage": "amv_delay_sensitivity",
+      "scope": "supported",
+      "points": 452,
+      "months": 15,
+      "days": 43,
+      "scores": {
+        "incumbent": {
+          "accuracy": 89.94898094015994,
+          "at_95": 0
+        },
+        "frozen": {
+          "accuracy": 89.94898094015994,
+          "at_95": 0
+        },
+        "unit": {
+          "accuracy": 88.05110860941049,
+          "at_95": 0
+        }
+      },
+      "paired_day_95_pp_frozen": [
+        0.0,
+        0.0
+      ],
+      "paired_day_95_pp_unit": [
+        -2.9539680775568002,
+        -0.940213567584182
+      ]
+    },
+    {
+      "stage": "delay_sensitivity",
+      "scope": "all",
+      "points": 32697,
+      "months": 15,
+      "days": 456,
+      "scores": {
+        "incumbent": {
+          "accuracy": 92.10923781416582,
+          "at_95": 0
+        },
+        "frozen": {
+          "accuracy": 92.10923781416582,
+          "at_95": 0
+        },
+        "unit": {
+          "accuracy": 92.07329451080936,
+          "at_95": 0
+        }
+      },
+      "paired_day_95_pp_frozen": [
+        0.0,
+        0.0
+      ],
+      "paired_day_95_pp_unit": [
+        -0.05816560456854761,
+        -0.014658893785835694
+      ],
+      "retrospective_zero_error_on_supported_points": {
+        "uses_test_meter": true,
+        "mean_accuracy": 92.21871679983974,
+        "tasks_at_95": 0
+      }
+    },
+    {
+      "stage": "delay_sensitivity",
+      "scope": "supported",
+      "points": 452,
+      "months": 15,
+      "days": 43,
+      "scores": {
+        "incumbent": {
+          "accuracy": 89.93945016579643,
+          "at_95": 0
+        },
+        "frozen": {
+          "accuracy": 89.93945016579643,
+          "at_95": 0
+        },
+        "unit": {
+          "accuracy": 88.18298939212536,
+          "at_95": 0
+        }
+      },
+      "paired_day_95_pp_frozen": [
+        0.0,
+        0.0
+      ],
+      "paired_day_95_pp_unit": [
+        -2.6733277231284043,
+        -0.8873106397412841
+      ]
+    },
+    {
+      "stage": "official_rolling",
+      "scope": "all",
+      "points": 32697,
+      "months": 15,
+      "days": 456,
+      "scores": {
+        "incumbent": {
+          "accuracy": 92.11617905462523,
+          "at_95": 0
+        },
+        "frozen": {
+          "accuracy": 92.11617905462523,
+          "at_95": 0
+        },
+        "unit": {
+          "accuracy": 92.03332694490925,
+          "at_95": 0
+        }
+      },
+      "paired_day_95_pp_frozen": [
+        0.0,
+        0.0
+      ],
+      "paired_day_95_pp_unit": [
+        -0.12472603291389803,
+        -0.03130066309421491
+      ],
+      "retrospective_zero_error_on_supported_points": {
+        "uses_test_meter": true,
+        "mean_accuracy": 92.51679573297439,
+        "tasks_at_95": 0
+      }
+    },
+    {
+      "stage": "official_rolling",
+      "scope": "supported",
+      "points": 1097,
+      "months": 15,
+      "days": 86,
+      "scores": {
+        "incumbent": {
+          "accuracy": 87.1325636413024,
+          "at_95": 0
+        },
+        "frozen": {
+          "accuracy": 87.1325636413024,
+          "at_95": 0
+        },
+        "unit": {
+          "accuracy": 85.88883843803448,
+          "at_95": 0
+        }
+      },
+      "paired_day_95_pp_frozen": [
+        0.0,
+        0.0
+      ],
+      "paired_day_95_pp_unit": [
+        -2.1370044726015798,
+        -0.6669107187578125
+      ]
+    }
+  ],
+  "receipts": [
+    {
+      "task": 1,
+      "stage": "official_rolling",
+      "prediction_sha256": "96369f4b6a5a3294d4e13567c3edce083e00ce62773851cc3f86ab8102a6bb85",
+      "parent_sha256": "42c59672c53269765039e5198dca1d2e45fa24e1cc1c13ab9e2c00d143a423f3",
+      "scored": 2151,
+      "observed": 2151,
+      "supported_observed": 78,
+      "first_issue": 1364774400
+    },
+    {
+      "task": 1,
+      "stage": "amv_delay_sensitivity",
+      "prediction_sha256": "24fc73c010c854a0187c455f1f6fd237c4a55866d138f2f6a70dddd6f32a9b36",
+      "parent_sha256": "42c59672c53269765039e5198dca1d2e45fa24e1cc1c13ab9e2c00d143a423f3",
+      "scored": 2151,
+      "observed": 2151,
+      "supported_observed": 33,
+      "first_issue": 1364774400
+    },
+    {
+      "task": 1,
+      "stage": "delay_sensitivity",
+      "prediction_sha256": "7ee58c9cd7de5d1b8d7694ca8359fa3799942535ae3c1257ebd73f6a6c53f645",
+      "parent_sha256": "829d5cc21de840bd6017d8be5bd4f32fe553fe235adfed627f30a75258f2424a",
+      "scored": 2151,
+      "observed": 2151,
+      "supported_observed": 33,
+      "first_issue": 1364774400
+    },
+    {
+      "task": 2,
+      "stage": "official_rolling",
+      "prediction_sha256": "586f531135e05a34941c738100fa24966bbdb8e2d22d0fd0eb5694bba8345062",
+      "parent_sha256": "e1767f4c2cc3e95d6866117e2663a0becadd12650c6215f2aa49c129bbff1c82",
+      "scored": 2223,
+      "observed": 2223,
+      "supported_observed": 72,
+      "first_issue": 1367366400
+    },
+    {
+      "task": 2,
+      "stage": "amv_delay_sensitivity",
+      "prediction_sha256": "ff2707032a8ac2b28560d6839223e6cf5aa406623c7d49863756b922cba8a115",
+      "parent_sha256": "e1767f4c2cc3e95d6866117e2663a0becadd12650c6215f2aa49c129bbff1c82",
+      "scored": 2223,
+      "observed": 2223,
+      "supported_observed": 27,
+      "first_issue": 1367366400
+    },
+    {
+      "task": 2,
+      "stage": "delay_sensitivity",
+      "prediction_sha256": "6f05185edb0ed681b6ddfcec98a63a1a118964229cb55ff43585209519bfe6a4",
+      "parent_sha256": "72a4db18cf05019d303280b6f25950f3d8a97efe61c9691337ba939dcd936da4",
+      "scored": 2223,
+      "observed": 2223,
+      "supported_observed": 27,
+      "first_issue": 1367366400
+    },
+    {
+      "task": 3,
+      "stage": "official_rolling",
+      "prediction_sha256": "7476fae103764c2cb82e98d91cb945170199a4bd4ce95d887a771052ee0c361c",
+      "parent_sha256": "5d321b9a5585dd4397823fbc3727b84a05577dd1e601b8e5bbea3d92e588184a",
+      "scored": 2151,
+      "observed": 2151,
+      "supported_observed": 72,
+      "first_issue": 1370044800
+    },
+    {
+      "task": 3,
+      "stage": "amv_delay_sensitivity",
+      "prediction_sha256": "c9d51218bc4a0d24dd775e028c4ed0617be35d0d0cf43d4eda105ebb42580151",
+      "parent_sha256": "5d321b9a5585dd4397823fbc3727b84a05577dd1e601b8e5bbea3d92e588184a",
+      "scored": 2151,
+      "observed": 2151,
+      "supported_observed": 27,
+      "first_issue": 1370044800
+    },
+    {
+      "task": 3,
+      "stage": "delay_sensitivity",
+      "prediction_sha256": "7cc714575abf80f642e5f65202bf5284ef1208966b57afb6f06816832cf5f660",
+      "parent_sha256": "a38848ac8af2dece7824f486df27cf38c6e3749bce7f72d096dd4b73f4fb48c0",
+      "scored": 2151,
+      "observed": 2151,
+      "supported_observed": 27,
+      "first_issue": 1370044800
+    },
+    {
+      "task": 4,
+      "stage": "official_rolling",
+      "prediction_sha256": "a4d5213141b8f65c681d4542626b5a3d44c7853179712657bcff1b24d6c520db",
+      "parent_sha256": "971f5b8cdaf62e87d2c424a1bc1c380b6c14c79f534e66dad6389ce4bdc4d13c",
+      "scored": 2223,
+      "observed": 2223,
+      "supported_observed": 72,
+      "first_issue": 1372636800
+    },
+    {
+      "task": 4,
+      "stage": "amv_delay_sensitivity",
+      "prediction_sha256": "888abece4884404543e36bf41969b8c3efdd5bd3d0eb4c0f3012efe94aa21af1",
+      "parent_sha256": "971f5b8cdaf62e87d2c424a1bc1c380b6c14c79f534e66dad6389ce4bdc4d13c",
+      "scored": 2223,
+      "observed": 2223,
+      "supported_observed": 27,
+      "first_issue": 1372636800
+    },
+    {
+      "task": 4,
+      "stage": "delay_sensitivity",
+      "prediction_sha256": "500f82e54b8b155dc250d269011c38f6c4011582f946065d2586bc84cbb01ae2",
+      "parent_sha256": "ad9ae97ff7b2941c8605fe242ad052438d10b1b318bef0e5f0c527398dc80f55",
+      "scored": 2223,
+      "observed": 2223,
+      "supported_observed": 27,
+      "first_issue": 1372636800
+    },
+    {
+      "task": 5,
+      "stage": "official_rolling",
+      "prediction_sha256": "68fef6d572dbd03505243de4d575a251165d2448ddcabbb4016fadac0e7600f3",
+      "parent_sha256": "46c08b238b44217b0fb615753ac2516c43d5327fcddfc03e986522ee146ff6db",
+      "scored": 2223,
+      "observed": 2223,
+      "supported_observed": 51,
+      "first_issue": 1375315200
+    },
+    {
+      "task": 5,
+      "stage": "amv_delay_sensitivity",
+      "prediction_sha256": "8befafba57c36b7fb310dc55747c445d8565bc14dcbcd594227874392bcc1ec8",
+      "parent_sha256": "46c08b238b44217b0fb615753ac2516c43d5327fcddfc03e986522ee146ff6db",
+      "scored": 2223,
+      "observed": 2223,
+      "supported_observed": 21,
+      "first_issue": 1375315200
+    },
+    {
+      "task": 5,
+      "stage": "delay_sensitivity",
+      "prediction_sha256": "71c8ce056d812f8c4abccf0e7acc2e41c3f2733b5a7a0a4da4bab94a7094721c",
+      "parent_sha256": "daaad0765399bb3cd83a352d72129112efe54540fdd5d8e976dead883cfe357a",
+      "scored": 2223,
+      "observed": 2223,
+      "supported_observed": 21,
+      "first_issue": 1375315200
+    },
+    {
+      "task": 6,
+      "stage": "official_rolling",
+      "prediction_sha256": "cd9bd0c2c067305dfae4a935d18d8edb4c51b55bc160efe219d54fa6f9f471e3",
+      "parent_sha256": "ea2a9397524b8430569d586b3035061bffa748472ceecf6ec84bff2174876aa2",
+      "scored": 2151,
+      "observed": 2151,
+      "supported_observed": 78,
+      "first_issue": 1377993600
+    },
+    {
+      "task": 6,
+      "stage": "amv_delay_sensitivity",
+      "prediction_sha256": "42ecc1bc73dc69cf33519496441cfe06243fa996e502b0cc9b36808b4f0a58aa",
+      "parent_sha256": "ea2a9397524b8430569d586b3035061bffa748472ceecf6ec84bff2174876aa2",
+      "scored": 2151,
+      "observed": 2151,
+      "supported_observed": 33,
+      "first_issue": 1377993600
+    },
+    {
+      "task": 6,
+      "stage": "delay_sensitivity",
+      "prediction_sha256": "1a1d42ae6ffa7bfa6cfeeeedca2ec6a636cfa55d66dfa477f0679d131897a9d1",
+      "parent_sha256": "c07585dfd9d3e94bf5d0e42edc45cef1fbffecfc288e15b84c3eecaac889da9a",
+      "scored": 2151,
+      "observed": 2151,
+      "supported_observed": 33,
+      "first_issue": 1377993600
+    },
+    {
+      "task": 7,
+      "stage": "official_rolling",
+      "prediction_sha256": "60a15a391f7fe13ab34d8a8b473046524a53e6f2083dd5144a1e50a40a67e5a6",
+      "parent_sha256": "dac9ab797e43cf3b1070c03c0fe87e047653923432bc8ccab284cd73acf9c87d",
+      "scored": 2223,
+      "observed": 2223,
+      "supported_observed": 78,
+      "first_issue": 1380585600
+    },
+    {
+      "task": 7,
+      "stage": "amv_delay_sensitivity",
+      "prediction_sha256": "cdbfe8ec849fe94aafa862e13e9a42a81a24920846df27ab2bff9529626d3d17",
+      "parent_sha256": "dac9ab797e43cf3b1070c03c0fe87e047653923432bc8ccab284cd73acf9c87d",
+      "scored": 2223,
+      "observed": 2223,
+      "supported_observed": 33,
+      "first_issue": 1380585600
+    },
+    {
+      "task": 7,
+      "stage": "delay_sensitivity",
+      "prediction_sha256": "382e0d024780dff1f480aef0f11ad4f8408ca401859b88c29a550f2b7e46e06f",
+      "parent_sha256": "6b7b84ff069265c3f5998e8554e669b0284c3c5349d08a0220b2169dfdf7988d",
+      "scored": 2223,
+      "observed": 2223,
+      "supported_observed": 33,
+      "first_issue": 1380585600
+    },
+    {
+      "task": 8,
+      "stage": "official_rolling",
+      "prediction_sha256": "a97a11ff6a130ecf19865847d5ef36b7ff119e6186e65e399d4f58ee59d94ad9",
+      "parent_sha256": "aa7778b7250f171bf3b205ba76e37b7894af862b6ae1b9c6e8eca26026043feb",
+      "scored": 2151,
+      "observed": 2151,
+      "supported_observed": 78,
+      "first_issue": 1383264000
+    },
+    {
+      "task": 8,
+      "stage": "amv_delay_sensitivity",
+      "prediction_sha256": "7a78a93ba1474036b50244fc34c7a16c0665de2acde21479382c82840359667c",
+      "parent_sha256": "aa7778b7250f171bf3b205ba76e37b7894af862b6ae1b9c6e8eca26026043feb",
+      "scored": 2151,
+      "observed": 2151,
+      "supported_observed": 33,
+      "first_issue": 1383264000
+    },
+    {
+      "task": 8,
+      "stage": "delay_sensitivity",
+      "prediction_sha256": "1265e0556b9d503fba228df253ac5d9d838e481de1a1f235f06511cc0a24881a",
+      "parent_sha256": "837eb189ce94e16e00bea1cd81e15f7d85c2d5f304ae41ef36813f8fdc2ed3fc",
+      "scored": 2151,
+      "observed": 2151,
+      "supported_observed": 33,
+      "first_issue": 1383264000
+    },
+    {
+      "task": 9,
+      "stage": "official_rolling",
+      "prediction_sha256": "b1de0e6f5dff66ad556f97bfc9c8e4f9e9cff35e715dfa71eb5c11cbacd61154",
+      "parent_sha256": "e547c500f72c1675d8663727c192c76a861be11cb640a5dfb3fa4cb13cb20224",
+      "scored": 2223,
+      "observed": 2223,
+      "supported_observed": 53,
+      "first_issue": 1385856000
+    },
+    {
+      "task": 9,
+      "stage": "amv_delay_sensitivity",
+      "prediction_sha256": "0f5cf331ef36519d7ee343306b8aaf6ef5d07cf7dd6a7240c06a8c8b549e9846",
+      "parent_sha256": "e547c500f72c1675d8663727c192c76a861be11cb640a5dfb3fa4cb13cb20224",
+      "scored": 2223,
+      "observed": 2223,
+      "supported_observed": 23,
+      "first_issue": 1385856000
+    },
+    {
+      "task": 9,
+      "stage": "delay_sensitivity",
+      "prediction_sha256": "55f26fe7366cf27f01874c1d9c549b8cc06755dd0b25944b1fe0d2810d6a7b8c",
+      "parent_sha256": "509128c5bd765c23c99f17158fa21dbd1f9a8b703171039b7f41420e5a7abe3d",
+      "scored": 2223,
+      "observed": 2223,
+      "supported_observed": 23,
+      "first_issue": 1385856000
+    },
+    {
+      "task": 10,
+      "stage": "official_rolling",
+      "prediction_sha256": "36634ed7539236e1a56179799cc28fcbcbaabfcd5e0101624929b2d004091b1c",
+      "parent_sha256": "49f64bcea68cd5e50a329592be702fdec17a90135fe54af052d8f6a90dbd9ad4",
+      "scored": 2223,
+      "observed": 2223,
+      "supported_observed": 81,
+      "first_issue": 1388534400
+    },
+    {
+      "task": 10,
+      "stage": "amv_delay_sensitivity",
+      "prediction_sha256": "80c31e15958f5af0a708df2190c1319b0e1001b64d991622bded172b848ca58c",
+      "parent_sha256": "49f64bcea68cd5e50a329592be702fdec17a90135fe54af052d8f6a90dbd9ad4",
+      "scored": 2223,
+      "observed": 2223,
+      "supported_observed": 36,
+      "first_issue": 1388534400
+    },
+    {
+      "task": 10,
+      "stage": "delay_sensitivity",
+      "prediction_sha256": "d92a5f1b237a21792798bf6f6961c7d4315bb795b2848adc59eabfcb4064613f",
+      "parent_sha256": "9e9e6715d94f1ed6d16bf6826ca393d9e96646ba033e9ffae2d41ce81ba053b4",
+      "scored": 2223,
+      "observed": 2223,
+      "supported_observed": 36,
+      "first_issue": 1388534400
+    },
+    {
+      "task": 11,
+      "stage": "official_rolling",
+      "prediction_sha256": "d769150bd06345c7142909af3579f64f87e98cb57077a129174c4dd2e5d2aa2b",
+      "parent_sha256": "2aac6c4169f6ac3b44ed6c0bf749ab1aa6081057c4581c8e0c5024e5365915f0",
+      "scored": 2007,
+      "observed": 2007,
+      "supported_observed": 81,
+      "first_issue": 1391212800
+    },
+    {
+      "task": 11,
+      "stage": "amv_delay_sensitivity",
+      "prediction_sha256": "b2d5249db991d09555d1d5fbad90cd213090e1dec0a93a56528d111a1af8a5f8",
+      "parent_sha256": "2aac6c4169f6ac3b44ed6c0bf749ab1aa6081057c4581c8e0c5024e5365915f0",
+      "scored": 2007,
+      "observed": 2007,
+      "supported_observed": 36,
+      "first_issue": 1391212800
+    },
+    {
+      "task": 11,
+      "stage": "delay_sensitivity",
+      "prediction_sha256": "3b4647eafaa390f648774db988cfcbd52744e933fa6c08b529429a9c1b0c71b6",
+      "parent_sha256": "2f11603e0acc9a094867539bc1c86d902ea56d9ddce9fdd4ec300b44ca0a1995",
+      "scored": 2007,
+      "observed": 2007,
+      "supported_observed": 36,
+      "first_issue": 1391212800
+    },
+    {
+      "task": 12,
+      "stage": "official_rolling",
+      "prediction_sha256": "2d49aced43fa7137158c1044863003aec3af024b6ccf48acc6a0fc8dbba3e56f",
+      "parent_sha256": "ac156d001cf628dd5ffd31b558b84492c07c20471df84a2c4060437298d5e4bc",
+      "scored": 2223,
+      "observed": 2223,
+      "supported_observed": 81,
+      "first_issue": 1393632000
+    },
+    {
+      "task": 12,
+      "stage": "amv_delay_sensitivity",
+      "prediction_sha256": "7d9ffb03f1f1e61d740d6c85bd9b71825bfef9e409af0ba73ad7fdce3f3e95e4",
+      "parent_sha256": "ac156d001cf628dd5ffd31b558b84492c07c20471df84a2c4060437298d5e4bc",
+      "scored": 2223,
+      "observed": 2223,
+      "supported_observed": 36,
+      "first_issue": 1393632000
+    },
+    {
+      "task": 12,
+      "stage": "delay_sensitivity",
+      "prediction_sha256": "0dba6381276bf32c24b944bd67060e9ac1491905fb0c1cd1a72f84f007260100",
+      "parent_sha256": "13682c53092b14cf6d84bef89ebb957c6c61ce13c5b29c09303fe0ce7cddda86",
+      "scored": 2223,
+      "observed": 2223,
+      "supported_observed": 36,
+      "first_issue": 1393632000
+    },
+    {
+      "task": 13,
+      "stage": "official_rolling",
+      "prediction_sha256": "f87762daadc37023474d1c2c5eeaca55decd12e5c47d71624bd82fa53eb5bd48",
+      "parent_sha256": "bf84d61e2ece07ae580b5f4b82207083ffe623078695bb50511c5194d66567b9",
+      "scored": 2151,
+      "observed": 2151,
+      "supported_observed": 78,
+      "first_issue": 1396310400
+    },
+    {
+      "task": 13,
+      "stage": "amv_delay_sensitivity",
+      "prediction_sha256": "cdd57f2cc0cd4de105518451a8421144acda30b7849790c2badb274bf220c94e",
+      "parent_sha256": "bf84d61e2ece07ae580b5f4b82207083ffe623078695bb50511c5194d66567b9",
+      "scored": 2151,
+      "observed": 2151,
+      "supported_observed": 33,
+      "first_issue": 1396310400
+    },
+    {
+      "task": 13,
+      "stage": "delay_sensitivity",
+      "prediction_sha256": "ce53dec1b8414043a64d1a0d15aec46a0201fa5f410567983527fce3ef2142a4",
+      "parent_sha256": "f838f0bea84d2c17e5a076214be233334069a12dbadd18a1f62cb260ca09a873",
+      "scored": 2151,
+      "observed": 2151,
+      "supported_observed": 33,
+      "first_issue": 1396310400
+    },
+    {
+      "task": 14,
+      "stage": "official_rolling",
+      "prediction_sha256": "f3e04b9eb3146db37cbe9cd50297c6b9955e676da35fca31036de2ab2d52ad67",
+      "parent_sha256": "8a80bfcd4b32aff60cbb105f00bfa51774e4a034ac77000d18acd969cd36e1d7",
+      "scored": 2223,
+      "observed": 2223,
+      "supported_observed": 72,
+      "first_issue": 1398902400
+    },
+    {
+      "task": 14,
+      "stage": "amv_delay_sensitivity",
+      "prediction_sha256": "c1b8f6478129b79c01aeecddf56cb6e7023f0d645068b8df367da611843ccbc6",
+      "parent_sha256": "8a80bfcd4b32aff60cbb105f00bfa51774e4a034ac77000d18acd969cd36e1d7",
+      "scored": 2223,
+      "observed": 2223,
+      "supported_observed": 27,
+      "first_issue": 1398902400
+    },
+    {
+      "task": 14,
+      "stage": "delay_sensitivity",
+      "prediction_sha256": "cec628ed5fba5ff409d360ede2ef8df4204a79a3188b194211156fcc35d29a96",
+      "parent_sha256": "45cd0c2cd29bf4ac89a2709cd20b5b4476b957d8df890bb1cfc25637889824a1",
+      "scored": 2223,
+      "observed": 2223,
+      "supported_observed": 27,
+      "first_issue": 1398902400
+    },
+    {
+      "task": 15,
+      "stage": "official_rolling",
+      "prediction_sha256": "e52474ed62106ab95eebd9007d52a3381d369e855460ab1e9741947d355fed10",
+      "parent_sha256": "dfe40221c37b7d2bff0534d5ed3bcf646caf12c3d54ace5ed9bb0d8079201f35",
+      "scored": 2151,
+      "observed": 2151,
+      "supported_observed": 72,
+      "first_issue": 1401580800
+    },
+    {
+      "task": 15,
+      "stage": "amv_delay_sensitivity",
+      "prediction_sha256": "cbe9f75e655e87c6178f3e80c700cdb113270373bcd8a29736c89acf8e9c6862",
+      "parent_sha256": "dfe40221c37b7d2bff0534d5ed3bcf646caf12c3d54ace5ed9bb0d8079201f35",
+      "scored": 2151,
+      "observed": 2151,
+      "supported_observed": 27,
+      "first_issue": 1401580800
+    },
+    {
+      "task": 15,
+      "stage": "delay_sensitivity",
+      "prediction_sha256": "13b1a9947d7003d117f980d4d95bd11c49b22c90dc0e4b428b7a6114bccb32d7",
+      "parent_sha256": "cfca417e13f183bd5ab2365dbc441076131b8c1b9acd407df3edd0324a5355f3",
+      "scored": 2151,
+      "observed": 2151,
+      "supported_observed": 27,
+      "first_issue": 1401580800
+    }
+  ]
+}

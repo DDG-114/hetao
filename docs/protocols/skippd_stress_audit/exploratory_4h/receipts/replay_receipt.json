@@ -1,0 +1,132 @@
+{
+  "freeze_sha256": "c99dd7e8a79e7bf4e9a8ee13bcad98c8a0138735e24060a4afaebfe9e2b97ecb",
+  "official_source_sha256": "d302fa5c493b337174c5c1b9036872dcfd1ed1716ebfadd29a7285e78a5d956d",
+  "comparison": {
+    "15": {
+      "baseline": {
+        "2019-09": {
+          "planned": 6650,
+          "observed": 6650,
+          "sse_kw2": 14926.195951057918,
+          "rmse_accuracy": 95.00606952333358,
+          "mae_accuracy": 97.98648808519104
+        },
+        "2019-10": {
+          "planned": 11904,
+          "observed": 10128,
+          "sse_kw2": 14115.959637026925,
+          "rmse_accuracy": 96.06475203614528,
+          "mae_accuracy": 98.49455526035796
+        },
+        "2019-11": {
+          "planned": 11536,
+          "observed": 0,
+          "sse_kw2": 0,
+          "rmse_accuracy": null,
+          "mae_accuracy": null
+        },
+        "2019-12": {
+          "planned": 11898,
+          "observed": 0,
+          "sse_kw2": 0,
+          "rmse_accuracy": null,
+          "mae_accuracy": null
+        }
+      },
+      "alternative": {
+        "2019-09": {
+          "planned": 6650,
+          "observed": 6650,
+          "sse_kw2": 14901.087935061032,
+          "rmse_accuracy": 95.01027154711613,
+          "mae_accuracy": 97.9650250225006
+        },
+        "2019-10": {
+          "planned": 11904,
+          "observed": 10128,
+          "sse_kw2": 14658.901987318015,
+          "rmse_accuracy": 95.98978534753505,
+          "mae_accuracy": 98.48052667678434
+        },
+        "2019-11": {
+          "planned": 11536,
+          "observed": 0,
+          "sse_kw2": 0,
+          "rmse_accuracy": null,
+          "mae_accuracy": null
+        },
+        "2019-12": {
+          "planned": 11898,
+          "observed": 0,
+          "sse_kw2": 0,
+          "rmse_accuracy": null,
+          "mae_accuracy": null
+        }
+      },
+      "prediction_sha256": "10b9d8f267755e2bb6739d9541008d15c509eaa73eae2e1d4b039e7e906950af"
+    },
+    "60": {
+      "baseline": {
+        "2019-09": {
+          "planned": 6650,
+          "observed": 6650,
+          "sse_kw2": 14926.195951057918,
+          "rmse_accuracy": 95.00606952333358,
+          "mae_accuracy": 97.98648808519104
+        },
+        "2019-10": {
+          "planned": 11904,
+          "observed": 10128,
+          "sse_kw2": 14115.959637026925,
+          "rmse_accuracy": 96.06475203614528,
+          "mae_accuracy": 98.49455526035796
+        },
+        "2019-11": {
+          "planned": 11536,
+          "observed": 0,
+          "sse_kw2": 0,
+          "rmse_accuracy": null,
+          "mae_accuracy": null
+        },
+        "2019-12": {
+          "planned": 11898,
+          "observed": 0,
+          "sse_kw2": 0,
+          "rmse_accuracy": null,
+          "mae_accuracy": null
+        }
+      },
+      "alternative": {
+        "2019-09": {
+          "planned": 6650,
+          "observed": 6650,
+          "sse_kw2": 14950.910781483191,
+          "rmse_accuracy": 95.00193675246389,
+          "mae_accuracy": 97.97894584460782
+        },
+        "2019-10": {
+          "planned": 11904,
+          "observed": 10128,
+          "sse_kw2": 14706.162813816902,
+          "rmse_accuracy": 95.98332601159268,
+          "mae_accuracy": 98.46306050457892
+        },
+        "2019-11": {
+          "planned": 11536,
+          "observed": 0,
+          "sse_kw2": 0,
+          "rmse_accuracy": null,
+          "mae_accuracy": null
+        },
+        "2019-12": {
+          "planned": 11898,
+          "observed": 0,
+          "sse_kw2": 0,
+          "rmse_accuracy": null,
+          "mae_accuracy": null
+        }
+      },
+      "prediction_sha256": "912a7a14b0b8859917ebd2e27da53b9569ebfad7dc7867bb43657edc41531e28"
+    }
+  }
+}

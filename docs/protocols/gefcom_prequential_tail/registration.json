@@ -1,0 +1,19 @@
+{
+  "experiment":"Prequential signed severe forecast-error calibration against frozen online bias",
+  "archive":{"official_first_month":"2013-04-01","formal_embargo_hours":36,"site_clock":"Australia/Sydney","local_first_day":"First Sydney midnight at or after the original UTC monthly boundary, issued one hour before","history_train_day_share":0.55,"history_calibration_end_share":0.75},
+  "clock":{"cfs_hours":12,"primary_taf_minutes":60,"delay_taf_minutes":180,"primary_meter_minutes":0,"delay_meter_minutes":60},
+  "scale":{"daylight_minimum":0.09,"denominator_floor":0.22,"severity_capacity_floor":0.12,"severity_clear_fraction":0.40,"normalized_residual_cap":1.55,"maximum_output_shift":0.10},
+  "base":"Exact previously frozen online-bias prediction and older same-source Canberra/CFS inputs. Authenticate archive bytes and original raw meter rows. Exclude any earlier online-weight validation or prior learner training intervals from history labels. Preserve official rows and use frozen coefficients under matched severe availability delays.",
+  "class_order":["severe_overforecast","ordinary","severe_underforecast"],
+  "minimum_fit_class_count":12,
+  "minimum_magnitude_class_count":65,
+  "minimum_calibration_class_count":8,
+  "minimum_calibration_daylight":160,
+  "minimum_selection_daylight":160,
+  "minimum_selection_benefit_pp":0.025,
+  "mixture":{"learning_rate":0.055,"max_iter":115,"max_leaf_nodes":9,"min_samples_leaf":28,"l2_regularization":9,"early_stopping":false,"random_state":114},
+  "calibration":{"features":"centered log probabilities clipped at 1e-7","logistic_c":0.30,"dirichlet_strength":30,"temperature_default":1.0},
+  "weather":["cfs_transmission","cfs_revision","jma_transmission","jma_revision","nwp_disagreement","taf_cloud","taf_change_cloud","taf_rain","point_clear","point_elevation","clock_sin","clock_cos","season_sin","season_cos","zone","issued_power_normalized","underlying_canberra_difference","underlying_cfs_difference","as_of_meter_support"],
+  "candidates":["online","direct","raw_mixture","calibrated_mixture","online_half_direct","online_half_calibrated"],
+  "policy":"Use only original pre-formal out-of-sample forecasts from the exact online-bias chain with trailing civil-first-issue embargo. Fit distribution on first 55% unique UTC issue dates, calibrate probabilities on next 20%, choose candidates on remaining 25%. Partitions use completion-before-next-issue constraints; target power is a label only. Multinomial calibration requires each class has sufficient support; otherwise use Dirichlet prior-probability adjustment. Apply exact online prediction at night, missing CFS and JMA, or inadequate fit; choose exact online unless the original scoring benefit crosses the predeclared threshold. Retain raw/adjusted probabilities and conditional means for independent Brier and signed-tail error analysis."
+}

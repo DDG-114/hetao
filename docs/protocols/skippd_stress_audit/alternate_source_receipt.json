@@ -1,0 +1,70 @@
+{
+  "pvdaq": {
+    "inventory_url": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/systems_20250729.csv",
+    "sha256": "54ddbd1ef044a7eb822ddf8bf3e53f319606598cc37b20d05c96b4631e03d65c",
+    "records": 1862,
+    "direct_name_matches": [],
+    "three_nearest_published_coordinates": [
+      {
+        "source_id": "10302",
+        "source_label": "Pvoutput.org House-Offset ZIP: 94025",
+        "distance_to_benchmark_camera_approx_km": 2.8796378900316473,
+        "capacity_kw_dc": 5.025,
+        "first_published_timestamp": "12/4/2014 11:20",
+        "last_published_timestamp": "3/22/2023 11:55"
+      },
+      {
+        "source_id": "11473",
+        "source_label": "Pvoutput.org Lemon8r ZIP: 94025",
+        "distance_to_benchmark_camera_approx_km": 2.8796378900316473,
+        "capacity_kw_dc": 6.6,
+        "first_published_timestamp": "3/26/2016 7:05",
+        "last_published_timestamp": "2/10/2025 17:35"
+      },
+      {
+        "source_id": "10263",
+        "source_label": "Pvoutput.org TBender ZIP: 94306",
+        "distance_to_benchmark_camera_approx_km": 5.612813014586945,
+        "capacity_kw_dc": 7.56,
+        "first_published_timestamp": "12/30/2018 7:15",
+        "last_published_timestamp": "3/7/2023 7:15"
+      }
+    ],
+    "nearest_29_to_31kw_systems": [
+      {
+        "source_id": "14600",
+        "source_label": "PVDB_TADKC1095539 ",
+        "distance_to_benchmark_camera_approx_km": 569.3793314319979,
+        "capacity_kw_dc": 30.28,
+        "first_published_timestamp": "5/29/2015 18:35",
+        "last_published_timestamp": "6/20/2019 23:50"
+      },
+      {
+        "source_id": "1420",
+        "source_label": "[1420] Clark County-NV - Government Center Clark County, NV",
+        "distance_to_benchmark_camera_approx_km": 640.5039576556601,
+        "capacity_kw_dc": 30.0,
+        "first_published_timestamp": "6/23/2015 0:00",
+        "last_published_timestamp": "5/28/2020 23:45"
+      },
+      {
+        "source_id": "11158",
+        "source_label": "Pvoutput.org Martinsolardomination ZIP: 42355",
+        "distance_to_benchmark_camera_approx_km": 3078.9956988244967,
+        "capacity_kw_dc": 29.82,
+        "first_published_timestamp": "3/8/2019 6:50",
+        "last_published_timestamp": "2/17/2025 17:20"
+      }
+    ]
+  },
+  "california_csi": {
+    "pdf_url": "https://www.californiadgstats.ca.gov/download/csi_interval_data/Raw_Dataset_Read-Me.pdf",
+    "download_http_status": 200,
+    "bytes": 215232,
+    "sha256": "94fe388aead8e69eff7a1b90e6f29dd42891dc3e19bbf158b1c52d00bc12e8ee",
+    "metered_interval_program_start": 2010,
+    "metered_interval_program_through": 2016,
+    "newer_zipped_15min_series": "simulation-based published research data"
+  },
+  "same_stanford_meter_2019_nov_dec_recovered": false
+}

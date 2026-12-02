@@ -1,0 +1,82 @@
+{
+  "freeze_sha256": "c99dd7e8a79e7bf4e9a8ee13bcad98c8a0138735e24060a4afaebfe9e2b97ecb",
+  "replay_receipt_sha256": "2971c119c3b220d8910e1a4bc1770e441f2c61f8c674a3bc3d5bd959980e1644",
+  "source_sha256": "d2d67fd746c44fd03e91ba05ad145fede06a48b23dba0b621e2807d99ddc306f",
+  "comparison": {
+    "15": {
+      "months": {
+        "2019-09": {
+          "points": 6650,
+          "baseline": 95.00606952333358,
+          "alternative": 95.01027154711613,
+          "change_pp": 0.004202023782553965,
+          "passes": true
+        },
+        "2019-10": {
+          "points": 10128,
+          "baseline": 96.06475203614528,
+          "alternative": 95.98978534753505,
+          "change_pp": -0.07496668861023181,
+          "passes": true
+        },
+        "2019-11": {
+          "points": 0,
+          "baseline": null,
+          "alternative": null,
+          "change_pp": null,
+          "passes": null
+        },
+        "2019-12": {
+          "points": 0,
+          "baseline": null,
+          "alternative": null,
+          "change_pp": null,
+          "passes": null
+        }
+      },
+      "altered_scored_rows": 5195,
+      "exact_original_targets_and_quality_mask": true,
+      "deadline_and_night_fallback_replayed_independently": true,
+      "min_official_gain_pp": 0.004202023782553965,
+      "both_months_pass_and_minimum_improves": true
+    },
+    "60": {
+      "months": {
+        "2019-09": {
+          "points": 6650,
+          "baseline": 95.00606952333358,
+          "alternative": 95.00193675246389,
+          "change_pp": -0.004132770869688329,
+          "passes": true
+        },
+        "2019-10": {
+          "points": 10128,
+          "baseline": 96.06475203614528,
+          "alternative": 95.98332601159268,
+          "change_pp": -0.08142602455259862,
+          "passes": true
+        },
+        "2019-11": {
+          "points": 0,
+          "baseline": null,
+          "alternative": null,
+          "change_pp": null,
+          "passes": null
+        },
+        "2019-12": {
+          "points": 0,
+          "baseline": null,
+          "alternative": null,
+          "change_pp": null,
+          "passes": null
+        }
+      },
+      "altered_scored_rows": 4680,
+      "exact_original_targets_and_quality_mask": true,
+      "deadline_and_night_fallback_replayed_independently": true,
+      "min_official_gain_pp": -0.004132770869688329,
+      "both_months_pass_and_minimum_improves": false
+    }
+  },
+  "qualifies_both_latencies": false
+}

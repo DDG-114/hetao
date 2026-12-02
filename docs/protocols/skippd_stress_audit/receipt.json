@@ -1,0 +1,772 @@
+{
+  "capacity_kw": 30.0,
+  "signed_inputs": {
+    "evidence/gefs_amplitude_gate/skippd_2019/d1/test_predictions.csv.gz": "94581e2c1b2a49fe1e9d326e70785d08a368c8759081f31f6e9e88069e5fa162",
+    "evidence/revision_west/skippd_2019/d1/test_predictions.csv.gz": "744d271797f4e8c9ff79e3742e12146a0cd881473628e556cf18e48949ff780a",
+    "evidence/regional/skippd_2019/4h/test_predictions.csv.gz": "d302fa5c493b337174c5c1b9036872dcfd1ed1716ebfadd29a7285e78a5d956d",
+    "evidence/regional/skippd_2019/near/test_predictions.csv.gz": "e144e2bd61801b98992cb73a8e78c2b1d653d1840bb12b825885049f092b4e12",
+    "evidence/gefs_amplitude_gate/skippd_2019/d1/first_quarter_receipt.csv.gz": "c275631782a7a8f677208a33b240a7178cae95f109d0066f6ae8505c996bc57e",
+    "evidence/gefs_amplitude_gate/skippd_2019/d1/trigger_days.csv": "6e9199232f84c61c6ed2d4a9a34ceb5a55251734e923f087661d60cd50e37429",
+    "references/gefs_amplitude_gate/freeze.json": "ebe1dee80f0680363afc89a938d1876ed0bb7a1b74da491133f0ef5f78bcd5f3",
+    "references/gefs_amplitude_gate/pretest.csv.gz": "5d5c9e680e710044b42f13a94e7420070506e2192bf0addd4363dbdaed01bf9d",
+    "references/gefs_amplitude_gate/pretest_receipt.json": "1e314a3fa759f6d4e0e212727ab50dae03b80c3dcf75e3a3983f595190938e5a"
+  },
+  "raw_meter_sha256": "b7f39a4a50bf050427be54cc45dc09fb78652593577e27c33f7a26d0302e3157",
+  "delivery_manifest_sha256": "d2369045ad9db1e300037deec7e66fae56faecd2d285787b9cc81d940dd09d0d",
+  "audit_script_sha256": "f6683553e6565ccf9ec01a630f39d1d1492f93e2e471c409832084909814135b",
+  "raw_dates_with_a_valid_quarter_by_month": {
+    "2019-01": 31,
+    "2019-02": 28,
+    "2019-03": 31,
+    "2019-04": 30,
+    "2019-05": 31,
+    "2019-06": 30,
+    "2019-07": 31,
+    "2019-08": 31,
+    "2019-09": 30,
+    "2019-10": 27
+  },
+  "monthly": {
+    "d1": {
+      "output_verification": {
+        "product_rows": 31392,
+        "product_rows_with_meter": 12204,
+        "issuing_times": 109,
+        "steps_per_issue": 288
+      },
+      "months": {
+        "2019-09": {
+          "formal": {
+            "planned": 1632,
+            "observed": 1632,
+            "sse_kw2": 3467.222611521571,
+            "rmse_accuracy": 95.14141806351257,
+            "mae_accuracy": 98.05660150702589,
+            "passes_ppt": true
+          },
+          "daylight_only_diagnostic": {
+            "planned": 819,
+            "observed": 819,
+            "sse_kw2": 3465.075958822784,
+            "rmse_accuracy": 93.14364692291838,
+            "mae_accuracy": 96.23294985398512
+          },
+          "first_observed_date": "2019-09-14",
+          "last_observed_date": "2019-09-30",
+          "observed_dates": 17,
+          "dates_below_monthly_threshold_diagnostic": [
+            "2019-09-16",
+            "2019-09-18",
+            "2019-09-22",
+            "2019-09-27",
+            "2019-09-29"
+          ]
+        },
+        "2019-10": {
+          "formal": {
+            "planned": 2976,
+            "observed": 2532,
+            "sse_kw2": 4210.476294818869,
+            "rmse_accuracy": 95.7015437787926,
+            "mae_accuracy": 98.33404986671397,
+            "passes_ppt": true
+          },
+          "daylight_only_diagnostic": {
+            "planned": 1378,
+            "observed": 1169,
+            "sse_kw2": 4207.995411101336,
+            "rmse_accuracy": 93.67574870332727,
+            "mae_accuracy": 96.5018393188117
+          },
+          "first_observed_date": "2019-10-01",
+          "last_observed_date": "2019-10-27",
+          "observed_dates": 27,
+          "dates_below_monthly_threshold_diagnostic": [
+            "2019-10-06",
+            "2019-10-10",
+            "2019-10-15",
+            "2019-10-16",
+            "2019-10-19"
+          ]
+        },
+        "2019-11": {
+          "formal": {
+            "planned": 2880,
+            "observed": 0,
+            "sse_kw2": 0,
+            "rmse_accuracy": null,
+            "mae_accuracy": null,
+            "passes_ppt": null
+          },
+          "daylight_only_diagnostic": {
+            "planned": 1202,
+            "observed": 0,
+            "sse_kw2": 0,
+            "rmse_accuracy": null,
+            "mae_accuracy": null
+          },
+          "first_observed_date": null,
+          "last_observed_date": null,
+          "observed_dates": 0,
+          "dates_below_monthly_threshold_diagnostic": []
+        },
+        "2019-12": {
+          "formal": {
+            "planned": 2976,
+            "observed": 0,
+            "sse_kw2": 0,
+            "rmse_accuracy": null,
+            "mae_accuracy": null,
+            "passes_ppt": null
+          },
+          "daylight_only_diagnostic": {
+            "planned": 1170,
+            "observed": 0,
+            "sse_kw2": 0,
+            "rmse_accuracy": null,
+            "mae_accuracy": null
+          },
+          "first_observed_date": null,
+          "last_observed_date": null,
+          "observed_dates": 0,
+          "dates_below_monthly_threshold_diagnostic": []
+        }
+      }
+    },
+    "predecessor": {
+      "output_verification": {
+        "product_rows": 31392,
+        "product_rows_with_meter": 12204,
+        "issuing_times": 109,
+        "steps_per_issue": 288
+      },
+      "months": {
+        "2019-09": {
+          "formal": {
+            "planned": 1632,
+            "observed": 1632,
+            "sse_kw2": 4167.6033163289785,
+            "rmse_accuracy": 94.67325562984026,
+            "mae_accuracy": 97.92032252732258,
+            "passes_ppt": false
+          },
+          "daylight_only_diagnostic": {
+            "planned": 819,
+            "observed": 819,
+            "sse_kw2": 4165.456663630191,
+            "rmse_accuracy": 92.48259229645386,
+            "mae_accuracy": 95.96139027538217
+          },
+          "first_observed_date": "2019-09-14",
+          "last_observed_date": "2019-09-30",
+          "observed_dates": 17,
+          "dates_below_monthly_threshold_diagnostic": [
+            "2019-09-16",
+            "2019-09-18",
+            "2019-09-22",
+            "2019-09-27",
+            "2019-09-29"
+          ]
+        },
+        "2019-10": {
+          "formal": {
+            "planned": 2976,
+            "observed": 2532,
+            "sse_kw2": 4210.476294818869,
+            "rmse_accuracy": 95.7015437787926,
+            "mae_accuracy": 98.33404986671397,
+            "passes_ppt": true
+          },
+          "daylight_only_diagnostic": {
+            "planned": 1378,
+            "observed": 1169,
+            "sse_kw2": 4207.995411101336,
+            "rmse_accuracy": 93.67574870332727,
+            "mae_accuracy": 96.5018393188117
+          },
+          "first_observed_date": "2019-10-01",
+          "last_observed_date": "2019-10-27",
+          "observed_dates": 27,
+          "dates_below_monthly_threshold_diagnostic": [
+            "2019-10-06",
+            "2019-10-10",
+            "2019-10-15",
+            "2019-10-16",
+            "2019-10-19"
+          ]
+        },
+        "2019-11": {
+          "formal": {
+            "planned": 2880,
+            "observed": 0,
+            "sse_kw2": 0,
+            "rmse_accuracy": null,
+            "mae_accuracy": null,
+            "passes_ppt": null
+          },
+          "daylight_only_diagnostic": {
+            "planned": 1202,
+            "observed": 0,
+            "sse_kw2": 0,
+            "rmse_accuracy": null,
+            "mae_accuracy": null
+          },
+          "first_observed_date": null,
+          "last_observed_date": null,
+          "observed_dates": 0,
+          "dates_below_monthly_threshold_diagnostic": []
+        },
+        "2019-12": {
+          "formal": {
+            "planned": 2976,
+            "observed": 0,
+            "sse_kw2": 0,
+            "rmse_accuracy": null,
+            "mae_accuracy": null,
+            "passes_ppt": null
+          },
+          "daylight_only_diagnostic": {
+            "planned": 1170,
+            "observed": 0,
+            "sse_kw2": 0,
+            "rmse_accuracy": null,
+            "mae_accuracy": null
+          },
+          "first_observed_date": null,
+          "last_observed_date": null,
+          "observed_dates": 0,
+          "dates_below_monthly_threshold_diagnostic": []
+        }
+      }
+    },
+    "4h": {
+      "output_verification": {
+        "product_rows": 167952,
+        "product_rows_with_meter": 67208,
+        "issuing_times": 10497,
+        "steps_per_issue": 16
+      },
+      "months": {
+        "2019-09": {
+          "formal": {
+            "planned": 6650,
+            "observed": 6650,
+            "sse_kw2": 14926.195951057918,
+            "rmse_accuracy": 95.00606952333358,
+            "mae_accuracy": 97.98648808519104,
+            "passes_ppt": true
+          },
+          "daylight_only_diagnostic": {
+            "planned": 3322,
+            "observed": 3322,
+            "sse_kw2": 14889.257830855902,
+            "rmse_accuracy": 92.94307573738028,
+            "mae_accuracy": 96.12035196899926
+          },
+          "first_observed_date": "2019-09-13",
+          "last_observed_date": "2019-09-30",
+          "observed_dates": 18,
+          "dates_below_monthly_threshold_diagnostic": [
+            "2019-09-16",
+            "2019-09-18",
+            "2019-09-22",
+            "2019-09-25",
+            "2019-09-27",
+            "2019-09-29"
+          ]
+        },
+        "2019-10": {
+          "formal": {
+            "planned": 11904,
+            "observed": 10128,
+            "sse_kw2": 14115.959637026925,
+            "rmse_accuracy": 96.06475203614528,
+            "mae_accuracy": 98.49455526035796,
+            "passes_ppt": true
+          },
+          "daylight_only_diagnostic": {
+            "planned": 5512,
+            "observed": 4676,
+            "sse_kw2": 14103.590842630116,
+            "rmse_accuracy": 94.21096274911328,
+            "mae_accuracy": 96.85327723883452
+          },
+          "first_observed_date": "2019-10-01",
+          "last_observed_date": "2019-10-27",
+          "observed_dates": 27,
+          "dates_below_monthly_threshold_diagnostic": [
+            "2019-10-06",
+            "2019-10-15",
+            "2019-10-16",
+            "2019-10-19"
+          ]
+        },
+        "2019-11": {
+          "formal": {
+            "planned": 11536,
+            "observed": 0,
+            "sse_kw2": 0,
+            "rmse_accuracy": null,
+            "mae_accuracy": null,
+            "passes_ppt": null
+          },
+          "daylight_only_diagnostic": {
+            "planned": 4808,
+            "observed": 0,
+            "sse_kw2": 0,
+            "rmse_accuracy": null,
+            "mae_accuracy": null
+          },
+          "first_observed_date": null,
+          "last_observed_date": null,
+          "observed_dates": 0,
+          "dates_below_monthly_threshold_diagnostic": []
+        },
+        "2019-12": {
+          "formal": {
+            "planned": 11898,
+            "observed": 0,
+            "sse_kw2": 0,
+            "rmse_accuracy": null,
+            "mae_accuracy": null,
+            "passes_ppt": null
+          },
+          "daylight_only_diagnostic": {
+            "planned": 4680,
+            "observed": 0,
+            "sse_kw2": 0,
+            "rmse_accuracy": null,
+            "mae_accuracy": null
+          },
+          "first_observed_date": null,
+          "last_observed_date": null,
+          "observed_dates": 0,
+          "dates_below_monthly_threshold_diagnostic": []
+        }
+      }
+    },
+    "near": {
+      "output_verification": {
+        "product_rows": 10512,
+        "product_rows_with_meter": 4208,
+        "issuing_times": 10512,
+        "steps_per_issue": 1
+      },
+      "months": {
+        "2019-09": {
+          "formal": {
+            "planned": 1676,
+            "observed": 1676,
+            "sse_kw2": 1159.1224242921937,
+            "rmse_accuracy": 97.22791596283166,
+            "mae_accuracy": 99.09809150061217,
+            "passes_ppt": true
+          },
+          "daylight_only_diagnostic": {
+            "planned": 844,
+            "observed": 844,
+            "sse_kw2": 1158.3976177433756,
+            "rmse_accuracy": 96.09486232172952,
+            "mae_accuracy": 98.25704312027067
+          },
+          "first_observed_date": "2019-09-13",
+          "last_observed_date": "2019-09-30",
+          "observed_dates": 18,
+          "dates_below_monthly_threshold_diagnostic": [
+            "2019-09-18",
+            "2019-09-29"
+          ]
+        },
+        "2019-10": {
+          "formal": {
+            "planned": 2976,
+            "observed": 2532,
+            "sse_kw2": 1349.8467918527197,
+            "rmse_accuracy": 97.5661761985092,
+            "mae_accuracy": 99.25094464127181,
+            "passes_ppt": true
+          },
+          "daylight_only_diagnostic": {
+            "planned": 1378,
+            "observed": 1169,
+            "sse_kw2": 1349.148935760484,
+            "rmse_accuracy": 96.41902377806986,
+            "mae_accuracy": 98.4217385732016
+          },
+          "first_observed_date": "2019-10-01",
+          "last_observed_date": "2019-10-27",
+          "observed_dates": 27,
+          "dates_below_monthly_threshold_diagnostic": [
+            "2019-10-06",
+            "2019-10-08",
+            "2019-10-16",
+            "2019-10-19"
+          ]
+        },
+        "2019-11": {
+          "formal": {
+            "planned": 2884,
+            "observed": 0,
+            "sse_kw2": 0,
+            "rmse_accuracy": null,
+            "mae_accuracy": null,
+            "passes_ppt": null
+          },
+          "daylight_only_diagnostic": {
+            "planned": 1202,
+            "observed": 0,
+            "sse_kw2": 0,
+            "rmse_accuracy": null,
+            "mae_accuracy": null
+          },
+          "first_observed_date": null,
+          "last_observed_date": null,
+          "observed_dates": 0,
+          "dates_below_monthly_threshold_diagnostic": []
+        },
+        "2019-12": {
+          "formal": {
+            "planned": 2976,
+            "observed": 0,
+            "sse_kw2": 0,
+            "rmse_accuracy": null,
+            "mae_accuracy": null,
+            "passes_ppt": null
+          },
+          "daylight_only_diagnostic": {
+            "planned": 1170,
+            "observed": 0,
+            "sse_kw2": 0,
+            "rmse_accuracy": null,
+            "mae_accuracy": null
+          },
+          "first_observed_date": null,
+          "last_observed_date": null,
+          "observed_dates": 0,
+          "dates_below_monthly_threshold_diagnostic": []
+        }
+      }
+    }
+  },
+  "gate": 0.6597596552398246,
+  "scored_dates_with_prediction_changes": [
+    "2019-09-18"
+  ],
+  "observed_low_radiation_regime": {
+    "dates": 1,
+    "points": 96,
+    "old_sse_kw2": 1490.6413697009825,
+    "new_sse_kw2": 790.2606648935745,
+    "old_accuracy": 86.86501098942279,
+    "new_accuracy": 90.43624787371334,
+    "change_pp": 3.571236884290556
+  },
+  "observed_other_weather": {
+    "dates": 43,
+    "points": 4068,
+    "old_sse_kw2": 6887.438241446872,
+    "new_sse_kw2": 6887.438241446872,
+    "old_accuracy": 95.66272327227223,
+    "new_accuracy": 95.66272327227223,
+    "change_pp": 0.0
+  },
+  "sep_excluding_trigger_dates": {
+    "dates": 16,
+    "points": 1536,
+    "old_sse_kw2": 2676.9619466279937,
+    "new_sse_kw2": 2676.9619466279937,
+    "old_accuracy": 95.59947759750689,
+    "new_accuracy": 95.59947759750689,
+    "change_pp": 0.0
+  },
+  "calendar_and_daylight_stress": {
+    "2019-09": {
+      "calendar_first_15": {
+        "dates": 2,
+        "points": 192,
+        "old_sse_kw2": 150.51777300537924,
+        "new_sse_kw2": 150.51777300537924,
+        "old_accuracy": 97.04864111447885,
+        "new_accuracy": 97.04864111447885,
+        "change_pp": 0.0
+      },
+      "calendar_16_to_end": {
+        "dates": 15,
+        "points": 1440,
+        "old_sse_kw2": 4017.085543323596,
+        "new_sse_kw2": 3316.7048385161884,
+        "old_accuracy": 94.43259212677214,
+        "new_accuracy": 94.94116037792418,
+        "change_pp": 0.5085682511520417
+      },
+      "first_half_observed_dates": {
+        "dates": 8,
+        "points": 768,
+        "old_sse_kw2": 2224.760798128504,
+        "new_sse_kw2": 1524.3800933210962,
+        "old_accuracy": 94.32664712508605,
+        "new_accuracy": 95.30381962160439,
+        "change_pp": 0.9771724965183353
+      },
+      "second_half_observed_dates": {
+        "dates": 9,
+        "points": 864,
+        "old_sse_kw2": 1942.842518200471,
+        "new_sse_kw2": 1942.842518200471,
+        "old_accuracy": 95.00148875275927,
+        "new_accuracy": 95.00148875275927,
+        "change_pp": 0.0
+      },
+      "daylight_only": {
+        "dates": 17,
+        "points": 819,
+        "old_sse_kw2": 4165.4566636301915,
+        "new_sse_kw2": 3465.0759588227834,
+        "old_accuracy": 92.48259229645386,
+        "new_accuracy": 93.14364692291838,
+        "change_pp": 0.6610546264645194
+      },
+      "candidate_rmse_accuracy_leave_one_date_out": {
+        "2019-09-14": 94.99874264380398,
+        "2019-09-15": 95.09480131701874,
+        "2019-09-16": 95.37321727197825,
+        "2019-09-17": 95.01256933411555,
+        "2019-09-18": 95.59947759750689,
+        "2019-09-19": 95.0134094680035,
+        "2019-09-20": 94.99699603149702,
+        "2019-09-21": 94.9993462394589,
+        "2019-09-22": 95.35239624505539,
+        "2019-09-23": 95.025261406097,
+        "2019-09-24": 94.99497867811577,
+        "2019-09-25": 95.14728305699248,
+        "2019-09-26": 95.02509762173975,
+        "2019-09-27": 95.47254613123899,
+        "2019-09-28": 95.01763033577961,
+        "2019-09-29": 95.33701568724992,
+        "2019-09-30": 95.00858291889938
+      }
+    },
+    "2019-10": {
+      "calendar_first_15": {
+        "dates": 15,
+        "points": 1440,
+        "old_sse_kw2": 1794.4124185759079,
+        "new_sse_kw2": 1794.4124185759079,
+        "old_accuracy": 96.27900889080736,
+        "new_accuracy": 96.27900889080736,
+        "change_pp": 0.0
+      },
+      "calendar_16_to_end": {
+        "dates": 12,
+        "points": 1092,
+        "old_sse_kw2": 2416.0638762429703,
+        "new_sse_kw2": 2416.0638762429703,
+        "old_accuracy": 95.04182750156403,
+        "new_accuracy": 95.04182750156403,
+        "change_pp": 0.0
+      },
+      "first_half_observed_dates": {
+        "dates": 13,
+        "points": 1248,
+        "old_sse_kw2": 1131.4202708310615,
+        "new_sse_kw2": 1131.4202708310615,
+        "old_accuracy": 96.82617168518381,
+        "new_accuracy": 96.82617168518381,
+        "change_pp": 0.0
+      },
+      "second_half_observed_dates": {
+        "dates": 14,
+        "points": 1284,
+        "old_sse_kw2": 3079.0560239878164,
+        "new_sse_kw2": 3079.0560239878164,
+        "old_accuracy": 94.83815417352056,
+        "new_accuracy": 94.83815417352056,
+        "change_pp": 0.0
+      },
+      "daylight_only": {
+        "dates": 27,
+        "points": 1169,
+        "old_sse_kw2": 4207.9954111013385,
+        "new_sse_kw2": 4207.9954111013385,
+        "old_accuracy": 93.67574870332727,
+        "new_accuracy": 93.67574870332727,
+        "change_pp": 0.0
+      },
+      "candidate_rmse_accuracy_leave_one_date_out": {
+        "2019-10-01": 95.6250914072254,
+        "2019-10-02": 95.62076043375184,
+        "2019-10-03": 95.62620381999842,
+        "2019-10-04": 95.63459905563377,
+        "2019-10-05": 95.61998125486967,
+        "2019-10-06": 95.8621095578716,
+        "2019-10-07": 95.63145693373387,
+        "2019-10-08": 95.6903720251447,
+        "2019-10-09": 95.62415086500707,
+        "2019-10-10": 95.75661795759348,
+        "2019-10-11": 95.65261736912709,
+        "2019-10-12": 95.64695821312898,
+        "2019-10-13": 95.63748962570816,
+        "2019-10-14": 95.62764499702074,
+        "2019-10-15": 95.96661311248752,
+        "2019-10-16": 96.01113434672394,
+        "2019-10-17": 95.62483199353024,
+        "2019-10-18": 95.67972207475009,
+        "2019-10-19": 96.36497903082658,
+        "2019-10-20": 95.64150375981282,
+        "2019-10-21": 95.63281667695537,
+        "2019-10-22": 95.62784098705094,
+        "2019-10-23": 95.63378695948589,
+        "2019-10-24": 95.63827322563222,
+        "2019-10-25": 95.62309940304499,
+        "2019-10-26": 95.65534727080535,
+        "2019-10-27": 95.67112952311642
+      }
+    }
+  },
+  "earlier_validation": {
+    "all_aug09_sep12": {
+      "planned": 3360,
+      "observed": 3360,
+      "sse_kw2": 5392.975075464594,
+      "rmse_accuracy": 95.77697829906248,
+      "mae_accuracy": 98.39502424895997
+    },
+    "aug09_aug31": {
+      "planned": 2208,
+      "observed": 2208,
+      "sse_kw2": 2828.8264693958286,
+      "rmse_accuracy": 96.22703858098934,
+      "mae_accuracy": 98.49068213337273
+    },
+    "sep01_sep12": {
+      "planned": 1152,
+      "observed": 1152,
+      "sse_kw2": 2564.148606068762,
+      "rmse_accuracy": 95.02693539290797,
+      "mae_accuracy": 98.2116799705022
+    },
+    "sep13_present": false,
+    "same_for_candidate_and_predecessor_without_triggers": true
+  },
+  "daily_block_bootstrap": {
+    "draws": 20000,
+    "one_day": {
+      "2019-09": {
+        "old_accuracy_q025_q50_q975": [
+          92.83241973531766,
+          94.75381324903238,
+          96.71743772690279
+        ],
+        "new_accuracy_q025_q50_q975": [
+          93.81697088112877,
+          95.16504673065576,
+          96.74946245193775
+        ],
+        "change_pp_q025_q50_q975": [
+          0.0,
+          0.4539923921328679,
+          1.2408790537870933
+        ],
+        "fraction_positive_change": 0.64685,
+        "fraction_reaching_95": 0.5864
+      },
+      "2019-10": {
+        "old_accuracy_q025_q50_q975": [
+          94.25432229430284,
+          95.77179613065994,
+          97.33323076315911
+        ],
+        "new_accuracy_q025_q50_q975": [
+          94.25432229430284,
+          95.77179613065994,
+          97.33323076315911
+        ],
+        "change_pp_q025_q50_q975": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fraction_positive_change": 0.0,
+        "fraction_reaching_95": 0.83485
+      },
+      "equal_weight_months": {
+        "old_accuracy_q025_q50_q975": [
+          94.03921635751387,
+          95.26702648794632,
+          96.50425917317789
+        ],
+        "new_accuracy_q025_q50_q975": [
+          94.44944384746347,
+          95.47973823705081,
+          96.5639095043077
+        ],
+        "change_pp_q025_q50_q975": [
+          0.0,
+          0.22699619606643395,
+          0.6204395268935466
+        ],
+        "fraction_positive_change": 0.64685,
+        "fraction_reaching_95": 0.8162
+      }
+    },
+    "moving_three_days_circular": {
+      "2019-09": {
+        "old_accuracy_q025_q50_q975": [
+          93.17024960011092,
+          94.71505527699264,
+          96.27464695639803
+        ],
+        "new_accuracy_q025_q50_q975": [
+          94.14225125110569,
+          95.13849106501769,
+          96.31777418001049
+        ],
+        "change_pp_q025_q50_q975": [
+          0.0,
+          0.46158493621791763,
+          1.219432113060627
+        ],
+        "fraction_positive_change": 0.6718,
+        "fraction_reaching_95": 0.60325
+      },
+      "2019-10": {
+        "old_accuracy_q025_q50_q975": [
+          94.33986636586275,
+          95.74935436990617,
+          97.35823654615119
+        ],
+        "new_accuracy_q025_q50_q975": [
+          94.33986636586275,
+          95.74935436990617,
+          97.35823654615119
+        ],
+        "change_pp_q025_q50_q975": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fraction_positive_change": 0.0,
+        "fraction_reaching_95": 0.8433
+      },
+      "equal_weight_months": {
+        "old_accuracy_q025_q50_q975": [
+          94.17340394841558,
+          95.24319416104407,
+          96.35289052114916
+        ],
+        "new_accuracy_q025_q50_q975": [
+          94.57191212319896,
+          95.4595890462258,
+          96.43668744328728
+        ],
+        "change_pp_q025_q50_q975": [
+          0.0,
+          0.23079246810895881,
+          0.6097160565303135
+        ],
+        "fraction_positive_change": 0.6718,
+        "fraction_reaching_95": 0.83785
+      }
+    }
+  }
+}

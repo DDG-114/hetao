@@ -1,0 +1,77 @@
+{
+  "decision": "separate exploratory formal replay",
+  "freeze_utc": "2026-12-02T23:37:19.880550+00:00",
+  "registration_sha256": "f342d57e34b89707ff072ea5a2ceecb62df6b10ac885f3bc62896ac0192ad7d4",
+  "development_sha256": "11eb1ddc0acceb4fd2015ff431df18bd73030879113301e64e310fdbb410b720",
+  "code_sha256": "d2d67fd746c44fd03e91ba05ad145fede06a48b23dba0b621e2807d99ddc306f",
+  "validation_archive_sha256": "3b12da959e3740ba6c57111039139910547b528d3a117451f6ed968fa2ca051e",
+  "original_strict_development_selected": null,
+  "candidate_count": 10,
+  "minimum_development_month_accuracy": 95.0,
+  "required_gain_each_latency_pp": 0.025,
+  "chosen_min_gain_pp": 0.16964650818859184,
+  "weight": 0.5,
+  "window_minutes": 180,
+  "clip_kw": 1.9740474541533362,
+  "development_reference": {
+    "2019-08": {
+      "planned": 3018,
+      "observed": 3018,
+      "sse_kw2": 4346.3499070320795,
+      "rmse_accuracy": 95.99980216092298,
+      "mae_accuracy": 98.33355626005721
+    },
+    "2019-09": {
+      "planned": 4810,
+      "observed": 4810,
+      "sse_kw2": 8594.806602494431,
+      "rmse_accuracy": 95.54421464769844,
+      "mae_accuracy": 98.29518050087522
+    }
+  },
+  "chosen_development_candidate": {
+    "window_minutes": 180,
+    "weight": 0.5,
+    "monthly": {
+      "15": {
+        "2019-08": {
+          "planned": 3018,
+          "observed": 3018,
+          "sse_kw2": 4638.592763414402,
+          "rmse_accuracy": 95.86750581985437,
+          "mae_accuracy": 98.1815439500271
+        },
+        "2019-09": {
+          "planned": 4810,
+          "observed": 4810,
+          "sse_kw2": 7952.799922090001,
+          "rmse_accuracy": 95.71386115588703,
+          "mae_accuracy": 98.33885889624027
+        }
+      },
+      "60": {
+        "2019-08": {
+          "planned": 3018,
+          "observed": 3018,
+          "sse_kw2": 4563.54539520533,
+          "rmse_accuracy": 95.90107176130077,
+          "mae_accuracy": 98.18546080039073
+        },
+        "2019-09": {
+          "planned": 4810,
+          "observed": 4810,
+          "sse_kw2": 7950.204223546571,
+          "rmse_accuracy": 95.71456068513592,
+          "mae_accuracy": 98.33119523900925
+        }
+      }
+    },
+    "worst_gain_by_latency_pp": {
+      "15": 0.16964650818859184,
+      "60": 0.17034603743748278
+    },
+    "min_accuracy": 95.71386115588703,
+    "no_monthly_degradation": false,
+    "passed_gate": false
+  }
+}

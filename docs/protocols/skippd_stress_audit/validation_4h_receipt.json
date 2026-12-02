@@ -1,0 +1,35 @@
+{
+  "product": "4h",
+  "purpose": "previous chronological validation; steps 13 through 16",
+  "archive_name": "validation_scored_predictions.csv.gz",
+  "archive_sha256": "3b12da959e3740ba6c57111039139910547b528d3a117451f6ed968fa2ca051e",
+  "source_meter_sha256": "b7f39a4a50bf050427be54cc45dc09fb78652593577e27c33f7a26d0302e3157",
+  "selected_model_sha256": "a0fb1e6e2d989e65785931c572505052f8fd52c0a16a64bb97fc7c73f9ea7170",
+  "validation_monthly_sha256": "2cbcc29c8e460676fa7228622fc61e8cfe6d74729a258e005478e326bb343110",
+  "audit_script_sha256": "7f1621192b4ede630b292919e1f5d7332ae15202a2ac691f6f1d876459195850",
+  "frozen_model": "regional_change_boost 0.5 + cat_recent_profile 0.5",
+  "frozen_training_cutoff_local": "2019-08-08T01:00:00-07:00",
+  "formal_test_cutoff_local": "2019-09-13T13:00:00-07:00",
+  "first_issue_local": "2019-08-08T01:00:00-07:00",
+  "last_issue_local": "2019-09-13T09:00:00-07:00",
+  "first_target_start_local": "2019-08-08T04:00:00-07:00",
+  "last_target_end_local": "2019-09-13T13:00:00-07:00",
+  "issuing_times": 3489,
+  "verified_rows": 13956,
+  "monthly": {
+    "2019-08": {
+      "planned": 9146,
+      "observed": 9146,
+      "sse_kw2": 15041.474335344517,
+      "rmse_accuracy": 95.72527333482155,
+      "mae_accuracy": 98.36805483301633
+    },
+    "2019-09": {
+      "planned": 4810,
+      "observed": 4810,
+      "sse_kw2": 8594.806602494431,
+      "rmse_accuracy": 95.54421464769844,
+      "mae_accuracy": 98.29518050087522
+    }
+  }
+}
