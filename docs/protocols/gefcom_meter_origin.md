@@ -35,3 +35,8 @@ CSIRO 的公开目录保存了采集间隔和首期信息。原域名 weru.csiro
 ### 历史网页归档核查
 
 WebbeR 总目录有 2014、2015、2017 和 2018 年可查记录，能定位三座站的 1 秒采样路径。复查三个精确场站目录，2017 和 2018 年保存的响应为原站 HTTP 403。三个说明文件 `00DESCRIPTION.TXT` 的精确检索没有归档记录。独立 Arquivo.pt 查询也未找到三个场站目录。现有公开材料保留了采样及场站线索，原始功率仍需要 2012 年 4 月至 2014 年 6 月的同站导出。[WebbeR 2014 年公开目录存档](https://web.archive.org/web/20140723223420id_/http://weru.csiro.au/public/) · [Arquivo.pt](https://arquivo.pt/)
+
+
+### 原始开放范围与历史账户
+
+CSIRO 的 2014、2015 和 2018 首页回放均说明公开下载为部分站点的小时均值，更高频数据由 CSIRO 提供。2018 年的 WebbeR 说明另记载历史数据系统需管理员最终批准。公开表的 1 秒表示仪器的名义采集频率。2015 目录将 Black Mountain 高程列为 595 米。三站实时页只含自动刷新的图像，六份原图的生成时间均在 2017 年，无原始功率附件。因此，原赛同期高频复评仍需申请三个测量流的历史导出。[2014 官网原始开放说明](https://web.archive.org/web/20140516233327id_/http://weru.csiro.au/) · [2018 历史系统说明](https://web.archive.org/web/20180424195059id_/https://weru.csiro.au/webber.html)

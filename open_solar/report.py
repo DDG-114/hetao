@@ -210,6 +210,134 @@ def sydney_weather_replays(root, titles):
                    config["candidate"],(float(chosen["mae_accuracy"]),float(chosen["rmse_accuracy"])))
 
 
+def online_bias_replays(root, titles):
+    run = root/"evidence/online_bias"
+    selection = run/"selection.json"
+    if not selection.is_file():
+        return
+    checks = root/"references/online_bias"
+    source = root/"source/online_bias"
+    baseline = root/"evidence/canberra_taf"
+    registration = digest(root/"inputs/registrations/online_bias.md")
+    seal = digest(selection)
+    choices = json.loads(selection.read_text())
+    paired = json.loads((checks/"paired.json").read_text())
+    cases = {(r["clock"],r["horizon"],r["task"],r["branch"]):r for r in paired["cases"]}
+    complete = {f"{clock}/gefcom_task_{task:02d}/{horizon}/frozen.json"
+                for clock,horizon in titles for task in range(1,16)}
+    if (set(choices) != complete or paired["paired_cases"] != 3*len(complete) or len(cases) != 3*len(complete)
+            or paired["selection_sha256"] != seal
+            or paired["station_months_sha256"] != digest(checks/"station_months.csv")):
+        raise ValueError("Incomplete online correction freeze or paired forecast review")
+    program = digest(source/"gefcom_online_bias.py")
+    for path, checksum in choices.items():
+        clock, group, horizon, _ = path.split("/")
+        task = int(group.rsplit("_",1)[1])
+        relative = Path(clock)/group/horizon
+        traces = checks/"trace"/relative
+        freeze = run/path
+        config = json.loads(freeze.read_text())
+        prerequisites = {
+            "registration":registration, "calibration_source":program,
+            "incumbent":digest(baseline/path),
+            "validation_predictions":digest(traces/"validation.csv.gz"),
+            "validation_trace_receipt":digest(traces/"validation.json"),
+        }
+        if (digest(freeze) != checksum or config["inputs"] != prerequisites
+                or config["validation_sha256"] != digest(freeze.parent/"validation_candidates.csv")):
+            raise ValueError(f"Online correction differs from the validated choices in {freeze.parent}")
+        for case, branch, label, delay in (
+            ("history","","任务测试段",0),
+            ("official","official_rolling","原赛逐月",0),
+            ("delay","delay_sensitivity","原赛逐月电表延迟60分钟",3600),
+        ):
+            folder = run/clock/branch/group/horizon
+            prior = baseline/clock/branch/group/horizon/"test_predictions.csv.gz"
+            check = cases[clock,horizon,task,case]
+            receipt = json.loads((folder/"online_bias_audit.json").read_text())
+            result = json.loads((folder/"test.json").read_text())
+            if (result["selection_sha256"] != seal or result["registration_sha256"] != registration
+                    or receipt["selection_sha256"] != seal or not receipt["completed_meter_only_verified"]
+                    or not receipt["held_original_products_and_scoring_windows"] or not check["all_off_support_exact"]
+                    or receipt["frozen_weight"] != config["weight"] or receipt["meter_delay_seconds"] != delay
+                    or check["sampled_residual_recomputations"] <= 0 or check["meter_delay_seconds"] != delay
+                    or receipt["changed_scored_observed"] != check["changed_observed_points"]
+                    or digest(prior) != check["incumbent_sha256"] or receipt["paired_prior_forecast_sha256"] != check["incumbent_sha256"]
+                    or digest(folder/"test_predictions.csv.gz") != check["new_sha256"] or receipt["output_sha256"] != check["new_sha256"]):
+                raise ValueError(f"Unpaired online correction or changed power-data timing in {folder}")
+            yield ("近月电表偏差订正"+titles[clock,horizon]+label,"GEFCom2014",task,horizon,folder,
+                   config["candidate"],(config["mae_accuracy"],config["rmse_accuracy"]))
+
+
+def sensor_calibration_replays(root, titles):
+    run = root/"evidence/mtsat_sensor"
+    selection = run/"selection.json"
+    if not selection.is_file():
+        return
+    inputs = root/"inputs/weather"
+    source = root/"source/mtsat_sensor"
+    evidence = root/"references/mtsat_sensor"
+    proofs = root/"references/mtsat_sensor_calibration"
+    prior = root/"evidence/canberra_taf"
+    registration = digest(root/"inputs/registrations/mtsat_sensor.json")
+    comparisons = json.loads((evidence/"spacecraft_paired.json").read_text())
+    signature = digest(selection)
+    bindings = {key: digest(path) for key,path in {
+        "sensor_calibration_code":source/"sensor_calibration.py",
+        "taf_code":source/"gefcom_ir4.py",
+        "sensor_previous_selection":prior/"selection.json",
+        "sensor_ir4_archive":inputs/"MTSAT_IR4/canberra_brightness.npz",
+        "sensor_visible_archive":inputs/"MTSAT_VISIBLE_EXTENDED/canberra_visible.npz",
+        "sensor_ir4_manifest":inputs/"MTSAT_IR4/source.json",
+        "sensor_visible_manifest":inputs/"MTSAT_VISIBLE_EXTENDED/source.json",
+        "sensor_proof_boundary":proofs/"native_compare_edges.json",
+        "sensor_proof_raw_comparison":proofs/"native_compare.json",
+        "sensor_proof_cached_coverage":proofs/"backup_coverage_exact.json",
+    }.items()}
+    bindings.update(sensor_registration=registration,taf_registration=registration)
+    choices = json.loads(selection.read_text())
+    complete = {f"{clock}/gefcom_task_{task:02d}/{horizon}/frozen.json"
+                for clock,horizon in titles for task in range(1,16)}
+    if (set(choices) != complete or comparisons["matched_fit_cases"] != len(complete)
+            or comparisons["independently_replayed_distinct_fit_cutoffs"] != 15
+            or len(comparisons["cases"]) != 3*len(complete) or comparisons["checked_cases"] != 3*len(complete)
+            or comparisons["new_selection_sha256"] != signature or comparisons["registration_sha256"] != registration
+            or comparisons["prior_canberra_selection_sha256"] != bindings["sensor_previous_selection"]
+            or comparisons["station_month_csv_sha256"] != digest(evidence/"spacecraft_station_months.csv")):
+        raise ValueError("Incomplete MTSAT sensor replays or training calibration verification")
+    for path, checksum in choices.items():
+        clock,group,horizon,_ = path.split("/")
+        task = int(group.rsplit("_",1)[1])
+        frozen = run/path
+        config = json.loads(frozen.read_text())
+        if (digest(frozen) != checksum or config["inputs"]["sensor_paired_canberra_freeze"] != digest(prior/path)
+                or any(config["inputs"][key] != v for key,v in bindings.items())
+                or config["validation_sha256"] != digest(frozen.parent/"validation_candidates.csv")
+                or config["radiometric_calibration_sha256"] != digest(frozen.parent/"radiometric_calibration.json")
+                or any(digest(frozen.parent/key) != v for key,v in config["models"].items())):
+            raise ValueError(f"Changed MTSAT calibration choice or original sources in {frozen.parent}")
+        for branch, case, label, lag in (
+            ("","original_test","任务测试段",90),
+            ("official_rolling","official_rolling","原赛逐月",90),
+            ("delay_sensitivity","delay_sensitivity","原赛逐月影像延迟180分钟",180),
+        ):
+            folder = run/clock/branch/group/horizon
+            predecessor = prior/clock/("official_rolling" if lag == 180 else branch)/group/horizon
+            paired = comparisons["cases"][f"{case}/{clock}/{horizon}/{task}"]
+            audit = json.loads((folder/"band_audit.json").read_text())
+            result = json.loads((folder/"test.json").read_text())
+            if (result["selection_sha256"] != signature or result["registration_sha256"] != registration
+                    or audit["interval_receipt_delay_hours"] != 12 or audit["taf_buffer_minutes"] != 60
+                    or not audit["taf_sources_replayed"] or audit["verified_completion_buffer_minutes"] != 30
+                    or audit["lag_minutes_after_completion"] != lag or paired["satellite_lag_minutes_after_completion"] != lag
+                    or paired["ir4_1r_scored"] != audit["ir4_1r_scored"] or paired["vis_1r_scored"] != audit["vis_1r_scored"]
+                    or paired["forecast_sha256"] != digest(folder/"test_predictions.csv.gz")
+                    or paired["prior_canberra_forecast_sha256"] != digest(predecessor/"test_predictions.csv.gz")):
+                raise ValueError(f"MTSAT forecast pairing and availability differ in {folder}")
+            yield ("MTSAT逐星校准"+titles[clock,horizon]+label,"GEFCom2014",task,horizon,folder,
+                   config["candidate"],(config["mae_accuracy"],config["rmse_accuracy"]))
+
+
 def main(root,public=None):
     details, monthly, files, groups = [], [], {}, {}
     order={"near":"1", "4h":"2", "d1":"3"}
@@ -930,6 +1058,10 @@ def main(root,public=None):
                        folder,cfg["candidate"],(cfg["mae_accuracy"],cfg["rmse_accuracy"]))
     for replay in sydney_weather_replays(root, titles):
         record(*replay)
+    for replay in online_bias_replays(root, titles):
+        record(*replay)
+    for replay in sensor_calibration_replays(root, titles):
+        record(*replay)
     for variant, label, archive_name, prefix, member_key, member_count in (
         ("jma_eps1", "日本月集合", "canberra_jma_eps.npz", "eps", "ensemble_members", 50),
         ("jma_epsw", "日本周集合", "canberra_epsw.npz", "epsw", "sampled_members", 11),
@@ -1031,7 +1163,7 @@ def main(root,public=None):
         if clocks:
             write_csv(public/"GEFCom原赛天气发布时间对照.csv",clocks)
         write_csv(public/"验收汇总.csv",summary)
-        by_contest=[r for r in monthly if r["数据集"]=="GEFCom2014" and (r["切分或复核"].startswith(("NOAA多周期短波","近红外云图","可见光云图","扩展可见光云图","CFS短波窗口","CFS长波水汽","堪培拉机场预报","悉尼来流条件","日本月集合","日本周集合"))
+        by_contest=[r for r in monthly if r["数据集"]=="GEFCom2014" and (r["切分或复核"].startswith(("NOAA多周期短波","近红外云图","可见光云图","扩展可见光云图","CFS短波窗口","CFS长波水汽","堪培拉机场预报","悉尼来流条件","近月电表偏差订正","MTSAT逐星校准","日本月集合","日本周集合"))
                     and "原赛逐月" in r["切分或复核"] or r["切分或复核"] in
                     ("原赛逐月外推","公开站点坐标第4小时原赛逐月","公开站点坐标UTC日前原赛逐月","公开站点坐标当地日前原赛逐月","日本业务预报原赛逐月","卫星云图原赛逐月","PPT历史窗口原赛逐月","原始雷达回波原赛逐月","双雷达逐扫描面积原赛逐月","东澳当地零点原赛逐月","东澳当地零点多周期原赛逐月","UTC六小时更新业务预报原赛逐月","东澳当地六小时更新预报原赛逐月"))]
         by_stanford=[r for r in monthly if r["数据集"]=="SKIPP’D" and r["任务或年份"]==2019 and

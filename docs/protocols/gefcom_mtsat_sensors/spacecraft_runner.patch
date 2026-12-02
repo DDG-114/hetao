@@ -1,0 +1,65 @@
+--- a/open_solar/gefcom_ir4.py
++++ b/open_solar/gefcom_ir4.py
+@@ -22,0 +23 @@
++from . import sensor_calibration as radiometric
+@@ -76 +77 @@
+-def predict(args, sites, sources, mode, rel, meter, task, zone, name, frozen, references, taf=None):
++def predict(args, sites, sources, mode, rel, meter, task, zone, name, frozen, references, taf=None, camera=None, previous_camera=None):
+@@ -85 +85,0 @@
+-    new = civil_weather_model.ensemble(folder,frozen,x,r)
+@@ -88,3 +88,9 @@
+-    for label, feature in (("proxy_prediction",f"comparable_without_{channel}"),
+-                           ("point_prediction",f"{channel}_at_station")):
+-        meta[label] = model_prediction(joblib.load(folder/(feature+".joblib")),x,r)
++    if camera:
++        old_camera_branch="" if mode=="test" else "official_rolling"
++        prior_export=camera.previous/zone/old_camera_branch/rel/"test_predictions.csv.gz"
++        new=radiometric.predict(folder,frozen,previous_camera,meta,x,r,camera,prior_export,sites[0].capacity)
++    else:
++        new = civil_weather_model.ensemble(folder,frozen,x,r)
++        for label, feature in (("proxy_prediction",f"comparable_without_{channel}"),
++                               ("point_prediction",f"{channel}_at_station")):
++            meta[label] = model_prediction(joblib.load(folder/(feature+".joblib")),x,r)
+@@ -117 +123 @@
+-            minutes = airport_taf.SENSITIVITY_DELAY if mode == "delay" else airport_taf.MAIN_DELAY
++            minutes = airport_taf.SENSITIVITY_DELAY if mode == "delay" and not camera else airport_taf.MAIN_DELAY
+@@ -118,0 +125,3 @@
++            if camera:
++                k="sensitivity_minutes_after_completion" if mode=="delay" else "main_minutes_after_completion"
++                extra.update(radiometric.verify(frame,issue,camera,camera.lag[k]))
+@@ -172,0 +182 @@
++    camera=None
+@@ -194,0 +205,2 @@
++            if args.sensor_registration:
++                camera=radiometric.SpacecraftArchive(args,cloud)
+@@ -215,0 +228,7 @@
++            camera_prior=camera.previous_configuration(zone,rel) if camera else None
++            if camera_prior:
++                before=camera_prior[1]["inputs"]
++                if any(before[k]!=v for k,v in signed.items() if k not in {"taf_code","taf_registration"}):
++                    raise ValueError("Camera trial must retain the sealed Canberra predecessor")
++                signed.update(camera.signed)
++                signed["sensor_paired_canberra_freeze"]=file_hash(camera_prior[0]/"frozen.json")
+@@ -229 +248 @@
+-                        minutes = airport_taf.SENSITIVITY_DELAY if args.phase == "delay" else airport_taf.MAIN_DELAY
++                        minutes = airport_taf.SENSITIVITY_DELAY if args.phase == "delay" and not camera else airport_taf.MAIN_DELAY
+@@ -230,0 +250,3 @@
++                        if camera:
++                            key="sensitivity_minutes_after_completion" if args.phase=="delay" else "main_minutes_after_completion"
++                            fitted=camera.context(fitted,parent.LOCATION[site.zone],camera.lag[key])
+@@ -253 +275,4 @@
+-                fit(folder,sources,name,references,signed,channel)
++                if camera:
++                    radiometric.fit(folder,sources,name,references,signed,camera,camera_prior)
++                else:
++                    fit(folder,sources,name,references,signed,channel)
+@@ -263 +288 @@
+-            predict(args,sites,sources,args.phase,rel,meter,task,zone,name,config,references,taf)
++            predict(args,sites,sources,args.phase,rel,meter,task,zone,name,config,references,taf,camera,camera_prior)
+@@ -281,0 +307,2 @@
++    for key in ("registration","incumbent","proofs","ir4","ir4-manifest","vis","vis-manifest"):
++        p.add_argument("--sensor-"+key,type=Path)
+@@ -296,0 +324,3 @@
++    if args.sensor_registration and (not args.canberra_taf or not all((args.sensor_incumbent,
++            args.sensor_proofs,args.sensor_ir4,args.sensor_ir4_manifest,args.sensor_vis,args.sensor_vis_manifest))):
++        p.error("Spacecraft calibration needs the verified IR4/VIS archives and prior Canberra model")

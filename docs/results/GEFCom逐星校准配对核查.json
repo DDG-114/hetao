@@ -1,0 +1,3606 @@
+{
+  "matched_fit_cases": 45,
+  "independently_replayed_distinct_fit_cutoffs": 15,
+  "checked_cases": 135,
+  "frozen_choices": {
+    "utc/4h": {
+      "prior_canberra": 9,
+      "satellite_sensor": 2,
+      "prior_canberra 0.75 + satellite_pooled 0.25": 1,
+      "prior_canberra 0.75 + satellite_sensor 0.25": 1,
+      "satellite_sensor 0.5 + satellite_pooled 0.5": 1,
+      "satellite_sensor 0.75 + prior_canberra 0.25": 1
+    },
+    "utc/d1": {
+      "prior_canberra 0.75 + satellite_pooled 0.25": 3,
+      "prior_canberra": 5,
+      "prior_canberra 0.5 + satellite_pooled 0.5": 1,
+      "satellite_sensor": 1,
+      "prior_canberra 0.75 + satellite_sensor 0.25": 2,
+      "satellite_pooled": 2,
+      "satellite_sensor 0.75 + prior_canberra 0.25": 1
+    },
+    "local/d1": {
+      "prior_canberra": 7,
+      "satellite_sensor": 2,
+      "prior_canberra 0.75 + satellite_pooled 0.25": 1,
+      "satellite_pooled 0.5 + prior_canberra 0.5": 1,
+      "satellite_pooled": 1,
+      "satellite_sensor 0.75 + prior_canberra 0.25": 1,
+      "prior_canberra 0.75 + satellite_sensor 0.25": 1,
+      "satellite_pooled 0.5 + satellite_sensor 0.5": 1
+    }
+  },
+  "new_selection_sha256": "60bd41f76d55d78967c0bc42e8775d6965679305344876186c6f565b9c858114",
+  "prior_canberra_selection_sha256": "860e807efa795965513e0052d669786bc8cabc61447fcdc9e36aa5089e35021a",
+  "registration_sha256": "e7a17339227ed75d13cf9e2cea07566a7e9e48508fd7fbe14b1258963c00679d",
+  "station_month_csv_sha256": "db3019cf7cbb2517a438ba317d4ae5b2fb43670fd13411c1cded39ed18d71d01",
+  "cases": {
+    "original_test/utc/4h/1": {
+      "forecast_sha256": "793ff862eb717f1cd92825290ea42bb52141f466fa68756a7e0043e865970b1e",
+      "prior_canberra_forecast_sha256": "466b2ef7e5a0cf4eccbcb55610380e5db539eccc184010a1b317012aebe072d5",
+      "observed_rows": 7875,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 4358,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 7875,
+      "ir4_1r_scored": 987,
+      "vis_eligible_scored": 4290,
+      "vis_1r_scored": 567,
+      "official_all": 7875,
+      "eligible_daylight": 4358,
+      "input_mtsat_1r_daylight": 585,
+      "visible_mtsat_1r_daylight": 333
+    },
+    "original_test/utc/4h/2": {
+      "forecast_sha256": "c1bfe64c3fbb81f7ba87b80096ee3a3c35075b7b377fc337112beee1dcd2cddd",
+      "prior_canberra_forecast_sha256": "f6e9be17ce40b0e80d3c73a0dc3f34d530d190066dd36247c7f6381a920fc5ae",
+      "observed_rows": 8523,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 4475,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 8523,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 4488,
+      "vis_1r_scored": 0,
+      "official_all": 8523,
+      "eligible_daylight": 4475,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "original_test/utc/4h/3": {
+      "forecast_sha256": "a37f1502e55f917639210d83d60f5cec1267e90adfbd369394e42069d16cd5e0",
+      "prior_canberra_forecast_sha256": "91ba30bcba5894b6dec895ac49dc65f9de93a5b210d62dc120da55ca4c158b13",
+      "observed_rows": 9195,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 4487,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 9195,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 4731,
+      "vis_1r_scored": 0,
+      "official_all": 9195,
+      "eligible_daylight": 4487,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "original_test/utc/4h/4": {
+      "forecast_sha256": "b9e125caff733a967abd22e5ec1c4c57ef77df69a4b7b8688b4e8eec11819b73",
+      "prior_canberra_forecast_sha256": "345386cc4a7c21971c678b23b3a4b42a7c6a4d3b539c4b48c66db2b335036aaf",
+      "observed_rows": 9843,
+      "changed_frozen_rows": 9843,
+      "daylight_rows": 4531,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 9843,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 4905,
+      "vis_1r_scored": 0,
+      "official_all": 9843,
+      "eligible_daylight": 4531,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "original_test/utc/4h/5": {
+      "forecast_sha256": "c57895540c47677e1e1ead3852bf21fc13be1793a8820546cf19c800eefce66b",
+      "prior_canberra_forecast_sha256": "dd91e6de854d66fda502702a667f1abc0374dcd1c4c92f8859d08264bf851138",
+      "observed_rows": 10512,
+      "changed_frozen_rows": 10386,
+      "daylight_rows": 4624,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 10512,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 5109,
+      "vis_1r_scored": 0,
+      "official_all": 10512,
+      "eligible_daylight": 4624,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "original_test/utc/4h/6": {
+      "forecast_sha256": "5a1a81a24ca09a44adbe2a6dd0924df90836f4649534e482e5bcb01080b90ac4",
+      "prior_canberra_forecast_sha256": "0cb56fc890a72dc2704d985f47018808bd19bd2ca66c6ebf7b88b433380d2051",
+      "observed_rows": 11181,
+      "changed_frozen_rows": 11179,
+      "daylight_rows": 4811,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 11181,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 5400,
+      "vis_1r_scored": 0,
+      "official_all": 11181,
+      "eligible_daylight": 4811,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "original_test/utc/4h/7": {
+      "forecast_sha256": "ed815c06a6d5217818a17b2224136e8355f14d1ac0f463305437cd644d626ded",
+      "prior_canberra_forecast_sha256": "95fdd3269006bf2465a2a1dbde4ac1b5c02c79dee84dc8827c760832e487b72e",
+      "observed_rows": 11829,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 5150,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 11829,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 5769,
+      "vis_1r_scored": 0,
+      "official_all": 11829,
+      "eligible_daylight": 5150,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "original_test/utc/4h/8": {
+      "forecast_sha256": "c0399e7a94f1847daebeda0f2efd0a26988918fc3b92b4ab75a382698c8b1b21",
+      "prior_canberra_forecast_sha256": "e31c9dff6598c286c85d812d9e090fe0e24fdd3b54d65dd8081fe3e563dd916b",
+      "observed_rows": 12498,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 5663,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 12498,
+      "ir4_1r_scored": 696,
+      "vis_eligible_scored": 6201,
+      "vis_1r_scored": 372,
+      "official_all": 12498,
+      "eligible_daylight": 5663,
+      "input_mtsat_1r_daylight": 366,
+      "visible_mtsat_1r_daylight": 162
+    },
+    "original_test/utc/4h/9": {
+      "forecast_sha256": "7ed37bcdc0ef7c754f29d8f1735359e3a512addbdae496a1fa8d63d9888415ca",
+      "prior_canberra_forecast_sha256": "b301406126b8645e0dce57703b3f89f22821ac7d3c84f3306f5332b8156a4837",
+      "observed_rows": 13146,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 6287,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 13146,
+      "ir4_1r_scored": 2856,
+      "vis_eligible_scored": 6711,
+      "vis_1r_scored": 1632,
+      "official_all": 13146,
+      "eligible_daylight": 6287,
+      "input_mtsat_1r_daylight": 1620,
+      "visible_mtsat_1r_daylight": 876
+    },
+    "original_test/utc/4h/10": {
+      "forecast_sha256": "b0f8fb5ee3973368937c2938a7c6dcc394e865f9b5408bcb0cb8a3cd9e839291",
+      "prior_canberra_forecast_sha256": "e3ca39416e915eb299d915bb1ab03b9aeec697f6904e9f8d133f9dd794949024",
+      "observed_rows": 13815,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 6941,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 13815,
+      "ir4_1r_scored": 4176,
+      "vis_eligible_scored": 7305,
+      "vis_1r_scored": 2409,
+      "official_all": 13815,
+      "eligible_daylight": 6941,
+      "input_mtsat_1r_daylight": 2400,
+      "visible_mtsat_1r_daylight": 1329
+    },
+    "original_test/utc/4h/11": {
+      "forecast_sha256": "ed7251f5d8ebe719152a68abc9ceabf454ed71e5494b41badc862627cb260e25",
+      "prior_canberra_forecast_sha256": "e34bfbb1ebf2bf32d7414fe4d8d56c348756a5d7a42986b50f2469ea25d93165",
+      "observed_rows": 14487,
+      "changed_frozen_rows": 14486,
+      "daylight_rows": 7601,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 14487,
+      "ir4_1r_scored": 4176,
+      "vis_eligible_scored": 7827,
+      "vis_1r_scored": 2409,
+      "official_all": 14487,
+      "eligible_daylight": 7601,
+      "input_mtsat_1r_daylight": 2400,
+      "visible_mtsat_1r_daylight": 1329
+    },
+    "original_test/utc/4h/12": {
+      "forecast_sha256": "18c8259defd1d634f1b4f48fd318ec3e7778e1665c20dae219602a4cd7872cd3",
+      "prior_canberra_forecast_sha256": "e18fe8fc78ff2172fe5eac3d468549a14ee4ac9782e5dcae2198ea6baae64960",
+      "observed_rows": 15090,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 8106,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 15090,
+      "ir4_1r_scored": 4176,
+      "vis_eligible_scored": 8256,
+      "vis_1r_scored": 2409,
+      "official_all": 15090,
+      "eligible_daylight": 8106,
+      "input_mtsat_1r_daylight": 2400,
+      "visible_mtsat_1r_daylight": 1329
+    },
+    "original_test/utc/4h/13": {
+      "forecast_sha256": "540c7cec12b3b29487d3b2fbb5de9e9497cb9e12795accd472a1e746eaf5dfea",
+      "prior_canberra_forecast_sha256": "d5da6d6149750b33113397768cc47f2f850c23922f89f95773a084cb3ca06b14",
+      "observed_rows": 15759,
+      "changed_frozen_rows": 15759,
+      "daylight_rows": 8582,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 15759,
+      "ir4_1r_scored": 4176,
+      "vis_eligible_scored": 8640,
+      "vis_1r_scored": 2409,
+      "official_all": 15759,
+      "eligible_daylight": 8582,
+      "input_mtsat_1r_daylight": 2400,
+      "visible_mtsat_1r_daylight": 1329
+    },
+    "original_test/utc/4h/14": {
+      "forecast_sha256": "9c65f71b5143fdddab31f869c3ece5dfd16c35d21e7ef912d35f8129a4801f43",
+      "prior_canberra_forecast_sha256": "f13a0391b4a9f0fd80eac53e81fadb7c3001c7e5588412048c12f962019be8e3",
+      "observed_rows": 16407,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 8843,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 16407,
+      "ir4_1r_scored": 4176,
+      "vis_eligible_scored": 8964,
+      "vis_1r_scored": 2409,
+      "official_all": 16407,
+      "eligible_daylight": 8843,
+      "input_mtsat_1r_daylight": 2400,
+      "visible_mtsat_1r_daylight": 1329
+    },
+    "original_test/utc/4h/15": {
+      "forecast_sha256": "a64f37b0220c3679b3a1d40e6fd7a05f7db651547bfe66efae82a64ed01b3f4f",
+      "prior_canberra_forecast_sha256": "8218815ad94f55c040e6d70bfe644b42b9501c0299e89b9cb2385af3ef98ae44",
+      "observed_rows": 17079,
+      "changed_frozen_rows": 17072,
+      "daylight_rows": 9002,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 17073,
+      "ir4_1r_scored": 4176,
+      "vis_eligible_scored": 9213,
+      "vis_1r_scored": 2409,
+      "official_all": 17079,
+      "eligible_daylight": 9002,
+      "input_mtsat_1r_daylight": 2400,
+      "visible_mtsat_1r_daylight": 1329
+    },
+    "original_test/utc/d1/1": {
+      "forecast_sha256": "84d4a6566061c7790b3f61f7735bfebafd5d84b9ee1ed0cccc56845493ea5fe7",
+      "prior_canberra_forecast_sha256": "3eb8db732318f78d3b5465876b113b05d7128436c912ce8e02409f53612c62cb",
+      "observed_rows": 7848,
+      "changed_frozen_rows": 7848,
+      "daylight_rows": 4343,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 7848,
+      "ir4_1r_scored": 1008,
+      "vis_eligible_scored": 7848,
+      "vis_1r_scored": 1008,
+      "official_all": 7848,
+      "eligible_daylight": 4343,
+      "input_mtsat_1r_daylight": 588,
+      "visible_mtsat_1r_daylight": 588
+    },
+    "original_test/utc/d1/2": {
+      "forecast_sha256": "9e654c996c77a19422fcb52a6944b84ee031a18dc95e33e5e5b02b1f1049f4a3",
+      "prior_canberra_forecast_sha256": "c686a40b5cc5119977038e217cacd45ede70e56ca91c5a9ccbafbe36a40bfb70",
+      "observed_rows": 8496,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 4460,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 8496,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 8496,
+      "vis_1r_scored": 0,
+      "official_all": 8496,
+      "eligible_daylight": 4460,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "original_test/utc/d1/3": {
+      "forecast_sha256": "a31cd428e029b3b0fe066c1ed157a1821361d32e87ba86aa9a08fea03d364040",
+      "prior_canberra_forecast_sha256": "4fe3d0d48db8f0aee9da193ee65d7bba803e32acd0640cdc6cc507a567369f92",
+      "observed_rows": 9144,
+      "changed_frozen_rows": 9137,
+      "daylight_rows": 4466,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 9144,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 9144,
+      "vis_1r_scored": 0,
+      "official_all": 9144,
+      "eligible_daylight": 4466,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "original_test/utc/d1/4": {
+      "forecast_sha256": "67681b0a08b01f47819b58a3cc1717fef526c5fd22894ed07a1326d34634f6b2",
+      "prior_canberra_forecast_sha256": "f6d14d1a346568194adabec234a46bc702a04b203e61abeee8e9a4f20a37c1b8",
+      "observed_rows": 9792,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 4513,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 9792,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 9792,
+      "vis_1r_scored": 0,
+      "official_all": 9792,
+      "eligible_daylight": 4513,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "original_test/utc/d1/5": {
+      "forecast_sha256": "fd3f13f97fc6232d0a1010a40d5199d6a78bc24dc043f1e7129ddb89bc1ecc62",
+      "prior_canberra_forecast_sha256": "92c85ffac762c97abbd5fa7c61f5baaeeffabbd969fe4d418932f8ceaeece243",
+      "observed_rows": 10512,
+      "changed_frozen_rows": 10512,
+      "daylight_rows": 4624,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 10512,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 10512,
+      "vis_1r_scored": 0,
+      "official_all": 10512,
+      "eligible_daylight": 4624,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "original_test/utc/d1/6": {
+      "forecast_sha256": "7eb2c048fc99fe298a6cf93fc42e34e42623640501f93f11195e44aa5ee60509",
+      "prior_canberra_forecast_sha256": "d087cca487dd429bb6467ebfead85123ad708378f5e3c0540b677664c40cf0d2",
+      "observed_rows": 11160,
+      "changed_frozen_rows": 11160,
+      "daylight_rows": 4799,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 11160,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 11160,
+      "vis_1r_scored": 0,
+      "official_all": 11160,
+      "eligible_daylight": 4799,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "original_test/utc/d1/7": {
+      "forecast_sha256": "a67b5ffb8c0f2215b808437f107dcfcc7d416360d7d06f9d895a73e365d4a00d",
+      "prior_canberra_forecast_sha256": "8e10099abf9d5a6ffaf9809ff36cc43816d7266d0f5f8fa0d47867477d58b7d2",
+      "observed_rows": 11808,
+      "changed_frozen_rows": 11808,
+      "daylight_rows": 5141,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 11808,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 11808,
+      "vis_1r_scored": 0,
+      "official_all": 11808,
+      "eligible_daylight": 5141,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "original_test/utc/d1/8": {
+      "forecast_sha256": "5584b60cf5bc57ef4bfdfbc297317ff8dfd6a4ae872216e277ccdc2370806f66",
+      "prior_canberra_forecast_sha256": "52257900b9b8ad2eb17761e4f0ab67393ec6012128687824b3dcfa0be57dac1e",
+      "observed_rows": 12456,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 5654,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 12456,
+      "ir4_1r_scored": 648,
+      "vis_eligible_scored": 12456,
+      "vis_1r_scored": 648,
+      "official_all": 12456,
+      "eligible_daylight": 5654,
+      "input_mtsat_1r_daylight": 351,
+      "visible_mtsat_1r_daylight": 351
+    },
+    "original_test/utc/d1/9": {
+      "forecast_sha256": "8234054903b4c725ede0cc92201de6fa96175156840d42e0465f7524cc952c2c",
+      "prior_canberra_forecast_sha256": "b7cf9d172e326419c16fb9e9ee95bf7a8b94b90739d5720850a2081548ca5c75",
+      "observed_rows": 13104,
+      "changed_frozen_rows": 13104,
+      "daylight_rows": 6278,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 13104,
+      "ir4_1r_scored": 2808,
+      "vis_eligible_scored": 13104,
+      "vis_1r_scored": 2808,
+      "official_all": 13104,
+      "eligible_daylight": 6278,
+      "input_mtsat_1r_daylight": 1605,
+      "visible_mtsat_1r_daylight": 1605
+    },
+    "original_test/utc/d1/10": {
+      "forecast_sha256": "8f0a9cee5f6ae8d69058fa83c314170a6909fe679fe0952f3707a80d6ab67346",
+      "prior_canberra_forecast_sha256": "7f3a463e5d836b12666f4e1c7baf369931057a4c45338b0bbdd41ba92142656c",
+      "observed_rows": 13824,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 6950,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 13824,
+      "ir4_1r_scored": 4176,
+      "vis_eligible_scored": 13824,
+      "vis_1r_scored": 4176,
+      "official_all": 13824,
+      "eligible_daylight": 6950,
+      "input_mtsat_1r_daylight": 2403,
+      "visible_mtsat_1r_daylight": 2403
+    },
+    "original_test/utc/d1/11": {
+      "forecast_sha256": "dfa2a6a1dd37f4836d0e4813cc72a3fadfb5796126469f7adb1431f4d8aefc63",
+      "prior_canberra_forecast_sha256": "7b6e958ee835b46d4bab1dff2e74bb7a9770c5c8a8e8bb35d89a88334f7ed385",
+      "observed_rows": 14472,
+      "changed_frozen_rows": 14472,
+      "daylight_rows": 7592,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 14472,
+      "ir4_1r_scored": 4176,
+      "vis_eligible_scored": 14472,
+      "vis_1r_scored": 4176,
+      "official_all": 14472,
+      "eligible_daylight": 7592,
+      "input_mtsat_1r_daylight": 2403,
+      "visible_mtsat_1r_daylight": 2403
+    },
+    "original_test/utc/d1/12": {
+      "forecast_sha256": "ec7372c36d0749a8f89d337b977c5ffd012af4dbd28d95c7668a474701b84145",
+      "prior_canberra_forecast_sha256": "078cfc88f530ab3d8e7ca9462e60c403d0b951d9d019414e80b3c4f21aabbf30",
+      "observed_rows": 15048,
+      "changed_frozen_rows": 15048,
+      "daylight_rows": 8097,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 15048,
+      "ir4_1r_scored": 4176,
+      "vis_eligible_scored": 15048,
+      "vis_1r_scored": 4176,
+      "official_all": 15048,
+      "eligible_daylight": 8097,
+      "input_mtsat_1r_daylight": 2403,
+      "visible_mtsat_1r_daylight": 2403
+    },
+    "original_test/utc/d1/13": {
+      "forecast_sha256": "9aba7c56f1b7b3b2b0a996083543005416ffb78c86d497e98a8e5c921e1da9bc",
+      "prior_canberra_forecast_sha256": "ed5699bce02ed1f2335b2a53a6aa7402229f2bb60b787a2c17a591b9b21e735a",
+      "observed_rows": 15768,
+      "changed_frozen_rows": 15768,
+      "daylight_rows": 8591,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 15768,
+      "ir4_1r_scored": 4176,
+      "vis_eligible_scored": 15768,
+      "vis_1r_scored": 4176,
+      "official_all": 15768,
+      "eligible_daylight": 8591,
+      "input_mtsat_1r_daylight": 2403,
+      "visible_mtsat_1r_daylight": 2403
+    },
+    "original_test/utc/d1/14": {
+      "forecast_sha256": "dbd1c21bff29c748a881ab4b3564591b0daeac43729d82d4b8685c3eae69f956",
+      "prior_canberra_forecast_sha256": "34e716b97d89d45f3a30025ac935ca87bda2fc1c91bc946aac8d2a0f338e4758",
+      "observed_rows": 16416,
+      "changed_frozen_rows": 16416,
+      "daylight_rows": 8852,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 16416,
+      "ir4_1r_scored": 4176,
+      "vis_eligible_scored": 16416,
+      "vis_1r_scored": 4176,
+      "official_all": 16416,
+      "eligible_daylight": 8852,
+      "input_mtsat_1r_daylight": 2403,
+      "visible_mtsat_1r_daylight": 2403
+    },
+    "original_test/utc/d1/15": {
+      "forecast_sha256": "6e1db15b8a5bc943bb84a50fde5fe228bb64b80abec2981d5ca4ccbb50c2ea40",
+      "prior_canberra_forecast_sha256": "eb5129e326173e93228a837fa3202abd5cac07c4fc702dbac59f71d461d1e5ca",
+      "observed_rows": 17064,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 8990,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 17064,
+      "ir4_1r_scored": 4176,
+      "vis_eligible_scored": 17064,
+      "vis_1r_scored": 4176,
+      "official_all": 17064,
+      "eligible_daylight": 8990,
+      "input_mtsat_1r_daylight": 2403,
+      "visible_mtsat_1r_daylight": 2403
+    },
+    "original_test/local/d1/1": {
+      "forecast_sha256": "a61a33cb5889a7c349f4901e37ee8c78f67c76b8d9380e4219027a2714f64da2",
+      "prior_canberra_forecast_sha256": "180289c0b5473622eb0bfa99f5a9d66f3d454b26827cad63af701864cb4a4912",
+      "observed_rows": 7848,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 4346,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 7848,
+      "ir4_1r_scored": 1008,
+      "vis_eligible_scored": 7848,
+      "vis_1r_scored": 1008,
+      "official_all": 7848,
+      "eligible_daylight": 4346,
+      "input_mtsat_1r_daylight": 588,
+      "visible_mtsat_1r_daylight": 588
+    },
+    "original_test/local/d1/2": {
+      "forecast_sha256": "c74fc8bc6b873127c954fdc74563478348f9b470ca15ad2601f31f3234dfcd18",
+      "prior_canberra_forecast_sha256": "e6c1c3cc8470179c160126b51f9a0e4be0a365b023360ef4435e1db5acc88242",
+      "observed_rows": 8496,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 4466,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 8496,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 8496,
+      "vis_1r_scored": 0,
+      "official_all": 8496,
+      "eligible_daylight": 4466,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "original_test/local/d1/3": {
+      "forecast_sha256": "10333cce4e3b799620dca2962ce2d7c81768defa770c8762e9bfe7fc46e7db76",
+      "prior_canberra_forecast_sha256": "2de7c5fb4fb4d34b0708042da22c63f2b5118d0ad7c7d5decf97191850e7ea89",
+      "observed_rows": 9144,
+      "changed_frozen_rows": 9144,
+      "daylight_rows": 4472,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 9144,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 9144,
+      "vis_1r_scored": 0,
+      "official_all": 9144,
+      "eligible_daylight": 4472,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "original_test/local/d1/4": {
+      "forecast_sha256": "2dcaa65cbfccac721e5e100fcdc46c8d37bd96f41eafc618d722d1ac5c16cd01",
+      "prior_canberra_forecast_sha256": "0f5bdc9e36eef6902f21e982bb18f2f216c5fcf6591f342d889c9d33a0f43bf8",
+      "observed_rows": 9792,
+      "changed_frozen_rows": 9792,
+      "daylight_rows": 4516,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 9792,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 9792,
+      "vis_1r_scored": 0,
+      "official_all": 9792,
+      "eligible_daylight": 4516,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "original_test/local/d1/5": {
+      "forecast_sha256": "f447bd182c5771e322f77999336321e42870ec2c4b51a269bac56f0107849597",
+      "prior_canberra_forecast_sha256": "c08446eb0d4aaa48f7267325fc42580a08d2d811fa2fe234b290c483fbd22897",
+      "observed_rows": 10440,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 4590,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 10440,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 10440,
+      "vis_1r_scored": 0,
+      "official_all": 10440,
+      "eligible_daylight": 4590,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "original_test/local/d1/6": {
+      "forecast_sha256": "8c56b796a50bb587ea76fec4bfd6f06f24e60f7d9de324ac12d59ceae1aa5621",
+      "prior_canberra_forecast_sha256": "652ce01b20eb68175635172ae2385cb485438c27941490d2e294ffdee59af261",
+      "observed_rows": 11088,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 4763,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 11088,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 11088,
+      "vis_1r_scored": 0,
+      "official_all": 11088,
+      "eligible_daylight": 4763,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "original_test/local/d1/7": {
+      "forecast_sha256": "e9b87e8ab6f1b575abb9e428c1204504b5b6c9c14cac2593a7d1739579b70b3a",
+      "prior_canberra_forecast_sha256": "7693847a67de2d8a2a1d2ae5953b99a104f68f0fc3a1e43cc2bc9d77f73bcc98",
+      "observed_rows": 11808,
+      "changed_frozen_rows": 11808,
+      "daylight_rows": 5138,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 11808,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 11808,
+      "vis_1r_scored": 0,
+      "official_all": 11808,
+      "eligible_daylight": 5138,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "original_test/local/d1/8": {
+      "forecast_sha256": "2b159931a483c75a4ca4283c517268abd0dc805041528a66f5d7dd70cfcd8d59",
+      "prior_canberra_forecast_sha256": "d8c93df8bc42a30f7f4c370c603721bb58e47e1fa61606e703719fec06fdcd75",
+      "observed_rows": 12456,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 5648,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 12456,
+      "ir4_1r_scored": 648,
+      "vis_eligible_scored": 12456,
+      "vis_1r_scored": 648,
+      "official_all": 12456,
+      "eligible_daylight": 5648,
+      "input_mtsat_1r_daylight": 351,
+      "visible_mtsat_1r_daylight": 351
+    },
+    "original_test/local/d1/9": {
+      "forecast_sha256": "c178ca7f041700a3bee0d48420269e8bf26c8aa0b09fc98479ebe8a50c988d99",
+      "prior_canberra_forecast_sha256": "1bdff3a8acd1c732a9e728da900824d68bb1ededa2c20ae74caaf017421f5ff5",
+      "observed_rows": 13104,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 6272,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 13104,
+      "ir4_1r_scored": 2808,
+      "vis_eligible_scored": 13104,
+      "vis_1r_scored": 2808,
+      "official_all": 13104,
+      "eligible_daylight": 6272,
+      "input_mtsat_1r_daylight": 1605,
+      "visible_mtsat_1r_daylight": 1605
+    },
+    "original_test/local/d1/10": {
+      "forecast_sha256": "17d1fe399ea7815293350656fea72481e84cde78786c4b8391d2d0f80ed2ba44",
+      "prior_canberra_forecast_sha256": "58a276ab3a2489970e856decbc0b739554b536c907e1665a01e03acbdd830d81",
+      "observed_rows": 13752,
+      "changed_frozen_rows": 13752,
+      "daylight_rows": 6914,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 13752,
+      "ir4_1r_scored": 4176,
+      "vis_eligible_scored": 13752,
+      "vis_1r_scored": 4176,
+      "official_all": 13752,
+      "eligible_daylight": 6914,
+      "input_mtsat_1r_daylight": 2403,
+      "visible_mtsat_1r_daylight": 2403
+    },
+    "original_test/local/d1/11": {
+      "forecast_sha256": "1b1e78b26d9d3960c7ece992b72accc5f4b262e3670f8508fd4c0bbc1255c2bb",
+      "prior_canberra_forecast_sha256": "922ba5f1b55252df49b9344884c52cae4e9bf6c7116df84d1b434a2666e67e2b",
+      "observed_rows": 14400,
+      "changed_frozen_rows": 14400,
+      "daylight_rows": 7556,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 14400,
+      "ir4_1r_scored": 4176,
+      "vis_eligible_scored": 14400,
+      "vis_1r_scored": 4176,
+      "official_all": 14400,
+      "eligible_daylight": 7556,
+      "input_mtsat_1r_daylight": 2403,
+      "visible_mtsat_1r_daylight": 2403
+    },
+    "original_test/local/d1/12": {
+      "forecast_sha256": "0a90ae188c8e31880372e1ff676451a867037c7aa4a466a10659db16f6f7f82d",
+      "prior_canberra_forecast_sha256": "4386ec5eb51c5afb7eeb79bd5c8c40eb66affe7855f70aa410edb2b89fef423b",
+      "observed_rows": 15048,
+      "changed_frozen_rows": 15048,
+      "daylight_rows": 8094,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 15048,
+      "ir4_1r_scored": 4176,
+      "vis_eligible_scored": 15048,
+      "vis_1r_scored": 4176,
+      "official_all": 15048,
+      "eligible_daylight": 8094,
+      "input_mtsat_1r_daylight": 2403,
+      "visible_mtsat_1r_daylight": 2403
+    },
+    "original_test/local/d1/13": {
+      "forecast_sha256": "38cbf76b6dadbcec6e9aff14aabe9808374252470285fae68012e746f9283a8e",
+      "prior_canberra_forecast_sha256": "a2470ded9c9ecb55e4bc219fd39ce8018de8a12a9af1b4b519ed518b4a799b3c",
+      "observed_rows": 15696,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 8555,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 15696,
+      "ir4_1r_scored": 4176,
+      "vis_eligible_scored": 15696,
+      "vis_1r_scored": 4176,
+      "official_all": 15696,
+      "eligible_daylight": 8555,
+      "input_mtsat_1r_daylight": 2403,
+      "visible_mtsat_1r_daylight": 2403
+    },
+    "original_test/local/d1/14": {
+      "forecast_sha256": "2a298441bf78cb9870806c0a7784bc712c03c966022b731be8219cd68dbf79b1",
+      "prior_canberra_forecast_sha256": "079012a3dc75cfe40f86ceca06eb62b72a9799f6fbe76231f2acba90b65d669f",
+      "observed_rows": 16344,
+      "changed_frozen_rows": 16344,
+      "daylight_rows": 8819,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 16344,
+      "ir4_1r_scored": 4176,
+      "vis_eligible_scored": 16344,
+      "vis_1r_scored": 4176,
+      "official_all": 16344,
+      "eligible_daylight": 8819,
+      "input_mtsat_1r_daylight": 2403,
+      "visible_mtsat_1r_daylight": 2403
+    },
+    "original_test/local/d1/15": {
+      "forecast_sha256": "9ec6c501742705956cf95cc197fadfbb6c6b4132f2b5c226f903f3be6d4c6092",
+      "prior_canberra_forecast_sha256": "c740467e3ec8b24bd3c3c9110e3f215be04e7e84694b685fc2c760e36ddc37ad",
+      "observed_rows": 16992,
+      "changed_frozen_rows": 16991,
+      "daylight_rows": 8957,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 16992,
+      "ir4_1r_scored": 4176,
+      "vis_eligible_scored": 16992,
+      "vis_1r_scored": 4176,
+      "official_all": 16992,
+      "eligible_daylight": 8957,
+      "input_mtsat_1r_daylight": 2403,
+      "visible_mtsat_1r_daylight": 2403
+    },
+    "official_rolling/utc/4h/1": {
+      "forecast_sha256": "415df3a76609fdc261332923e0d41d50ac8c77458b5e91508183414ae5de5038",
+      "prior_canberra_forecast_sha256": "801014c5c2ddc4156e086f1fe77f3d53755951c3d5d24a90febe64e9b506dbfd",
+      "observed_rows": 2151,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 990,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2151,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 1080,
+      "vis_1r_scored": 0,
+      "official_all": 2151,
+      "eligible_daylight": 990,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/utc/4h/2": {
+      "forecast_sha256": "26af6d05779edd29cb4aa41a75dd95b7b15e6fa3e61c58e00866f9958a450599",
+      "prior_canberra_forecast_sha256": "04e93332952453bc4d65db3c65e5ca2584e8ed43c93c20359dca185fb6492cd6",
+      "observed_rows": 2223,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 921,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2223,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 1113,
+      "vis_1r_scored": 0,
+      "official_all": 2223,
+      "eligible_daylight": 921,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/utc/4h/3": {
+      "forecast_sha256": "c6f3bba8e8fa3ecaf4347df2fa1f79d32b1ff312ba8affc1e683968798dc0f3c",
+      "prior_canberra_forecast_sha256": "56d3fe241bc500a1aa51e89dc272240c5f8704e06d8cb77a6c90cf344536c612",
+      "observed_rows": 2151,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 891,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2151,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 990,
+      "vis_1r_scored": 0,
+      "official_all": 2151,
+      "eligible_daylight": 891,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/utc/4h/4": {
+      "forecast_sha256": "c4f3226f988027106deaebef32e7304aca78491b4b96e339a50bab636f15f535",
+      "prior_canberra_forecast_sha256": "1f0f47b82dd538b17eb3778cc5d025585f9d5f744484daee1e77f54de9bad9b8",
+      "observed_rows": 2223,
+      "changed_frozen_rows": 2223,
+      "daylight_rows": 921,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2223,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 1029,
+      "vis_1r_scored": 0,
+      "official_all": 2223,
+      "eligible_daylight": 921,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/utc/4h/5": {
+      "forecast_sha256": "715bde8de9612b115ba2573f8c57e7252224fd677166d799cff1c8df0d80bbbe",
+      "prior_canberra_forecast_sha256": "39633be49eaceac68487c1811a0b5e777fa9039a9d5f828ee2f4dfc6e0dbe024",
+      "observed_rows": 2223,
+      "changed_frozen_rows": 2191,
+      "daylight_rows": 959,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2223,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 1116,
+      "vis_1r_scored": 0,
+      "official_all": 2223,
+      "eligible_daylight": 959,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/utc/4h/6": {
+      "forecast_sha256": "2719fe47fb78491192f5638c9ae4085658e83019791308999699414e2ac7fb07",
+      "prior_canberra_forecast_sha256": "753dc70fc9a39f09f8b43c1a728bc163ca1f0a68f6c242e41818c529023d5882",
+      "observed_rows": 2151,
+      "changed_frozen_rows": 2151,
+      "daylight_rows": 1071,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2151,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 1125,
+      "vis_1r_scored": 0,
+      "official_all": 2151,
+      "eligible_daylight": 1071,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/utc/4h/7": {
+      "forecast_sha256": "6f012a26e5354dc94735f28280e97a572812e7ca076d17f37536849340d68981",
+      "prior_canberra_forecast_sha256": "f0d6827229a61cd8364dedabac9c7516908e26ca698afcae5609a1d378cd4ee9",
+      "observed_rows": 2223,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 1167,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2223,
+      "ir4_1r_scored": 696,
+      "vis_eligible_scored": 1206,
+      "vis_1r_scored": 372,
+      "official_all": 2223,
+      "eligible_daylight": 1167,
+      "input_mtsat_1r_daylight": 366,
+      "visible_mtsat_1r_daylight": 162
+    },
+    "official_rolling/utc/4h/8": {
+      "forecast_sha256": "69559c648ccac26fa77b9051f502e1bad0f30a29217e830d4856a9c6598e387f",
+      "prior_canberra_forecast_sha256": "216a2a15ad19f6bcaac43e897cccc24bf66bb55ab2c99eaeafab974490addef0",
+      "observed_rows": 2151,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 1245,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2151,
+      "ir4_1r_scored": 2151,
+      "vis_eligible_scored": 1254,
+      "vis_1r_scored": 1254,
+      "official_all": 2151,
+      "eligible_daylight": 1245,
+      "input_mtsat_1r_daylight": 1245,
+      "visible_mtsat_1r_daylight": 708
+    },
+    "official_rolling/utc/4h/9": {
+      "forecast_sha256": "3654105481a75bac02931eedd7c1380c163ca469827bae209154ec3de87a6282",
+      "prior_canberra_forecast_sha256": "05b84e5b3aa0808bc3bfc1ac41f9475fa8767c26d64a128129616d711723340a",
+      "observed_rows": 2223,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 1293,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2223,
+      "ir4_1r_scored": 1311,
+      "vis_eligible_scored": 1296,
+      "vis_1r_scored": 771,
+      "official_all": 2223,
+      "eligible_daylight": 1293,
+      "input_mtsat_1r_daylight": 771,
+      "visible_mtsat_1r_daylight": 447
+    },
+    "official_rolling/utc/4h/10": {
+      "forecast_sha256": "da63e3d2fc1a5e5ea5f1c1f9f09f3f15cf81f59e614521b422736df39b413356",
+      "prior_canberra_forecast_sha256": "cda6e3a8a173455fe55c8379549506ce02976861c127da5c9e6fb342dcba9663",
+      "observed_rows": 2223,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 1293,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2223,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 1242,
+      "vis_1r_scored": 0,
+      "official_all": 2223,
+      "eligible_daylight": 1293,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/utc/4h/11": {
+      "forecast_sha256": "c99cdf3ecf6dd58c37ad53aa54b45bf4ef6ac74f9a4674340e820b1dd46f8bfe",
+      "prior_canberra_forecast_sha256": "146053a0d5011eef680be807a5fe34dd914621d35156f642350678d188929ab2",
+      "observed_rows": 2007,
+      "changed_frozen_rows": 2007,
+      "daylight_rows": 1096,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2007,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 1086,
+      "vis_1r_scored": 0,
+      "official_all": 2007,
+      "eligible_daylight": 1096,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/utc/4h/12": {
+      "forecast_sha256": "8f4bd51486714053f259ffa47515f86cd4f6f2ad74de787a0d6ee0db0fdceb0f",
+      "prior_canberra_forecast_sha256": "4aba355bfcb59d0b77587f8d3c3cff8c265ea9bcaf8fde73eb45efbd2bb18fab",
+      "observed_rows": 2223,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 1129,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2223,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 1152,
+      "vis_1r_scored": 0,
+      "official_all": 2223,
+      "eligible_daylight": 1129,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/utc/4h/13": {
+      "forecast_sha256": "4e01957348ba1d4f8a8577c5837c06dad2afc578c3ca26ff7efebd309fcaa90f",
+      "prior_canberra_forecast_sha256": "287911f7ed7434dd5296c4bddd491354eac61265ceb3d14cbd640f6b81cdb46c",
+      "observed_rows": 2151,
+      "changed_frozen_rows": 2151,
+      "daylight_rows": 990,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2151,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 1080,
+      "vis_1r_scored": 0,
+      "official_all": 2151,
+      "eligible_daylight": 990,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/utc/4h/14": {
+      "forecast_sha256": "76f27c964c34b78e394f77277eca22c844d3c47554dc2d08f8b2dce5659158a2",
+      "prior_canberra_forecast_sha256": "167bbb9d4ccd7f210e4fc1832751c963c2cfeaf79665dc062e86b6f8859d33cc",
+      "observed_rows": 2223,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 921,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2217,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 1104,
+      "vis_1r_scored": 0,
+      "official_all": 2223,
+      "eligible_daylight": 921,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/utc/4h/15": {
+      "forecast_sha256": "9eeba25849d26e9a22caa43a42ef0bb2ff8b831b596f30262bce6c4aa36560fa",
+      "prior_canberra_forecast_sha256": "ea33f394e8d57872cae9ae9b1a6c967861f5093cb48a08ffc175e63cea59d02e",
+      "observed_rows": 2151,
+      "changed_frozen_rows": 2151,
+      "daylight_rows": 891,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2151,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 990,
+      "vis_1r_scored": 0,
+      "official_all": 2151,
+      "eligible_daylight": 891,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/utc/d1/1": {
+      "forecast_sha256": "21107f30ea7fa08d9dc59653550741a883cc6b6e81981d6badf42745063ab17b",
+      "prior_canberra_forecast_sha256": "9ebb53769a7eeaebcad418c3385aeac1d0796b457f98232be12d39ddbeb32767",
+      "observed_rows": 2160,
+      "changed_frozen_rows": 2160,
+      "daylight_rows": 999,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2160,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2160,
+      "vis_1r_scored": 0,
+      "official_all": 2160,
+      "eligible_daylight": 999,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/utc/d1/2": {
+      "forecast_sha256": "3c97891107fb7f87284d2bb9a7d19e3247ed3a4b1e242fada20458b15c79c028",
+      "prior_canberra_forecast_sha256": "6de6ac6c657076074a8b2f9929be7f001c3863b495b41f416c6b110da0514871",
+      "observed_rows": 2232,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 930,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2232,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2232,
+      "vis_1r_scored": 0,
+      "official_all": 2232,
+      "eligible_daylight": 930,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/utc/d1/3": {
+      "forecast_sha256": "4833eb73f4109a18cdd1162f44650b89e3d567632411071b2e59d71fc6506d29",
+      "prior_canberra_forecast_sha256": "cff07e9252a379bfad438dc429e5c3f18f3993a4d8b73b8ee0342e20f88bb833",
+      "observed_rows": 2160,
+      "changed_frozen_rows": 2160,
+      "daylight_rows": 900,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2160,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2160,
+      "vis_1r_scored": 0,
+      "official_all": 2160,
+      "eligible_daylight": 900,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/utc/d1/4": {
+      "forecast_sha256": "528149f4a9a373d8fc055c8ff665efa4a17f7f5fbe59dccc95c6d7bd6af71aed",
+      "prior_canberra_forecast_sha256": "1c6eb07f80f3d640739f60008184c87a28dce97c91e9b5f1eefca5cafa6ed906",
+      "observed_rows": 2232,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 930,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2232,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2232,
+      "vis_1r_scored": 0,
+      "official_all": 2232,
+      "eligible_daylight": 930,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/utc/d1/5": {
+      "forecast_sha256": "53615b074b7dfe54adc0e325739991b94caabf36be2e9b5a32e543403a8efddc",
+      "prior_canberra_forecast_sha256": "411b8ba216f1fd6edff77a37d74190a32fe2c9f7decb7bad9221781a578f8c45",
+      "observed_rows": 2232,
+      "changed_frozen_rows": 2232,
+      "daylight_rows": 968,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2232,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2232,
+      "vis_1r_scored": 0,
+      "official_all": 2232,
+      "eligible_daylight": 968,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/utc/d1/6": {
+      "forecast_sha256": "ef713ad9e960007989e9550bb57660585c6f51ff5e733833e967cbda912cc330",
+      "prior_canberra_forecast_sha256": "8f566323042d60ca2e1f935371a7e4c0df5a29ff71588b482513a221e1b65730",
+      "observed_rows": 2160,
+      "changed_frozen_rows": 2160,
+      "daylight_rows": 1080,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2160,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2160,
+      "vis_1r_scored": 0,
+      "official_all": 2160,
+      "eligible_daylight": 1080,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/utc/d1/7": {
+      "forecast_sha256": "e89dd312ff81582ceba7f4b411f04961c31d5c0c737b4531fa2b2508106a7a88",
+      "prior_canberra_forecast_sha256": "2ecf075f2bafd796d055774d43c3d389e4c4f2796eafcbae99a46ab7d504a0fe",
+      "observed_rows": 2232,
+      "changed_frozen_rows": 2232,
+      "daylight_rows": 1176,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2232,
+      "ir4_1r_scored": 648,
+      "vis_eligible_scored": 2232,
+      "vis_1r_scored": 648,
+      "official_all": 2232,
+      "eligible_daylight": 1176,
+      "input_mtsat_1r_daylight": 351,
+      "visible_mtsat_1r_daylight": 351
+    },
+    "official_rolling/utc/d1/8": {
+      "forecast_sha256": "9731f804ed5640ff682878afdb5b015c9ce6237c714f70c9f4fce4f3a769b02c",
+      "prior_canberra_forecast_sha256": "41ee615c7ca4d007b134d21dfe251e1cd5f567e3ebbf6efa9120bea7d1c639af",
+      "observed_rows": 2160,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 1254,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2160,
+      "ir4_1r_scored": 2160,
+      "vis_eligible_scored": 2160,
+      "vis_1r_scored": 2160,
+      "official_all": 2160,
+      "eligible_daylight": 1254,
+      "input_mtsat_1r_daylight": 1254,
+      "visible_mtsat_1r_daylight": 1254
+    },
+    "official_rolling/utc/d1/9": {
+      "forecast_sha256": "7aa5ebba63aeac2d17d8f8b58b3db4a6ccfe7d8881d44d83ebfd84a18a587495",
+      "prior_canberra_forecast_sha256": "115574e3d9c817e44a8f9efe805f77f4d1663cfba78a1283c8ca082494ec7600",
+      "observed_rows": 2232,
+      "changed_frozen_rows": 2232,
+      "daylight_rows": 1302,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2232,
+      "ir4_1r_scored": 1368,
+      "vis_eligible_scored": 2232,
+      "vis_1r_scored": 1368,
+      "official_all": 2232,
+      "eligible_daylight": 1302,
+      "input_mtsat_1r_daylight": 798,
+      "visible_mtsat_1r_daylight": 798
+    },
+    "official_rolling/utc/d1/10": {
+      "forecast_sha256": "9128a3bd0306e87afa245049dbe52f05277b206a13066afd1eb50452e81059fe",
+      "prior_canberra_forecast_sha256": "9dea8ca1049a23e9ff079f076b87f207c6ddc3d9df8877763c015c0a8cbada98",
+      "observed_rows": 2232,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 1302,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2232,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2232,
+      "vis_1r_scored": 0,
+      "official_all": 2232,
+      "eligible_daylight": 1302,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/utc/d1/11": {
+      "forecast_sha256": "df6858297396d72acf336b47b15fff6993ad0b79922b334211d2a452f8161821",
+      "prior_canberra_forecast_sha256": "b4832687a9d9c63c9c59f406c45154dff24948864c6fcfea33d52510066f032b",
+      "observed_rows": 2016,
+      "changed_frozen_rows": 2016,
+      "daylight_rows": 1105,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2016,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2016,
+      "vis_1r_scored": 0,
+      "official_all": 2016,
+      "eligible_daylight": 1105,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/utc/d1/12": {
+      "forecast_sha256": "744bf07cbd9d980c4a4f10b9bcf6b57e21bb8b38cc03aa888a22735067b5f40b",
+      "prior_canberra_forecast_sha256": "a484e02ad440d46e01c4f2fe94f4bcf7930c2366dc1629e95d2e517d792518ed",
+      "observed_rows": 2232,
+      "changed_frozen_rows": 2232,
+      "daylight_rows": 1138,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2232,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2232,
+      "vis_1r_scored": 0,
+      "official_all": 2232,
+      "eligible_daylight": 1138,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/utc/d1/13": {
+      "forecast_sha256": "fc1fba448cd5559f65f8c71f14c52b54f98c4100c1e873214e3421ecff60ab42",
+      "prior_canberra_forecast_sha256": "e5a99e6e7a5f7d9b602bf8ffab9c0e0c0034ba7b68bf0a7b442ddce71b799295",
+      "observed_rows": 2160,
+      "changed_frozen_rows": 2160,
+      "daylight_rows": 999,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2160,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2160,
+      "vis_1r_scored": 0,
+      "official_all": 2160,
+      "eligible_daylight": 999,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/utc/d1/14": {
+      "forecast_sha256": "16603120dd023d693603bc5230fa1f9213429127b60cd5fe946b11618dbe6970",
+      "prior_canberra_forecast_sha256": "0b1a25bc8999c70d926c3eaec5c97e69182b148536622cbe766b0607ba1ae1d1",
+      "observed_rows": 2232,
+      "changed_frozen_rows": 2232,
+      "daylight_rows": 930,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2232,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2232,
+      "vis_1r_scored": 0,
+      "official_all": 2232,
+      "eligible_daylight": 930,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/utc/d1/15": {
+      "forecast_sha256": "c04cb33e457ebbceb73e1f7398e856b2737d103a06891fbd52209fa1df782edd",
+      "prior_canberra_forecast_sha256": "64d965281e6c439708ba81dbcde5fd751a20218a3931b7e15152601208f89da5",
+      "observed_rows": 2160,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 900,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2160,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2160,
+      "vis_1r_scored": 0,
+      "official_all": 2160,
+      "eligible_daylight": 900,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/local/d1/1": {
+      "forecast_sha256": "c0cb89465a83612aeb5b53f1f4dde1c0b024a2adf65297269b033eb6031e917b",
+      "prior_canberra_forecast_sha256": "1484b5f449de8efcbb35763396d5b4a586992984c47ca9e3ac116987190558d8",
+      "observed_rows": 2088,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 966,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2088,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2088,
+      "vis_1r_scored": 0,
+      "official_all": 2088,
+      "eligible_daylight": 966,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/local/d1/2": {
+      "forecast_sha256": "b4d304791dd99214bf27b9b2c7a1d6fcfe239affdfb84654e32dd5f6c26946a8",
+      "prior_canberra_forecast_sha256": "2837e0ac6288d2fdaa3a52e763a130a13d1ca9538a4c8d2430624b039c42166b",
+      "observed_rows": 2160,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 900,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2160,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2160,
+      "vis_1r_scored": 0,
+      "official_all": 2160,
+      "eligible_daylight": 900,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/local/d1/3": {
+      "forecast_sha256": "0545dce030453ce49e5c4ed0f510dbfcfe7b4eab057fa6bc41849f42666d85f0",
+      "prior_canberra_forecast_sha256": "d6fae7c972df52862045d8bc25fc84301f919d6c8aa3669ffdab7c073bbf0dad",
+      "observed_rows": 2088,
+      "changed_frozen_rows": 2088,
+      "daylight_rows": 870,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2088,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2088,
+      "vis_1r_scored": 0,
+      "official_all": 2088,
+      "eligible_daylight": 870,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/local/d1/4": {
+      "forecast_sha256": "482a254d98c9fa8e39c0360ebc81c668e57b1f42287d3a364ffb223ae74743be",
+      "prior_canberra_forecast_sha256": "568d684310b352aa9372b5ffdf0a8483080d04bc0133f11c5541286f2449f8de",
+      "observed_rows": 2160,
+      "changed_frozen_rows": 2160,
+      "daylight_rows": 900,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2160,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2160,
+      "vis_1r_scored": 0,
+      "official_all": 2160,
+      "eligible_daylight": 900,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/local/d1/5": {
+      "forecast_sha256": "4935b14f312ce9a617a7ff5d134befe69c0506b4d2746217375f2456ed891818",
+      "prior_canberra_forecast_sha256": "45afce88c4dd83f2ff3839ac79af3c199645f9e98c3dc262dcf12164e3c38373",
+      "observed_rows": 2160,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 935,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2160,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2160,
+      "vis_1r_scored": 0,
+      "official_all": 2160,
+      "eligible_daylight": 935,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/local/d1/6": {
+      "forecast_sha256": "cd03606c53026faa1eb2464388b7ca67c92f3d8ce0d9fbdecd41caebe0b2c268",
+      "prior_canberra_forecast_sha256": "34a640b721fd3978037ae6389920540dfc3fef8dfc9020c8f529696be117bbd7",
+      "observed_rows": 2088,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 1044,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2088,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2088,
+      "vis_1r_scored": 0,
+      "official_all": 2088,
+      "eligible_daylight": 1044,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/local/d1/7": {
+      "forecast_sha256": "1d65a52d4b596f535a4f6e6884ff98dbb4168fc0aee7bf65dc016ece79e1213f",
+      "prior_canberra_forecast_sha256": "429be79bcdaa3abb491ba9ea3a17da39aaca0bd1a798a11789ecf65a59109d64",
+      "observed_rows": 2160,
+      "changed_frozen_rows": 2160,
+      "daylight_rows": 1137,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2160,
+      "ir4_1r_scored": 648,
+      "vis_eligible_scored": 2160,
+      "vis_1r_scored": 648,
+      "official_all": 2160,
+      "eligible_daylight": 1137,
+      "input_mtsat_1r_daylight": 351,
+      "visible_mtsat_1r_daylight": 351
+    },
+    "official_rolling/local/d1/8": {
+      "forecast_sha256": "ffac9627320bac7b52652698d7fee8af4b5e460081b09206cfc676176db71300",
+      "prior_canberra_forecast_sha256": "03b66c2b84366fd61560e219caf127c8493fb577ebbc79da18c272a65d1b9c5d",
+      "observed_rows": 2088,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 1215,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2088,
+      "ir4_1r_scored": 2088,
+      "vis_eligible_scored": 2088,
+      "vis_1r_scored": 2088,
+      "official_all": 2088,
+      "eligible_daylight": 1215,
+      "input_mtsat_1r_daylight": 1215,
+      "visible_mtsat_1r_daylight": 1215
+    },
+    "official_rolling/local/d1/9": {
+      "forecast_sha256": "6a63a398bf4e1b44726686c175be783e48ce20a79333ba1e920c36946138ac19",
+      "prior_canberra_forecast_sha256": "a3cb76b0ed47d0a4bef97cd46761f34b6285c7dbae09c77419173fc7020c4ebc",
+      "observed_rows": 2160,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 1260,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2160,
+      "ir4_1r_scored": 1296,
+      "vis_eligible_scored": 2160,
+      "vis_1r_scored": 1296,
+      "official_all": 2160,
+      "eligible_daylight": 1260,
+      "input_mtsat_1r_daylight": 756,
+      "visible_mtsat_1r_daylight": 756
+    },
+    "official_rolling/local/d1/10": {
+      "forecast_sha256": "d5059f08866974ff52a5e4b65af9117a056418f7814ceb1070a9a6eba36037fa",
+      "prior_canberra_forecast_sha256": "4fa89c3ac400fa2de974a38f5a3f650b0f4a13f916ae3f017e8d527ca40a71b5",
+      "observed_rows": 2160,
+      "changed_frozen_rows": 2160,
+      "daylight_rows": 1260,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2160,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2160,
+      "vis_1r_scored": 0,
+      "official_all": 2160,
+      "eligible_daylight": 1260,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/local/d1/11": {
+      "forecast_sha256": "c5748599bd2574bce15ddbf06419261f407ad530b28731f3559a1211433c6c5c",
+      "prior_canberra_forecast_sha256": "6108b9656a0ccc8b88f7fcfc2b96c43fbe56397c3021ac1d6fcac066857c9414",
+      "observed_rows": 1944,
+      "changed_frozen_rows": 1944,
+      "daylight_rows": 1066,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 1944,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 1944,
+      "vis_1r_scored": 0,
+      "official_all": 1944,
+      "eligible_daylight": 1066,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/local/d1/12": {
+      "forecast_sha256": "07e69f3923042c157558472f1e1d13e5ba09b893a0d6ba90799eb8f9843c03d5",
+      "prior_canberra_forecast_sha256": "7c2820043def82b7651fb519399adc930101401bddb5ce50bdd6c323a973ebdd",
+      "observed_rows": 2160,
+      "changed_frozen_rows": 2160,
+      "daylight_rows": 1099,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2160,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2160,
+      "vis_1r_scored": 0,
+      "official_all": 2160,
+      "eligible_daylight": 1099,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/local/d1/13": {
+      "forecast_sha256": "daa82d405a02ba3b80c717744dd3ef4bc2904d5df871f033f367538501c21546",
+      "prior_canberra_forecast_sha256": "30ed808804b07c9810cbe7566013e4bd689ad7095a3e06c1737fb10f55a736c9",
+      "observed_rows": 2088,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 966,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2088,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2088,
+      "vis_1r_scored": 0,
+      "official_all": 2088,
+      "eligible_daylight": 966,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/local/d1/14": {
+      "forecast_sha256": "846e8cd51d70f1629c6eb28b572540bf7ba71cae34bc6138cb9feb43e7423713",
+      "prior_canberra_forecast_sha256": "596f78c13baccfee848a1dac8c6b6200bab303f5740fd113ab323652f7c4a5b0",
+      "observed_rows": 2160,
+      "changed_frozen_rows": 2160,
+      "daylight_rows": 900,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2160,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2160,
+      "vis_1r_scored": 0,
+      "official_all": 2160,
+      "eligible_daylight": 900,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "official_rolling/local/d1/15": {
+      "forecast_sha256": "f447f1b6c3fe428243067c4dba1cfa7b8ceece4c016566963481646a7a6ad92f",
+      "prior_canberra_forecast_sha256": "0f52d723c12fffc473259ae9594598c903ca9717ad12f45d277d65282d2b14f6",
+      "observed_rows": 2088,
+      "changed_frozen_rows": 2088,
+      "daylight_rows": 870,
+      "satellite_lag_minutes_after_completion": 90,
+      "ir4_eligible_scored": 2088,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2088,
+      "vis_1r_scored": 0,
+      "official_all": 2088,
+      "eligible_daylight": 870,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/utc/4h/1": {
+      "forecast_sha256": "3c56bf88d9f71e3888cbd6f7362f72aae01948977d0ecce45f11a557beee94c8",
+      "prior_canberra_forecast_sha256": "801014c5c2ddc4156e086f1fe77f3d53755951c3d5d24a90febe64e9b506dbfd",
+      "observed_rows": 2151,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 990,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2151,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 1080,
+      "vis_1r_scored": 0,
+      "official_all": 2151,
+      "eligible_daylight": 990,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/utc/4h/2": {
+      "forecast_sha256": "d55ca6c08ad8d976b291c87197911d72571de0a71cc1a26e029651145e02af58",
+      "prior_canberra_forecast_sha256": "04e93332952453bc4d65db3c65e5ca2584e8ed43c93c20359dca185fb6492cd6",
+      "observed_rows": 2223,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 921,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2223,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 1113,
+      "vis_1r_scored": 0,
+      "official_all": 2223,
+      "eligible_daylight": 921,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/utc/4h/3": {
+      "forecast_sha256": "ce20c565cdfa53863beacc860cf0256b2691e7132d0bcd8af1fb90711abfacae",
+      "prior_canberra_forecast_sha256": "56d3fe241bc500a1aa51e89dc272240c5f8704e06d8cb77a6c90cf344536c612",
+      "observed_rows": 2151,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 891,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2151,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 990,
+      "vis_1r_scored": 0,
+      "official_all": 2151,
+      "eligible_daylight": 891,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/utc/4h/4": {
+      "forecast_sha256": "9761e790e0febccd3d80aac70bb038d82c0d8c7007c98ea56ca6886548969497",
+      "prior_canberra_forecast_sha256": "1f0f47b82dd538b17eb3778cc5d025585f9d5f744484daee1e77f54de9bad9b8",
+      "observed_rows": 2223,
+      "changed_frozen_rows": 2223,
+      "daylight_rows": 921,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2223,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 1029,
+      "vis_1r_scored": 0,
+      "official_all": 2223,
+      "eligible_daylight": 921,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/utc/4h/5": {
+      "forecast_sha256": "750b3570aa545d951364d53a660dee10bf323fabb409308adeddda8c9dbc5d70",
+      "prior_canberra_forecast_sha256": "39633be49eaceac68487c1811a0b5e777fa9039a9d5f828ee2f4dfc6e0dbe024",
+      "observed_rows": 2223,
+      "changed_frozen_rows": 2191,
+      "daylight_rows": 959,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2223,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 1116,
+      "vis_1r_scored": 0,
+      "official_all": 2223,
+      "eligible_daylight": 959,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/utc/4h/6": {
+      "forecast_sha256": "6e7f455aab5620628338a95bd658a45982b0f6ecbeffdf619bb3c684d00ba270",
+      "prior_canberra_forecast_sha256": "753dc70fc9a39f09f8b43c1a728bc163ca1f0a68f6c242e41818c529023d5882",
+      "observed_rows": 2151,
+      "changed_frozen_rows": 2151,
+      "daylight_rows": 1071,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2151,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 1125,
+      "vis_1r_scored": 0,
+      "official_all": 2151,
+      "eligible_daylight": 1071,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/utc/4h/7": {
+      "forecast_sha256": "3e9370b61c309668800d94d0dd3963a7206cf14d2d47c9833da4690e45610061",
+      "prior_canberra_forecast_sha256": "f0d6827229a61cd8364dedabac9c7516908e26ca698afcae5609a1d378cd4ee9",
+      "observed_rows": 2223,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 1167,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2223,
+      "ir4_1r_scored": 693,
+      "vis_eligible_scored": 1236,
+      "vis_1r_scored": 402,
+      "official_all": 2223,
+      "eligible_daylight": 1167,
+      "input_mtsat_1r_daylight": 366,
+      "visible_mtsat_1r_daylight": 135
+    },
+    "delay_sensitivity/utc/4h/8": {
+      "forecast_sha256": "be66e365b40d06ad07db1e1b6a3a86789cf063ddf6e23d32f449770b3f1004fb",
+      "prior_canberra_forecast_sha256": "216a2a15ad19f6bcaac43e897cccc24bf66bb55ab2c99eaeafab974490addef0",
+      "observed_rows": 2151,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 1245,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2151,
+      "ir4_1r_scored": 2151,
+      "vis_eligible_scored": 1347,
+      "vis_1r_scored": 1347,
+      "official_all": 2151,
+      "eligible_daylight": 1245,
+      "input_mtsat_1r_daylight": 1245,
+      "visible_mtsat_1r_daylight": 621
+    },
+    "delay_sensitivity/utc/4h/9": {
+      "forecast_sha256": "76f495505954545e979861d160182675b27083402f43dd300a00596faa4de734",
+      "prior_canberra_forecast_sha256": "05b84e5b3aa0808bc3bfc1ac41f9475fa8767c26d64a128129616d711723340a",
+      "observed_rows": 2223,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 1293,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2223,
+      "ir4_1r_scored": 1317,
+      "vis_eligible_scored": 1356,
+      "vis_1r_scored": 831,
+      "official_all": 2223,
+      "eligible_daylight": 1293,
+      "input_mtsat_1r_daylight": 774,
+      "visible_mtsat_1r_daylight": 396
+    },
+    "delay_sensitivity/utc/4h/10": {
+      "forecast_sha256": "42ef3fc78827d0a2a6f4bbe4c11424caa3a348882c8d8d12a423c7ceeb42f0df",
+      "prior_canberra_forecast_sha256": "cda6e3a8a173455fe55c8379549506ce02976861c127da5c9e6fb342dcba9663",
+      "observed_rows": 2223,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 1293,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2223,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 1248,
+      "vis_1r_scored": 0,
+      "official_all": 2223,
+      "eligible_daylight": 1293,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/utc/4h/11": {
+      "forecast_sha256": "475f2a653b38433757f9365c1e2f5bee3bc4685fed9add39c77a532978932aaf",
+      "prior_canberra_forecast_sha256": "146053a0d5011eef680be807a5fe34dd914621d35156f642350678d188929ab2",
+      "observed_rows": 2007,
+      "changed_frozen_rows": 2007,
+      "daylight_rows": 1096,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2007,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 1089,
+      "vis_1r_scored": 0,
+      "official_all": 2007,
+      "eligible_daylight": 1096,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/utc/4h/12": {
+      "forecast_sha256": "758cee94218939acd2600ad1d2bc9cffbc220dc552032127e1e66cb874d6d762",
+      "prior_canberra_forecast_sha256": "4aba355bfcb59d0b77587f8d3c3cff8c265ea9bcaf8fde73eb45efbd2bb18fab",
+      "observed_rows": 2223,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 1129,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2223,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 1155,
+      "vis_1r_scored": 0,
+      "official_all": 2223,
+      "eligible_daylight": 1129,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/utc/4h/13": {
+      "forecast_sha256": "76cdf81686459a13b612e21883a4e2ddf521d0ea413459b00e23c63f68f4eea9",
+      "prior_canberra_forecast_sha256": "287911f7ed7434dd5296c4bddd491354eac61265ceb3d14cbd640f6b81cdb46c",
+      "observed_rows": 2151,
+      "changed_frozen_rows": 2151,
+      "daylight_rows": 990,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2151,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 1080,
+      "vis_1r_scored": 0,
+      "official_all": 2151,
+      "eligible_daylight": 990,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/utc/4h/14": {
+      "forecast_sha256": "d8b374c000e7da84b739fb3715a6e054f560b321efd8fe0c9f2f42e06a6899e3",
+      "prior_canberra_forecast_sha256": "167bbb9d4ccd7f210e4fc1832751c963c2cfeaf79665dc062e86b6f8859d33cc",
+      "observed_rows": 2223,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 921,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2217,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 1104,
+      "vis_1r_scored": 0,
+      "official_all": 2223,
+      "eligible_daylight": 921,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/utc/4h/15": {
+      "forecast_sha256": "0a3f275f32629388bfb36905b605bc2ab5b49178469c8e418fd4e2958d58b506",
+      "prior_canberra_forecast_sha256": "ea33f394e8d57872cae9ae9b1a6c967861f5093cb48a08ffc175e63cea59d02e",
+      "observed_rows": 2151,
+      "changed_frozen_rows": 2151,
+      "daylight_rows": 891,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2151,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 990,
+      "vis_1r_scored": 0,
+      "official_all": 2151,
+      "eligible_daylight": 891,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/utc/d1/1": {
+      "forecast_sha256": "f31fd477f06a8d4238f9933ed2cad619675c6d677d75c2eb738eda68ee10dc8a",
+      "prior_canberra_forecast_sha256": "9ebb53769a7eeaebcad418c3385aeac1d0796b457f98232be12d39ddbeb32767",
+      "observed_rows": 2160,
+      "changed_frozen_rows": 2160,
+      "daylight_rows": 999,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2160,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2160,
+      "vis_1r_scored": 0,
+      "official_all": 2160,
+      "eligible_daylight": 999,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/utc/d1/2": {
+      "forecast_sha256": "9e961bd26f1f2ca621dc234dea172b2ccdc1cd410ccccddc0f28caa4c05ef879",
+      "prior_canberra_forecast_sha256": "6de6ac6c657076074a8b2f9929be7f001c3863b495b41f416c6b110da0514871",
+      "observed_rows": 2232,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 930,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2232,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2232,
+      "vis_1r_scored": 0,
+      "official_all": 2232,
+      "eligible_daylight": 930,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/utc/d1/3": {
+      "forecast_sha256": "5c09f9c950d8001be3f494f33db01d52c8f8051b0d4b7a9fc69e7e469132aae6",
+      "prior_canberra_forecast_sha256": "cff07e9252a379bfad438dc429e5c3f18f3993a4d8b73b8ee0342e20f88bb833",
+      "observed_rows": 2160,
+      "changed_frozen_rows": 2160,
+      "daylight_rows": 900,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2160,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2160,
+      "vis_1r_scored": 0,
+      "official_all": 2160,
+      "eligible_daylight": 900,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/utc/d1/4": {
+      "forecast_sha256": "d31a015cef504104d06b061d1b34e7e7be4f4335de203aa09aac236d673289af",
+      "prior_canberra_forecast_sha256": "1c6eb07f80f3d640739f60008184c87a28dce97c91e9b5f1eefca5cafa6ed906",
+      "observed_rows": 2232,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 930,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2232,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2232,
+      "vis_1r_scored": 0,
+      "official_all": 2232,
+      "eligible_daylight": 930,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/utc/d1/5": {
+      "forecast_sha256": "e03314d19b09fa1bf8780f4aae461640d311a67372eb366c3fb874b303962d0b",
+      "prior_canberra_forecast_sha256": "411b8ba216f1fd6edff77a37d74190a32fe2c9f7decb7bad9221781a578f8c45",
+      "observed_rows": 2232,
+      "changed_frozen_rows": 2232,
+      "daylight_rows": 968,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2232,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2232,
+      "vis_1r_scored": 0,
+      "official_all": 2232,
+      "eligible_daylight": 968,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/utc/d1/6": {
+      "forecast_sha256": "e55e44bab921f249983e029a9210d633ccd820edf5872dc909fd3899f26bf41b",
+      "prior_canberra_forecast_sha256": "8f566323042d60ca2e1f935371a7e4c0df5a29ff71588b482513a221e1b65730",
+      "observed_rows": 2160,
+      "changed_frozen_rows": 2160,
+      "daylight_rows": 1080,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2160,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2160,
+      "vis_1r_scored": 0,
+      "official_all": 2160,
+      "eligible_daylight": 1080,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/utc/d1/7": {
+      "forecast_sha256": "6e82ef0110755c546dba094cd7874464995c6f4e822712f335465d4182729da2",
+      "prior_canberra_forecast_sha256": "2ecf075f2bafd796d055774d43c3d389e4c4f2796eafcbae99a46ab7d504a0fe",
+      "observed_rows": 2232,
+      "changed_frozen_rows": 2232,
+      "daylight_rows": 1176,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2232,
+      "ir4_1r_scored": 648,
+      "vis_eligible_scored": 2232,
+      "vis_1r_scored": 648,
+      "official_all": 2232,
+      "eligible_daylight": 1176,
+      "input_mtsat_1r_daylight": 351,
+      "visible_mtsat_1r_daylight": 351
+    },
+    "delay_sensitivity/utc/d1/8": {
+      "forecast_sha256": "739a324b04444a3fb3b4e81ebc1fc30804c4dd56408f3b178caf6b9adffa3579",
+      "prior_canberra_forecast_sha256": "41ee615c7ca4d007b134d21dfe251e1cd5f567e3ebbf6efa9120bea7d1c639af",
+      "observed_rows": 2160,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 1254,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2160,
+      "ir4_1r_scored": 2160,
+      "vis_eligible_scored": 2160,
+      "vis_1r_scored": 2160,
+      "official_all": 2160,
+      "eligible_daylight": 1254,
+      "input_mtsat_1r_daylight": 1254,
+      "visible_mtsat_1r_daylight": 1254
+    },
+    "delay_sensitivity/utc/d1/9": {
+      "forecast_sha256": "7d698feca784576aebec71881b587a67314ef08232ed483b2695b1fbdbc68cda",
+      "prior_canberra_forecast_sha256": "115574e3d9c817e44a8f9efe805f77f4d1663cfba78a1283c8ca082494ec7600",
+      "observed_rows": 2232,
+      "changed_frozen_rows": 2232,
+      "daylight_rows": 1302,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2232,
+      "ir4_1r_scored": 1368,
+      "vis_eligible_scored": 2232,
+      "vis_1r_scored": 1368,
+      "official_all": 2232,
+      "eligible_daylight": 1302,
+      "input_mtsat_1r_daylight": 798,
+      "visible_mtsat_1r_daylight": 798
+    },
+    "delay_sensitivity/utc/d1/10": {
+      "forecast_sha256": "64aaf9b1680aeba8a961b370b294a24c283792331e3a7198e306f1a870b54c2b",
+      "prior_canberra_forecast_sha256": "9dea8ca1049a23e9ff079f076b87f207c6ddc3d9df8877763c015c0a8cbada98",
+      "observed_rows": 2232,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 1302,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2232,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2232,
+      "vis_1r_scored": 0,
+      "official_all": 2232,
+      "eligible_daylight": 1302,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/utc/d1/11": {
+      "forecast_sha256": "70b8247ea7d8c0939d08bae3e41245e1db5410e1c0c67a16954bf64df4de710b",
+      "prior_canberra_forecast_sha256": "b4832687a9d9c63c9c59f406c45154dff24948864c6fcfea33d52510066f032b",
+      "observed_rows": 2016,
+      "changed_frozen_rows": 2016,
+      "daylight_rows": 1105,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2016,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2016,
+      "vis_1r_scored": 0,
+      "official_all": 2016,
+      "eligible_daylight": 1105,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/utc/d1/12": {
+      "forecast_sha256": "a71a554878b779c823fe91b0659a5dfe52c6d3d12e6e4d5efaaf1741e63f2102",
+      "prior_canberra_forecast_sha256": "a484e02ad440d46e01c4f2fe94f4bcf7930c2366dc1629e95d2e517d792518ed",
+      "observed_rows": 2232,
+      "changed_frozen_rows": 2232,
+      "daylight_rows": 1138,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2232,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2232,
+      "vis_1r_scored": 0,
+      "official_all": 2232,
+      "eligible_daylight": 1138,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/utc/d1/13": {
+      "forecast_sha256": "d6ec5335f9cb45db0cc07d44505f870f41cb260098cf053a289f1dcdd5335a5c",
+      "prior_canberra_forecast_sha256": "e5a99e6e7a5f7d9b602bf8ffab9c0e0c0034ba7b68bf0a7b442ddce71b799295",
+      "observed_rows": 2160,
+      "changed_frozen_rows": 2160,
+      "daylight_rows": 999,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2160,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2160,
+      "vis_1r_scored": 0,
+      "official_all": 2160,
+      "eligible_daylight": 999,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/utc/d1/14": {
+      "forecast_sha256": "977bb7602141e6e55151d5d5d05a76cccfbad9e9f095ec58b473ac9ab0c81bf9",
+      "prior_canberra_forecast_sha256": "0b1a25bc8999c70d926c3eaec5c97e69182b148536622cbe766b0607ba1ae1d1",
+      "observed_rows": 2232,
+      "changed_frozen_rows": 2232,
+      "daylight_rows": 930,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2232,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2232,
+      "vis_1r_scored": 0,
+      "official_all": 2232,
+      "eligible_daylight": 930,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/utc/d1/15": {
+      "forecast_sha256": "521ac9afe8b35a15155e705ca202b449ce508b2bf706f94ce46d5191829902fc",
+      "prior_canberra_forecast_sha256": "64d965281e6c439708ba81dbcde5fd751a20218a3931b7e15152601208f89da5",
+      "observed_rows": 2160,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 900,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2160,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2160,
+      "vis_1r_scored": 0,
+      "official_all": 2160,
+      "eligible_daylight": 900,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/local/d1/1": {
+      "forecast_sha256": "b2baf9aee2c1dfb693b86bab0cd311527dabb0f9873b5826496a2e7917c84c1b",
+      "prior_canberra_forecast_sha256": "1484b5f449de8efcbb35763396d5b4a586992984c47ca9e3ac116987190558d8",
+      "observed_rows": 2088,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 966,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2088,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2088,
+      "vis_1r_scored": 0,
+      "official_all": 2088,
+      "eligible_daylight": 966,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/local/d1/2": {
+      "forecast_sha256": "395ef74c1649adc68c0ee9721b608bfd543d570785e842d0bd20c6aef4ffe126",
+      "prior_canberra_forecast_sha256": "2837e0ac6288d2fdaa3a52e763a130a13d1ca9538a4c8d2430624b039c42166b",
+      "observed_rows": 2160,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 900,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2160,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2160,
+      "vis_1r_scored": 0,
+      "official_all": 2160,
+      "eligible_daylight": 900,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/local/d1/3": {
+      "forecast_sha256": "2ffaeb55c9d10d2ccd55177f4956862a27d917380ffe9f77af2bc3ed79afcbf3",
+      "prior_canberra_forecast_sha256": "d6fae7c972df52862045d8bc25fc84301f919d6c8aa3669ffdab7c073bbf0dad",
+      "observed_rows": 2088,
+      "changed_frozen_rows": 2088,
+      "daylight_rows": 870,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2088,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2088,
+      "vis_1r_scored": 0,
+      "official_all": 2088,
+      "eligible_daylight": 870,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/local/d1/4": {
+      "forecast_sha256": "09bde8c4b32ba79de66c7e838fa28d1e6b2b228cbb1a0ff6b0ed2562ed5def8e",
+      "prior_canberra_forecast_sha256": "568d684310b352aa9372b5ffdf0a8483080d04bc0133f11c5541286f2449f8de",
+      "observed_rows": 2160,
+      "changed_frozen_rows": 2160,
+      "daylight_rows": 900,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2160,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2160,
+      "vis_1r_scored": 0,
+      "official_all": 2160,
+      "eligible_daylight": 900,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/local/d1/5": {
+      "forecast_sha256": "2c4d9eab44317a51863960a07be2da39598cf53638ed50c7ed4103f62b4bfc3c",
+      "prior_canberra_forecast_sha256": "45afce88c4dd83f2ff3839ac79af3c199645f9e98c3dc262dcf12164e3c38373",
+      "observed_rows": 2160,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 935,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2160,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2160,
+      "vis_1r_scored": 0,
+      "official_all": 2160,
+      "eligible_daylight": 935,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/local/d1/6": {
+      "forecast_sha256": "2481bb622d19ae37b065a7267d5fe3e81bf69b5ff40227e78b58f5e07305b75b",
+      "prior_canberra_forecast_sha256": "34a640b721fd3978037ae6389920540dfc3fef8dfc9020c8f529696be117bbd7",
+      "observed_rows": 2088,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 1044,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2088,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2088,
+      "vis_1r_scored": 0,
+      "official_all": 2088,
+      "eligible_daylight": 1044,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/local/d1/7": {
+      "forecast_sha256": "123d4d38fca14d5c07027dd4bbdb2b09cc0c322374452468d05a73ac35532b06",
+      "prior_canberra_forecast_sha256": "429be79bcdaa3abb491ba9ea3a17da39aaca0bd1a798a11789ecf65a59109d64",
+      "observed_rows": 2160,
+      "changed_frozen_rows": 2160,
+      "daylight_rows": 1137,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2160,
+      "ir4_1r_scored": 648,
+      "vis_eligible_scored": 2160,
+      "vis_1r_scored": 648,
+      "official_all": 2160,
+      "eligible_daylight": 1137,
+      "input_mtsat_1r_daylight": 351,
+      "visible_mtsat_1r_daylight": 351
+    },
+    "delay_sensitivity/local/d1/8": {
+      "forecast_sha256": "c661311251c57b57846ae269296583acbb815fdcfa280083b655b4b6a1f09ec1",
+      "prior_canberra_forecast_sha256": "03b66c2b84366fd61560e219caf127c8493fb577ebbc79da18c272a65d1b9c5d",
+      "observed_rows": 2088,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 1215,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2088,
+      "ir4_1r_scored": 2088,
+      "vis_eligible_scored": 2088,
+      "vis_1r_scored": 2088,
+      "official_all": 2088,
+      "eligible_daylight": 1215,
+      "input_mtsat_1r_daylight": 1215,
+      "visible_mtsat_1r_daylight": 1215
+    },
+    "delay_sensitivity/local/d1/9": {
+      "forecast_sha256": "ba9ba802f2cbcf4d416c9b245eb3581f16dcc4f150884787c3cca411d8bcf197",
+      "prior_canberra_forecast_sha256": "a3cb76b0ed47d0a4bef97cd46761f34b6285c7dbae09c77419173fc7020c4ebc",
+      "observed_rows": 2160,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 1260,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2160,
+      "ir4_1r_scored": 1296,
+      "vis_eligible_scored": 2160,
+      "vis_1r_scored": 1296,
+      "official_all": 2160,
+      "eligible_daylight": 1260,
+      "input_mtsat_1r_daylight": 756,
+      "visible_mtsat_1r_daylight": 756
+    },
+    "delay_sensitivity/local/d1/10": {
+      "forecast_sha256": "8a1a694dd53aa10f405ee8c18d450a68d440f38b4b7c726c32cb2115a864cb47",
+      "prior_canberra_forecast_sha256": "4fa89c3ac400fa2de974a38f5a3f650b0f4a13f916ae3f017e8d527ca40a71b5",
+      "observed_rows": 2160,
+      "changed_frozen_rows": 2160,
+      "daylight_rows": 1260,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2160,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2160,
+      "vis_1r_scored": 0,
+      "official_all": 2160,
+      "eligible_daylight": 1260,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/local/d1/11": {
+      "forecast_sha256": "dbe9ef312e6b392e745c50c76d658440036731a143848896595cdfd6a3e65ca8",
+      "prior_canberra_forecast_sha256": "6108b9656a0ccc8b88f7fcfc2b96c43fbe56397c3021ac1d6fcac066857c9414",
+      "observed_rows": 1944,
+      "changed_frozen_rows": 1944,
+      "daylight_rows": 1066,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 1944,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 1944,
+      "vis_1r_scored": 0,
+      "official_all": 1944,
+      "eligible_daylight": 1066,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/local/d1/12": {
+      "forecast_sha256": "b153208b25383bebe3f0b8d347f1777fb45c04014ea4f979c266b42495399103",
+      "prior_canberra_forecast_sha256": "7c2820043def82b7651fb519399adc930101401bddb5ce50bdd6c323a973ebdd",
+      "observed_rows": 2160,
+      "changed_frozen_rows": 2160,
+      "daylight_rows": 1099,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2160,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2160,
+      "vis_1r_scored": 0,
+      "official_all": 2160,
+      "eligible_daylight": 1099,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/local/d1/13": {
+      "forecast_sha256": "878ea4126c9850b2d56d47c13fd00644575ca0833810557bae4a1f8e2f0f64fa",
+      "prior_canberra_forecast_sha256": "30ed808804b07c9810cbe7566013e4bd689ad7095a3e06c1737fb10f55a736c9",
+      "observed_rows": 2088,
+      "changed_frozen_rows": 0,
+      "daylight_rows": 966,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2088,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2088,
+      "vis_1r_scored": 0,
+      "official_all": 2088,
+      "eligible_daylight": 966,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/local/d1/14": {
+      "forecast_sha256": "74f997036a11c5c2ada2b3cfc96b4e7c572c9c64fcbeda561709db643949841e",
+      "prior_canberra_forecast_sha256": "596f78c13baccfee848a1dac8c6b6200bab303f5740fd113ab323652f7c4a5b0",
+      "observed_rows": 2160,
+      "changed_frozen_rows": 2160,
+      "daylight_rows": 900,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2160,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2160,
+      "vis_1r_scored": 0,
+      "official_all": 2160,
+      "eligible_daylight": 900,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    },
+    "delay_sensitivity/local/d1/15": {
+      "forecast_sha256": "595f44c65468eec3fcea5b19d7bed1eba79385fe6cc19fa0fee0b853ba7365c6",
+      "prior_canberra_forecast_sha256": "0f52d723c12fffc473259ae9594598c903ca9717ad12f45d277d65282d2b14f6",
+      "observed_rows": 2088,
+      "changed_frozen_rows": 2088,
+      "daylight_rows": 870,
+      "satellite_lag_minutes_after_completion": 180,
+      "ir4_eligible_scored": 2088,
+      "ir4_1r_scored": 0,
+      "vis_eligible_scored": 2088,
+      "vis_1r_scored": 0,
+      "official_all": 2088,
+      "eligible_daylight": 870,
+      "input_mtsat_1r_daylight": 0,
+      "visible_mtsat_1r_daylight": 0
+    }
+  },
+  "scores": [
+    {
+      "stage": "original_test",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "official_all",
+      "months": 15,
+      "observed": 187239,
+      "score": {
+        "satellite_frozen": 92.00577822692955,
+        "prior_canberra": 92.00203022959138,
+        "pooled": 92.02034955469409,
+        "sensor_specific": 92.02242592717066,
+        "base_cfs": 91.98977222407306
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": 0.0037479973381598104,
+          "wins": 5,
+          "95pct_contiguous_3month_block": [
+            0.0009421866562576043,
+            0.007043467864295864
+          ]
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": 0.002076372476585675,
+          "wins": 11,
+          "95pct_contiguous_3month_block": [
+            0.0002461296920239657,
+            0.0039318930261465065
+          ]
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": 0.01831932510269212,
+          "wins": 11,
+          "95pct_contiguous_3month_block": [
+            0.003702316538835741,
+            0.03923116899319048
+          ]
+        }
+      }
+    },
+    {
+      "stage": "original_test",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "eligible_daylight",
+      "months": 15,
+      "observed": 93461,
+      "score": {
+        "satellite_frozen": 88.579290969134,
+        "prior_canberra": 88.57371836441911,
+        "pooled": 88.60383513345542,
+        "sensor_specific": 88.60691406757346,
+        "base_cfs": 88.5544960297373
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": 0.005572604714864345,
+          "wins": 5,
+          "95pct_contiguous_3month_block": [
+            0.001336747377271763,
+            0.010875278696914847
+          ]
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": 0.00307893411806693,
+          "wins": 11,
+          "95pct_contiguous_3month_block": [
+            0.0004475465130790705,
+            0.005741247810791114
+          ]
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": 0.030116769036303972,
+          "wins": 11,
+          "95pct_contiguous_3month_block": [
+            0.0066935775435839895,
+            0.06409180860402258
+          ]
+        }
+      }
+    },
+    {
+      "stage": "original_test",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "input_mtsat_1r_daylight",
+      "months": 9,
+      "observed": 16971,
+      "score": {
+        "satellite_frozen": 89.58488387760282,
+        "prior_canberra": 89.57286072497713,
+        "pooled": 89.57856394375595,
+        "sensor_specific": 89.58176329357285,
+        "base_cfs": 89.59768176210878
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": 0.01202315262568258,
+          "wins": 3,
+          "95pct_contiguous_3month_block": [
+            0.0,
+            0.025452442636916508
+          ]
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": 0.003199349816900584,
+          "wins": 6,
+          "95pct_contiguous_3month_block": [
+            -0.024429626751728505,
+            0.02629989032571132
+          ]
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": 0.005703218778822677,
+          "wins": 3,
+          "95pct_contiguous_3month_block": [
+            -0.020965986486623695,
+            0.03085781305681539
+          ]
+        }
+      }
+    },
+    {
+      "stage": "original_test",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "visible_mtsat_1r_daylight",
+      "months": 9,
+      "observed": 9345,
+      "score": {
+        "satellite_frozen": 89.19102465603675,
+        "prior_canberra": 89.1775825459933,
+        "pooled": 89.16261262866144,
+        "sensor_specific": 89.14499733751455,
+        "base_cfs": 89.20546448477617
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": 0.013442110043454945,
+          "wins": 3,
+          "95pct_contiguous_3month_block": [
+            0.0,
+            0.03366534207495988
+          ]
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": -0.017615291146877137,
+          "wins": 5,
+          "95pct_contiguous_3month_block": [
+            -0.07615640332610793,
+            0.017956025942444335
+          ]
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": -0.014969917331868032,
+          "wins": 4,
+          "95pct_contiguous_3month_block": [
+            -0.09445434992933362,
+            0.035019079352743177
+          ]
+        }
+      }
+    },
+    {
+      "stage": "original_test",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "official_all",
+      "months": 15,
+      "observed": 186912,
+      "score": {
+        "satellite_frozen": 91.63629113141933,
+        "prior_canberra": 91.6330276755757,
+        "pooled": 91.64194902714989,
+        "sensor_specific": 91.6402089627044,
+        "base_cfs": 91.63395369967672
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": 0.003263455843624759,
+          "wins": 7,
+          "95pct_contiguous_3month_block": [
+            -0.0008907578175740127,
+            0.007095237988744595
+          ]
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": -0.0017400644454966141,
+          "wins": 7,
+          "95pct_contiguous_3month_block": [
+            -0.005376580930117451,
+            0.0017696948584585924
+          ]
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": 0.008921351574185603,
+          "wins": 7,
+          "95pct_contiguous_3month_block": [
+            -0.005973724320584092,
+            0.02748558246699228
+          ]
+        }
+      }
+    },
+    {
+      "stage": "original_test",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "eligible_daylight",
+      "months": 15,
+      "observed": 93350,
+      "score": {
+        "satellite_frozen": 88.08053947344192,
+        "prior_canberra": 88.07555170379091,
+        "pooled": 88.0900295685354,
+        "sensor_specific": 88.08733068406916,
+        "base_cfs": 88.07719898048532
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": 0.0049877696510302865,
+          "wins": 7,
+          "95pct_contiguous_3month_block": [
+            -0.0009714347492613721,
+            0.010732978014789295
+          ]
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": -0.002698884466253541,
+          "wins": 7,
+          "95pct_contiguous_3month_block": [
+            -0.00789085504834541,
+            0.002223382720266566
+          ]
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": 0.014477864744523571,
+          "wins": 7,
+          "95pct_contiguous_3month_block": [
+            -0.007994592364843763,
+            0.043133408596747434
+          ]
+        }
+      }
+    },
+    {
+      "stage": "original_test",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "input_mtsat_1r_daylight",
+      "months": 9,
+      "observed": 16962,
+      "score": {
+        "satellite_frozen": 88.930824613064,
+        "prior_canberra": 88.93775674706181,
+        "pooled": 88.93944131395814,
+        "sensor_specific": 88.92126390749024,
+        "base_cfs": 88.95484100456119
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": -0.006932133997802718,
+          "wins": 4,
+          "95pct_contiguous_3month_block": [
+            -0.039274546527238455,
+            0.025390285493995992
+          ]
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": -0.01817740646789427,
+          "wins": 3,
+          "95pct_contiguous_3month_block": [
+            -0.04633436157619997,
+            0.00915910256006569
+          ]
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": 0.0016845668963362136,
+          "wins": 5,
+          "95pct_contiguous_3month_block": [
+            -0.05465792569079042,
+            0.07862203472630824
+          ]
+        }
+      }
+    },
+    {
+      "stage": "original_test",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "visible_mtsat_1r_daylight",
+      "months": 9,
+      "observed": 16962,
+      "score": {
+        "satellite_frozen": 88.930824613064,
+        "prior_canberra": 88.93775674706181,
+        "pooled": 88.93944131395814,
+        "sensor_specific": 88.92126390749024,
+        "base_cfs": 88.95484100456119
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": -0.006932133997802718,
+          "wins": 4,
+          "95pct_contiguous_3month_block": [
+            -0.039274546527238455,
+            0.025390285493995992
+          ]
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": -0.01817740646789427,
+          "wins": 3,
+          "95pct_contiguous_3month_block": [
+            -0.04633436157619997,
+            0.00915910256006569
+          ]
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": 0.0016845668963362136,
+          "wins": 5,
+          "95pct_contiguous_3month_block": [
+            -0.05465792569079042,
+            0.07862203472630824
+          ]
+        }
+      }
+    },
+    {
+      "stage": "original_test",
+      "clock": "local",
+      "product": "d1",
+      "scope": "official_all",
+      "months": 15,
+      "observed": 186408,
+      "score": {
+        "satellite_frozen": 91.44856147535238,
+        "prior_canberra": 91.44026614291126,
+        "pooled": 91.47301863717017,
+        "sensor_specific": 91.47131567247605,
+        "base_cfs": 91.42399586385456
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": 0.00829533244114297,
+          "wins": 6,
+          "95pct_contiguous_3month_block": [
+            -0.0002792990000851129,
+            0.018598361428544763
+          ]
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": -0.0017029646941229732,
+          "wins": 6,
+          "95pct_contiguous_3month_block": [
+            -0.010638833904501344,
+            0.009279984835447064
+          ]
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": 0.03275249425891313,
+          "wins": 12,
+          "95pct_contiguous_3month_block": [
+            0.004762246724911279,
+            0.06937494222793252
+          ]
+        }
+      }
+    },
+    {
+      "stage": "original_test",
+      "clock": "local",
+      "product": "d1",
+      "scope": "eligible_daylight",
+      "months": 15,
+      "observed": 93106,
+      "score": {
+        "satellite_frozen": 87.79475533804967,
+        "prior_canberra": 87.78219799444696,
+        "pooled": 87.83098953239117,
+        "sensor_specific": 87.82893201357254,
+        "base_cfs": 87.75921058282387
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": 0.012557343602687373,
+          "wins": 6,
+          "95pct_contiguous_3month_block": [
+            0.0002901268868697571,
+            0.027522303321436917
+          ]
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": -0.002057518818613365,
+          "wins": 6,
+          "95pct_contiguous_3month_block": [
+            -0.014734420449082108,
+            0.013888197720086166
+          ]
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": 0.0487915379442029,
+          "wins": 12,
+          "95pct_contiguous_3month_block": [
+            0.007099864223908981,
+            0.10381149911312729
+          ]
+        }
+      }
+    },
+    {
+      "stage": "original_test",
+      "clock": "local",
+      "product": "d1",
+      "scope": "input_mtsat_1r_daylight",
+      "months": 9,
+      "observed": 16962,
+      "score": {
+        "satellite_frozen": 89.2479788991083,
+        "prior_canberra": 89.2543183594461,
+        "pooled": 89.22780066383604,
+        "sensor_specific": 89.22721568343046,
+        "base_cfs": 89.20505552817491
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": -0.006339460337790747,
+          "wins": 1,
+          "95pct_contiguous_3month_block": [
+            -0.02817122117102934,
+            0.011135175707379248
+          ]
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": -0.0005849804055802426,
+          "wins": 4,
+          "95pct_contiguous_3month_block": [
+            -0.026005625798459973,
+            0.0349401365629447
+          ]
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": -0.026517695610057974,
+          "wins": 2,
+          "95pct_contiguous_3month_block": [
+            -0.056361233560903175,
+            -0.008087192788694766
+          ]
+        }
+      }
+    },
+    {
+      "stage": "original_test",
+      "clock": "local",
+      "product": "d1",
+      "scope": "visible_mtsat_1r_daylight",
+      "months": 9,
+      "observed": 16962,
+      "score": {
+        "satellite_frozen": 89.2479788991083,
+        "prior_canberra": 89.2543183594461,
+        "pooled": 89.22780066383604,
+        "sensor_specific": 89.22721568343046,
+        "base_cfs": 89.20505552817491
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": -0.006339460337790747,
+          "wins": 1,
+          "95pct_contiguous_3month_block": [
+            -0.02817122117102934,
+            0.011135175707379248
+          ]
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": -0.0005849804055802426,
+          "wins": 4,
+          "95pct_contiguous_3month_block": [
+            -0.026005625798459973,
+            0.0349401365629447
+          ]
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": -0.026517695610057974,
+          "wins": 2,
+          "95pct_contiguous_3month_block": [
+            -0.056361233560903175,
+            -0.008087192788694766
+          ]
+        }
+      }
+    },
+    {
+      "stage": "official_rolling",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "official_all",
+      "months": 15,
+      "observed": 32697,
+      "score": {
+        "satellite_frozen": 92.08369672220357,
+        "prior_canberra": 92.08412200181424,
+        "pooled": 92.09365776583786,
+        "sensor_specific": 92.09297201171158,
+        "base_cfs": 92.04768473366617
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": -0.0004252796106536986,
+          "wins": 3,
+          "95pct_contiguous_3month_block": [
+            -0.004415481150005007,
+            0.003124379797530327
+          ]
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": -0.0006857541262595153,
+          "wins": 8,
+          "95pct_contiguous_3month_block": [
+            -0.007315853570696617,
+            0.005668743888516303
+          ]
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": 0.009535764023624438,
+          "wins": 9,
+          "95pct_contiguous_3month_block": [
+            -0.010898137415401313,
+            0.030964628148690092
+          ]
+        }
+      }
+    },
+    {
+      "stage": "official_rolling",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "eligible_daylight",
+      "months": 15,
+      "observed": 15778,
+      "score": {
+        "satellite_frozen": 88.54823138867513,
+        "prior_canberra": 88.54863436014678,
+        "pooled": 88.56502002754401,
+        "sensor_specific": 88.56423466012566,
+        "base_cfs": 88.49272849170842
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": -0.0004029714716438093,
+          "wins": 3,
+          "95pct_contiguous_3month_block": [
+            -0.006625342600370724,
+            0.005414110067981899
+          ]
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": -0.0007853674183593284,
+          "wins": 8,
+          "95pct_contiguous_3month_block": [
+            -0.010305452488274653,
+            0.008303906161895231
+          ]
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": 0.016385667397226675,
+          "wins": 9,
+          "95pct_contiguous_3month_block": [
+            -0.014455070381006529,
+            0.04867185760242118
+          ]
+        }
+      }
+    },
+    {
+      "stage": "official_rolling",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "input_mtsat_1r_daylight",
+      "months": 3,
+      "observed": 2382,
+      "score": {
+        "satellite_frozen": 89.94793543135465,
+        "prior_canberra": 89.94793543135465,
+        "pooled": 89.91164656858327,
+        "sensor_specific": 89.9012036801057,
+        "base_cfs": 89.93096457765212
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": 0.0,
+          "wins": 0,
+          "95pct_contiguous_3month_block": null
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": -0.010442888477570023,
+          "wins": 1,
+          "95pct_contiguous_3month_block": null
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": -0.036288862771371555,
+          "wins": 1,
+          "95pct_contiguous_3month_block": null
+        }
+      }
+    },
+    {
+      "stage": "official_rolling",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "visible_mtsat_1r_daylight",
+      "months": 3,
+      "observed": 1317,
+      "score": {
+        "satellite_frozen": 89.44938699844828,
+        "prior_canberra": 89.44938699844828,
+        "pooled": 89.35875847601521,
+        "sensor_specific": 89.37102064241748,
+        "base_cfs": 89.43189833172028
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": 0.0,
+          "wins": 0,
+          "95pct_contiguous_3month_block": null
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": 0.012262166402265962,
+          "wins": 1,
+          "95pct_contiguous_3month_block": null
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": -0.09062852243306925,
+          "wins": 1,
+          "95pct_contiguous_3month_block": null
+        }
+      }
+    },
+    {
+      "stage": "official_rolling",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "official_all",
+      "months": 15,
+      "observed": 32832,
+      "score": {
+        "satellite_frozen": 91.6973945087595,
+        "prior_canberra": 91.69020974963324,
+        "pooled": 91.70725628156514,
+        "sensor_specific": 91.70690826347477,
+        "base_cfs": 91.67198490085539
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": 0.007184759126228831,
+          "wins": 7,
+          "95pct_contiguous_3month_block": [
+            0.000980835809097395,
+            0.015191108140338324
+          ]
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": -0.00034801809037503516,
+          "wins": 7,
+          "95pct_contiguous_3month_block": [
+            -0.0055924330755355335,
+            0.004950731334459609
+          ]
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": 0.017046531931877478,
+          "wins": 8,
+          "95pct_contiguous_3month_block": [
+            -0.006153693594587109,
+            0.046293914272929414
+          ]
+        }
+      }
+    },
+    {
+      "stage": "official_rolling",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "eligible_daylight",
+      "months": 15,
+      "observed": 15913,
+      "score": {
+        "satellite_frozen": 88.03206395520198,
+        "prior_canberra": 88.02176950092003,
+        "pooled": 88.04519517636162,
+        "sensor_specific": 88.04474945752763,
+        "base_cfs": 87.99457920535608
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": 0.010294454281939617,
+          "wins": 7,
+          "95pct_contiguous_3month_block": [
+            0.0018470828482037404,
+            0.02096353989315882
+          ]
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": -0.00044571883396808215,
+          "wins": 7,
+          "95pct_contiguous_3month_block": [
+            -0.007861566983957383,
+            0.00714364778172407
+          ]
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": 0.023425675441562058,
+          "wins": 8,
+          "95pct_contiguous_3month_block": [
+            -0.009048574741834585,
+            0.06321887389068195
+          ]
+        }
+      }
+    },
+    {
+      "stage": "official_rolling",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "input_mtsat_1r_daylight",
+      "months": 3,
+      "observed": 2403,
+      "score": {
+        "satellite_frozen": 89.36284008514097,
+        "prior_canberra": 89.36831093516388,
+        "pooled": 89.35275601112365,
+        "sensor_specific": 89.32184891588177,
+        "base_cfs": 89.36934257227945
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": -0.005470850022883648,
+          "wins": 1,
+          "95pct_contiguous_3month_block": null
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": -0.03090709524188166,
+          "wins": 1,
+          "95pct_contiguous_3month_block": null
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": -0.015554924040211896,
+          "wins": 2,
+          "95pct_contiguous_3month_block": null
+        }
+      }
+    },
+    {
+      "stage": "official_rolling",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "visible_mtsat_1r_daylight",
+      "months": 3,
+      "observed": 2403,
+      "score": {
+        "satellite_frozen": 89.36284008514097,
+        "prior_canberra": 89.36831093516388,
+        "pooled": 89.35275601112365,
+        "sensor_specific": 89.32184891588177,
+        "base_cfs": 89.36934257227945
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": -0.005470850022883648,
+          "wins": 1,
+          "95pct_contiguous_3month_block": null
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": -0.03090709524188166,
+          "wins": 1,
+          "95pct_contiguous_3month_block": null
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": -0.015554924040211896,
+          "wins": 2,
+          "95pct_contiguous_3month_block": null
+        }
+      }
+    },
+    {
+      "stage": "official_rolling",
+      "clock": "local",
+      "product": "d1",
+      "scope": "official_all",
+      "months": 15,
+      "observed": 31752,
+      "score": {
+        "satellite_frozen": 91.48127075345856,
+        "prior_canberra": 91.47777817023315,
+        "pooled": 91.4921107682115,
+        "sensor_specific": 91.48951413892786,
+        "base_cfs": 91.43774228095474
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": 0.003492583225391854,
+          "wins": 4,
+          "95pct_contiguous_3month_block": [
+            -0.003972520629939898,
+            0.009881546776318828
+          ]
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": -0.0025966292836490843,
+          "wins": 6,
+          "95pct_contiguous_3month_block": [
+            -0.011060822617662325,
+            0.009560893481894178
+          ]
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": 0.014332597978354518,
+          "wins": 9,
+          "95pct_contiguous_3month_block": [
+            0.001301691328597651,
+            0.026806156082468453
+          ]
+        }
+      }
+    },
+    {
+      "stage": "official_rolling",
+      "clock": "local",
+      "product": "d1",
+      "scope": "eligible_daylight",
+      "months": 15,
+      "observed": 15388,
+      "score": {
+        "satellite_frozen": 87.70895159033738,
+        "prior_canberra": 87.70345068102829,
+        "pooled": 87.7244371649526,
+        "sensor_specific": 87.72103828338523,
+        "base_cfs": 87.6449283647927
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": 0.00550090930906606,
+          "wins": 4,
+          "95pct_contiguous_3month_block": [
+            -0.005245275267404282,
+            0.014744326425109951
+          ]
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": -0.003398881567365682,
+          "wins": 6,
+          "95pct_contiguous_3month_block": [
+            -0.016312359223208735,
+            0.015178637801176365
+          ]
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": 0.020986483924284965,
+          "wins": 9,
+          "95pct_contiguous_3month_block": [
+            0.002111013736530415,
+            0.04036253450052136
+          ]
+        }
+      }
+    },
+    {
+      "stage": "official_rolling",
+      "clock": "local",
+      "product": "d1",
+      "scope": "input_mtsat_1r_daylight",
+      "months": 3,
+      "observed": 2322,
+      "score": {
+        "satellite_frozen": 89.57587831463867,
+        "prior_canberra": 89.55602087644354,
+        "pooled": 89.58403633163944,
+        "sensor_specific": 89.56797988621189,
+        "base_cfs": 89.52906932005527
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": 0.019857438195136485,
+          "wins": 1,
+          "95pct_contiguous_3month_block": null
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": -0.01605644542756579,
+          "wins": 0,
+          "95pct_contiguous_3month_block": null
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": 0.0280154551959176,
+          "wins": 2,
+          "95pct_contiguous_3month_block": null
+        }
+      }
+    },
+    {
+      "stage": "official_rolling",
+      "clock": "local",
+      "product": "d1",
+      "scope": "visible_mtsat_1r_daylight",
+      "months": 3,
+      "observed": 2322,
+      "score": {
+        "satellite_frozen": 89.57587831463867,
+        "prior_canberra": 89.55602087644354,
+        "pooled": 89.58403633163944,
+        "sensor_specific": 89.56797988621189,
+        "base_cfs": 89.52906932005527
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": 0.019857438195136485,
+          "wins": 1,
+          "95pct_contiguous_3month_block": null
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": -0.01605644542756579,
+          "wins": 0,
+          "95pct_contiguous_3month_block": null
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": 0.0280154551959176,
+          "wins": 2,
+          "95pct_contiguous_3month_block": null
+        }
+      }
+    },
+    {
+      "stage": "delay_sensitivity",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "official_all",
+      "months": 15,
+      "observed": 32697,
+      "score": {
+        "satellite_frozen": 92.08182737045904,
+        "prior_canberra": 92.08412200181424,
+        "pooled": 92.0929915171612,
+        "sensor_specific": 92.09215344768512,
+        "base_cfs": 92.04768473366617
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": -0.0022946313551822565,
+          "wins": 2,
+          "95pct_contiguous_3month_block": [
+            -0.0048449314027512475,
+            0.0001361076410489659
+          ]
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": -0.0008380694760906711,
+          "wins": 8,
+          "95pct_contiguous_3month_block": [
+            -0.009642655918675634,
+            0.007175110072705593
+          ]
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": 0.008869515346974784,
+          "wins": 7,
+          "95pct_contiguous_3month_block": [
+            -0.012097122251739733,
+            0.03166387512290943
+          ]
+        }
+      }
+    },
+    {
+      "stage": "delay_sensitivity",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "eligible_daylight",
+      "months": 15,
+      "observed": 15778,
+      "score": {
+        "satellite_frozen": 88.54534920854154,
+        "prior_canberra": 88.54863436014678,
+        "pooled": 88.56393277768137,
+        "sensor_specific": 88.56291374702276,
+        "base_cfs": 88.49272849170842
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": -0.003285151605235607,
+          "wins": 2,
+          "95pct_contiguous_3month_block": [
+            -0.0071602809686330225,
+            0.0004321076731902925
+          ]
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": -0.0010190306585826647,
+          "wins": 8,
+          "95pct_contiguous_3month_block": [
+            -0.013874031806804556,
+            0.010592578040734725
+          ]
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": 0.015298417534572195,
+          "wins": 7,
+          "95pct_contiguous_3month_block": [
+            -0.01646859198277847,
+            0.04950129451419798
+          ]
+        }
+      }
+    },
+    {
+      "stage": "delay_sensitivity",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "input_mtsat_1r_daylight",
+      "months": 3,
+      "observed": 2385,
+      "score": {
+        "satellite_frozen": 89.95455967748836,
+        "prior_canberra": 89.95455967748836,
+        "pooled": 89.90912111531776,
+        "sensor_specific": 89.89930111223299,
+        "base_cfs": 89.93758882378584
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": 0.0,
+          "wins": 0,
+          "95pct_contiguous_3month_block": null
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": -0.009820003084755058,
+          "wins": 1,
+          "95pct_contiguous_3month_block": null
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": -0.04543856217061185,
+          "wins": 1,
+          "95pct_contiguous_3month_block": null
+        }
+      }
+    },
+    {
+      "stage": "delay_sensitivity",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "visible_mtsat_1r_daylight",
+      "months": 3,
+      "observed": 1152,
+      "score": {
+        "satellite_frozen": 90.6881639971608,
+        "prior_canberra": 90.6881639971608,
+        "pooled": 90.63233849623974,
+        "sensor_specific": 90.66240230527605,
+        "base_cfs": 90.67426524685992
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": 0.0,
+          "wins": 0,
+          "95pct_contiguous_3month_block": null
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": 0.030063809036320777,
+          "wins": 2,
+          "95pct_contiguous_3month_block": null
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": -0.055825500921059756,
+          "wins": 0,
+          "95pct_contiguous_3month_block": null
+        }
+      }
+    },
+    {
+      "stage": "delay_sensitivity",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "official_all",
+      "months": 15,
+      "observed": 32832,
+      "score": {
+        "satellite_frozen": 91.6974727658916,
+        "prior_canberra": 91.69020974963324,
+        "pooled": 91.6984989132587,
+        "sensor_specific": 91.70499607290131,
+        "base_cfs": 91.67198490085539
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": 0.0072630162583323,
+          "wins": 6,
+          "95pct_contiguous_3month_block": [
+            -0.0007794910768419782,
+            0.017300603615442847
+          ]
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": 0.006497159642604325,
+          "wins": 11,
+          "95pct_contiguous_3month_block": [
+            -0.0022108066359634647,
+            0.015980676335278568
+          ]
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": 0.008289163625443052,
+          "wins": 9,
+          "95pct_contiguous_3month_block": [
+            -0.011529534629666879,
+            0.03378099542215409
+          ]
+        }
+      }
+    },
+    {
+      "stage": "delay_sensitivity",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "eligible_daylight",
+      "months": 15,
+      "observed": 15913,
+      "score": {
+        "satellite_frozen": 88.03205228512687,
+        "prior_canberra": 88.02176950092003,
+        "pooled": 88.03286206817195,
+        "sensor_specific": 88.04190041841031,
+        "base_cfs": 87.99457920535608
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": 0.010282784206825112,
+          "wins": 6,
+          "95pct_contiguous_3month_block": [
+            -0.000787090370405347,
+            0.023869321780458534
+          ]
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": 0.009038350238348395,
+          "wins": 11,
+          "95pct_contiguous_3month_block": [
+            -0.00344681850377403,
+            0.02237443726092616
+          ]
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": 0.01109256725193101,
+          "wins": 9,
+          "95pct_contiguous_3month_block": [
+            -0.016769282375301415,
+            0.04577002741051837
+          ]
+        }
+      }
+    },
+    {
+      "stage": "delay_sensitivity",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "input_mtsat_1r_daylight",
+      "months": 3,
+      "observed": 2403,
+      "score": {
+        "satellite_frozen": 89.35099471540688,
+        "prior_canberra": 89.36831093516388,
+        "pooled": 89.32723036230747,
+        "sensor_specific": 89.29785151239803,
+        "base_cfs": 89.36934257227945
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": -0.017316219756982793,
+          "wins": 1,
+          "95pct_contiguous_3month_block": null
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": -0.02937884990944421,
+          "wins": 0,
+          "95pct_contiguous_3month_block": null
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": -0.04108057285639196,
+          "wins": 2,
+          "95pct_contiguous_3month_block": null
+        }
+      }
+    },
+    {
+      "stage": "delay_sensitivity",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "visible_mtsat_1r_daylight",
+      "months": 3,
+      "observed": 2403,
+      "score": {
+        "satellite_frozen": 89.35099471540688,
+        "prior_canberra": 89.36831093516388,
+        "pooled": 89.32723036230747,
+        "sensor_specific": 89.29785151239803,
+        "base_cfs": 89.36934257227945
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": -0.017316219756982793,
+          "wins": 1,
+          "95pct_contiguous_3month_block": null
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": -0.02937884990944421,
+          "wins": 0,
+          "95pct_contiguous_3month_block": null
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": -0.04108057285639196,
+          "wins": 2,
+          "95pct_contiguous_3month_block": null
+        }
+      }
+    },
+    {
+      "stage": "delay_sensitivity",
+      "clock": "local",
+      "product": "d1",
+      "scope": "official_all",
+      "months": 15,
+      "observed": 31752,
+      "score": {
+        "satellite_frozen": 91.48107723000317,
+        "prior_canberra": 91.47777817023315,
+        "pooled": 91.49318870353046,
+        "sensor_specific": 91.48745087554221,
+        "base_cfs": 91.43774228095474
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": 0.0032990597700082464,
+          "wins": 5,
+          "95pct_contiguous_3month_block": [
+            -0.005769992818302588,
+            0.011036784286237852
+          ]
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": -0.005737827988263196,
+          "wins": 6,
+          "95pct_contiguous_3month_block": [
+            -0.02231571057166486,
+            0.011638038631974571
+          ]
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": 0.015410533297312175,
+          "wins": 10,
+          "95pct_contiguous_3month_block": [
+            -0.004895670388681121,
+            0.03212191010946792
+          ]
+        }
+      }
+    },
+    {
+      "stage": "delay_sensitivity",
+      "clock": "local",
+      "product": "d1",
+      "scope": "eligible_daylight",
+      "months": 15,
+      "observed": 15388,
+      "score": {
+        "satellite_frozen": 87.70823747456204,
+        "prior_canberra": 87.70345068102829,
+        "pooled": 87.72607595711222,
+        "sensor_specific": 87.71784541460808,
+        "base_cfs": 87.6449283647927
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": 0.004786793533743131,
+          "wins": 5,
+          "95pct_contiguous_3month_block": [
+            -0.007764278616203531,
+            0.015145782663753948
+          ]
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": -0.00823054250414638,
+          "wins": 6,
+          "95pct_contiguous_3month_block": [
+            -0.03315584594016722,
+            0.01737053373540806
+          ]
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": 0.022625276083923042,
+          "wins": 10,
+          "95pct_contiguous_3month_block": [
+            -0.006787237792520836,
+            0.04652158860324121
+          ]
+        }
+      }
+    },
+    {
+      "stage": "delay_sensitivity",
+      "clock": "local",
+      "product": "d1",
+      "scope": "input_mtsat_1r_daylight",
+      "months": 3,
+      "observed": 2322,
+      "score": {
+        "satellite_frozen": 89.57484267374139,
+        "prior_canberra": 89.55602087644354,
+        "pooled": 89.59487264613234,
+        "sensor_specific": 89.57037119306462,
+        "base_cfs": 89.52906932005527
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": 0.018821797297841652,
+          "wins": 1,
+          "95pct_contiguous_3month_block": null
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": -0.024501453067732843,
+          "wins": 1,
+          "95pct_contiguous_3month_block": null
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": 0.03885176968881391,
+          "wins": 2,
+          "95pct_contiguous_3month_block": null
+        }
+      }
+    },
+    {
+      "stage": "delay_sensitivity",
+      "clock": "local",
+      "product": "d1",
+      "scope": "visible_mtsat_1r_daylight",
+      "months": 3,
+      "observed": 2322,
+      "score": {
+        "satellite_frozen": 89.57484267374139,
+        "prior_canberra": 89.55602087644354,
+        "pooled": 89.59487264613234,
+        "sensor_specific": 89.57037119306462,
+        "base_cfs": 89.52906932005527
+      },
+      "months_at_95": 0,
+      "paired": {
+        "satellite_frozen_minus_prior_canberra": {
+          "delta_pp": 0.018821797297841652,
+          "wins": 1,
+          "95pct_contiguous_3month_block": null
+        },
+        "sensor_specific_minus_pooled": {
+          "delta_pp": -0.024501453067732843,
+          "wins": 1,
+          "95pct_contiguous_3month_block": null
+        },
+        "pooled_minus_prior_canberra": {
+          "delta_pp": 0.03885176968881391,
+          "wins": 2,
+          "95pct_contiguous_3month_block": null
+        }
+      }
+    }
+  ]
+}
