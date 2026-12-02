@@ -536,6 +536,8 @@ python -m open_solar.plot_months --tables docs/results --output monthly_solar_sc
 
 网格云量方案较上一轮低 0.3359 个百分点，按连续三天分块得到的差值 95% 区间为 −0.7158 至 +0.2211。将预报送达时间从 30 分钟延长至 90 分钟，9 月和 10 月分别仍为 93.9005% 和 95.6396%。按 PPT 的 30.0 kW 复算分别为 93.8802% 和 95.6251%。当前日前方案继续采用七地辐射和前夜天气讨论。[逐月原表](results/Stanford按额定容量逐月.csv) · [配对区间](results/Stanford屋顶网格天气配对区间.csv)
 
+9 月 18 日当地 11:00 至 15:00，原报文给屋顶格点的平均云量为 37.42%。这 16 个区间实测平均出力 7.84 kW，七地辐射方案预测 16.34 kW，加入网格云量修正后预测 18.36 kW。当天增加的 712.72 kW² 占 9 月净增平方误差的 87.76%。这项逐日复核使用已经发出的预测与原始电表。[44 个实测日的明细](results/Stanford屋顶网格逐日误差.csv)
+
 下列命令使用前文的 `stanford_wx` 参数，包括原始功率、历史天气和已冻结的逐小时预测路径。
 
 ~~~bash
@@ -550,4 +552,5 @@ for phase in fit test delay; do
     --coastal-fit "$RUN/coastal/skippd_2019/d1" --coastal-registration docs/protocols/skippd_coastal_cloud.md \
     --ndfd "$WEATHER/NDFD" --registration docs/protocols/skippd_ndfd_roof.md --output "$RUN/ndfd"
 done
+python -m open_solar.ndfd_errors --root "$DELIVERY" --output stanford_daily_errors.csv
 ~~~
