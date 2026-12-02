@@ -1,8 +1,9 @@
-"""Backtest recent, site-level MTSAT-2 IR4 against the frozen GEFCom forecast."""
+"""Backtest site-level MTSAT-2 infrared or visible imagery for GEFCom."""
 from __future__ import annotations
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor
+from hashlib import sha256
 import json
 from pathlib import Path
 
@@ -30,7 +31,7 @@ from open_solar.run import Scoring, choose, combine, file_hash, model_prediction
 from open_solar.satellite_model import paired
 
 
-def fit(folder, sources, name, references, signature):
+def fit(folder, sources, name, references, signature, channel):
     train, x, r = combine(sources,name,"train","train")
     val, vx, vr = combine(sources,name,"val","score")
     base = sources[0].base
@@ -46,7 +47,7 @@ def fit(folder, sources, name, references, signature):
     band = [col for col in x if col.startswith("band_")]
     choices = vr[["incumbent_cfs"]].copy()
     models = {}
-    for key, columns in (("comparable_without_ir4",common),("ir4_at_station",common+band)):
+    for key, columns in ((f"comparable_without_{channel}",common),(f"{channel}_at_station",common+band)):
         learner = HistGradientBoostingRegressor(max_iter=165,max_leaf_nodes=18,learning_rate=.052,
             min_samples_leaf=48,l2_regularization=8.,max_bins=127,early_stopping=False,random_state=114)
         learner.fit(x[columns],train.truth-r.incumbent_cfs,sample_weight=weights)
@@ -76,7 +77,9 @@ def predict(args, sites, sources, mode, rel, meter, task, zone, name, frozen, re
     meta, x, r = combine(sources,name,"test","export")
     references(x,r)
     new = civil_weather_model.ensemble(folder,frozen,x,r)
-    for label, feature in (("proxy_prediction","comparable_without_ir4"), ("point_prediction","ir4_at_station")):
+    channel = args.band.lower()
+    for label, feature in (("proxy_prediction",f"comparable_without_{channel}"),
+                           ("point_prediction",f"{channel}_at_station")):
         meta[label] = model_prediction(joblib.load(folder/(feature+".joblib")),x,r)
     meta["operational_prediction"] = r.incumbent_cfs
     old = args.cfs_model/zone/baseline_branch/rel/"test_predictions.csv.gz"
@@ -96,18 +99,45 @@ def predict(args, sites, sources, mode, rel, meter, task, zone, name, frozen, re
     operational_model.check_times(out,old)
     frame = pd.read_csv(out/"test_predictions.csv.gz",low_memory=False)
     clock = lambda key:pd.to_datetime(frame[key],format="mixed",utc=True)
-    issue, last, prev = clock("issue_utc"),clock("ir4_scene_utc"),clock("ir4_previous_scene_utc")
+    issue, last, prev = clock("issue_utc"),clock(f"{channel}_scene_utc"),clock(f"{channel}_previous_scene_utc")
     minutes = args.sensitivity_band_minutes if mode=="delay" else args.band_minutes
     if ((last+pd.Timedelta(minutes=minutes)>issue).any() or
         (prev+pd.Timedelta(minutes=minutes+60)>issue).any() or (prev>=last).any()):
-        raise ValueError("New infrared observations were not available by forecast issue")
+        raise ValueError("The MTSAT scan was not available by forecast issue")
     retain = frame.scored & frame.observed.notna()
     known = verify_flux(frame,issue,args.delay_hours)
-    save_json(out/"band_audit.json",{**known,"ir4_scored":int((retain&last.notna()).sum()),
-       "ir4_changes_scored":int((retain&prev.notna()).sum()),
-       "ir4_buffer_minutes":minutes,"minimum_available_scan_age_minutes":float((issue-last).dt.total_seconds().min()/60.),
+    save_json(out/"band_audit.json",{**known,f"{channel}_scored":int((retain&last.notna()).sum()),
+       f"{channel}_changes_scored":int((retain&prev.notna()).sum()),
+       f"{channel}_buffer_minutes":minutes,"minimum_available_scan_age_minutes":float((issue-last).dt.total_seconds().min()/60.),
        "paused_cfs_baseline_exact_match":True,"cfs_baseline_sha256":file_hash(old)})
     print(task,zone,name,mode,verified["rmse_accuracy"],flush=True)
+
+
+def check_native_band(args, archive):
+    proof = json.loads(args.native_checks.read_text())
+    samples = proof["samples"]
+    if args.band == "IR4":
+        if (proof["band"] != "IR4" or len(samples) < 4
+                or min(item["pearson"] for item in samples) < .96
+                or max(item["mae_kelvin"] for item in samples) > 1.2):
+            raise ValueError("Native sample imagery and quantitative IR4 scenes differ")
+        return
+    manifest = json.loads(args.band_manifest.read_text())
+    if manifest["ir1_reference_sha256"] != file_hash(args.raw_images):
+        raise ValueError("VIS reference clocks do not match the archived IR1 file")
+    if proof["band"] != "VIS" or {item["stamp"][:4] for item in samples} != {"2012", "2013", "2014"}:
+        raise ValueError("VIS requires independent native images from all three archive years")
+    for item in samples:
+        nominal = pd.to_datetime(item["stamp"], format="%Y%m%d%H%M", utc=True)
+        stamp = int(nominal.timestamp())
+        end = pd.Timestamp(item["observed_last_line_utc"])
+        row = np.searchsorted(archive.epochs, stamp)
+        if (row >= len(archive.epochs) or archive.epochs[row] != stamp
+                or archive.digests[row] != item["display_sha256"]
+                or sha256(archive.images[row].tobytes()).hexdigest() != item["crop_values_sha256"]
+                or item["monotonic_spearman"] < .93 or item["valid_crop_cells"] < .95 * archive.images[row].size
+                or not nominal < end <= nominal + pd.Timedelta(minutes=args.band_minutes)):
+            raise ValueError("VIS image pixels or native scan timestamps could not be verified")
 
 
 def task_run(job):
@@ -120,12 +150,9 @@ def task_run(job):
     with np.load(args.four_weather) as source:
         grid=source["lat"],source["lon"]
     flux=ShortwaveArchive(args.flux_dataset,args.flux_manifest)
-    band=BandArchive(args.band_dataset,args.band_manifest,cloud)
-    proof=json.loads(args.native_checks.read_text())
-    if (proof["band"]!="IR4" or len(proof["samples"])<4
-            or min(row["pearson"] for row in proof["samples"])<.96
-            or max(row["mae_kelvin"] for row in proof["samples"])>1.2):
-        raise ValueError("Native sample imagery and quantitative IR4 scenes differ")
+    band = BandArchive(args.band_dataset, args.band_manifest, cloud, args.band)
+    channel = args.band.lower()
+    check_native_band(args, band)
     group=f"gefcom_task_{task:02d}"
     with threadpool_limits(limits=args.threads):
         for zone,name in parent.CASES:
@@ -136,10 +163,10 @@ def task_run(job):
             cfs=operational_model.spec_check(args.cfs_model,f"{zone}/{rel}/frozen.json",45)
             if cfs["inputs"]["flux_archive"]!=flux.digest or cfs["inputs"]["point_freeze"]!=file_hash(point_folder/"frozen.json"):
                 raise ValueError("The sealed CFS forecast and inputs no longer match")
-            signed={**cfs["inputs"],"ir4_data":band.hash,"ir4_manifest":file_hash(args.band_manifest),
-                "ir4_native_checks":file_hash(args.native_checks),"ir4_registration":file_hash(args.band_registration),
-                "ir4_code":file_hash(Path(__file__)),"ir4_inputs":file_hash(Path(gefcom_ir4_inputs.__file__)),
-                "cfs_baseline":file_hash(cfs_folder/"frozen.json"),"ir4_latency_minutes":args.band_minutes}
+            signed = {**cfs["inputs"], f"{channel}_data":band.hash, f"{channel}_manifest":file_hash(args.band_manifest),
+                f"{channel}_native_checks":file_hash(args.native_checks), f"{channel}_registration":file_hash(args.band_registration),
+                f"{channel}_code":file_hash(Path(__file__)), f"{channel}_inputs":file_hash(Path(gefcom_ir4_inputs.__file__)),
+                "cfs_baseline":file_hash(cfs_folder/"frozen.json"), f"{channel}_latency_minutes":args.band_minutes}
             sources=[]
             for site, cf, jma, ir in zip(sites,spec[2]["grid_indices"],spec[0]["cells"],sat["cells"]):
                 image=SatelliteInputs(site,sites,co,cf,air,jp,jma,cloud,ir,90)
@@ -167,11 +194,11 @@ def task_run(job):
             folder.mkdir(parents=True,exist_ok=True)
             freeze=folder/"frozen.json"
             if args.phase=="fit" and not freeze.exists():
-                fit(folder,sources,name,references,signed)
+                fit(folder,sources,name,references,signed,channel)
                 continue
             config=load_spec(folder,"models")
             if config["inputs"]!=signed or config["validation_sha256"]!=file_hash(folder/"validation_candidates.csv"):
-                raise ValueError("The IR4 model and validation record differ")
+                raise ValueError("The MTSAT model and validation record differ")
             if args.phase=="fit":
                 continue
             seal=json.loads((args.output/"selection.json").read_text())
@@ -188,6 +215,7 @@ if __name__=="__main__":
                 "registration","ops-registration","original","point-model","flux-dataset","flux-manifest","cfs-model",
                 "band-dataset","band-manifest","band-registration","native-checks","output"):
         p.add_argument("--"+key,type=Path,required=True)
+    p.add_argument("--band", choices=("IR4", "VIS"), default="IR4")
     p.add_argument("--phase",choices=("fit","seal","test","official","delay"),required=True)
     p.add_argument("--delay-hours",type=int,default=12)
     p.add_argument("--band-minutes",type=int,default=90)

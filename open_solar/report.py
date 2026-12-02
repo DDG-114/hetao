@@ -398,6 +398,7 @@ def main(root,public=None):
         ("phase_west","西侧云掩膜加相态",True,True),
         ("revision_east","GEFS前后时次订正",False,False),
         ("revision_west","西侧云图和GEFS时次订正",True,False),
+        ("transmission_mean","连续日照透过率校准",True,False),
     ):
         root_run = root/"evidence"/variant
         path = root_run/"skippd_2019/d1"
@@ -407,7 +408,9 @@ def main(root,public=None):
         cfg = json.loads(freeze.read_text())
         signed = cfg["inputs"]
         inputs = root/"inputs/weather"
-        registration = root/"inputs/registrations"/("goes_phase.md" if phase else "gefs_revision.md")
+        continuous = variant == "transmission_mean"
+        registration = root/"inputs/registrations"/(
+            "transmission_mean.md" if continuous else "goes_phase.md" if phase else "gefs_revision.md")
         sat = inputs/("GOES_west_priority/stanford_goes_west_priority.json" if west else "GOES16/stanford_goes16_daily.json")
         code_dir = root/"source"/("goes_phase" if phase else "gefs_revision")
         expected = {"roof_frontal_code":digest(code_dir/"front_risk.py"),
@@ -421,8 +424,14 @@ def main(root,public=None):
             primary = expected["cloud_phase_original"]
         else:
             archive = inputs/"GEFS_prior18/stanford_gefs_front.npz"
-            expected.update(revision_code=digest(code_dir/"gefs_revision.py"),
-                            gefs_prior_cycle=digest(archive),gefs_prior_source=digest(archive.with_name("source.json")))
+            expected.update(gefs_prior_cycle=digest(archive),gefs_prior_source=digest(archive.with_name("source.json")))
+            if continuous:
+                expected.update(
+                    incumbent_risk_selection=digest(root/"evidence/revision_west/skippd_2019/d1/frozen.json"),
+                    continuous_calibration_code=digest(root/"source/transmission_mean/transmission_mean.py"),
+                )
+            else:
+                expected["revision_code"] = digest(code_dir/"gefs_revision.py")
             primary = expected["gefs_prior_cycle"]
         if (json.loads(archive.with_name("source.json").read_text())["sha256"] != primary
                 or any(signed[k] != v for k,v in expected.items())
@@ -694,21 +703,26 @@ def main(root,public=None):
                 record(name + titles[clock,horizon] + protocol, "GEFCom2014",
                        int(group.rsplit("_", 1)[1]), horizon, folder, cfg["candidate"],
                        (cfg["mae_accuracy"], cfg["rmse_accuracy"]))
-    band = root/"evidence/mtsat_ir4"
-    stamp = band/"selection.json"
-    if stamp.is_file():
-        sources = root/"inputs/weather/MTSAT_IR4"
-        checks = root/"references/mtsat_ir4"
+    for variant, weather, channel, label, filename, driver, reader in (
+        ("mtsat_ir4", "MTSAT_IR4", "ir4", "近红外云图", "canberra_brightness.npz", "ir4_experiment.py", "ir4_inputs.py"),
+        ("mtsat_visible", "MTSAT_VISIBLE", "vis", "可见光云图", "canberra_visible.npz", "gefcom_ir4.py", "gefcom_ir4_inputs.py"),
+    ):
+        band = root/"evidence"/variant
+        stamp = band/"selection.json"
+        if not stamp.is_file():
+            continue
+        sources = root/"inputs/weather"/weather
+        checks = root/"references"/variant
         band_source = json.loads((sources/"source.json").read_text())
         native = json.loads((checks/"native_checks.json").read_text())
-        band_inputs = {"ir4_data": digest(sources/"canberra_brightness.npz"),
-                       "ir4_manifest": digest(sources/"source.json"),
-                       "ir4_native_checks": digest(checks/"native_checks.json"),
-                       "ir4_registration": digest(root/"inputs/registrations/mtsat_ir4.md"),
-                       "ir4_code": digest(root/"source/mtsat_ir4/ir4_experiment.py"),
-                       "ir4_inputs": digest(root/"source/mtsat_ir4/ir4_inputs.py"),
-                       "ir4_latency_minutes": 90}
-        if (band_source["sha256"] != band_inputs["ir4_data"] or band_source["matching_scans"] <= 0
+        band_inputs = {f"{channel}_data": digest(sources/filename),
+                       f"{channel}_manifest": digest(sources/"source.json"),
+                       f"{channel}_native_checks": digest(checks/"native_checks.json"),
+                       f"{channel}_registration": digest(root/"inputs/registrations"/(variant+".md")),
+                       f"{channel}_code": digest(root/"source"/variant/driver),
+                       f"{channel}_inputs": digest(root/"source"/variant/reader),
+                       f"{channel}_latency_minutes": 90}
+        if (band_source["sha256"] != band_inputs[f"{channel}_data"] or band_source["matching_scans"] <= 0
                 or not native):
             raise ValueError("Original second-channel archive and source are inconsistent")
         table = json.loads(stamp.read_text())
@@ -716,7 +730,7 @@ def main(root,public=None):
         expected = {f"{clock}/gefcom_task_{task:02d}/{product}/frozen.json"
                     for clock, product in titles for task in range(1,16)}
         if set(table) != expected:
-            raise ValueError("Incomplete IR4 validation choices")
+            raise ValueError("Incomplete MTSAT validation choices")
         for path, checksum in table.items():
             freeze = band/path
             clock,group,horizon,_ = path.split("/")
@@ -726,7 +740,7 @@ def main(root,public=None):
                     or any(cfg["inputs"][k] != v for k,v in band_inputs.items())
                     or cfg["inputs"]["cfs_baseline"] != digest(cfs/group/horizon/"frozen.json")
                     or any(digest(freeze.parent/k) != v for k,v in cfg["models"].items())):
-                raise ValueError(f"Changed IR4 prediction inputs in {freeze.parent}")
+                raise ValueError(f"Changed MTSAT prediction inputs in {freeze.parent}")
             for replays,name,lag in (("","任务测试段",90),("official_rolling","原赛逐月",90),
                                      ("delay_sensitivity","原赛逐月延迟180分钟",180)):
                 folder = band/clock/replays/group/horizon
@@ -734,10 +748,10 @@ def main(root,public=None):
                 coverage = json.loads((folder/"band_audit.json").read_text())
                 result = json.loads((folder/"test.json").read_text())
                 if (not coverage["paused_cfs_baseline_exact_match"] or coverage["cfs_baseline_sha256"] != digest(predecessor)
-                        or coverage["ir4_buffer_minutes"] != lag or coverage["minimum_available_scan_age_minutes"] < lag
-                        or coverage["ir4_scored"] <= 0 or result["selection_sha256"] != seal):
-                    raise ValueError(f"IR4 coverage or paired times are invalid in {folder}")
-                record("近红外云图"+titles[clock,horizon]+name,"GEFCom2014",int(group.rsplit("_",1)[1]),horizon,
+                        or coverage[f"{channel}_buffer_minutes"] != lag or coverage["minimum_available_scan_age_minutes"] < lag
+                        or coverage[f"{channel}_scored"] <= 0 or result["selection_sha256"] != seal):
+                    raise ValueError(f"MTSAT coverage or paired times are invalid in {folder}")
+                record(label+titles[clock,horizon]+name,"GEFCom2014",int(group.rsplit("_",1)[1]),horizon,
                        folder,cfg["candidate"],(cfg["mae_accuracy"],cfg["rmse_accuracy"]))
     for variant, label, archive_name, prefix, member_key, member_count in (
         ("jma_eps1", "日本月集合", "canberra_jma_eps.npz", "eps", "ensemble_members", 50),
@@ -840,7 +854,7 @@ def main(root,public=None):
         if clocks:
             write_csv(public/"GEFCom原赛天气发布时间对照.csv",clocks)
         write_csv(public/"验收汇总.csv",summary)
-        by_contest=[r for r in monthly if r["数据集"]=="GEFCom2014" and (r["切分或复核"].startswith(("NOAA多周期短波","近红外云图","日本月集合"))
+        by_contest=[r for r in monthly if r["数据集"]=="GEFCom2014" and (r["切分或复核"].startswith(("NOAA多周期短波","近红外云图","可见光云图","日本月集合","日本周集合"))
                     and "原赛逐月" in r["切分或复核"] or r["切分或复核"] in
                     ("原赛逐月外推","公开站点坐标第4小时原赛逐月","公开站点坐标UTC日前原赛逐月","公开站点坐标当地日前原赛逐月","日本业务预报原赛逐月","卫星云图原赛逐月","PPT历史窗口原赛逐月","原始雷达回波原赛逐月","双雷达逐扫描面积原赛逐月","东澳当地零点原赛逐月","东澳当地零点多周期原赛逐月","UTC六小时更新业务预报原赛逐月","东澳当地六小时更新预报原赛逐月"))]
         by_stanford=[r for r in monthly if r["数据集"]=="SKIPP’D" and r["任务或年份"]==2019 and
