@@ -17,7 +17,7 @@ GEFCom 的天气只读 12 个预报变量。单次 00 UTC 预报只覆盖当日 
 
 ## 准备环境与公开数据
 
-核心运行依赖在 `open_solar/requirements.txt`。以下命令使用 Linux、Python 3.11 或 3.12，所用模型为 CPU 梯度提升树和 CatBoost。天气下载另需 `requests` 和 `blosc`，已在同一依赖文件中列出。
+核心运行依赖在 `open_solar/requirements.txt`。增强版实测环境为 Linux、Python 3.10.12 和 scikit-learn 1.7.2，经典版首次运行使用 Python 3.13.9。所用模型为 CPU 梯度提升树和 CatBoost。天气下载另需 `requests` 和 `blosc`，已在同一依赖文件中列出。
 
 ~~~bash
 python -m pip install -r open_solar/requirements.txt
