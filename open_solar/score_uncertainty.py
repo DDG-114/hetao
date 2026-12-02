@@ -23,7 +23,7 @@ def summarize(dataset,product,unit,count,point,draws):
     return results
 
 
-def stanford(old,new,rng,runs):
+def stanford(old,new,rng,runs,capacity=30.):
     keys=["zone","issue_utc","target_start_utc","step"]
     cols=[*keys,"observed","prediction","scored","capacity"]
     pair=[pd.read_csv(f,usecols=cols).set_index(keys).sort_index() for f in (old,new)]
@@ -36,7 +36,7 @@ def stanford(old,new,rng,runs):
     local=pd.to_datetime(pair[0][mask].index.get_level_values("target_start_utc"),utc=True).tz_convert("America/Los_Angeles")
     table=pd.DataFrame({"month":local.strftime("%Y-%m"),"day":local.date,"n":1})
     for j,df in enumerate(pair):
-        error=(df.prediction[mask]-df.observed[mask]).to_numpy()/30.
+        error=(df.prediction[mask]-df.observed[mask]).to_numpy()/capacity
         table[str(j)]=error**2
     point,draws,total=[],[],0
     for _,g in table.groupby("month"):
@@ -53,9 +53,11 @@ def stanford(old,new,rng,runs):
     return summarize("SKIPP’D","日前 D+1","每个实测月内连续三个当地日",total,np.mean(point,axis=0),np.mean(draws,axis=0))
 
 
-def gefcom(old,new,rng,runs):
+def gefcom(old,new,rng,runs,products=("near","4h","d1")):
     rows=[]
-    for product,label in (("near","1 小时"),("4h","第 4 小时"),("d1","日前 D+1")):
+    names={"near":"1 小时","4h":"第 4 小时","d1":"日前 D+1"}
+    for product in products:
+        label=names[product]
         scores=[]
         months=[]
         for t in range(1,16):
@@ -82,9 +84,11 @@ if __name__=="__main__":
         p.add_argument("--"+name,type=Path,required=True)
     p.add_argument("--stanford-labels",nargs=2,default=("上一轮","本轮"))
     p.add_argument("--gefcom-labels",nargs=2,default=("上一轮","本轮"))
+    p.add_argument("--gefcom-products",nargs="+",choices=("near","4h","d1"),default=("near","4h","d1"))
+    p.add_argument("--stanford-capacity",type=float,choices=(30.,30.1),default=30.)
     a=p.parse_args()
     rng=np.random.default_rng(114)
-    rows=stanford(a.stanford_old,a.stanford_new,rng,5000)+gefcom(a.gefcom_old,a.gefcom_new,rng,5000)
+    rows=stanford(a.stanford_old,a.stanford_new,rng,5000,a.stanford_capacity)+gefcom(a.gefcom_old,a.gefcom_new,rng,5000,a.gefcom_products)
     for row in rows:
         old,new=a.stanford_labels if row["数据集"]=="SKIPP’D" else a.gefcom_labels
         row["方案"]={"上一轮":old,"本轮":new,"本轮减上一轮":new+" 减 "+old}[row["方案"]]

@@ -98,6 +98,7 @@ def main(root,public=None):
         ("mos","邻近机场数值云量预报",(("", "",6),("延迟十二小时","delay12",12))),
         ("bounds","历史云况条件功率范围",(("", "",6),("延迟十二小时","delay12",12))),
         ("discussion","湾区预报员天气讨论",(("", "",30),("延迟两小时","delay120",120))),
+        ("point","湾区逐点云况矩阵",(("", "",30),("延迟九十分钟","delay90",90))),
         ("recent","午夜最新逐时辐射",(("","",4),("延迟六小时","delay6",6)))):
         parent=root/"evidence"/method
         freeze=parent/"skippd_2019/d1/frozen.json"
@@ -131,6 +132,11 @@ def main(root,public=None):
             if method=="discussion" and (timing["delay_minutes"]!=delay or timing["min_bulletin_age_minutes"]<delay or
                     timing["scored_with_valid_discussion"]<=0):
                 raise ValueError("An archived forecast discussion missed its issue-time limit")
+            if method=="point" and (timing["delay_minutes"]!=delay or timing["minimum_age_minutes"]<delay or
+                    not timing["discussion_reproduced"] or timing["maximum_interpolation_hours"]!=3 or
+                    timing["scored_with_point_forecast"]<=0 or saved["inputs"]["discussion_selection"]!=
+                    digest(root/"evidence/discussion/skippd_2019/d1/frozen.json")):
+                raise ValueError("The point matrix forecast time or predecessor differs")
             record(label+extra,"SKIPP’D",2019,"d1",folder,saved["candidate"],(saved["mae_accuracy"],saved["rmse_accuracy"]))
     cfs=root/"evidence/cfs"
     for folder in sorted(cfs.glob("gefcom_task_*/*")):
@@ -259,6 +265,31 @@ def main(root,public=None):
                         or not timing["actual_original_utc_reproduced"] or timing["with_target_jma"]>timing["scored_observed"]):
                     raise ValueError(f"Civil-time start, source coverage or selection differs for {folder}")
                 record(label,"GEFCom2014",task,"d1",folder,selected["candidate"],("",""))
+    enhanced = root/"evidence/civil_weather"
+    if (enhanced/"selection.json").is_file():
+        matrix = json.loads((enhanced/"selection.json").read_text())
+        expected = {f"gefcom_task_{task:02d}/d1/frozen.json" for task in range(1,16)}
+        seal = digest(enhanced/"selection.json")
+        registered = digest(root/"inputs/registrations/civil_weather.md")
+        if set(matrix)!=expected:raise ValueError("Incomplete local-weather model selection")
+        for key,checksum in matrix.items():
+            frozen = enhanced/key
+            cfg = json.loads(frozen.read_text())
+            if (digest(frozen)!=checksum or cfg["validation_sha256"]!=digest(frozen.parent/"validation_candidates.csv") or
+                    any(digest(frozen.parent/k)!=v for k,v in cfg["models"].items())):
+                raise ValueError(f"Changed extended-weather fit {frozen}")
+            rel = Path(key).parent
+            for label,branch in (("东澳当地零点多周期预报",""),("东澳当地零点多周期原赛逐月","official_rolling")):
+                folder = enhanced/branch/rel
+                timing = json.loads((folder/"weather_cycle_audit.json").read_text())
+                result = json.loads((folder/"test.json").read_text())
+                if (result["selection_sha256"]!=seal or result["registration_sha256"]!=registered or
+                        timing["previous_civil_sha256"]!=digest(civil/branch/rel/"test_predictions.csv.gz") or
+                        timing["extended_weather"]!=timing["target_00utc"]+timing["target_12utc"] or
+                        timing["minimum_cycle_age_hours"]<6 or timing["minimum_publication_lead_hours"]<0):
+                    raise ValueError(f"Unverified new business-cycle weather input {folder}")
+                record(label,"GEFCom2014",int(rel.parent.name.split("_")[-1]),"d1",folder,cfg["candidate"],
+                       (cfg["mae_accuracy"],cfg["rmse_accuracy"]))
     sequence = root/"evidence/sequence"
     if (sequence/"selection.json").is_file():
         matrix = json.loads((sequence/"selection.json").read_text())
@@ -307,7 +338,7 @@ def main(root,public=None):
         public.mkdir(parents=True,exist_ok=True)
         write_csv(public/"验收汇总.csv",summary)
         by_contest=[r for r in monthly if r["数据集"]=="GEFCom2014" and r["切分或复核"] in
-                    ("原赛逐月外推","日本业务预报原赛逐月","卫星云图原赛逐月","PPT历史窗口原赛逐月","原始雷达回波原赛逐月","双雷达逐扫描面积原赛逐月","东澳当地零点原赛逐月")]
+                    ("原赛逐月外推","日本业务预报原赛逐月","卫星云图原赛逐月","PPT历史窗口原赛逐月","原始雷达回波原赛逐月","双雷达逐扫描面积原赛逐月","东澳当地零点原赛逐月","东澳当地零点多周期原赛逐月")]
         by_stanford=[r for r in monthly if r["数据集"]=="SKIPP’D" and r["任务或年份"]==2019 and
                      r["预测时域"]=="日前 D+1" and r["切分或复核"]!="观测区间切分"]
         for file,rows in (("GEFCom原赛逐站逐月.csv",by_contest),("Stanford日前逐月.csv",by_stanford)):

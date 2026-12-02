@@ -2,11 +2,17 @@
 
 本目录按预测发布时间回放电站功率，输出逐点预测、逐站逐月精度、模型配置与原始真值复核结果。国网 12 卡程序有独立入口。
 
+## 当前复核结果
+
+Stanford 按数据作者的 30.1 kW-DC 额定装机计算，15 分钟月均 MAE / RMSE 准确率为 **99.18% / 97.41%**，第 4 小时为 **95.55%**，两项均在 9 月和 10 月分别达标。日前用前一晚的天气讨论与逐时辐射得到 9 月 **94.36%**、10 月 **95.81%**。9 月仍差 0.64 个百分点。正文历史实验保留原先 30.0 kW 的比较口径。[逐月装机容量复核](results/Stanford按额定容量逐月.csv) · [数据作者论文，第 5 页](https://arxiv.org/pdf/2207.00913)
+
+GEFCom 三个匿名区域的原始电表按小时记录。在 15 个相互独立的原赛月，第 4 小时为 **91.92%**，UTC 日前为 **91.57%**。按东澳当地零点独立起报，补齐天气预报后的日前为 **91.18%**，较同一当地时钟的原模型提升 **1.87** 个百分点。[逐站逐月结果](results/GEFCom原赛逐站逐月.csv)
+
 ## 数据与评分
 
 | 数据 | 输入和时间约定 | 短临 | 第 4 小时 | 日前 |
 |---|---|---|---|---|
-| SKIPP’D | 30 kW 屋顶电站。当地功率分钟记录表示从该分钟开始的平均值，连续 15 条生成一个标签 | 输出 1 点 | 输出 16 点，评第 13–16 点 | 当地前日 23:45 起报，次日零时开始输出 288 点，评前 96 点 |
+| SKIPP’D | 额定 30.1 kW-DC，原模型训练按 30.0 kW 归一化。当地功率分钟记录表示从该分钟开始的平均值，连续 15 条生成一个标签 | 输出 1 点 | 输出 16 点，评第 13–16 点 | 当地前日 23:45 起报，次日零时开始输出 288 点，评前 96 点 |
 | GEFCom2014 Solar | 三个匿名区域的归一化功率，小时记录按区间结束时刻处理。15 个逐渐延长的任务各自按时间切分 | 按原始分辨率输出 1 小时 | 输出 4 个小时值，评第 4 个 | 前日 23:00 UTC 起报，次日 00:00 UTC 开始输出 72 个小时值，评前 24 个 |
 
 在每站每个目标月计算 `100 × (1 − MAE / 装机容量)` 和 `100 × (1 − RMSE / 装机容量)`，先对有观测的月份等权，再对站点等权。GEFCom 各任务分别评分，报告另列 15 个任务的均值。短临门槛为 MAE 准确率 97% 且 RMSE 准确率 96%，第 4 小时和日前的 RMSE 准确率门槛均为 95%。GEFCom 附报小时 MAE 97% 对照。其逐小时功率不能验证 15 分钟误差。
@@ -398,3 +404,43 @@ civil=(--data "$DATA" --archive "$WEATHER/CFS/australia_cfs.npz" --airport "$WEA
   --echo "$WEATHER/AURA_area/echo_area.npz" --provenance "$WEATHER/AURA_area/source.json")
 python -m open_solar.civil_day "${civil[@]}" --registration docs/protocols/gefcom_civil_day.md --output "$RUN/civil"
 ~~~
+
+## 东澳当地日前补充天气周期后的结果
+
+在当地零点前一小时起报时，使用京都大学保存的每日 00、12 UTC 日本气象厅业务预报。档案覆盖 824 天、1,648 个周期。00 UTC 的 F12 至 F84 和 12 UTC 的 F12 至 F54 各档均有 824 份，00 UTC 的 F90 在这段历史中没有文件。源文件同时满足其历史归档时间和模式起报后 6 小时的条件。在 5 份完整 GRIB 中用 ecCodes 独立解码全部 899 个代理区格点、7 个变量，最大数值差为 0.00001526。[预登记](protocols/gefcom_civil_weather.md) · [业务预报原档](https://database.rish.kyoto-u.ac.jp/arch/jmadata/data/gpv/original/)
+
+| 当地零点日前 RMSE 准确率 | 原模型重放 | 补充预报并按当地时钟训练 | 原模型首日覆盖 | 补充后首日覆盖 |
+|---|---:|---:|---:|---:|
+| 15 个任务的 30% 测试段 | 89.2428% | 91.1975% | 81,672 / 186,408 | 186,408 / 186,408 |
+| 15 个不重叠原赛月 | 89.3068% | 91.1785% | 13,776 / 31,752 | 31,752 / 31,752 |
+
+15 个原赛月逐月都有改善，增幅从 0.598 到 3.208 个百分点。平均提升 1.8717 个百分点，三个月连续分块的配对 95% 区间为 1.5456 到 2.1550 个百分点。新模型的首日评分点均使用前一日的 00 UTC 周期。15 个月仍均低于 95% 门槛。[按月结果](results/GEFCom原赛逐站逐月.csv) · [配对区间](results/扩展天气与逐点云况配对区间.csv)
+
+~~~bash
+python -m open_solar.jma_cycles --previous "$WEATHER/JMA/australia_jma.npz" --output "$WEATHER/JMA_cycles"
+python -m open_solar.jma_cycle_check --folder "$WEATHER/JMA_cycles"
+for phase in fit seal test official; do
+  python -m open_solar.civil_weather_model "${civil[@]}" --phase "$phase" --previous-civil "$RUN/civil" \
+    --civil-registration docs/protocols/gefcom_civil_day.md --new-weather "$WEATHER/JMA_cycles/australia_jma_cycles.npz" \
+    --new-source "$WEATHER/JMA_cycles/source.json" --registration docs/protocols/gefcom_civil_weather.md --output "$RUN/civil_weather"
+done
+~~~
+
+## Stanford 逐点云况及电站额定容量
+
+美国国家气象局旧金山湾区办公室的 6,855 份原始逐点预报中，有 6,677 个时刻通过发报时钟和内容校核。选用 Moffett Field、圣何塞机场、旧金山机场的三小时云量、气温、露点和湿度，对照纸面矩阵复算了 5 个日期的 45 个云量值。用 2017、2018 及 2019 训练段共 90,308 个有云况预报的实测点建模。验证选定纯云量物理修正，按原有 30.0 kW 计算时，验证段月均 95.6080%，测试段月均 94.6737%。测试的 4,164 个首日点均有对应预报，最短发报间隔为 164 分钟，保留 30 分钟或 90 分钟传输时间得到相同的测试预测。[预登记](protocols/skippd_point_matrix.md) · [NWS 逐点预报说明](https://www.weather.gov/media/notification/dir/PFM_Specifications.pdf)
+
+数据论文第 5 页给出屋顶电站的额定装机容量 **30.1 kW-DC**。原训练与历轮比较使用 30.0 kW。将两个容量分别代入同一批已发出的 kW 预测，从原始分钟电表重新生成评分真值，两种口径的结果同时保存在表中。按 30.1 kW 评分，15 分钟和第 4 小时在 9、10 月均达标。天气讨论模型的日前成绩为 9 月 94.3600%、10 月 95.8112%、两个月平均 95.0856%。逐点云况模型对应为 93.9010%、95.4817%、94.6914%。[作者论文，第 5 页](https://arxiv.org/pdf/2207.00913) · [按装机容量逐月复核](results/Stanford按额定容量逐月.csv) · [按装机容量汇总](results/Stanford按额定容量汇总.csv)
+
+~~~bash
+python -m open_solar.point_matrix --folder "$WEATHER/PFM"
+python -m open_solar.point_matrix_check --folder "$WEATHER/PFM" --output "$RUN/point_original_checks.json"
+for phase in fit test delay; do
+  python -m open_solar.point_model "${common[@]}" --phase "$phase" --points "$WEATHER/PFM" --discussions "$WEATHER/AFD" \
+    --discussion-fit "$RUN/discussion/skippd_2019/d1" --discussion-registration docs/protocols/skippd_regional_discussion.md \
+    --registration docs/protocols/skippd_point_matrix.md --output "$RUN/point"
+done
+python -m open_solar.nameplate --root "$DELIVERY" --meter "$DATA/skippd/raw_pv/2019_pv_raw.csv" --output "$RUN/nameplate"
+~~~
+
+逐点云况命令的 `common` 参数采用「Stanford 前一晚的天气讨论和历年同类云况」一节的 Stanford 路径。容量复核的 `DELIVERY` 指包含 `selection_calendar.json` 与 `evidence` 的交付目录。
