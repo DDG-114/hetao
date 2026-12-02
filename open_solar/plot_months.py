@@ -66,9 +66,9 @@ def draw(tables, path, font=None):
     left.axvline(0,color="#41535a",linestyle=(0,(4,3)),linewidth=1.1)
     left.set_xlabel(label("相对门槛的差值（百分点）","Difference from threshold (percentage points)"),labelpad=8)
     left.legend(loc="upper left",bbox_to_anchor=(-.02,-.28),ncol=2,frameon=False,handletextpad=.3)
-    series=[("UTC六小时更新业务预报原赛逐月","第 4 小时",label("第 4 小时","4th hour"),blue,"-","o"),
-            ("UTC六小时更新业务预报原赛逐月","日前 D+1",label("UTC 日前","UTC day ahead"),orange,"--","s"),
-            ("东澳当地六小时更新预报原赛逐月","日前 D+1",label("东澳当地日前","Local day ahead"),green,"-.","^")]
+    series=[("NOAA多周期短波第4小时原赛逐月","第 4 小时",label("第 4 小时","4th hour"),blue,"-","o"),
+            ("NOAA多周期短波UTC日前原赛逐月","日前 D+1",label("UTC 日前","UTC day ahead"),orange,"--","s"),
+            ("NOAA多周期短波当地日前原赛逐月","日前 D+1",label("东澳当地日前","Local day ahead"),green,"-.","^")]
     shared=None
     for model,horizon,title,color,line,marker in series:
         by_month={}

@@ -6,7 +6,7 @@
 
 Stanford 按数据作者的 30.1 kW-DC 额定装机计算，15 分钟月均 MAE / RMSE 准确率为 **99.18% / 97.41%**，第 4 小时为 **95.55%**，两项均在 9 月和 10 月分别达标。日前用七地辐射和前一晚的天气讨论得到 9 月 **94.37%**、10 月 **95.84%**。9 月仍差 0.63 个百分点，达到门槛需要当月平方误差减少 21.16%。两个月等权的日前准确率为 **95.11%**。按 PPT 数据介绍表的 30.0 kW 复算，15 分钟 MAE / RMSE 为 **99.17% / 97.40%**，第 4 小时为 **95.54%**，日前为 **95.09%**（9 月 **94.35%**、10 月 **95.83%**）。[逐月装机容量复核](results/Stanford按额定容量逐月.csv) · [逐站逐月误差缺口](results/逐站逐月达标还需降低的误差.csv) · [数据作者论文，第 5 页](https://arxiv.org/pdf/2207.00913)
 
-GEFCom 三个匿名区域的原始电表按小时记录。在 15 个互不重叠的原赛月，加入每 6 小时更新的天气预报后，第 4 小时为 **91.94%**，UTC 日前为 **91.58%**。按东澳当地零点回放，日前从最初的 89.31% 提高到 **91.28%**，距离 95% 还差 3.72 个百分点。[逐站逐月结果](results/GEFCom原赛逐站逐月.csv)
+GEFCom 三个区域的原赛电表按小时发布。在 15 个互不重叠的原赛月，使用论文披露的电站点位和 NOAA 多周期短波后，第 4 小时为 **92.05%**，UTC 日前为 **91.67%**，东澳当地零点日前为 **91.44%**。三项仍各有 0/15 个月达到 95%。CSIRO 历史目录已定位到与三站对应的采集记录，仍需取得高频实测功率才能验证 15 分钟精度。[多周期短波逐站逐月](results/GEFCom多周期短波逐站逐月.csv) · [原始电表来源](protocols/gefcom_meter_origin.md)
 
 ![Stanford 两个有实测月份相对门槛的差距，以及 GEFCom 15 个原赛月的三站平均准确率](results/光伏月度精度.png)
 
@@ -593,3 +593,47 @@ python -m open_solar.radar_subset --folder "$WEATHER/AURA"
 ## GEFCom 下一轮集合天气输入
 
 原始雷达实验之后，已进一步核对 ECMWF 集合天气公开目录的 823 天，覆盖控制预报、扰动预报、总云量与净太阳辐射。首份原始天气的下载需要 ECDS 账号。下一轮公开数据回放将采用官方 48 小时开放延迟。[已核实的日期与时效](results/GEFCom欧洲集合天气目录.json) · [最小下载样例与下一轮方法](protocols/gefcom_tigge_access.md)
+
+
+## Stanford 日内云况相似日与前夜卫星云场
+
+先用 371 个训练期历史日建立相似日库，按当地日间七个窗口匹配屋顶、海岸与邻站的已发布天气轨迹。验证选择七地辐射与相似日模型分别占 75% 和 25%。按 PPT 的 30.0 kW，9 月为 94.15%，10 月为 96.00%，较原方案低 0.20 和高 0.17 个百分点。按论文 30.1 kW，月均为 95.0895%，原方案为 95.1059%。[方法登记](protocols/skippd_day_analogues.md) · [配对区间](results/Stanford相似日配对区间.csv)
+
+NOAA 业务云掩膜在 2018–2019 年的 730 天中有 729 天具备全部三个起报前时距，2019 年全年有数据。独立重取三份原报文，在六个区域共核对 21,948 个像元，比例完全一致。所有 4,164 个有原始电表的评分点均有起报前卫星数据。2019 年 9 月 18 日对应的最新掩膜在起报前 45 分 31.7 秒生成。屋顶附近无云像元，西侧近海和北海岸的云像元分别为 51.55% 和 74.15%，比两小时前各增 13.69 和 12.50 个百分点。[来源和覆盖回执](results/Stanford前夜卫星档案核对.json) · [NOAA 云掩膜说明](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc%3AC01503)
+
+在相同的训练日期和回归参数下，加入卫星的直接模型较仅用天气的直接模型提高了 9 月和 10 月精度。按 30.0 kW，分别从 84.53% 提至 85.85% 和从 92.14% 提至 92.99%。验证段最终选择原七地辐射与天气讨论模型，9 月为 94.35%，10 月为 95.83%。90 分钟卫星延迟回放得到相同的选定预报和分数。[方法登记](protocols/skippd_goes_day.md) · [同规格模型对照](results/Stanford前夜卫星逐月对照.csv) · [两种装机口径的成绩](results/Stanford按额定容量逐月.csv)
+
+沿用屋顶数字网格实验的公共参数和来源，重新生成相似日和卫星实验。
+
+~~~bash
+common=("${stanford_wx[@]}" --discussions "$WEATHER/AFD" --discussion-fit "$RUN/discussion/skippd_2019/d1"
+  --discussion-registration docs/protocols/skippd_regional_discussion.md
+  --coastal "$WEATHER/HRRR_coastal" --native-flux "$WEATHER/HRRR_coastal_flux"
+  --coastal-fit "$RUN/coastal/skippd_2019/d1" --coastal-registration docs/protocols/skippd_coastal_cloud.md
+  --ndfd "$WEATHER/NDFD" --registration docs/protocols/skippd_ndfd_roof.md
+  --analogue-registration docs/protocols/skippd_day_analogues.md)
+python -m pip install h5py pyproj
+python -m open_solar.goes_cloud --output "$WEATHER/GOES16"
+python -m open_solar.check_goes_cloud "$WEATHER/GOES16/stanford_goes16_daily.json" "$RUN/goes_checks"
+for phase in fit test delay; do
+  python -m open_solar.day_analogue "${common[@]}" --phase "$phase" --output "$RUN/analogue"
+  python -m open_solar.goes_day_model "${common[@]}" --phase "$phase" --output "$RUN/goes_day" \
+    --satellite-registration docs/protocols/skippd_goes_day.md --satellites "$WEATHER/GOES16/stanford_goes16_daily.json"
+done
+~~~
+
+## GEFCom 公开站点坐标与 NOAA 多周期短波
+
+以论文的电站位置重算太阳位置、晴空功率、插值后的日本气象厅预报和红外云图。向验证段候选加入 NOAA CFSv2 的地面向下短波及晴空向下短波，使用同一起报周期内的原生时效。覆盖 3,296 个计划周期，其中 3,271 个周期同时取得两个变量。每组模型的选模结果和文件摘要在测试前固定，逐点复核了与旧方案相同的起报、目标时段和电表实测。[站点方法](protocols/gefcom_station_position.md) · [NOAA 产品目录](https://www.ncei.noaa.gov/products/weather-climate-models/climate-forecast-system)
+
+| 15 个不重叠原赛月，RMSE 准确率 | 六小时更新天气 | 加入电站点位 | 加入 NOAA 短波，12 小时延迟 | 同一模型，30 小时延迟 |
+|---|---:|---:|---:|---:|
+| 第 4 小时 | 91.9415% | 91.9785% | 92.0477% | 92.0331% |
+| UTC 日前 | 91.5753% | 91.6545% | 91.6720% | 91.6839% |
+| 东澳当地零点日前 | 91.2774% | 91.4065% | 91.4377% | 91.4416% |
+
+按 12 小时延迟计算，较只加入电站点位，第 4 小时提升 0.0692 个百分点，配对 95% 区间为 0.0323 至 0.1105。UTC 和当地日前分别提升 0.0175 和 0.0312 个百分点，两个区间均跨过零。12 和 30 小时方案的三项成绩各有 0/15 个原赛月达到 95%。两个延迟来自现代公开镜像样本，2012–2014 年的历史文件没有逐次原送达时刻。所有有实测的评分点在两种延迟下均有合格的天气周期。[12 小时原赛对照](results/GEFCom多周期短波原赛对照.json) · [30 小时对照](results/GEFCom多周期短波延迟对照.json) · [镜像发布时间核查](results/GEFCom短波预报发布时间核查.json)
+
+逐条核对 GRIB2 报文的周期、时效、有效时刻和单位。两份同一周期的完整文件通过 NOAA 公布的 MD5，前十五条报文与分段下载逐字节一致。从 20 份独立下载的原始多变量文件比对 5,200 个短波值，最大差异为 0.000031 W/m²。旧版 12 UTC 缓存中的 1,054,300 个可配对值全部一致。新天气裁剪、源清单和数值审计已在三台学校服务器逐文件校验。[多周期天气复现](protocols/gefcom_cfs_shortwave.md)
+
+站点位置资料把竞赛三个区域连到 CSIRO 在坎培拉的 Black Mountain、Namadgi 和 Wombat Hill。CSIRO 历史目录列出对应记录 BMSOLx、NAMPVx、WOMPVx 和名义采样间隔 1 秒。公开链接现在只提供站点和采样说明，取得原始功率后可先聚合到原赛小时，逐值确认场站与时间对应关系，再做真正的 15 分钟验收。[CSIRO 电表出处与访问复核](protocols/gefcom_meter_origin.md)

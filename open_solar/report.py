@@ -260,6 +260,39 @@ def main(root,public=None):
                     digest(root/"evidence/coastal/skippd_2019/d1/frozen.json")):
                 raise ValueError("NDFD native grids or the preceding coastal forecasts differ")
             record(label+extra,"SKIPP’D",2019,"d1",folder,saved["candidate"],(saved["mae_accuracy"],saved["rmse_accuracy"]))
+    for method, label, lag_key, usual, timing_keys in (
+        ("analogue", "日内云况相似日", "grid_delay_minutes", 30, ("evidence_cutoff_verified", "previous_reproduced")),
+        ("goes_day", "起报前卫星云场", "delay_minutes", 45,
+         ("raw_truth_and_forecast_clock_verified", "upstream_forecast_reproduced")),
+    ):
+        parent = root/"evidence"/method
+        freeze = parent/"skippd_2019/d1/frozen.json"
+        if not freeze.is_file():
+            continue
+        saved = json.loads(freeze.read_text())
+        signed = saved["inputs"]
+        old_export = root/"evidence/coastal/skippd_2019/d1/test_predictions.csv.gz"
+        if (saved["validation_sha256"] != digest(freeze.parent/"validation_candidates.csv")
+                or any(digest(freeze.parent/name) != code for name, code in saved["models"].items())
+                or signed["model_implementation"] != digest(root/"source/analogue/day_analogue.py")
+                or signed["analogue_registration"] != digest(root/"inputs/registrations/day_analogue.md")
+                or signed["authoritative_coastal_export"] != digest(old_export)):
+            raise ValueError(f"Changed Stanford forecast components in {freeze.parent}")
+        if method == "goes_day" and (
+                signed["satellite_catalogue"] != digest(root/"inputs/weather/GOES16/stanford_goes16_daily.json")
+                or signed["satellite_method"] != digest(root/"source/goes_day/goes_day_model.py")
+                or signed["satellite_registration"] != digest(root/"inputs/registrations/goes_day.md")):
+            raise ValueError("Changed archived satellite inputs")
+        for branch, buffer in (("", usual), ("delay90", 90)):
+            folder = parent/branch/"skippd_2019/d1"
+            clock_audit = "analogue_audit.json" if method == "analogue" else "satellite_audit.json"
+            timing = json.loads((folder/clock_audit).read_text())
+            selection = json.loads((folder/"test.json").read_text())["selection_sha256"]
+            if timing[lag_key] != buffer or not all(timing[key] for key in timing_keys) or selection != digest(freeze):
+                raise ValueError(f"Forecast timing or validation selection differs in {folder}")
+            title = label + ("延迟九十分钟" if branch else "")
+            record(title, "SKIPP’D", 2019, "d1", folder, saved["candidate"],
+                   (saved["mae_accuracy"], saved["rmse_accuracy"]))
     cfs=root/"evidence/cfs"
     for folder in sorted(cfs.glob("gefcom_task_*/*")):
         if (folder/"audit.json").is_file():
@@ -442,6 +475,64 @@ def main(root,public=None):
                     raise ValueError(f"Four-cycle release times or paired reference differ {folder}")
                 record(label,"GEFCom2014",int(group.rsplit("_",1)[1]),product,folder,cfg["candidate"],
                        (cfg["mae_accuracy"],cfg["rmse_accuracy"]))
+    titles = {("utc", "4h"): "第4小时", ("utc", "d1"): "UTC日前", ("local", "d1"): "当地日前"}
+    positions = root/"evidence/station_position"
+    for method, name, script in (
+        ("station_position", "公开站点坐标", "point_weather.py"),
+        ("cfs_shortwave", "NOAA多周期短波", "point_cfs.py"),
+    ):
+        study = root/"evidence"/method
+        stamp = study/"selection.json"
+        if not stamp.is_file():
+            continue
+        frozen = json.loads(stamp.read_text())
+        expected = {f"{clock}/gefcom_task_{task:02d}/{product}/frozen.json"
+                    for clock, product in titles for task in range(1, 16)}
+        if set(frozen) != expected:
+            raise ValueError(f"Incomplete validation selections in {study}")
+        registration = digest(root/"inputs/registrations"/f"{method}.md")
+        implementation = digest(root/"source"/method/script)
+        seal = digest(stamp)
+        branches = [("", "任务测试段"), ("official_rolling", "原赛逐月")]
+        sources = {}
+        if method == "cfs_shortwave":
+            weather = root/"inputs/weather/CFS_four"
+            sources = {"flux_archive": digest(weather/"shortwave_cycles.npz"),
+                       "flux_manifest": digest(weather/"shortwave_source.json"),
+                       "flux_inputs_code": digest(root/"source/cfs_shortwave/flux_inputs.py"),
+                       "point_seal": digest(positions/"selection.json"), "primary_delay": 12}
+            if json.loads((weather/"shortwave_source.json").read_text())["sha256"] != sources["flux_archive"]:
+                raise ValueError("Changed compact NOAA weather input")
+            branches.append(("delay_sensitivity", "原赛逐月延迟30小时"))
+        for path, digest_expected in frozen.items():
+            clock, group, horizon, _ = path.split("/")
+            freeze = study/path
+            cfg = json.loads(freeze.read_text())
+            inputs = cfg["inputs"]
+            if (digest(freeze) != digest_expected or cfg["validation_sha256"] != digest(freeze.parent/"validation_candidates.csv")
+                    or inputs["point_registration"] != registration or inputs["point_code"] != implementation
+                    or any(digest(freeze.parent/key) != h for key, h in cfg["models"].items())
+                    or any(inputs[key] != h for key, h in sources.items())):
+                raise ValueError(f"Changed forecast model in {freeze.parent}")
+            for branch, protocol in branches:
+                folder = study/clock/branch/group/horizon
+                prior_branch = "official_rolling" if branch == "delay_sensitivity" else branch
+                verified = json.loads((folder/"point_audit.json").read_text())
+                parent = root/"evidence/operational"/clock/prior_branch/group/horizon/"test_predictions.csv.gz"
+                result = json.loads((folder/"test.json").read_text())
+                if (not verified["parent_points_match"] or verified["parent_prediction_sha256"] != digest(parent)
+                        or verified["point_scored"] <= 0 or result["selection_sha256"] != seal):
+                    raise ValueError(f"Changed paired forecasts in {folder}")
+                if method == "cfs_shortwave":
+                    exact = positions/clock/prior_branch/group/horizon/"test_predictions.csv.gz"
+                    required = json.loads((folder/"audit.json").read_text())["observed_scoring_points"]
+                    delay = 30 if branch == "delay_sensitivity" else 12
+                    if (not verified["frozen_point_predictions_match"] or verified["frozen_point_prediction_sha256"] != digest(exact)
+                            or verified["cfs_delay_hours"] != delay or verified["shortwave_current_cycle_utc"] != required):
+                        raise ValueError(f"Missing CFS coverage, peer match, or weather delay in {folder}")
+                record(name + titles[clock,horizon] + protocol, "GEFCom2014",
+                       int(group.rsplit("_", 1)[1]), horizon, folder, cfg["candidate"],
+                       (cfg["mae_accuracy"], cfg["rmse_accuracy"]))
     sequence = root/"evidence/sequence"
     if (sequence/"selection.json").is_file():
         matrix = json.loads((sequence/"selection.json").read_text())
@@ -494,8 +585,9 @@ def main(root,public=None):
         if clocks:
             write_csv(public/"GEFCom原赛天气发布时间对照.csv",clocks)
         write_csv(public/"验收汇总.csv",summary)
-        by_contest=[r for r in monthly if r["数据集"]=="GEFCom2014" and r["切分或复核"] in
-                    ("原赛逐月外推","日本业务预报原赛逐月","卫星云图原赛逐月","PPT历史窗口原赛逐月","原始雷达回波原赛逐月","双雷达逐扫描面积原赛逐月","东澳当地零点原赛逐月","东澳当地零点多周期原赛逐月","UTC六小时更新业务预报原赛逐月","东澳当地六小时更新预报原赛逐月")]
+        by_contest=[r for r in monthly if r["数据集"]=="GEFCom2014" and (r["切分或复核"].startswith("NOAA多周期短波")
+                    and "原赛逐月" in r["切分或复核"] or r["切分或复核"] in
+                    ("原赛逐月外推","公开站点坐标第4小时原赛逐月","公开站点坐标UTC日前原赛逐月","公开站点坐标当地日前原赛逐月","日本业务预报原赛逐月","卫星云图原赛逐月","PPT历史窗口原赛逐月","原始雷达回波原赛逐月","双雷达逐扫描面积原赛逐月","东澳当地零点原赛逐月","东澳当地零点多周期原赛逐月","UTC六小时更新业务预报原赛逐月","东澳当地六小时更新预报原赛逐月"))]
         by_stanford=[r for r in monthly if r["数据集"]=="SKIPP’D" and r["任务或年份"]==2019 and
                      r["预测时域"]=="日前 D+1" and r["切分或复核"]!="观测区间切分"]
         for file,rows in (("GEFCom原赛逐站逐月.csv",by_contest),("Stanford日前逐月.csv",by_stanford)):

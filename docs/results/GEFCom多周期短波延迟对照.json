@@ -1,0 +1,155 @@
+[
+  {
+    "clock": "utc",
+    "product": "4h",
+    "station_month_rows": 45,
+    "tasks": 15,
+    "scored_points": 32697,
+    "station_months_at_95": 0,
+    "tasks_at_95": 0,
+    "average_rmse_accuracy": {
+      "validation_frozen": 92.03310716111888,
+      "previous_operational": 91.94148421335058,
+      "matched_proxy": 91.74346600118913,
+      "matched_location": 91.83467439645646,
+      "matched_new_shortwave": 91.73283106170022,
+      "previous_frozen_location": 91.97846781384231
+    },
+    "comparisons": {
+      "validation_frozen minus previous_operational": {
+        "delta_pp": 0.09162294776830038,
+        "95pct": [
+          0.04459783355026907,
+          0.13652059763031374
+        ],
+        "months_improved": 12
+      },
+      "matched_location minus matched_proxy": {
+        "delta_pp": 0.09120839526732993,
+        "95pct": [
+          0.017980856128656696,
+          0.19093272475544154
+        ],
+        "months_improved": 12
+      },
+      "matched_new_shortwave minus matched_location": {
+        "delta_pp": -0.1018433347562393,
+        "95pct": [
+          -0.2722283710576686,
+          0.048049661852039446
+        ],
+        "months_improved": 7
+      },
+      "validation_frozen minus previous_frozen_location": {
+        "delta_pp": 0.054639347276562944,
+        "95pct": [
+          0.020802356146933577,
+          0.0892715579918093
+        ],
+        "months_improved": 11
+      }
+    }
+  },
+  {
+    "clock": "utc",
+    "product": "d1",
+    "station_month_rows": 45,
+    "tasks": 15,
+    "scored_points": 32832,
+    "station_months_at_95": 0,
+    "tasks_at_95": 0,
+    "average_rmse_accuracy": {
+      "validation_frozen": 91.68393953375097,
+      "previous_operational": 91.57531303779146,
+      "matched_proxy": 91.42509317289476,
+      "matched_location": 91.51559892941385,
+      "matched_new_shortwave": 91.56319723756658,
+      "previous_frozen_location": 91.65451728671832
+    },
+    "comparisons": {
+      "validation_frozen minus previous_operational": {
+        "delta_pp": 0.10862649595951268,
+        "95pct": [
+          0.04562755815796038,
+          0.1659493655824253
+        ],
+        "months_improved": 12
+      },
+      "matched_location minus matched_proxy": {
+        "delta_pp": 0.09050575651909298,
+        "95pct": [
+          -0.03551626534314565,
+          0.2183332594139106
+        ],
+        "months_improved": 8
+      },
+      "matched_new_shortwave minus matched_location": {
+        "delta_pp": 0.04759830815272892,
+        "95pct": [
+          -0.012231136385751285,
+          0.10794209691824007
+        ],
+        "months_improved": 7
+      },
+      "validation_frozen minus previous_frozen_location": {
+        "delta_pp": 0.029422247032655946,
+        "95pct": [
+          -0.004337419061045011,
+          0.0627579309353056
+        ],
+        "months_improved": 9
+      }
+    }
+  },
+  {
+    "clock": "local",
+    "product": "d1",
+    "station_month_rows": 45,
+    "tasks": 15,
+    "scored_points": 31752,
+    "station_months_at_95": 0,
+    "tasks_at_95": 0,
+    "average_rmse_accuracy": {
+      "validation_frozen": 91.44156895112448,
+      "previous_operational": 91.27744926059813,
+      "matched_proxy": 91.21740738355673,
+      "matched_location": 91.36089836937944,
+      "matched_new_shortwave": 91.25831812837286,
+      "previous_frozen_location": 91.40653732115702
+    },
+    "comparisons": {
+      "validation_frozen minus previous_operational": {
+        "delta_pp": 0.16411969052634845,
+        "95pct": [
+          0.11829196123704833,
+          0.2129810498564307
+        ],
+        "months_improved": 13
+      },
+      "matched_location minus matched_proxy": {
+        "delta_pp": 0.1434909858227087,
+        "95pct": [
+          0.055187895806859545,
+          0.23162852466947503
+        ],
+        "months_improved": 11
+      },
+      "matched_new_shortwave minus matched_location": {
+        "delta_pp": -0.10258024100657792,
+        "95pct": [
+          -0.3674825551436342,
+          0.1281680301395482
+        ],
+        "months_improved": 7
+      },
+      "validation_frozen minus previous_frozen_location": {
+        "delta_pp": 0.03503162996746312,
+        "95pct": [
+          -0.018371642157376654,
+          0.09573469725752695
+        ],
+        "months_improved": 10
+      }
+    }
+  }
+]

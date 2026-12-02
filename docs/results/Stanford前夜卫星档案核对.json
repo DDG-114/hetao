@@ -1,0 +1,72 @@
+{
+  "source": "https://noaa-goes16.s3.amazonaws.com/",
+  "product": "ABI-L2-ACMC",
+  "sha256": "18ea3dd3ee1a95eedc8533cbc72fc4f88c0fa6bfbe0d39423240765860e0392e",
+  "regions": {
+    "roof_vicinity": [
+      37.25,
+      37.6,
+      -122.4,
+      -121.95
+    ],
+    "west_offshore": [
+      37.2,
+      38.2,
+      -125.0,
+      -122.9
+    ],
+    "north_bay": [
+      37.65,
+      38.65,
+      -123.05,
+      -121.9
+    ],
+    "north_coast": [
+      38.5,
+      40.5,
+      -125.3,
+      -122.5
+    ],
+    "far_northwest": [
+      40.5,
+      44.0,
+      -124.7,
+      -122.5
+    ],
+    "south_inland": [
+      36.2,
+      37.25,
+      -121.6,
+      -120.3
+    ]
+  },
+  "first_date": "2018-01-01",
+  "last_date": "2019-12-31",
+  "missing_dates": [
+    "2018-01-06"
+  ],
+  "lags_minutes": {
+    "45": {
+      "reported": 729,
+      "missing": 1,
+      "min_before_issue_seconds": 2700.3,
+      "max_before_issue_seconds": 3036.3,
+      "nominal_zero_duration_rows": 1
+    },
+    "90": {
+      "reported": 729,
+      "missing": 1,
+      "min_before_issue_seconds": 5400.2,
+      "max_before_issue_seconds": 5700.9,
+      "nominal_zero_duration_rows": 1
+    },
+    "165": {
+      "reported": 729,
+      "missing": 1,
+      "min_before_issue_seconds": 9900.1,
+      "max_before_issue_seconds": 10196.8,
+      "nominal_zero_duration_rows": 1
+    }
+  },
+  "independent_unique_scan_count": 2187
+}

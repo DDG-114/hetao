@@ -1,0 +1,81 @@
+{
+  "source": "https://noaa-cfs-pds.s3.amazonaws.com",
+  "timestamp_semantics": "S3 Last-Modified as contemporary mirror availability, not migrated NCEI archive timestamps or verified pre-2015 dissemination.",
+  "sample_initialization_window_utc": [
+    "2026-11-23T00:00:00+00:00",
+    "2026-11-30T18:00:00+00:00"
+  ],
+  "sample_cycles": 32,
+  "products": {
+    "dswsfc": {
+      "samples": 32,
+      "min_h": 11.014166666666666,
+      "median_h": 11.427777777777777,
+      "max_h": 24.54222222222222,
+      "with_6h": 0,
+      "with_8h": 0,
+      "with_12h": 31,
+      "with_30h": 32
+    },
+    "FLX +6h": {
+      "samples": 32,
+      "min_h": 6.785277777777778,
+      "median_h": 6.8825,
+      "max_h": 7.039166666666667,
+      "with_6h": 0,
+      "with_8h": 32,
+      "with_12h": 32,
+      "with_30h": 32
+    },
+    "FLX +12h": {
+      "samples": 32,
+      "min_h": 6.785277777777778,
+      "median_h": 6.8822222222222225,
+      "max_h": 7.041388888888889,
+      "with_6h": 0,
+      "with_8h": 32,
+      "with_12h": 32,
+      "with_30h": 32
+    },
+    "FLX +24h": {
+      "samples": 32,
+      "min_h": 6.850833333333333,
+      "median_h": 6.886527777777777,
+      "max_h": 7.041388888888889,
+      "with_6h": 0,
+      "with_8h": 32,
+      "with_12h": 32,
+      "with_30h": 32
+    },
+    "FLX +36h": {
+      "samples": 32,
+      "min_h": 7.114444444444445,
+      "median_h": 7.225138888888889,
+      "max_h": 7.353611111111111,
+      "with_6h": 0,
+      "with_8h": 32,
+      "with_12h": 32,
+      "with_30h": 32
+    },
+    "FLX +72h": {
+      "samples": 32,
+      "min_h": 7.115,
+      "median_h": 7.231388888888889,
+      "max_h": 7.3533333333333335,
+      "with_6h": 0,
+      "with_8h": 32,
+      "with_12h": 32,
+      "with_30h": 32
+    },
+    "csdsf": {
+      "samples": 32,
+      "min_h": 11.009166666666667,
+      "median_h": 11.426666666666666,
+      "max_h": 24.545555555555556,
+      "with_6h": 0,
+      "with_8h": 0,
+      "with_12h": 30,
+      "with_30h": 32
+    }
+  }
+}
