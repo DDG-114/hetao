@@ -1,0 +1,11 @@
+{
+  "arm_id":"transition_half",
+  "policy":"Prespecified fixed experimental arm. Same 45 original fits and exact already-issued candidate traces. Apply fixed mathematical 50% transition correction on original judged leads only. Use the original signed online-bias forecast at every unscored step. No additional fit, calibration, month choice or replacement of the calendar-selected protocol.",
+  "transition_registration_sha256":"e58d7ff18c22bf9c1354cbddcecaf642cfefb25221fb9fa6146def1b15b0cb96",
+  "calendar_selection_sha256":"97d964d6aa14517a2e90a219dab7abaaf1e2c37b542a39d74581f657cc154eda",
+  "calendar_paired_sha256":"ccd7706de34db0af485e720002c24d3633413498169d23de517fed5d6f4a3e72",
+  "previous_tail_paired_sha256":"4a2082e33c2bf4909c1d9de58936d9d1e5b76f49bc3489dba16e8da67189a072",
+  "online_selection_sha256":"4df02d94004402e4adfd80a04c24c8be6466c1b97dbef8fcc302dfa914654435",
+  "published_comparator":{"utc/4h":"online","utc/d1":"previous_tail","local/d1":"previous_tail"},
+  "best_frozen_before_fixed":{"official":{"utc/4h":"online","utc/d1":"calendar","local/d1":"previous_tail"},"delay":{"utc/4h":"online","utc/d1":"calendar","local/d1":"calendar"}}
+}

@@ -1,0 +1,27 @@
+{
+  "freeze_sha256": "fe9ee11bb7eefb4eec67afca2372775b3bdec78aa5e63655b801605eef074063",
+  "source_prediction_sha256": "d302fa5c493b337174c5c1b9036872dcfd1ed1716ebfadd29a7285e78a5d956d",
+  "output_prediction_sha256": "88f05a5083887c1b3a33b5c89a72f32ad8628c2154137893886e59c4f7ef9b5e",
+  "issue_shape_mean_preserved": true,
+  "unchanged_issue_timing_raw_meter_and_score_mask": true,
+  "verification": {
+    "changed_issue": 4231,
+    "changed_scored_rows": 16924
+  },
+  "monthly": {
+    "2019-09": {
+      "points": 6650,
+      "old": 95.00606952333358,
+      "new": 95.06055732346907
+    },
+    "2019-10": {
+      "points": 10128,
+      "old": 96.06475203614528,
+      "new": 96.1342353356703
+    }
+  },
+  "worst_change_pp": 0.05448780013549026,
+  "mean_old": 95.53541077973944,
+  "mean_new": 95.59739632956968,
+  "qualification": true
+}

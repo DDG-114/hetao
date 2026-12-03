@@ -1,0 +1,69 @@
+{
+  "verified_native_objects": 148,
+  "status_by_phase": {
+    "A_development": {
+      "native_validation_failure": 2,
+      "available": 56
+    },
+    "B_tuesday_1": {
+      "available": 28,
+      "native_validation_failure": 2
+    },
+    "B_tuesday_2": {
+      "available": 29,
+      "native_validation_failure": 1
+    },
+    "B_tuesday_3": {
+      "available": 29,
+      "native_validation_failure": 1
+    }
+  },
+  "immutable_register_sha256": "0a0391c77edd53c8c732d5553d6c5bfab77d757fa1f8aefb83106abf2d83a18c",
+  "original_archive_mtime_delay_min_h": 4.862222222222222,
+  "original_archive_mtime_delay_max_h": 7.6525,
+  "raw_native_validation_failures": [
+    {
+      "date": "20121106",
+      "cycle_utc_hour": "00",
+      "lead_h": 12.0,
+      "cloud_field": "HCLD",
+      "value": 101.0
+    },
+    {
+      "date": "20130212",
+      "cycle_utc_hour": "00",
+      "lead_h": 84.0,
+      "cloud_field": "MCLD",
+      "value": 101.0
+    },
+    {
+      "date": "20130507",
+      "cycle_utc_hour": "00",
+      "lead_h": 12.0,
+      "cloud_field": "MCLD",
+      "value": 101.0
+    },
+    {
+      "date": "20130806",
+      "cycle_utc_hour": "12",
+      "lead_h": 30.0,
+      "cloud_field": "MCLD",
+      "value": 101.0
+    },
+    {
+      "date": "20130709",
+      "cycle_utc_hour": "12",
+      "lead_h": 6.0,
+      "cloud_field": "HCLD",
+      "value": 101.0
+    },
+    {
+      "date": "20140121",
+      "cycle_utc_hour": "12",
+      "lead_h": 66.0,
+      "cloud_field": "HCLD",
+      "value": 101.0
+    }
+  ],
+  "qualification": "The recorded Last-Modified is historical Iowa archive object metadata and is interpreted as a conservative availability floor alongside the fixed cycle lag."
+}

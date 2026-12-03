@@ -1,0 +1,28 @@
+{
+  "git_base": "485782fd24791ac44d687fc0cbd4acadeeef1761",
+  "calendar_registration_sha256": "e58d7ff18c22bf9c1354cbddcecaf642cfefb25221fb9fa6146def1b15b0cb96",
+  "calendar_archive_selection_sha256": "97d964d6aa14517a2e90a219dab7abaaf1e2c37b542a39d74581f657cc154eda",
+  "calendar_independent_audit_sha256": "ccd7706de34db0af485e720002c24d3633413498169d23de517fed5d6f4a3e72",
+  "calendar_station_month_sha256": "a3a8deef32ecfa64d275bbf2b4508e93fe68926572d94676d75e7278fb87e8e8",
+  "fixed_arm_spec_sha256": "b3b3f86732a0cbfad8e8cd5edb4724d5173848964b5bda084771bff57f5769c3",
+  "fixed_arm_manifest_sha256": "82bd541eaac86d25bbe0e06d58d38c02b7c9c9676a422101a66033c39df067c2",
+  "fixed_arm_independent_audit_sha256": "b8808f807a0a5ca47078ec743c2c9c2d0e06199f28357f38c4b9594f6baa1908",
+  "fixed_arm_station_month_sha256": "f5031a8cc5e370622dbdad2a5be0a4edfc5d89076aa2b940d4b6c4aee6ff69f2",
+  "fixed_formal_cases": 90,
+  "fixed_full_rows": 649080,
+  "unscored_rows_exact_online": 454518,
+  "exact_source_helpers": {
+    "gefcom_prequential_tail/prequential_tail.py": "1e0fbf7673522e54cddff7092bc2a506ce756b1a5c45baa2d1e405eba6a2ca50",
+    "gefcom_prequential_tail/check_prequential_tail.py": "111880d72a260fcf829a39c6c115b246fe844f8ad6b7db4aedb4f45cf82bb9de",
+    "gefcom_regional_residual/paired_audit.py": "8499cec707537c07142d0127e055399fc9697fd18a17cda2ec54baacfb3e9b3e",
+    "gefcom_sydney_taf/paired.py": "841b452deb0a5bdf78660f4d57e7ddd1f2e8991b842393183ff01ff36467b78f"
+  },
+  "clean_base_replay": {
+    "status": 0,
+    "calendar_refit_task": 14,
+    "calendar_models_byte_identical": 3,
+    "calendar_official_and_delay_tables_byte_identical_after_decompression": 6,
+    "fixed_official_and_delay_tables_byte_identical_after_decompression": 90,
+    "verification_log_sha256": "40e4dd8d656592f5488db5523102f716d12407b87a825184eb89284cc0288995"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "registration_sha256": "7ba6005ce767d4748148f22ae5c109ce10e3c2bae5a08df1058e483f5a56696e",
+  "development_sha256": "ac40216c4563d29a41d71efbfa8039e2c09f08fd34156ae4f5700820cf57b41f",
+  "source_code_sha256": "c333a7849d0f312591d2749e7cba86156cb34f2de9260c1bda9e5ec65b5d8b39",
+  "freeze_utc": "2026-12-02T23:45:10.652286+00:00",
+  "selected": {
+    "family": "geometry_global",
+    "intensity": 1.0,
+    "monthly": {
+      "2019-08": {
+        "planned": 3018,
+        "observed": 3018,
+        "sse_kw2": 4261.396647689629,
+        "rmse_accuracy": 96.03908878650988,
+        "mae_accuracy": 98.3647995913897
+      },
+      "2019-09": {
+        "planned": 4810,
+        "observed": 4810,
+        "sse_kw2": 8437.792420678188,
+        "rmse_accuracy": 95.58510249461139,
+        "mae_accuracy": 98.3265309403833
+      }
+    },
+    "worst": 95.58510249461139,
+    "worst_gain_pp": 0.040887846912951886,
+    "qualifies": true
+  },
+  "coefficients": {
+    "flat": 0.06552319430299328,
+    "geometry_global": 1.0,
+    "geometry_conditioned": {
+      "low": 1.0,
+      "high": 1.0
+    },
+    "fit_issues": 778,
+    "class_fit_issues": {
+      "low": 31,
+      "high": 747
+    }
+  }
+}

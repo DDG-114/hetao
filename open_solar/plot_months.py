@@ -33,14 +33,22 @@ def draw(tables, path, font=None):
                          "axes.spines.right":False,"axes.spines.top":False,"axes.spines.left":False})
     stanford = read(tables/"Stanford按额定容量逐月.csv")
     gefcom = read(tables/"GEFCom原赛逐站逐月.csv")
+    cases = {row["切分或复核"] for row in gefcom}
+    fixed = "预登记半力度云况修正"
+    shape = "屋顶几何形状订正"
+    has_fixed = all(fixed+horizon+"原赛逐月" in cases for horizon in ("第4小时","UTC日前","当地日前"))
+    shape_model = shape if any(r["方案"]==shape for r in stanford) else "主实验"
     fig, (left,right) = plt.subplots(1,2,figsize=(13.3,5.45),gridspec_kw={"width_ratios":[.95,1.52]})
     fig.subplots_adjust(left=.115,right=.975,bottom=.23,top=.72,wspace=.36)
     fig.text(.055,.93,label("公开光伏预测的逐月准确率","Monthly solar forecast accuracy"),fontsize=23,weight="bold",color="#143643")
-    fig.text(.055,.855,label("Stanford 按火花奖 30.0 kW 口径评分，GEFCom 使用原始小时电表",
-                           "Stanford uses the award's 30.0 kW rating. GEFCom uses the original hourly meters."),fontsize=11,color="#456873")
+    scoring_caption = label("Stanford 按火花奖 30.0 kW 评分，GEFCom 使用原始小时电表",
+                            "Stanford uses the award's 30.0 kW rating. GEFCom uses the original hourly meters.")
+    if has_fixed:
+        scoring_caption += label("，显示预登记半力度试验", " The GEFCom chart shows the preregistered half-strength run.")
+    fig.text(.055,.855,scoring_caption,fontsize=11,color="#456873")
     blue,orange,green = "#156082","#c05625","#16796c"
     items = [("主实验","15 分钟","MAE",97.),("主实验","15 分钟","RMSE",96.),
-             ("主实验","第 4 小时","RMSE",95.),("低辐照幅度订正","日前 D+1","RMSE",95.)]
+             (shape_model,"第 4 小时","RMSE",95.),("低辐照幅度订正","日前 D+1","RMSE",95.)]
     labels=[]
     months = ("2019-09","2019-10")
     for index,(model,horizon,metric,threshold) in enumerate(items):
@@ -49,6 +57,9 @@ def draw(tables, path, font=None):
         labels.append(f"{name}  {metric}\n{label('门槛','Threshold')} {threshold:g}%")
         for j,month in enumerate(months):
             found=[r for r in stanford if (r["方案"],r["时域"],r["月份"])==(model,horizon,month) and int(r["有效评分点"])>0]
+            award_rows = [r for r in found if float(r["装机容量kW_DC"])==30.]
+            if award_rows:
+                found = award_rows
             if len(found)!=1:
                 raise ValueError(f"Missing or duplicated measured Stanford month {model} {horizon} {month}")
             accuracy=float(found[0]["30kW口径"+metric+"准确率%"])
@@ -68,11 +79,12 @@ def draw(tables, path, font=None):
     left.axvline(0,color="#41535a",linestyle=(0,(4,3)),linewidth=1.1)
     left.set_xlabel(label("相对门槛的差值（百分点）","Difference from threshold (percentage points)"),labelpad=8)
     left.legend(loc="upper left",bbox_to_anchor=(-.02,-.28),ncol=2,frameon=False,handletextpad=.3)
-    cases = {row["切分或复核"] for row in gefcom}
     prefix = "近月电表偏差订正" if "近月电表偏差订正第4小时原赛逐月" in cases else "堪培拉机场预报"
     tail = "样本外大幅误差校准"
     utc_day = tail if tail+"UTC日前原赛逐月" in cases else prefix
     local_day = tail if tail+"当地日前原赛逐月" in cases else prefix
+    if has_fixed:
+        prefix = utc_day = local_day = fixed
     series=[(prefix+"第4小时原赛逐月","第 4 小时",label("第 4 小时","4th hour"),blue,"-","o"),
             (utc_day+"UTC日前原赛逐月","日前 D+1",label("UTC 日前","UTC day ahead"),orange,"--","s"),
             (local_day+"当地日前原赛逐月","日前 D+1",label("东澳当地日前","Local day ahead"),green,"-.","^")]

@@ -688,6 +688,110 @@ def prequential_tail_replays(root, titles):
                    cfg["candidate"],(cfg["mae_accuracy"],cfg["rmse_accuracy"]))
 
 
+def peer_envelope_replays(root, titles):
+    run = root/"evidence/peer_envelope"
+    live = run/"selection.json"
+    if not live.is_file():
+        return
+    refs = root/"references/peer_envelope"
+    code = digest(root/"source/peer_envelope/gefcom_peer_envelope.py")
+    registration = digest(root/"inputs/registrations/peer_envelope.md")
+    selection = digest(live)
+    verified = json.loads((refs/"paired.json").read_text())
+    fits = json.loads(live.read_text())
+    expected = {f"{clock}/gefcom_task_{task:02d}/{horizon}/frozen.json"
+                for clock,horizon in titles for task in range(1,16)}
+    cases = {(r["clock"],r["horizon"],r["phase"],r["task"]):r for r in verified["cases"]}
+    if (set(fits)!=expected or verified["checked_fits"]!=45 or verified["checked_exports"]!=90
+            or len(cases)!=90 or verified["selection_sha256"]!=selection
+            or verified["registration_sha256"]!=registration
+            or verified["station_months_sha256"]!=digest(refs/"station_months.csv")):
+        raise ValueError("Incomplete signed peer-meter replay")
+    for key,checksum in fits.items():
+        clock,group,horizon,_ = key.split("/")
+        task=int(group.rsplit("_",1)[1])
+        rel=Path(group,horizon)
+        frozen=run/key
+        config=json.loads(frozen.read_text())
+        if (digest(frozen)!=checksum or config["source_sha256"]!=code or config["registration_sha256"]!=registration
+                or config["validation_states_sha256"]!=digest(frozen.parent/"validation_states.csv.gz")
+                or config["validation_sha256"]!=digest(frozen.parent/"validation_candidates.csv")
+                or any(digest(root/name)!=value for name,value in config["history_input_sha256"].items())):
+            raise ValueError(f"Changed historical peer-state evidence in {frozen.parent}")
+        for branch,label,delay in (
+            ("official_rolling","原赛逐月",0),("delay_sensitivity","原赛逐月电表延迟60分钟",3600),
+        ):
+            folder=run/clock/branch/rel
+            prior=root/"evidence/online_bias"/clock/branch/rel/"test_predictions.csv.gz"
+            case=cases[clock,horizon,branch,task]
+            audit=json.loads((folder/"peer_audit.json").read_text())
+            result=json.loads((folder/"test.json").read_text())
+            if (result["selection_sha256"]!=selection or result["registration_sha256"]!=registration
+                    or audit["selection_sha256"]!=selection or audit["power_delay_seconds"]!=delay
+                    or audit["last_selection_meter"]!=config["last_history_meter"]
+                    or audit["last_selection_meter"]>audit["first_formal_issue_utc"]
+                    or not audit["original_power_available"] or case["model"]!=config["choice"]["candidate"]
+                    or audit["prior_sha256"]!=case["parent_sha256"] or digest(prior)!=case["parent_sha256"]
+                    or audit["output_sha256"]!=case["forecast_sha256"]
+                    or digest(folder/"test_predictions.csv.gz")!=case["forecast_sha256"]):
+                raise ValueError(f"Peer meter clock, model or original predictions differ in {folder}")
+            choice=config["choice"]
+            yield ("邻站电表状态"+titles[clock,horizon]+label,"GEFCom2014",task,horizon,folder,
+                   choice["candidate"],(choice["mae_accuracy"],choice["rmse_accuracy"]))
+
+
+def gfs_cloud_replays(root, titles):
+    run = root/"evidence/gfs_cloud"
+    live = run/"freeze.json"
+    if not live.is_file():
+        return
+    refs=root/"references/gfs_cloud"
+    weather=root/"inputs/weather/GFS_CANBERRA_BUFKIT"
+    code=digest(root/"source/gfs_cloud/gefcom_gfs_cloud.py")
+    registration=digest(root/"inputs/registrations/gfs_cloud.md")
+    formal=digest(weather/"formal_cycle_index.csv")
+    selection=digest(live)
+    verified=json.loads((refs/"paired.json").read_text())
+    fit=json.loads(live.read_text())
+    cases={(r["clock"],r["horizon"],r["stage"],r["task"]):r for r in verified["receipts"]}
+    if (verified["validated_fits"]!=3 or verified["checked_products"]!=90 or len(cases)!=90
+            or verified["selection_sha256"]!=selection or verified["formal_index_sha256"]!=formal
+            or verified["month_table_sha256"]!=digest(refs/"monthly.csv")
+            or fit["source_sha256"]!=code or fit["registration_sha256"]!=registration
+            or fit["development_index_sha256"]!=digest(weather/"development_cycle_index.csv")):
+        raise ValueError("Incomplete historical GFS weather evidence")
+    for clock,horizon in titles:
+        config=fit["configurations"][f"{clock}_{horizon}"]
+        development=run/"development"/f"{clock}_{horizon}"
+        if (config["selection_sha256"]!=digest(development/"selection.csv")
+                or config["trace_sha256"]!=digest(development/"supported_trace.csv.gz")
+                or any(digest(root/name)!=value for name,value in config["history_inputs"].items())):
+            raise ValueError(f"GFS fit inputs changed in {development}")
+        for branch,label,delay in (
+            ("official_rolling","原赛逐月",6),("delay_sensitivity","原赛逐月天气延迟12小时",12),
+        ):
+            for task in range(1,16):
+                rel=Path(f"gefcom_task_{task:02d}",horizon)
+                folder=run/clock/branch/rel
+                parent=root/"evidence/online_bias"/clock/branch/rel/"test_predictions.csv.gz"
+                case=cases[clock,horizon,branch,task]
+                audit=json.loads((folder/"gfs_cloud_audit.json").read_text())
+                result=json.loads((folder/"test.json").read_text())
+                last=config["last_selection_meter"]
+                if (result["selection_sha256"]!=selection or result["registration_sha256"]!=registration
+                        or audit["signature"]!=selection or audit["primary_weather_delay"]!=delay
+                        or audit["index_sha256"]!=formal or not audit["power_labels_verified"]
+                        or (last is not None and last>=audit["first_issue"])
+                        or case["selected"]!=config["choice"]["candidate"]
+                        or audit["parent_sha256"]!=case["parent_sha256"] or digest(parent)!=case["parent_sha256"]
+                        or audit["prediction_sha256"]!=case["prediction_sha256"]
+                        or digest(folder/"test_predictions.csv.gz")!=case["prediction_sha256"]):
+                    raise ValueError(f"GFS clocks, frozen choice or paired power differ in {folder}")
+                choice=config["choice"]
+                yield ("原始GFS三层云量"+titles[clock,horizon]+label,"GEFCom2014",task,horizon,folder,
+                       choice["candidate"],(choice.get("mae_accuracy",""),choice.get("rmse_accuracy","")))
+
+
 def main(root,public=None):
     details, monthly, files, groups = [], [], {}, {}
     order={"near":"1", "4h":"2", "d1":"3"}
@@ -1424,6 +1528,16 @@ def main(root,public=None):
         record(*replay)
     for replay in prequential_tail_replays(root, titles):
         record(*replay)
+    for replay in peer_envelope_replays(root, titles):
+        record(*replay)
+    for replay in gfs_cloud_replays(root, titles):
+        record(*replay)
+    from .transition_scale_report import transition_replays
+    from .skippd_shape_report import lead_shape_replays
+    for replay in transition_replays(root, titles):
+        record(*replay)
+    for replay in lead_shape_replays(root):
+        record(*replay)
     for variant, label, archive_name, prefix, member_key, member_count in (
         ("jma_eps1", "日本月集合", "canberra_jma_eps.npz", "eps", "ensemble_members", 50),
         ("jma_epsw", "日本周集合", "canberra_epsw.npz", "epsw", "sampled_members", 11),
@@ -1525,7 +1639,7 @@ def main(root,public=None):
         if clocks:
             write_csv(public/"GEFCom原赛天气发布时间对照.csv",clocks)
         write_csv(public/"验收汇总.csv",summary)
-        by_contest=[r for r in monthly if r["数据集"]=="GEFCom2014" and (r["切分或复核"].startswith(("NOAA多周期短波","近红外云图","可见光云图","扩展可见光云图","CFS短波窗口","CFS长波水汽","堪培拉机场预报","悉尼来流条件","近月电表偏差订正","MTSAT逐星校准","日本月集合","日本周集合","时间顺序融合","三站区域残差","卫星云区形态","云况大幅误差混合","原始云运动定向订正","样本外大幅误差校准"))
+        by_contest=[r for r in monthly if r["数据集"]=="GEFCom2014" and (r["切分或复核"].startswith(("NOAA多周期短波","近红外云图","可见光云图","扩展可见光云图","CFS短波窗口","CFS长波水汽","堪培拉机场预报","悉尼来流条件","近月电表偏差订正","MTSAT逐星校准","日本月集合","日本周集合","时间顺序融合","三站区域残差","卫星云区形态","云况大幅误差混合","原始云运动定向订正","样本外大幅误差校准","邻站电表状态","原始GFS三层云量","云况变化正则订正","预登记半力度云况修正"))
                     and "原赛逐月" in r["切分或复核"] or r["切分或复核"] in
                     ("原赛逐月外推","公开站点坐标第4小时原赛逐月","公开站点坐标UTC日前原赛逐月","公开站点坐标当地日前原赛逐月","日本业务预报原赛逐月","卫星云图原赛逐月","PPT历史窗口原赛逐月","原始雷达回波原赛逐月","双雷达逐扫描面积原赛逐月","东澳当地零点原赛逐月","东澳当地零点多周期原赛逐月","UTC六小时更新业务预报原赛逐月","东澳当地六小时更新预报原赛逐月"))]
         by_stanford=[r for r in monthly if r["数据集"]=="SKIPP’D" and r["任务或年份"]==2019 and

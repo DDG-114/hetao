@@ -1,0 +1,13 @@
+{
+  "registration_sha256": "0a0391c77edd53c8c732d5553d6c5bfab77d757fa1f8aefb83106abf2d83a18c",
+  "development_receipt_sha256": "495937f3f3d3b711f31c3df182081304224535ceae2d5bd0ee048051299548ef",
+  "formal_receipt_sha256": "be2ce7338143edd2be7e657630e8e52c796504c53389e0972b138ed0cbd068d1",
+  "elapsed_seconds": 149.069,
+  "accepted_per_phase": {
+    "A_development": 56,
+    "B_tuesday_1": 28,
+    "B_tuesday_2": 29,
+    "B_tuesday_3": 29
+  },
+  "requested_cycles": 148
+}

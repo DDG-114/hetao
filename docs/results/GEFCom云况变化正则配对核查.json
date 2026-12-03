@@ -1,0 +1,1779 @@
+{
+  "history_verified": 45,
+  "formal_verified": 90,
+  "source_snapshot_sha256": "b19fa609e015d007fa9174eefe6855c537b21dca93e53e26a4450de5710a9b09",
+  "frozen_selection_sha256": "97d964d6aa14517a2e90a219dab7abaaf1e2c37b542a39d74581f657cc154eda",
+  "previous_tail_audit_sha256": "4a2082e33c2bf4909c1d9de58936d9d1e5b76f49bc3489dba16e8da67189a072",
+  "registration_sha256": "e58d7ff18c22bf9c1354cbddcecaf642cfefb25221fb9fa6146def1b15b0cb96",
+  "station_month_sha256": "a3a8deef32ecfa64d275bbf2b4508e93fe68926572d94676d75e7278fb87e8e8",
+  "candidate_counts": {
+    "utc/4h": {
+      "online": 5,
+      "transition_half": 6,
+      "transition": 3,
+      "geometry_half": 1
+    },
+    "utc/d1": {
+      "transition": 4,
+      "transition_half": 5,
+      "online": 5,
+      "geometry_half": 1
+    },
+    "local/d1": {
+      "transition": 4,
+      "online": 9,
+      "geometry_half": 1,
+      "geometry": 1
+    }
+  },
+  "cases": {
+    "official/utc/4h/1": {
+      "exact_online_sha256": "42c59672c53269765039e5198dca1d2e45fa24e1cc1c13ab9e2c00d143a423f3",
+      "exact_prior_tail_sha256": "b11303a80f77467006e452c907725c1c8bb255420fbba4e4584d1ccb6b930610",
+      "forecast_sha256": "a77fc7d843fbecb668798c49f54d1ec0987a4a0625f43fb2e66e46154efc8375",
+      "weather_trace_sha256": "8932614278006a7ee701e53622c150efb601569521605531a9a0739f71cd46a6",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2151,
+      "state_scored": 817
+    },
+    "official/utc/4h/2": {
+      "exact_online_sha256": "e1767f4c2cc3e95d6866117e2663a0becadd12650c6215f2aa49c129bbff1c82",
+      "exact_prior_tail_sha256": "5fab774fc09ae3d6e4f2e6b73f4216a9c0e79350c1743084bfaadcf687a4a394",
+      "forecast_sha256": "ed9ee924640153d661c4af16be2036815f292ec195664541faedb56bfe1e058f",
+      "weather_trace_sha256": "748e8f1b53aef63f0bac7fbcb5c2908255728a2fe1d5638fe8a9636eb3c1a694",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2223,
+      "state_scored": 748
+    },
+    "official/utc/4h/3": {
+      "exact_online_sha256": "5d321b9a5585dd4397823fbc3727b84a05577dd1e601b8e5bbea3d92e588184a",
+      "exact_prior_tail_sha256": "a474ed66de270ce9c0257dc7d31b51c86d3244fc2c9b5f2c9bcbc3f0a4d96a82",
+      "forecast_sha256": "574bc90a9019d45b3922d756b00cc15a78596a42c8ed9635416977ef4fbc1686",
+      "weather_trace_sha256": "32f558b860deb51c3235b98cd0b0ff50db78c1777d540d0803125f079c8b3771",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2151,
+      "state_scored": 711
+    },
+    "official/utc/4h/4": {
+      "exact_online_sha256": "971f5b8cdaf62e87d2c424a1bc1c380b6c14c79f534e66dad6389ce4bdc4d13c",
+      "exact_prior_tail_sha256": "866d1aa288a82a80c81e31dd1c1ce2fc00528cae64cf47b7e59e5aefc80fea6a",
+      "forecast_sha256": "bd0888f100b2915f19340052cc98d51845b5493094ea6edb8f8b7eeb6e61eb09",
+      "weather_trace_sha256": "047877834bcd126a1ae59ec233649915925f1226f962a98900e55b1fa52af148",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2223,
+      "state_scored": 740
+    },
+    "official/utc/4h/5": {
+      "exact_online_sha256": "46c08b238b44217b0fb615753ac2516c43d5327fcddfc03e986522ee146ff6db",
+      "exact_prior_tail_sha256": "29f4ca1314ce54dc28a08da4775aa007be1672e36b8e8bfd680abd36ce5a1184",
+      "forecast_sha256": "d8f8254f67a2c71eef16a6404fa3be3543101ef40a5a4e8f53d54e6e015d38d2",
+      "weather_trace_sha256": "59123d850ea2a795e1669c1230e1cc5ca2829801a06e98f1f1cb60b9abceb779",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2223,
+      "state_scored": 806
+    },
+    "official/utc/4h/6": {
+      "exact_online_sha256": "ea2a9397524b8430569d586b3035061bffa748472ceecf6ec84bff2174876aa2",
+      "exact_prior_tail_sha256": "d25f06f4b54a0d5ab7d38fc67db15d30e41ad52f11ab8fc8145b0b1c3a7021b1",
+      "forecast_sha256": "5c2c9b273180cc0209886e26aa7f024bbf7a62e8e13f1e44d3d319abdff0afa4",
+      "weather_trace_sha256": "7c87d1a783d3cca991c848c0eeebe42ea97dde3ea8644a9cdce18095f4bf10ee",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2151,
+      "state_scored": 858
+    },
+    "official/utc/4h/7": {
+      "exact_online_sha256": "dac9ab797e43cf3b1070c03c0fe87e047653923432bc8ccab284cd73acf9c87d",
+      "exact_prior_tail_sha256": "c81098c1b9eb72200322aaca7b8dc9463a767616ef5809f8f73768d64407ec86",
+      "forecast_sha256": "d26245823f2f0e399baf57023f6a8dabe3f26a962ac04a79adcff56b5f0b4fcf",
+      "weather_trace_sha256": "bbd737ebdf22149656f4e5064b889debf4aff543908c99f08cebf3a6e7f276f0",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2223,
+      "state_scored": 967
+    },
+    "official/utc/4h/8": {
+      "exact_online_sha256": "aa7778b7250f171bf3b205ba76e37b7894af862b6ae1b9c6e8eca26026043feb",
+      "exact_prior_tail_sha256": "d77ebb609c521ff72dc024137db189f1ed47ae670a2d4b02a65db4d0249a2fc8",
+      "forecast_sha256": "72e04ef91ac17603b03a9872c6b1ca4317348f455bc0ade7f96ca37ce227bc16",
+      "weather_trace_sha256": "21cfcc037c72391e0fc5f2c6050b1009f61755175af731b44804f6a5c7dfcb96",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2151,
+      "state_scored": 955
+    },
+    "official/utc/4h/9": {
+      "exact_online_sha256": "e547c500f72c1675d8663727c192c76a861be11cb640a5dfb3fa4cb13cb20224",
+      "exact_prior_tail_sha256": "64289e67328799fe129a6c0ecab1be33c0b6d25da3fe711ed9206bbd78a27741",
+      "forecast_sha256": "8eaae0ecc12909e90d2f0536ff5af71d8a1c12e0f05974d2171717ba7b6b6c63",
+      "weather_trace_sha256": "52bbf799e55920df5a559e96003bd009f3fd0d65846b4a9f88b49af24e23e091",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2223,
+      "state_scored": 1067
+    },
+    "official/utc/4h/10": {
+      "exact_online_sha256": "49f64bcea68cd5e50a329592be702fdec17a90135fe54af052d8f6a90dbd9ad4",
+      "exact_prior_tail_sha256": "e092ec53558c4deb95f8b375864bc80a1a641c0db6300f9f8758271d8e31be32",
+      "forecast_sha256": "a59dbbba034abd0c4a9f6602338634579678d312c3188d922e635a2cbe94cf7a",
+      "weather_trace_sha256": "fef4ae58c3458610ec1b5dce78877e426850f84269a74852192b9cb8e126b450",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2223,
+      "state_scored": 1075
+    },
+    "official/utc/4h/11": {
+      "exact_online_sha256": "2aac6c4169f6ac3b44ed6c0bf749ab1aa6081057c4581c8e0c5024e5365915f0",
+      "exact_prior_tail_sha256": "5090ab166dbd6347d0bbcfcde943af5e52a6ad43de977c4bb6bd09aba43b606b",
+      "forecast_sha256": "bab098d529cd0d8a1a68810bd767acac96089faf5625874ce6985e1ae2fe0c34",
+      "weather_trace_sha256": "efbe5cf39484b21b07f6d114576a197cad231fe3b2fff6ef20d0ef6b5957c0d0",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2007,
+      "state_scored": 897
+    },
+    "official/utc/4h/12": {
+      "exact_online_sha256": "ac156d001cf628dd5ffd31b558b84492c07c20471df84a2c4060437298d5e4bc",
+      "exact_prior_tail_sha256": "039e4b486b54e9740facba8be3ecb7b91d17194b216e54754801a708653840ae",
+      "forecast_sha256": "6de642ede50eb6bdf4ad1b1cfd4be03aa96843e65dd5b9c43f38978b21865c93",
+      "weather_trace_sha256": "c53819dd7d8307a07c585ca9e38b967d96d2b0a73896d255399314540a01cd97",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2223,
+      "state_scored": 916
+    },
+    "official/utc/4h/13": {
+      "exact_online_sha256": "bf84d61e2ece07ae580b5f4b82207083ffe623078695bb50511c5194d66567b9",
+      "exact_prior_tail_sha256": "f3c6f805522371dc03be11b8dbeee4f9042c9eccd929952646cf55d6fbcb05f3",
+      "forecast_sha256": "77264dd88465303753b92b3942a3c4e47a3744f11c5310e028ceec578f2ce2ef",
+      "weather_trace_sha256": "5e93895c6ba65b9733528a69552151dfc28e2fcd5ff6d4842ec6527e46d27f22",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2151,
+      "state_scored": 816
+    },
+    "official/utc/4h/14": {
+      "exact_online_sha256": "8a80bfcd4b32aff60cbb105f00bfa51774e4a034ac77000d18acd969cd36e1d7",
+      "exact_prior_tail_sha256": "f315fbaadf4fa1ff0f0fe72cc3f874f2f53c91ce36fd078d36b494f3b4a1ea90",
+      "forecast_sha256": "0fdf811ec4ab1b44e8e70e5f1151a8bb451c226f7a1eea740b879c8621508dcc",
+      "weather_trace_sha256": "31010f3e975b8dfd3f7ac83af42af6074ab398a2dd17c1a2fd23c9b2c4eda1ab",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2223,
+      "state_scored": 753
+    },
+    "official/utc/4h/15": {
+      "exact_online_sha256": "dfe40221c37b7d2bff0534d5ed3bcf646caf12c3d54ace5ed9bb0d8079201f35",
+      "exact_prior_tail_sha256": "9cc9c6b9e7956ba864fda072cfbb553b5adc50b0aca22adac1111b56007a2af8",
+      "forecast_sha256": "0b34558b299cd15242d3870bd09175d6f0259b967c497cb2b3658985adcaa6ae",
+      "weather_trace_sha256": "4a52606fe054d47559d9c5b3dedc10b63b825f53803512e16d03eddeec120fbb",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2151,
+      "state_scored": 711
+    },
+    "official/utc/d1/1": {
+      "exact_online_sha256": "fccd359dd602eed82a2349493c24600dabd3f47d58810b7d454590926ba887e9",
+      "exact_prior_tail_sha256": "94636e022b70438e17b430179849512a02aba341b55382e73668289df403174b",
+      "forecast_sha256": "b78efe90bf69ea05143c93968dddb9fdf95ce1ce85df505c6178e9b085c869a6",
+      "weather_trace_sha256": "b0e1decaeda6b3557f98f0db34ec7bbb8f85946216a7ea4f9927e32f4e1ac498",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2160,
+      "state_scored": 826
+    },
+    "official/utc/d1/2": {
+      "exact_online_sha256": "59981b7b83133c7ee447e4c9cd624010c05462dfdc0af222020378dbc5014c14",
+      "exact_prior_tail_sha256": "3eb6ea23044e6fbf373fd6ffbed09a918ce1d46fc50fad3a48a0845becf9aaf4",
+      "forecast_sha256": "d15ab9b0465a038c601d884b46652aa2decd667f6ef6cbf43056b848d3844e60",
+      "weather_trace_sha256": "c7c4a86e7f6542395e9c8693366f3d9f5ec3beb5d8a1ea355a94fa902f03f66d",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2232,
+      "state_scored": 757
+    },
+    "official/utc/d1/3": {
+      "exact_online_sha256": "e94eeec15bf45d7d04a97c9c805efe9cb080ca30a797d6600db964a2885b62f7",
+      "exact_prior_tail_sha256": "05efaaad5e8fe0f670b37ca6c0dc21f869e6cb09b4c929d7d4d2fd902bcaf3e9",
+      "forecast_sha256": "303788f1b6270248d9e942f1a7d4684b123f736f1c131b708d79f4ce04ab1dc2",
+      "weather_trace_sha256": "0fb0682f366aa9262ab1e75eb48c24856d3583307cf3e7fe6f4ceb529be4ff98",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2160,
+      "state_scored": 720
+    },
+    "official/utc/d1/4": {
+      "exact_online_sha256": "2b6dceb31563d4b5fdef7d6a9e3d6fa4b2e431903f38eae655e165bc2106b22d",
+      "exact_prior_tail_sha256": "b31fb8d35a3e80cc7455b2f0df971b2fbaf0116d6e8af480c3d177d8b5f6af67",
+      "forecast_sha256": "a084b059e9c7498a58104c1930d29318e77a96b02a97548125e37d8e0967517c",
+      "weather_trace_sha256": "17ddcf0311724c30caf3b325a7caf000a7d9d119ecf4649b085dda2c283b4a68",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2232,
+      "state_scored": 749
+    },
+    "official/utc/d1/5": {
+      "exact_online_sha256": "fc1d7fade7c4211288a6d1a5014c2569130bbb175f18a3bb1cd96e94eb950fdb",
+      "exact_prior_tail_sha256": "0da4da65608c47c59f6ab0c72eae8e9fc478b09fb6ea11d33ffb7af97954a3e2",
+      "forecast_sha256": "67c17f6dbdd32e8cdcab1f24527c1c2454f4e0148b247cb5ecf7803b316f0bed",
+      "weather_trace_sha256": "74c3e87fd3c3a8a3744761d3dc61560035812ed791e35c93274ea7a001bcafd6",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2232,
+      "state_scored": 815
+    },
+    "official/utc/d1/6": {
+      "exact_online_sha256": "189654785b82d616c75a7c436b630d5d0faa3f47cf340449f0986a665c170fb1",
+      "exact_prior_tail_sha256": "392e0df38b2d5af69737ac45aa0702f99a94f77626112cbd582aa47b353b6f0a",
+      "forecast_sha256": "333710356934262984128077e5bd03e73d17f71f1241919fa267756ade2e74eb",
+      "weather_trace_sha256": "bd7bb0027dcea6b0ce97cd2493f2831a9c28b5e36ee82ed4cc8bd41a12fa4ec4",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2160,
+      "state_scored": 867
+    },
+    "official/utc/d1/7": {
+      "exact_online_sha256": "6a919e8846c3606a496a9fd5990efb1a05075769b854702286c017eb8ec67be4",
+      "exact_prior_tail_sha256": "550d561cd10661334720ea35d0fb8989d845e9d8c8efd8983c39260bd0f5ca60",
+      "forecast_sha256": "fa76840a4aff6994e717f0a867b50e426ecf20bd28c67b8d7d808b62fc163cdf",
+      "weather_trace_sha256": "96fac5cadab0347fd6946aeb241fe2c1a55619425f242782c4038836680382a8",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2232,
+      "state_scored": 976
+    },
+    "official/utc/d1/8": {
+      "exact_online_sha256": "0786c1c9a7dc2cfbd1bcc62aa06ebb73ba07d6be00863ed88cf017f88fec5f33",
+      "exact_prior_tail_sha256": "adbcdc53d4359ee650ef25190716650bc05168346655763e4a3c374234a4cc76",
+      "forecast_sha256": "4279bdbb92eb88551fe2f200e12e7eb890a815c7cf70ad8c67709548c6c050a4",
+      "weather_trace_sha256": "caea40645e2893987c81c2aa97c89f3cae945e19518f0d52e83cea8ce1218579",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2160,
+      "state_scored": 964
+    },
+    "official/utc/d1/9": {
+      "exact_online_sha256": "3b4c57893016da65deaa7b1c93d71494ee1fb9756d2744eaefc1d513e3629fb2",
+      "exact_prior_tail_sha256": "a00efa8b6a1d5f609af579fb12de010c76628e51002e9ad319447728b27c0d68",
+      "forecast_sha256": "be9c4ee3495556ce5d2cad36a4cd8071d8507a3662e276975fa9fe7c3ea77f2f",
+      "weather_trace_sha256": "1bc0c232a42a5244cffa4229d80de0a0c6c30187a09f7dec985217ed24793586",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2232,
+      "state_scored": 1076
+    },
+    "official/utc/d1/10": {
+      "exact_online_sha256": "c9b432afa7d1f892dec2da97e8bb5f7a1544e618401158241f08d7c533efb7bf",
+      "exact_prior_tail_sha256": "5553cf8db8ebc8c966fd8548fc1636b606df7b32397be67d2327bdd1b1dd4e50",
+      "forecast_sha256": "6676e7f28042dfbcb08648b296ff98ec5e3766e86b8db30d0c68be1191076edf",
+      "weather_trace_sha256": "d58af115da70e59371d25dc233055f26cab2c2be26ec0236d54e2fbca58c6afe",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2232,
+      "state_scored": 1084
+    },
+    "official/utc/d1/11": {
+      "exact_online_sha256": "2987659c1e5448423f2679efb825f77a121474dfc3c3b1af3628270b9ee2d7d3",
+      "exact_prior_tail_sha256": "1c813d431191351eea49b9055bd9a1e2bb6f9236cb486225a4a283c66bc50c4c",
+      "forecast_sha256": "472291cebb08a07093d0f63c3902a2b6cf4b9468983268e8b3948c626637c34a",
+      "weather_trace_sha256": "b526af25e2c670d1a6f78a734779dcbc46bcaa8f5082ca4a7ee7cc222d4209ff",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2016,
+      "state_scored": 906
+    },
+    "official/utc/d1/12": {
+      "exact_online_sha256": "974433f5407d7ad3c1768a009c3b54b0b8b3d2bc9f03dcb388d52a536f8c5528",
+      "exact_prior_tail_sha256": "86dab19515c7aca360f75392898212f329e74e6aa3e00b765a671058241579d0",
+      "forecast_sha256": "a306eeaedc10196228d9ba90e75b58c272626eb6449bc852549d8ebad92f5515",
+      "weather_trace_sha256": "e1f415ffc2886ed4afa5bdab06b4d1a5012f46f23b696d05797ec229e62274fa",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2232,
+      "state_scored": 925
+    },
+    "official/utc/d1/13": {
+      "exact_online_sha256": "063da7f52431a6ff0fc385d6c08e8d883fae2fb41699df79e9c6a009cfa112f0",
+      "exact_prior_tail_sha256": "e79ad1d8b512551656cbebdfd971c4de763225c705a77c07aba0ee3003f740a4",
+      "forecast_sha256": "9d7bfd5358bf6fede4f163b9c0f98df9dd557b9cee3fc5690b9334598a7b30d3",
+      "weather_trace_sha256": "502fa358b95f682d855a50be10ffeeb252ab036156fed4d462fc1d85d109345d",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2160,
+      "state_scored": 825
+    },
+    "official/utc/d1/14": {
+      "exact_online_sha256": "5c0de145815ae671bd55356f99b058951be4e8e349b3bdaf38380a34cd786ac9",
+      "exact_prior_tail_sha256": "86bc61266a2e24bb24fe4e33b2504455fe1823c0bdc22bc82bd63954a157f796",
+      "forecast_sha256": "a9cef78ac7f0107e6b64cd023346e02b465082b53fff4986c400855a676f5cc3",
+      "weather_trace_sha256": "022cf87f7edea3548ea9ea85bd62c5329c25f81d71f87af09004650f8a1f9e94",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2232,
+      "state_scored": 762
+    },
+    "official/utc/d1/15": {
+      "exact_online_sha256": "9d2ee622513515c6bfe16cb432a230ddcfee56d31cd76e2149e66cc0862e8371",
+      "exact_prior_tail_sha256": "a2165f45493bbcce246c1dcfefa4898218d7f380367aa84e0f5c3986d696b54d",
+      "forecast_sha256": "bc6fabf6809d7588e4a65a8b26eec510ffc2179796f81504de9057ffcfc3b195",
+      "weather_trace_sha256": "92085ad6519293eed95d336a20653926ac15b20a6016d6db16287e1a6c34b361",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2160,
+      "state_scored": 720
+    },
+    "official/local/d1/1": {
+      "exact_online_sha256": "49d90087b28170674d56665d44d65ea3a23574130866a6c141f437fe77dd86c0",
+      "exact_prior_tail_sha256": "1d85a3bf67b03a30d3a805022f098e64bcd707a629eb23944853179d096cc958",
+      "forecast_sha256": "131f8ee56bdd2e5ef56219c68364493da6a68b89436662a16233decece4de5d7",
+      "weather_trace_sha256": "6b0446304de2af086acf368089075b07a6cbce08b3afa5a22eed59cbea30916f",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2088,
+      "state_scored": 798
+    },
+    "official/local/d1/2": {
+      "exact_online_sha256": "b083181e4ab6d1ec305151ea9b03171356c0a077f5af47bdfc7b4f0ba30f1dcb",
+      "exact_prior_tail_sha256": "10113fd1badd1589a61e2d3ae5086fb86425b033233356813a8757fd67bb86ba",
+      "forecast_sha256": "bcbb4650eead9f65f1dda2f2fd2289e8f257941b12b2035e250eda62a2f0a5c9",
+      "weather_trace_sha256": "5712e3b10e86f38ea10c78a9c1dbcb61e3a6569c2ba7416df2a1cf1f17eb1745",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2160,
+      "state_scored": 732
+    },
+    "official/local/d1/3": {
+      "exact_online_sha256": "d721f185307d76713c4c486a1a2afb84d72df1df4810002c700ea4b3e592769a",
+      "exact_prior_tail_sha256": "8c15eb67017e47ba61c77fede605fc3233b49d815ff9540220b7782466880164",
+      "forecast_sha256": "a6031aeb02278ae0df969c2de32aed016b06f1a76bb1ec80fcd6927764ae6e54",
+      "weather_trace_sha256": "a4a5b0db13ce4001c269aba9b1eee070917d07781f8e25a8541c9be699dae9e3",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2088,
+      "state_scored": 696
+    },
+    "official/local/d1/4": {
+      "exact_online_sha256": "d55f318dfbd5ae36d1bba9e7aab79035999cd9084a10343b3638f1303bce1123",
+      "exact_prior_tail_sha256": "55a948d28075ba0282c35390431ce28f1214f24144ee917b786ad53461646fad",
+      "forecast_sha256": "bbee13554b2ed684d8f93945232608ffc8af0facd3669fd5405c5e459ca812cc",
+      "weather_trace_sha256": "1112da92c174aa66c57c5dedd5305cb30a897b2b4a3a8bf61c07f9e978906a17",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2160,
+      "state_scored": 725
+    },
+    "official/local/d1/5": {
+      "exact_online_sha256": "ecb7c7a4a9458bd54fd6350d5d51e0632230225e8f92f13031f02d1b954f1b6c",
+      "exact_prior_tail_sha256": "446310d0b6ae3816e6a9aa883cf0dc67a2b0ae16ac82c602eb30258b065bd09e",
+      "forecast_sha256": "2d044c40cd849152b7abaf818aa84975b957ddae52dfc95e67632e01ae33ef2e",
+      "weather_trace_sha256": "1bed57d83d9460e34f076899f6441d9110ddae6d503e25003b399f8efdabfe67",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2160,
+      "state_scored": 788
+    },
+    "official/local/d1/6": {
+      "exact_online_sha256": "75d59d01faaccf7aa4b84a192a9890263295fbfc0c001a899d167f2f4dc161d5",
+      "exact_prior_tail_sha256": "63173c15461190087251ac0b87acbcfb37635a00d9678d0fd8b841c683fd5f60",
+      "forecast_sha256": "904a3144dd0b3dcd23c07b583f46a9c0bc20aab36fd5689fcd69e680ebd17bff",
+      "weather_trace_sha256": "cba9cf80e22d52ed27bb77697ab576497da1fe8f4263fd29012f3b75dfa5424c",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2088,
+      "state_scored": 837
+    },
+    "official/local/d1/7": {
+      "exact_online_sha256": "7a51ddf8b5d4a53cd11a4597a5e6d165aadf4e3484e170d286d99bc5bdf7f530",
+      "exact_prior_tail_sha256": "894c71583af8a19190057c33c552fd6033192f7160944d04b0cc0420b1964371",
+      "forecast_sha256": "1c5abcaedce85e0f8203dab09846f47b9a6185b655483d1269533fe7fa8ffe91",
+      "weather_trace_sha256": "0a6a83de9e6f372d13d6174737e13c3ebf6eb154724583eb6d030a524f064305",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2160,
+      "state_scored": 945
+    },
+    "official/local/d1/8": {
+      "exact_online_sha256": "230e277b2daf0604ac188479bf904d173605ac3eaa7047115de1027a56180345",
+      "exact_prior_tail_sha256": "5fd30c5458cea5986a5d8d5ba2224196637fbd74a578eaaa58812c73edbb92e8",
+      "forecast_sha256": "5df333b20a5d02f62a365c35945f0f9ed9d24354f4958441f8eba2f238698c18",
+      "weather_trace_sha256": "bcf249a1f76c77321d26996ffc6933bf5d013746b603f385f4551ed72f6645ea",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2088,
+      "state_scored": 931
+    },
+    "official/local/d1/9": {
+      "exact_online_sha256": "6a57f5bdd28fa6f84c0ab408f04ddc31015c9b9417f0e1cf58a34dc2b4da9373",
+      "exact_prior_tail_sha256": "74d8580f1d6a782e58f2893f68d352e44bd6853483762481cb2d01bb10797f56",
+      "forecast_sha256": "c2cdfb5562bafd7aa154c06e1ecf92bffce8a385e9d80a310d38348e5fa9e222",
+      "weather_trace_sha256": "a7324143d8c11e29ce5a8de873b2e1563fb16538338aac7eea66af40aaf89d26",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2160,
+      "state_scored": 1043
+    },
+    "official/local/d1/10": {
+      "exact_online_sha256": "fe9c61af8cdaa8768163097b4a91bc0a107ca3b7a17228803e642c98a6ac7327",
+      "exact_prior_tail_sha256": "84744b5db7e1ca8a1a276e9815fc721627bf3cb2adf1380a3b66f121cc695757",
+      "forecast_sha256": "f08afab60f29ff5512f48871f64a0b0fe2119473d6806a9f1ca6fe0819d9226d",
+      "weather_trace_sha256": "ff004953d3a35f378c13706b74959545ef46ff06bc7f5f79f10e5b448c82c6e8",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2160,
+      "state_scored": 1050
+    },
+    "official/local/d1/11": {
+      "exact_online_sha256": "bf2b3bc80e44f436978dbfb5b59e5e7100f1c97db2ac3f5ab794c623c9751a29",
+      "exact_prior_tail_sha256": "d791fd81572a202692a616327cf73ebe2d281ccc32a044e39f40fd0d5f3859c7",
+      "forecast_sha256": "40471c4496a87c525b11b1ba2cb6637b4b12fd18e6d78969291349acc7de780e",
+      "weather_trace_sha256": "788051de6d79b4b969fed0d9a63649dd4ba121f856efe4fc8179b093ddeaff1d",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 1944,
+      "state_scored": 874
+    },
+    "official/local/d1/12": {
+      "exact_online_sha256": "71585c08ee7325ac8134b84fd15279022fd3a21eee4426ad08b446596b2b8941",
+      "exact_prior_tail_sha256": "c3427a661cc19bd3ca9453df1d8ed100f684b14b4bdedfadd46403bc53cd4b04",
+      "forecast_sha256": "385799108a3bb710ca6b09d7aa00f518e35d819e33e2525ebd62f8c3124901fb",
+      "weather_trace_sha256": "09e1b84f5cde53a1b45d3873d3dd5c5b0276e663bb9cff917280e4a068f4ce45",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2160,
+      "state_scored": 894
+    },
+    "official/local/d1/13": {
+      "exact_online_sha256": "af9c4c8f0dd82de76e4a170473b2db4fd2067bd7ef9802644f730e9ef1201f49",
+      "exact_prior_tail_sha256": "6ff94c5291a95c16491b330cc035ffd963d301b9966ce80c4c7c15285d8f7133",
+      "forecast_sha256": "04d31b7a33e33a0bb6f84bec4fd2a1d33f58cb1990cdcd017997a85067b97b4a",
+      "weather_trace_sha256": "9677457d07a91803ff6bb3a07a3e8740745b1f942c643f4c745e8092d1ef0daf",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2088,
+      "state_scored": 798
+    },
+    "official/local/d1/14": {
+      "exact_online_sha256": "d97afe3071391fdb5b09204d3d62d285aaf009ac2770670e0151bb5c2962f7ca",
+      "exact_prior_tail_sha256": "dc7989772489b302d5e8a1328804d9cf44cc19d2c9821966a73a0dc610bbdae6",
+      "forecast_sha256": "122b3e3c498327e79bb3d52012b463ca50dca36a0577b7f369e241ba559b8a92",
+      "weather_trace_sha256": "b805b267539d19080f1ceb21eee6cf6cd7e0b2c39ee26748bdfe7883930804db",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2160,
+      "state_scored": 737
+    },
+    "official/local/d1/15": {
+      "exact_online_sha256": "9aa658646244ed0da02cd1378d51a09d6a5953e94fd3853644e6dbab87848830",
+      "exact_prior_tail_sha256": "3fb53f23016138d1beeb5ab53e06cef78fc4b4f3ccd6ba91f4b53e4f9aad708c",
+      "forecast_sha256": "26cb63f173b3dade75b3a7ffdd3a9e0adef5fcf6cd2b8690e134b94271b0d85a",
+      "weather_trace_sha256": "5c39168daaca9a2d64b9ec8013e9180b1da380c115a3c2d2689e44204001c878",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2088,
+      "state_scored": 696
+    },
+    "delay/utc/4h/1": {
+      "exact_online_sha256": "829d5cc21de840bd6017d8be5bd4f32fe553fe235adfed627f30a75258f2424a",
+      "exact_prior_tail_sha256": "ccc5a806cff2cad7cacf7c78450ae989755221ff51033039a126b8e67afd86dd",
+      "forecast_sha256": "b7ab4a028ec72d61438901c90408dd4a8fccdacb0d3bf87ce52fc83d6d5b0768",
+      "weather_trace_sha256": "4d45ac15b042b28743b7eb99e2f8a3df63c6bbaff4f44cd51234940c3bed3d00",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2151,
+      "state_scored": 817
+    },
+    "delay/utc/4h/2": {
+      "exact_online_sha256": "72a4db18cf05019d303280b6f25950f3d8a97efe61c9691337ba939dcd936da4",
+      "exact_prior_tail_sha256": "acca62911248441483bb233a1123dae787cbf4fd9d16849515baf6dfe3450533",
+      "forecast_sha256": "ffb60fc0a96ce468980d7586612e1160ce56bf398340624c042468345ba23b05",
+      "weather_trace_sha256": "d8e97b7df4bc576652e311db7b7c3b3a6176f6b6979c62ec4a92d73c3c8d921f",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2223,
+      "state_scored": 748
+    },
+    "delay/utc/4h/3": {
+      "exact_online_sha256": "a38848ac8af2dece7824f486df27cf38c6e3749bce7f72d096dd4b73f4fb48c0",
+      "exact_prior_tail_sha256": "cc379770682bf264b8d550902653599d30adc82846cf6c3e750c7493df928ded",
+      "forecast_sha256": "5ac901ee2637ea8e033e9285e7abb6c1187b0cf441dbb7cde34140f073d44578",
+      "weather_trace_sha256": "efba9c8ff26d6cc1d1743a0a30ec957910f5a098f17a06181ca49f163d0df025",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2151,
+      "state_scored": 711
+    },
+    "delay/utc/4h/4": {
+      "exact_online_sha256": "ad9ae97ff7b2941c8605fe242ad052438d10b1b318bef0e5f0c527398dc80f55",
+      "exact_prior_tail_sha256": "f945e5ac8c51fdedf6890c92d7d772755487f7df7772943ba09ea31f04bb7ba1",
+      "forecast_sha256": "fc0732d0d4537b6d98c811f6dad24188b425a89617dd407695252789907ae29b",
+      "weather_trace_sha256": "932df35fe3c6dcb0c206aab3a2292e2e1b4704b0e194f562a1f30af1ae303196",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2223,
+      "state_scored": 740
+    },
+    "delay/utc/4h/5": {
+      "exact_online_sha256": "daaad0765399bb3cd83a352d72129112efe54540fdd5d8e976dead883cfe357a",
+      "exact_prior_tail_sha256": "16d5436b10cfa9dfd06db68e4d7e120879928e8aab9b76cdb4d6237044acca1e",
+      "forecast_sha256": "f0a2a3542a644d9140b7e348ab16e86f9869beff5a2803db7684ebf5e419a99b",
+      "weather_trace_sha256": "b205ddb79c62f46f3f2103a9f3ab9e85e14f09b03ca4b9fc942ab9a5063d038e",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2223,
+      "state_scored": 806
+    },
+    "delay/utc/4h/6": {
+      "exact_online_sha256": "c07585dfd9d3e94bf5d0e42edc45cef1fbffecfc288e15b84c3eecaac889da9a",
+      "exact_prior_tail_sha256": "675e181a8f30823a6eaab8c64b61e4e89f979b75c8a71c57a914bd16b04617a7",
+      "forecast_sha256": "d581cf53cb6563af02e36f55c76ebea0cc674debf283b5fc1ab51b97c517b087",
+      "weather_trace_sha256": "28b2e38c6aec1d7ad2f4695d1462db140f291dac52257b7ffb40f4bdbab77d6f",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2151,
+      "state_scored": 858
+    },
+    "delay/utc/4h/7": {
+      "exact_online_sha256": "6b7b84ff069265c3f5998e8554e669b0284c3c5349d08a0220b2169dfdf7988d",
+      "exact_prior_tail_sha256": "d842341178bd8a0d9f7a6cad3161188a5407bf4e07332e0f8c3e03f4aaba1f63",
+      "forecast_sha256": "c129c4af977ca3f0b267ff814fa7f6ec7bd30264f75871abfeaf698afa121090",
+      "weather_trace_sha256": "92eb481ad1e41dbf686068b2782ff591f4286177acfbfd0a0f60cf31bb310b7f",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2223,
+      "state_scored": 967
+    },
+    "delay/utc/4h/8": {
+      "exact_online_sha256": "837eb189ce94e16e00bea1cd81e15f7d85c2d5f304ae41ef36813f8fdc2ed3fc",
+      "exact_prior_tail_sha256": "46309b71f0c327b2752168ff97c702ddf0d290556aeb7caf5afa2eb1a8dfd9ae",
+      "forecast_sha256": "c4cb78b2a755c80b25a040155dc94db9625b3bd2556b531909bc7482523ff73f",
+      "weather_trace_sha256": "ae870ce853bdf238f145e7722b3639fc0667055564a57a2c1d232529d465a2ad",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2151,
+      "state_scored": 955
+    },
+    "delay/utc/4h/9": {
+      "exact_online_sha256": "509128c5bd765c23c99f17158fa21dbd1f9a8b703171039b7f41420e5a7abe3d",
+      "exact_prior_tail_sha256": "73fab731017062107209c37761b27c8a126d7048eb2c0cf77c8236d42f007d9a",
+      "forecast_sha256": "3b33973e6e82bbf186f60629d893491e49a9c91f2573778387210c605ff19669",
+      "weather_trace_sha256": "21c6ff6313ebe97bb99d67697145069e95e98ee53864bafd572e355b80113df1",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2223,
+      "state_scored": 1067
+    },
+    "delay/utc/4h/10": {
+      "exact_online_sha256": "9e9e6715d94f1ed6d16bf6826ca393d9e96646ba033e9ffae2d41ce81ba053b4",
+      "exact_prior_tail_sha256": "a84033d48bd962de6aa8edba128680c40ea0ff82efeb02fab6f27f6bea5d3f57",
+      "forecast_sha256": "7e4544ce50ddbb280ca2f95ccfe34127db44190e0353074f8c056fb0e182ad88",
+      "weather_trace_sha256": "e3caa2d04c94b5753777a142fa71092db4c7b14d550445ee2ede08036ecab6e6",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2223,
+      "state_scored": 1075
+    },
+    "delay/utc/4h/11": {
+      "exact_online_sha256": "2f11603e0acc9a094867539bc1c86d902ea56d9ddce9fdd4ec300b44ca0a1995",
+      "exact_prior_tail_sha256": "c9e27074f96a47df2bf236ba9870dbdfae1e1efd40951632cadbdf2e8510d6c3",
+      "forecast_sha256": "159117793d147927480446c14d26925b280d1128aae72616a7982d6e4192b9e0",
+      "weather_trace_sha256": "d6df28bca343c550eb0d2aa6db8aebfc02fe19f3c1c0616fa7fd0c7469b31dca",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2007,
+      "state_scored": 897
+    },
+    "delay/utc/4h/12": {
+      "exact_online_sha256": "13682c53092b14cf6d84bef89ebb957c6c61ce13c5b29c09303fe0ce7cddda86",
+      "exact_prior_tail_sha256": "739c72ad34c7c2b5d9200049d94fbb01e4797c72fa01e2c1ad8ac711030b280d",
+      "forecast_sha256": "41a2441e5e1f514496d0f7f47d4635e37f8d9fe0e16fdfd1731d4f81da246dd4",
+      "weather_trace_sha256": "48acfec733c2bdc9160952797f3e7e111c063803eed2348cb642f6ff415c1687",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2223,
+      "state_scored": 916
+    },
+    "delay/utc/4h/13": {
+      "exact_online_sha256": "f838f0bea84d2c17e5a076214be233334069a12dbadd18a1f62cb260ca09a873",
+      "exact_prior_tail_sha256": "e01d5dc2473629fe1e47878a16e5d1cc415ad2ec6836272cbd2b960a72c4ed9c",
+      "forecast_sha256": "0907dda59a798631759d3cf4092f3e765a2e23a701a89617df26f4f89bee3f42",
+      "weather_trace_sha256": "c621c024ed0a5375266f5bfee2b6956a3e7eff242146e3c143d1b9cbba743bf1",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2151,
+      "state_scored": 816
+    },
+    "delay/utc/4h/14": {
+      "exact_online_sha256": "45cd0c2cd29bf4ac89a2709cd20b5b4476b957d8df890bb1cfc25637889824a1",
+      "exact_prior_tail_sha256": "acf2450d8fbf70db0f4c32271e1019a3d7d54faa106ad27ece8ab77af440a037",
+      "forecast_sha256": "e7bee9951e20d905f87b76f18117c2d637512b7be53fd8ba1b1c7297a708d74d",
+      "weather_trace_sha256": "c6a3fa771f6c4b749ada6506eef25642ea17719a9418b7f7f6ca2d322e40eb4c",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2223,
+      "state_scored": 753
+    },
+    "delay/utc/4h/15": {
+      "exact_online_sha256": "cfca417e13f183bd5ab2365dbc441076131b8c1b9acd407df3edd0324a5355f3",
+      "exact_prior_tail_sha256": "2341e4ee22355be02ee4114fe96317a96bcfd6324f94a26e6504e138c12ceb97",
+      "forecast_sha256": "32ef446989b5688ca0de193d3ad3e375350aa06b6c48fc47295cba11c0488510",
+      "weather_trace_sha256": "c7d227de37c16cb36e382bfe561440348fa34e8844795959a5dd64df3594d8da",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2151,
+      "state_scored": 711
+    },
+    "delay/utc/d1/1": {
+      "exact_online_sha256": "910009808cfeffb9c85f0e2f92feaa3d23e743cbcc65c506ad88aa4bf594b2d0",
+      "exact_prior_tail_sha256": "0877accc8801fa5fb32f86ae8623012ff106356d3565ef4d93dbfd82ca7d53ba",
+      "forecast_sha256": "e1f40b36e3773a3a5025408a432efe0426bbf8b6375d27ab6db9baa15e52b95e",
+      "weather_trace_sha256": "77120dbae938d645c62ffe728a2a0521b174687eef96bafc9f105aab420f185e",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2160,
+      "state_scored": 826
+    },
+    "delay/utc/d1/2": {
+      "exact_online_sha256": "ab99fc526cd591a98a57cc3e5fc81e977792b442d637f45cb420e60b51195c1b",
+      "exact_prior_tail_sha256": "51707bb97ca9a828728dc160a84020853a3ac0a67b2f1c1417f103ada2d1d93c",
+      "forecast_sha256": "186dbc8df11c24e933d4f89e9a87f1779cd38599bef468d2e7ba30a47782c8f5",
+      "weather_trace_sha256": "c587c607577b4a06f4426851c835af964178078c55cb2bd39ccd6f6f73526978",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2232,
+      "state_scored": 757
+    },
+    "delay/utc/d1/3": {
+      "exact_online_sha256": "b32fdd1fea5eca012a4f458f5e440c0ab5ea1d5daae2fd763a48eaa60cac7686",
+      "exact_prior_tail_sha256": "e169b6d3ccfb5ad549fb28abd6099355bbf41c76a6ac368e8857038fbc02860e",
+      "forecast_sha256": "3cc9ebc6e92005eeb47cc21585c3fa119e93021fbad71688b36b9945d2591555",
+      "weather_trace_sha256": "687943d9be8dbf0527aedc88f288c23c525e76846b75c36a579c858d55dfcc1c",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2160,
+      "state_scored": 720
+    },
+    "delay/utc/d1/4": {
+      "exact_online_sha256": "cc66888768c1c07f92329f789263e1c91346c1fb8da30651e2c746c23eb7dd80",
+      "exact_prior_tail_sha256": "24b2f5c3efc7a906c1a754861373a3cb630b655521a8ee921f5b73a4d02bc7ac",
+      "forecast_sha256": "f4ed8527ae15ff03f431d66ea002bb2691f33a552073b970820a4af936a01e89",
+      "weather_trace_sha256": "befd5fd6ac8f23005938ac7b4241466401d958a14c6aaad7425bae79ade71f9c",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2232,
+      "state_scored": 749
+    },
+    "delay/utc/d1/5": {
+      "exact_online_sha256": "080be4eb16c428c0fb0a1992caed215cad77b11c0cd19f01150799cbc830bcdb",
+      "exact_prior_tail_sha256": "ee28085256e5383abd55b418f117ba2858aa57d9a9159fb554deb6a13b27b584",
+      "forecast_sha256": "b8e5bd2e73d00018921a311983e989c37c3ed64b65a476c5ef33b636caa4d389",
+      "weather_trace_sha256": "1348c36c50f1918617bbfc7d7d9316971f39954342d3d9b4ec485010e1f29a1f",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2232,
+      "state_scored": 815
+    },
+    "delay/utc/d1/6": {
+      "exact_online_sha256": "d7c697372ad149bda4078196677a6c290cd16bbd64f2de25c71488980834b4c8",
+      "exact_prior_tail_sha256": "74567453d38b7d4a4bee2b708687c451801bc34fe7f08440f48107e9baef93f4",
+      "forecast_sha256": "536c9ac0b373fbd70408494471d9ba22336defb13b18b53d6a7618b0519a1a20",
+      "weather_trace_sha256": "0f291387eddfbfdcabd399c4e9c15af10286e83382d9662b1c67b2474c7e5432",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2160,
+      "state_scored": 867
+    },
+    "delay/utc/d1/7": {
+      "exact_online_sha256": "4c20db8708918e9bf614496e59a8ad46ec4e06abad0dc643206f06e1073e616b",
+      "exact_prior_tail_sha256": "d246a34c78b4730519dd648eb77b07bc3a597e016474aa5035fc9b20086350be",
+      "forecast_sha256": "eb827832737187258bbf12057e7c266915dda3470ac7bebf5cb0a9ae5b59d101",
+      "weather_trace_sha256": "e6e430e22186066a8bac0e32cd36630ef30c497faf1991d67ea3d550e0ea1516",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2232,
+      "state_scored": 976
+    },
+    "delay/utc/d1/8": {
+      "exact_online_sha256": "4cd34074fe298220345c9c787def59d7d88e6ee9be22542f81d02756f0fd900e",
+      "exact_prior_tail_sha256": "643b6c8ecd98389d60857754409cb445a3e591b033bae448e08d3ce712ce8fce",
+      "forecast_sha256": "b8366450173c0a4a99e6c18a843c07b6140eb74e3ae4ac7a1d583777d965e1b3",
+      "weather_trace_sha256": "a05afb44547dde77a38ba7d1b4f0497f0d2d023ffec4818972db3b7108b901a8",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2160,
+      "state_scored": 964
+    },
+    "delay/utc/d1/9": {
+      "exact_online_sha256": "01f5a31aa7617224a567193432a94da7240f6e6e8324b23d264dda3dd6e7d261",
+      "exact_prior_tail_sha256": "6264c594302dc05f925d97c4dd3189ba9a2d5a88dc49b8f72fa216f4c9554f5c",
+      "forecast_sha256": "1e7d9192e6a2ffe0a02cdf6518b5242a75f57b84b056fd873e29d1d45830bdd8",
+      "weather_trace_sha256": "19acded83e47b123b96d5a5bbc460e2ab954e8d27625c4bd50fce1337c44a33f",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2232,
+      "state_scored": 1076
+    },
+    "delay/utc/d1/10": {
+      "exact_online_sha256": "b42a9bad54ed07196c7bcdfa4f3e96f3d60bce66b6ffb1a9413c4b6ccd9510c7",
+      "exact_prior_tail_sha256": "5f80ea3e6a19f0c48bd824d65fc5161d245e38b5acc04c44f9788850f9356ce5",
+      "forecast_sha256": "65b57f37d547f7535e4cd711ee21fa23bb7ce7e4af34325d67c47f09527424ad",
+      "weather_trace_sha256": "62cac89968e57470d67568e11f467671ee48451c0adfe00c814e58d97c48bf5a",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2232,
+      "state_scored": 1084
+    },
+    "delay/utc/d1/11": {
+      "exact_online_sha256": "3589312cc90b875cfe660909ce7facf593c6c2a26a040b3c8874782f58973698",
+      "exact_prior_tail_sha256": "1972b26e1bb78d6270a5acf06c2af1084b987ee90c23116a3c0877a0f3f43a7a",
+      "forecast_sha256": "0deb34dde7768e16ff51fed2b3302c6c78f6bae1b347d143363d45e54c4525c5",
+      "weather_trace_sha256": "57bb7f8661162ff310f35a432a3a0475cd172729b6c3f374ab3352643d07618f",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2016,
+      "state_scored": 906
+    },
+    "delay/utc/d1/12": {
+      "exact_online_sha256": "b1bf5fefb12f5b2228a691c58bc81b42827f9afa41a43919656925bd859e2949",
+      "exact_prior_tail_sha256": "bc8a9292cbca771913c01c5459d4bc6b8886b48bdaeab7feca6d7e38d9b72aa7",
+      "forecast_sha256": "068497fc8ba1c8c2fecd57f5e696d65dee039f6bdbdc1eb2647b5f0ce5e9d9a1",
+      "weather_trace_sha256": "142dd57a6ef07a7b46833bc3cebc3a6f986cdbf8aa75c85a942bbb202af3e7de",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2232,
+      "state_scored": 925
+    },
+    "delay/utc/d1/13": {
+      "exact_online_sha256": "b29b8115719ff6467e263bc85847db48ca223e4083fe9170134f35a43e5ec11b",
+      "exact_prior_tail_sha256": "af17e0763200c62774e77bfb1d5312ea5c9cbac81980c25e7b62c7715268c03f",
+      "forecast_sha256": "a21f74c7adac2d1e8851b54dd6dc32a0eb48791060cab8d6b176f7666dbcafb7",
+      "weather_trace_sha256": "5c6b61dff28b3bd4570284d3c1ba69ab13c7b71e1d342e66823e6191d634fe26",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2160,
+      "state_scored": 825
+    },
+    "delay/utc/d1/14": {
+      "exact_online_sha256": "1ed024ae2627b70cb6909aae05aaa846fca0ade1066134d68cae5dc39c153125",
+      "exact_prior_tail_sha256": "a214c4973b0a66ee3f0cbf476ffcd6d04c437c94a192cf3bf3ffc74d6cb6d73d",
+      "forecast_sha256": "65f20caf3a008b3757260b2f3e3c0c771a8b4c58e2bac88eae6d0031234ea625",
+      "weather_trace_sha256": "2c96460097548769e6a1f8032c3a86d6bd51ecab2bbd4665cf42c9ab0e67f652",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2232,
+      "state_scored": 762
+    },
+    "delay/utc/d1/15": {
+      "exact_online_sha256": "d7da5ac8f27022bb10e8a30124c9c051229d497e95b0a1f41b4d7b5d66056168",
+      "exact_prior_tail_sha256": "9c12c1fb8e2b6ddba3d5e64c1a467c7ac863d743b6c05c11221e4085a14e1f9d",
+      "forecast_sha256": "2380e1533729bcbaef36598a491f56e0b874be0b559e95a9d3fc548ccd3930ce",
+      "weather_trace_sha256": "921403fe1f03d976f889e77f06b72905782391663fbd59150a01dd8041620d6d",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2160,
+      "state_scored": 720
+    },
+    "delay/local/d1/1": {
+      "exact_online_sha256": "fa3d96694c6e55d6012c6c72ba4de93ed148adbcc0ac07ef9a7b18e4d38936f5",
+      "exact_prior_tail_sha256": "6cdd03846f4a1c3979b509d4f9a734ac9a30d5ffd4d2fb6359a00ee654269826",
+      "forecast_sha256": "4590ef4dcfa82628325c3e21d7eaf622654ce551e6f693894b242c9d154872ce",
+      "weather_trace_sha256": "abf5ffadbe167f4eab6aa762ec062a591d0d7332be966f18f5de521de1e76e78",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2088,
+      "state_scored": 798
+    },
+    "delay/local/d1/2": {
+      "exact_online_sha256": "8e956d431c362cd9cb3f9487eace8ab5211504852a6e7aa08bda68afd386f8b9",
+      "exact_prior_tail_sha256": "c7fc4a5f864d6df8a060dec7d0499939489a4eabba45a3a845d965eb80d4cd2f",
+      "forecast_sha256": "c9af0f355e3654c2ca5cb3619c0b04678596de1eef8f9e4f1583f50d92094bd2",
+      "weather_trace_sha256": "7cfccf2302830ea21e91779f986af8858572fa08d3c7681fdb294546e636d4fd",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2160,
+      "state_scored": 732
+    },
+    "delay/local/d1/3": {
+      "exact_online_sha256": "b5b14d71a7414f44a05a739025669fc0902d635e4318cadfc6ddd239aa3aeacc",
+      "exact_prior_tail_sha256": "29aa0f4ceeafe7d16473adb93f735e09194b35d7d43bcf9afaf5c961e022d3c6",
+      "forecast_sha256": "e2d8850fdd4cebd9640c720a319470e9699668c13d58c4a7b88d8f5b0f4c3ddd",
+      "weather_trace_sha256": "7329b84660fa69279eeccc441b5ce3813f9b44b175642357d10bcf30c997bde9",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2088,
+      "state_scored": 696
+    },
+    "delay/local/d1/4": {
+      "exact_online_sha256": "e49e7f7e0d73e5464d78cd7c7107d6e14fcc381aa160a186dd0278167147f7c2",
+      "exact_prior_tail_sha256": "136503c0e4f2b76343e76014f1fcc1e0c8ce9c1a874461da941c432fbcc324c5",
+      "forecast_sha256": "6f51c27083764cf07d4509401d23e4232fe4fe6eb693d6c1992bbbb3c294c34a",
+      "weather_trace_sha256": "95e8b091120acbc1f611610256e613b756d039734e269f26057d02c47981ec6c",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2160,
+      "state_scored": 725
+    },
+    "delay/local/d1/5": {
+      "exact_online_sha256": "fc6f9c863a7ed5b3ff523bed59bf3541f4b5c333399cc66bfe9286619529989f",
+      "exact_prior_tail_sha256": "8738bcff17610e5c6507a11af6c6aa250ed255028de05cc0ab8c359d9f98e028",
+      "forecast_sha256": "3c8c291c393a0d0b0fd82a24db54968464bd9663f4d6dfca7c54d2a16d6ba201",
+      "weather_trace_sha256": "e686414ef7d315a0dad386e0a6d34c7487d9deff7c8bc4beb048a21670db2d80",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2160,
+      "state_scored": 788
+    },
+    "delay/local/d1/6": {
+      "exact_online_sha256": "c6f8f94f9cf6773a2a81c3fd75a0435382061891e52697c86139ec05a60c5306",
+      "exact_prior_tail_sha256": "77f2c79ac4f9ae49dfc0d753a72d56115119d8c8c08473a28e658e56a4c77531",
+      "forecast_sha256": "22ccf5d8287720c26342874a31c22b1b0762005b77019bbaf1c675da18affe99",
+      "weather_trace_sha256": "161a5421af2a9f0d3f1af7a1a660034a1293ddd8741d37ef9bc79e72f50c63e4",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2088,
+      "state_scored": 837
+    },
+    "delay/local/d1/7": {
+      "exact_online_sha256": "6c632f91814e1a57460ced7770011fbd1d83b34b1226027159fa71b2152281f8",
+      "exact_prior_tail_sha256": "913a427f1cb5c8f53c768bc805c32aa09cbd8a66562777b9bdeb79c76436cbfa",
+      "forecast_sha256": "1d6ca708d9d585acb140c692236e2f7e4b2e0385d3e080e09fdf151728018f21",
+      "weather_trace_sha256": "f4766b4e2b26aa51a0b40c4ff612ca08ce759734cc3126ce899a2ffdcb98dac4",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2160,
+      "state_scored": 945
+    },
+    "delay/local/d1/8": {
+      "exact_online_sha256": "b282ce3f35fc8396bc2ffd363db6189e484252bfdf1eb36db7799bc245fb3003",
+      "exact_prior_tail_sha256": "b8ac7e14fd8f165b3813ec3b34948046d09d895d8a1aa60b146215eca1ee16ef",
+      "forecast_sha256": "05717c92e2383c80566d23ad49d6eee4a32cdf9f53dbda733fe5da379767ab57",
+      "weather_trace_sha256": "7b48cf91127637d92b4531598a0d5f10e706424a67c38fcecfba6ebcba167f16",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2088,
+      "state_scored": 931
+    },
+    "delay/local/d1/9": {
+      "exact_online_sha256": "f0ec29fb5618d4caf41181b5bbbb7764b8573f5d9b0db3024a337b0b8449e6e7",
+      "exact_prior_tail_sha256": "d06afbcb4378a76dd68f50b890fbcce49ee7bd790b5e1b090e6bc7de3b13f74c",
+      "forecast_sha256": "6e567602d79feddb9c012c5a7895f872fb62b8f6d3bcfcab3f7c18b95447d909",
+      "weather_trace_sha256": "39c585008950182facd3921bd66faf96f566236a9799fd58765f6b9a4dd35276",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2160,
+      "state_scored": 1043
+    },
+    "delay/local/d1/10": {
+      "exact_online_sha256": "dde940e026cf3d9bbe417db7caeb1fb1418deb0f21869bf2c2bfe5ed87f081d4",
+      "exact_prior_tail_sha256": "e5b9e4b41e28ce3b4e34b585ca48dbfec659f277131f0e6b73022536f018291d",
+      "forecast_sha256": "f13dde3c819b4f71f0540b75b8c1ae5d86eb3989e682d722358819ca7ea28810",
+      "weather_trace_sha256": "f6baf78b1e1950e6a0209c451ee48ca242848393dadf164f42ff92ed74767fd0",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2160,
+      "state_scored": 1050
+    },
+    "delay/local/d1/11": {
+      "exact_online_sha256": "9a385c7479b9ccf1425b6b9f418a7eb5ab620b41abcebb58e620adbb8413d18d",
+      "exact_prior_tail_sha256": "b56cfc41cd30e570f7f6d9b1112149b65c87f80a4538b131511e9c843876d66f",
+      "forecast_sha256": "c3fd4615bcab794ac1d621b7709ab4181d62534d86553b923c5fa0a4c09a5f44",
+      "weather_trace_sha256": "00f0a93c61b4a0ddc53463476b980bd8bd752a731d325dd1e8bde414236ff600",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 1944,
+      "state_scored": 874
+    },
+    "delay/local/d1/12": {
+      "exact_online_sha256": "23937f29196919fb9484fb3900a41a50364da5eca67e89606cb9b4d85947bc26",
+      "exact_prior_tail_sha256": "8c05c0409e7540798ea7d8d028d83b2d23642551ec837fb2ca2490652bcc55e4",
+      "forecast_sha256": "0d344694e24f785b8c41b0cc1bbd2da858e5584238bc40453d5b4236f6d90a3b",
+      "weather_trace_sha256": "e0a743075fb34848c4f75826749d029e73c276295694162b345b6e8f89b41a1f",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2160,
+      "state_scored": 894
+    },
+    "delay/local/d1/13": {
+      "exact_online_sha256": "92de20d6f0c77ff88913da449b04c332940a27372e21060516ff96bee418d4ea",
+      "exact_prior_tail_sha256": "7f4442da672ee73302fd2ceda85fda3d8c0d28142c1ff7dcf3abd349e4d43952",
+      "forecast_sha256": "0f682aae681c0fcd118e5a86dfab09941337b5f98ddf083a767ab6dbdc8d24d7",
+      "weather_trace_sha256": "172e303126f383ea8e3f28b229b1e7ac2abad95660c3aa515614fbbc26ac310b",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2088,
+      "state_scored": 798
+    },
+    "delay/local/d1/14": {
+      "exact_online_sha256": "5bc809adc30f2ac61aaad2acf5a77f8892d2656c4e48c2ee6b4d454e9076dd5e",
+      "exact_prior_tail_sha256": "0bda0b309b9925d8c67137d474a1e95aa8736bbcd6fb1f1aa497f4946777a972",
+      "forecast_sha256": "049ea23eda03e558e488f218211884cf691521d986b793a97136e92fc5ec8736",
+      "weather_trace_sha256": "44dac272afb1a28ab50aa18196c61726d71d41817942e93326d3172f246808a6",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2160,
+      "state_scored": 737
+    },
+    "delay/local/d1/15": {
+      "exact_online_sha256": "d59895757a6ac3c23effdaeb51a2b8b9a76a435c9eceddc540f3655c0990175e",
+      "exact_prior_tail_sha256": "bf6b63273060d59f6eb70ed0746c42de95237e931d308da15fd9cbf43164713f",
+      "forecast_sha256": "7c1c6a37cb3364f06506c75c790fc91170f727eebc4be7b14db1d741c5bd83b0",
+      "weather_trace_sha256": "19e1e2be729f545fdc1e8015dbd59ab39b71258226cd822708e4710c661072ac",
+      "unchanged_truth_and_masks": true,
+      "scored_observed": 2088,
+      "state_scored": 696
+    }
+  },
+  "results": [
+    {
+      "stage": "official",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "official_all",
+      "points": 32697,
+      "months": 15,
+      "score": {
+        "frozen": 92.11158063657814,
+        "previous_tail": 92.11033073669347,
+        "online": 92.11617905462523,
+        "geometry_half": 92.15475247377233,
+        "geometry": 92.1187337249763,
+        "transition_half": 92.18290973719559,
+        "transition": 92.16148278145677
+      },
+      "months_at_95": 0,
+      "paired": {
+        "frozen_minus_online": {
+          "delta_pp": -0.004598418047116108,
+          "month_wins": 7,
+          "95pct_circular_3month_block": [
+            -0.0573966174011111,
+            0.05447174256510626
+          ]
+        },
+        "frozen_minus_previous_tail": {
+          "delta_pp": 0.0012498998846372919,
+          "month_wins": 7,
+          "95pct_circular_3month_block": [
+            -0.059663631014926936,
+            0.060424618614413755
+          ]
+        },
+        "transition_half_minus_geometry_half": {
+          "delta_pp": 0.028157263423250357,
+          "month_wins": 10,
+          "95pct_circular_3month_block": [
+            0.01006953407859328,
+            0.04770692992678605
+          ]
+        },
+        "transition_minus_geometry": {
+          "delta_pp": 0.04274905648046096,
+          "month_wins": 9,
+          "95pct_circular_3month_block": [
+            0.013136076150837539,
+            0.07913351081328182
+          ]
+        }
+      }
+    },
+    {
+      "stage": "official",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "daylight_native",
+      "points": 12837,
+      "months": 15,
+      "score": {
+        "frozen": 87.4027183612106,
+        "previous_tail": 87.40284936807686,
+        "online": 87.41131231481792,
+        "geometry_half": 87.47148437109713,
+        "geometry": 87.41379672121336,
+        "transition_half": 87.51765950849135,
+        "transition": 87.48538969603534
+      },
+      "months_at_95": 0,
+      "paired": {
+        "frozen_minus_online": {
+          "delta_pp": -0.008593953607312224,
+          "month_wins": 7,
+          "95pct_circular_3month_block": [
+            -0.09224356806257106,
+            0.08474552588261604
+          ]
+        },
+        "frozen_minus_previous_tail": {
+          "delta_pp": -0.00013100686623867356,
+          "month_wins": 7,
+          "95pct_circular_3month_block": [
+            -0.09722287361354437,
+            0.09368129383411719
+          ]
+        },
+        "transition_half_minus_geometry_half": {
+          "delta_pp": 0.046175137394216866,
+          "month_wins": 10,
+          "95pct_circular_3month_block": [
+            0.016399639894427293,
+            0.07988740714467989
+          ]
+        },
+        "transition_minus_geometry": {
+          "delta_pp": 0.07159297482199728,
+          "month_wins": 9,
+          "95pct_circular_3month_block": [
+            0.021857600848533113,
+            0.13337444659437891
+          ]
+        }
+      }
+    },
+    {
+      "stage": "official",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "cloud_transition",
+      "points": 1009,
+      "months": 15,
+      "score": {
+        "frozen": 86.58229598090175,
+        "previous_tail": 86.54841875392994,
+        "online": 86.63687682684693,
+        "geometry_half": 86.5373509824825,
+        "geometry": 86.35436732333909,
+        "transition_half": 86.56783197636335,
+        "transition": 86.37364513080789
+      },
+      "months_at_95": 0,
+      "paired": {
+        "frozen_minus_online": {
+          "delta_pp": -0.05458084594523314,
+          "month_wins": 5,
+          "95pct_circular_3month_block": [
+            -0.198545982394232,
+            0.07886564945747902
+          ]
+        },
+        "frozen_minus_previous_tail": {
+          "delta_pp": 0.03387722697179545,
+          "month_wins": 6,
+          "95pct_circular_3month_block": [
+            -0.16632119709841695,
+            0.2292751170727348
+          ]
+        },
+        "transition_half_minus_geometry_half": {
+          "delta_pp": 0.03048099388086977,
+          "month_wins": 8,
+          "95pct_circular_3month_block": [
+            -0.05678202375241407,
+            0.10995969583109336
+          ]
+        },
+        "transition_minus_geometry": {
+          "delta_pp": 0.01927780746877185,
+          "month_wins": 8,
+          "95pct_circular_3month_block": [
+            -0.20254822599200345,
+            0.20802509725602464
+          ]
+        }
+      }
+    },
+    {
+      "stage": "official",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "official_all",
+      "points": 32832,
+      "months": 15,
+      "score": {
+        "frozen": 91.74804030732068,
+        "previous_tail": 91.71268089117922,
+        "online": 91.70711403579868,
+        "geometry_half": 91.77322761681502,
+        "geometry": 91.7450371203898,
+        "transition_half": 91.8258493675445,
+        "transition": 91.825272193486
+      },
+      "months_at_95": 0,
+      "paired": {
+        "frozen_minus_online": {
+          "delta_pp": 0.040926271521998576,
+          "month_wins": 7,
+          "95pct_circular_3month_block": [
+            -0.03355176989858819,
+            0.12392813247404509
+          ]
+        },
+        "frozen_minus_previous_tail": {
+          "delta_pp": 0.03535941614145391,
+          "month_wins": 7,
+          "95pct_circular_3month_block": [
+            -0.03776297270151659,
+            0.11762063533668651
+          ]
+        },
+        "transition_half_minus_geometry_half": {
+          "delta_pp": 0.05262175072949068,
+          "month_wins": 11,
+          "95pct_circular_3month_block": [
+            0.02553665548307246,
+            0.08300673433998043
+          ]
+        },
+        "transition_minus_geometry": {
+          "delta_pp": 0.0802350730962028,
+          "month_wins": 10,
+          "95pct_circular_3month_block": [
+            0.03216846411263627,
+            0.13720838636300622
+          ]
+        }
+      }
+    },
+    {
+      "stage": "official",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "daylight_native",
+      "points": 12972,
+      "months": 15,
+      "score": {
+        "frozen": 86.88752294677656,
+        "previous_tail": 86.83091192991303,
+        "online": 86.82124009635689,
+        "geometry_half": 86.92524113013542,
+        "geometry": 86.88022220031374,
+        "transition_half": 87.00912452341507,
+        "transition": 87.01004903304509
+      },
+      "months_at_95": 0,
+      "paired": {
+        "frozen_minus_online": {
+          "delta_pp": 0.06628285041967577,
+          "month_wins": 7,
+          "95pct_circular_3month_block": [
+            -0.051457270732829366,
+            0.199237845926649
+          ]
+        },
+        "frozen_minus_previous_tail": {
+          "delta_pp": 0.05661101686352576,
+          "month_wins": 7,
+          "95pct_circular_3month_block": [
+            -0.05928842180133434,
+            0.18854930666872463
+          ]
+        },
+        "transition_half_minus_geometry_half": {
+          "delta_pp": 0.08388339327965658,
+          "month_wins": 11,
+          "95pct_circular_3month_block": [
+            0.04109333040077878,
+            0.13313291763331753
+          ]
+        },
+        "transition_minus_geometry": {
+          "delta_pp": 0.12982683273136691,
+          "month_wins": 10,
+          "95pct_circular_3month_block": [
+            0.05292980016273925,
+            0.22090830682123794
+          ]
+        }
+      }
+    },
+    {
+      "stage": "official",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "cloud_transition",
+      "points": 1184,
+      "months": 15,
+      "score": {
+        "frozen": 86.34177486549787,
+        "previous_tail": 86.43423990337371,
+        "online": 86.37499720876998,
+        "geometry_half": 86.30310136550636,
+        "geometry": 86.10531257703191,
+        "transition_half": 86.46467373645736,
+        "transition": 86.38021577610513
+      },
+      "months_at_95": 0,
+      "paired": {
+        "frozen_minus_online": {
+          "delta_pp": -0.03322234327208757,
+          "month_wins": 5,
+          "95pct_circular_3month_block": [
+            -0.28453049172917894,
+            0.18405980617520942
+          ]
+        },
+        "frozen_minus_previous_tail": {
+          "delta_pp": -0.09246503787584856,
+          "month_wins": 4,
+          "95pct_circular_3month_block": [
+            -0.3400170488828091,
+            0.14982051843916935
+          ]
+        },
+        "transition_half_minus_geometry_half": {
+          "delta_pp": 0.16157237095100452,
+          "month_wins": 9,
+          "95pct_circular_3month_block": [
+            0.06715470190942857,
+            0.2759781676548158
+          ]
+        },
+        "transition_minus_geometry": {
+          "delta_pp": 0.2749031990732277,
+          "month_wins": 10,
+          "95pct_circular_3month_block": [
+            0.06296609298981302,
+            0.5161874872164589
+          ]
+        }
+      }
+    },
+    {
+      "stage": "official",
+      "clock": "local",
+      "product": "d1",
+      "scope": "official_all",
+      "points": 31752,
+      "months": 15,
+      "score": {
+        "frozen": 91.55860979852673,
+        "previous_tail": 91.5771536188472,
+        "online": 91.50941198016046,
+        "geometry_half": 91.55974700376754,
+        "geometry": 91.52307133428872,
+        "transition_half": 91.63914235984706,
+        "transition": 91.65848231260101
+      },
+      "months_at_95": 0,
+      "paired": {
+        "frozen_minus_online": {
+          "delta_pp": 0.049197818366257216,
+          "month_wins": 5,
+          "95pct_circular_3month_block": [
+            -0.028923647799278265,
+            0.1460023505232874
+          ]
+        },
+        "frozen_minus_previous_tail": {
+          "delta_pp": -0.018543820320475864,
+          "month_wins": 7,
+          "95pct_circular_3month_block": [
+            -0.09756997725396632,
+            0.07052715090794406
+          ]
+        },
+        "transition_half_minus_geometry_half": {
+          "delta_pp": 0.07939535607948756,
+          "month_wins": 11,
+          "95pct_circular_3month_block": [
+            0.04714545540565211,
+            0.10789972062308267
+          ]
+        },
+        "transition_minus_geometry": {
+          "delta_pp": 0.13541097831230123,
+          "month_wins": 11,
+          "95pct_circular_3month_block": [
+            0.09226561551803465,
+            0.178953414854737
+          ]
+        }
+      }
+    },
+    {
+      "stage": "official",
+      "clock": "local",
+      "product": "d1",
+      "scope": "daylight_native",
+      "points": 12544,
+      "months": 15,
+      "score": {
+        "frozen": 86.56417284337367,
+        "previous_tail": 86.59961855831034,
+        "online": 86.4904172303644,
+        "geometry_half": 86.56797508660401,
+        "geometry": 86.50503879593388,
+        "transition_half": 86.69552906174384,
+        "transition": 86.72443323520865
+      },
+      "months_at_95": 0,
+      "paired": {
+        "frozen_minus_online": {
+          "delta_pp": 0.073755613009259,
+          "month_wins": 5,
+          "95pct_circular_3month_block": [
+            -0.053827882953493146,
+            0.22484313640268283
+          ]
+        },
+        "frozen_minus_previous_tail": {
+          "delta_pp": -0.03544571493665008,
+          "month_wins": 7,
+          "95pct_circular_3month_block": [
+            -0.16057676792615402,
+            0.10609594279287828
+          ]
+        },
+        "transition_half_minus_geometry_half": {
+          "delta_pp": 0.12755397513986205,
+          "month_wins": 11,
+          "95pct_circular_3month_block": [
+            0.07542416470360724,
+            0.17387832830628877
+          ]
+        },
+        "transition_minus_geometry": {
+          "delta_pp": 0.21939443927476532,
+          "month_wins": 12,
+          "95pct_circular_3month_block": [
+            0.14885114921900475,
+            0.2909716460642031
+          ]
+        }
+      }
+    },
+    {
+      "stage": "official",
+      "clock": "local",
+      "product": "d1",
+      "scope": "cloud_transition",
+      "points": 1220,
+      "months": 15,
+      "score": {
+        "frozen": 86.21078267985065,
+        "previous_tail": 86.12153137633825,
+        "online": 86.25876962881274,
+        "geometry_half": 86.29597419604279,
+        "geometry": 86.22522640562812,
+        "transition_half": 86.33692891562063,
+        "transition": 86.18720402054565
+      },
+      "months_at_95": 0,
+      "paired": {
+        "frozen_minus_online": {
+          "delta_pp": -0.04798694896210046,
+          "month_wins": 4,
+          "95pct_circular_3month_block": [
+            -0.25281656358065635,
+            0.1320694768847602
+          ]
+        },
+        "frozen_minus_previous_tail": {
+          "delta_pp": 0.08925130351240303,
+          "month_wins": 6,
+          "95pct_circular_3month_block": [
+            -0.1714598672782813,
+            0.3678532688181794
+          ]
+        },
+        "transition_half_minus_geometry_half": {
+          "delta_pp": 0.04095471957782877,
+          "month_wins": 7,
+          "95pct_circular_3month_block": [
+            -0.05417027526757016,
+            0.1222451593291805
+          ]
+        },
+        "transition_minus_geometry": {
+          "delta_pp": -0.03802238508243742,
+          "month_wins": 6,
+          "95pct_circular_3month_block": [
+            -0.2618279380342538,
+            0.16993084224034488
+          ]
+        }
+      }
+    },
+    {
+      "stage": "delay",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "official_all",
+      "points": 32697,
+      "months": 15,
+      "score": {
+        "frozen": 92.10167176315238,
+        "previous_tail": 92.10117821575257,
+        "online": 92.10923781416582,
+        "geometry_half": 92.14715682185174,
+        "geometry": 92.11051745395665,
+        "transition_half": 92.17305542915538,
+        "transition": 92.14836108559379
+      },
+      "months_at_95": 0,
+      "paired": {
+        "frozen_minus_online": {
+          "delta_pp": -0.007566051013445,
+          "month_wins": 7,
+          "95pct_circular_3month_block": [
+            -0.06210434996109267,
+            0.05138415124215214
+          ]
+        },
+        "frozen_minus_previous_tail": {
+          "delta_pp": 0.0004935473998064784,
+          "month_wins": 7,
+          "95pct_circular_3month_block": [
+            -0.06292435854467147,
+            0.061649071297048864
+          ]
+        },
+        "transition_half_minus_geometry_half": {
+          "delta_pp": 0.025898607303626402,
+          "month_wins": 10,
+          "95pct_circular_3month_block": [
+            0.008790078876098733,
+            0.044222895443868045
+          ]
+        },
+        "transition_minus_geometry": {
+          "delta_pp": 0.03784363163716004,
+          "month_wins": 8,
+          "95pct_circular_3month_block": [
+            0.009747571317233153,
+            0.07168796684312498
+          ]
+        }
+      }
+    },
+    {
+      "stage": "delay",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "daylight_native",
+      "points": 12837,
+      "months": 15,
+      "score": {
+        "frozen": 87.38661772119602,
+        "previous_tail": 87.38789610865174,
+        "online": 87.40000215926709,
+        "geometry_half": 87.45908984239878,
+        "geometry": 87.40037216219766,
+        "transition_half": 87.50144519069653,
+        "transition": 87.46376225889203
+      },
+      "months_at_95": 0,
+      "paired": {
+        "frozen_minus_online": {
+          "delta_pp": -0.013384438071076943,
+          "month_wins": 7,
+          "95pct_circular_3month_block": [
+            -0.10020306093793749,
+            0.08075414683042179
+          ]
+        },
+        "frozen_minus_previous_tail": {
+          "delta_pp": -0.0012783874557338018,
+          "month_wins": 7,
+          "95pct_circular_3month_block": [
+            -0.10272176112989624,
+            0.09625673107230455
+          ]
+        },
+        "transition_half_minus_geometry_half": {
+          "delta_pp": 0.04235534829774205,
+          "month_wins": 10,
+          "95pct_circular_3month_block": [
+            0.014287647131596113,
+            0.07384784527795053
+          ]
+        },
+        "transition_minus_geometry": {
+          "delta_pp": 0.0633900966944007,
+          "month_wins": 8,
+          "95pct_circular_3month_block": [
+            0.016261610868234917,
+            0.12119956431346536
+          ]
+        }
+      }
+    },
+    {
+      "stage": "delay",
+      "clock": "utc",
+      "product": "4h",
+      "scope": "cloud_transition",
+      "points": 1009,
+      "months": 15,
+      "score": {
+        "frozen": 86.52275205847734,
+        "previous_tail": 86.48523435654175,
+        "online": 86.59346144895969,
+        "geometry_half": 86.49217021295303,
+        "geometry": 86.30793715381957,
+        "transition_half": 86.51620645374017,
+        "transition": 86.31499852988132
+      },
+      "months_at_95": 0,
+      "paired": {
+        "frozen_minus_online": {
+          "delta_pp": -0.07070939048233905,
+          "month_wins": 5,
+          "95pct_circular_3month_block": [
+            -0.21637633000826403,
+            0.06694274990733694
+          ]
+        },
+        "frozen_minus_previous_tail": {
+          "delta_pp": 0.037517701935595935,
+          "month_wins": 6,
+          "95pct_circular_3month_block": [
+            -0.18140957404936747,
+            0.25152122152110123
+          ]
+        },
+        "transition_half_minus_geometry_half": {
+          "delta_pp": 0.024036240787113645,
+          "month_wins": 8,
+          "95pct_circular_3month_block": [
+            -0.05943061701065346,
+            0.10235710264320612
+          ]
+        },
+        "transition_minus_geometry": {
+          "delta_pp": 0.007061376061731532,
+          "month_wins": 8,
+          "95pct_circular_3month_block": [
+            -0.1987278841862557,
+            0.1882967401516718
+          ]
+        }
+      }
+    },
+    {
+      "stage": "delay",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "official_all",
+      "points": 32832,
+      "months": 15,
+      "score": {
+        "frozen": 91.73875175780664,
+        "previous_tail": 91.70751159745463,
+        "online": 91.70203895923873,
+        "geometry_half": 91.76822465437063,
+        "geometry": 91.74012516955398,
+        "transition_half": 91.81808171770473,
+        "transition": 91.81345498681563
+      },
+      "months_at_95": 0,
+      "paired": {
+        "frozen_minus_online": {
+          "delta_pp": 0.036712798567920875,
+          "month_wins": 7,
+          "95pct_circular_3month_block": [
+            -0.03819041925831305,
+            0.1196752135867257
+          ]
+        },
+        "frozen_minus_previous_tail": {
+          "delta_pp": 0.031240160352034727,
+          "month_wins": 7,
+          "95pct_circular_3month_block": [
+            -0.04346665975136541,
+            0.11420257537083955
+          ]
+        },
+        "transition_half_minus_geometry_half": {
+          "delta_pp": 0.04985706333408852,
+          "month_wins": 11,
+          "95pct_circular_3month_block": [
+            0.023126685797866624,
+            0.07931224973603719
+          ]
+        },
+        "transition_minus_geometry": {
+          "delta_pp": 0.07332981726162965,
+          "month_wins": 10,
+          "95pct_circular_3month_block": [
+            0.024690672966290586,
+            0.12972756385391998
+          ]
+        }
+      }
+    },
+    {
+      "stage": "delay",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "daylight_native",
+      "points": 12972,
+      "months": 15,
+      "score": {
+        "frozen": 86.87270152404521,
+        "previous_tail": 86.8225636869271,
+        "online": 86.81299534489013,
+        "geometry_half": 86.91711653688554,
+        "geometry": 86.87224733146058,
+        "transition_half": 86.99659784264888,
+        "transition": 86.99113542178401
+      },
+      "months_at_95": 0,
+      "paired": {
+        "frozen_minus_online": {
+          "delta_pp": 0.059706179155092326,
+          "month_wins": 7,
+          "95pct_circular_3month_block": [
+            -0.05775390946288107,
+            0.19223387978831094
+          ]
+        },
+        "frozen_minus_previous_tail": {
+          "delta_pp": 0.050137837118125125,
+          "month_wins": 7,
+          "95pct_circular_3month_block": [
+            -0.06672219928909698,
+            0.18373215280980257
+          ]
+        },
+        "transition_half_minus_geometry_half": {
+          "delta_pp": 0.07948130576331494,
+          "month_wins": 11,
+          "95pct_circular_3month_block": [
+            0.03668938814721922,
+            0.1276532635529512
+          ]
+        },
+        "transition_minus_geometry": {
+          "delta_pp": 0.11888809032342824,
+          "month_wins": 10,
+          "95pct_circular_3month_block": [
+            0.040862945915603174,
+            0.20935079763618053
+          ]
+        }
+      }
+    },
+    {
+      "stage": "delay",
+      "clock": "utc",
+      "product": "d1",
+      "scope": "cloud_transition",
+      "points": 1184,
+      "months": 15,
+      "score": {
+        "frozen": 86.32662720463833,
+        "previous_tail": 86.4172822512787,
+        "online": 86.3580635667637,
+        "geometry_half": 86.28716712430524,
+        "geometry": 86.09038556227475,
+        "transition_half": 86.44919592850763,
+        "transition": 86.36568818327893
+      },
+      "months_at_95": 0,
+      "paired": {
+        "frozen_minus_online": {
+          "delta_pp": -0.031436362125374255,
+          "month_wins": 5,
+          "95pct_circular_3month_block": [
+            -0.28100502544102235,
+            0.18364630328655665
+          ]
+        },
+        "frozen_minus_previous_tail": {
+          "delta_pp": -0.09065504664036249,
+          "month_wins": 4,
+          "95pct_circular_3month_block": [
+            -0.3374708060947834,
+            0.14996574266886853
+          ]
+        },
+        "transition_half_minus_geometry_half": {
+          "delta_pp": 0.16202880420240243,
+          "month_wins": 9,
+          "95pct_circular_3month_block": [
+            0.0663181028265643,
+            0.27749501397764403
+          ]
+        },
+        "transition_minus_geometry": {
+          "delta_pp": 0.2753026210041867,
+          "month_wins": 10,
+          "95pct_circular_3month_block": [
+            0.06273371066027572,
+            0.517359659441787
+          ]
+        }
+      }
+    },
+    {
+      "stage": "delay",
+      "clock": "local",
+      "product": "d1",
+      "scope": "official_all",
+      "points": 31752,
+      "months": 15,
+      "score": {
+        "frozen": 91.58594069464297,
+        "previous_tail": 91.56455326947943,
+        "online": 91.51518821852548,
+        "geometry_half": 91.57017096414164,
+        "geometry": 91.53767791230014,
+        "transition_half": 91.66191794100912,
+        "transition": 91.69707171641933
+      },
+      "months_at_95": 0,
+      "paired": {
+        "frozen_minus_online": {
+          "delta_pp": 0.07075247611749565,
+          "month_wins": 5,
+          "95pct_circular_3month_block": [
+            -0.011129053288659445,
+            0.17905694503517774
+          ]
+        },
+        "frozen_minus_previous_tail": {
+          "delta_pp": 0.021387425163539812,
+          "month_wins": 8,
+          "95pct_circular_3month_block": [
+            -0.06824240571356865,
+            0.11113947267650731
+          ]
+        },
+        "transition_half_minus_geometry_half": {
+          "delta_pp": 0.09174697686750524,
+          "month_wins": 10,
+          "95pct_circular_3month_block": [
+            0.05528950792508672,
+            0.12467743556624195
+          ]
+        },
+        "transition_minus_geometry": {
+          "delta_pp": 0.15939380411919898,
+          "month_wins": 11,
+          "95pct_circular_3month_block": [
+            0.10545523497862008,
+            0.21243784891636483
+          ]
+        }
+      }
+    },
+    {
+      "stage": "delay",
+      "clock": "local",
+      "product": "d1",
+      "scope": "daylight_native",
+      "points": 12544,
+      "months": 15,
+      "score": {
+        "frozen": 86.61007115623326,
+        "previous_tail": 86.57675955919763,
+        "online": 86.50033849792635,
+        "geometry_half": 86.58597097710748,
+        "geometry": 86.53029055808832,
+        "transition_half": 86.73293221324995,
+        "transition": 86.78746263828454
+      },
+      "months_at_95": 0,
+      "paired": {
+        "frozen_minus_online": {
+          "delta_pp": 0.10973265830690858,
+          "month_wins": 5,
+          "95pct_circular_3month_block": [
+            -0.020901134437805998,
+            0.280209600043146
+          ]
+        },
+        "frozen_minus_previous_tail": {
+          "delta_pp": 0.03331159703564405,
+          "month_wins": 8,
+          "95pct_circular_3month_block": [
+            -0.10608959452129278,
+            0.17505720037594547
+          ]
+        },
+        "transition_half_minus_geometry_half": {
+          "delta_pp": 0.14696123614247558,
+          "month_wins": 10,
+          "95pct_circular_3month_block": [
+            0.08932638375703884,
+            0.20017294842118444
+          ]
+        },
+        "transition_minus_geometry": {
+          "delta_pp": 0.2571720801962044,
+          "month_wins": 11,
+          "95pct_circular_3month_block": [
+            0.1709340267442404,
+            0.3432173127213418
+          ]
+        }
+      }
+    },
+    {
+      "stage": "delay",
+      "clock": "local",
+      "product": "d1",
+      "scope": "cloud_transition",
+      "points": 1220,
+      "months": 15,
+      "score": {
+        "frozen": 86.36335144994902,
+        "previous_tail": 86.05368862300364,
+        "online": 86.34638518708603,
+        "geometry_half": 86.3886753446108,
+        "geometry": 86.32206095851012,
+        "transition_half": 86.45014530743113,
+        "transition": 86.32781649799429
+      },
+      "months_at_95": 0,
+      "paired": {
+        "frozen_minus_online": {
+          "delta_pp": 0.016966262862981314,
+          "month_wins": 5,
+          "95pct_circular_3month_block": [
+            -0.18965748432975335,
+            0.2090822939960655
+          ]
+        },
+        "frozen_minus_previous_tail": {
+          "delta_pp": 0.3096628269453826,
+          "month_wins": 8,
+          "95pct_circular_3month_block": [
+            -0.07848363587373039,
+            0.7397343261433406
+          ]
+        },
+        "transition_half_minus_geometry_half": {
+          "delta_pp": 0.0614699628203321,
+          "month_wins": 9,
+          "95pct_circular_3month_block": [
+            -0.03495565815795961,
+            0.1344939662043267
+          ]
+        },
+        "transition_minus_geometry": {
+          "delta_pp": 0.0057555394841955375,
+          "month_wins": 8,
+          "95pct_circular_3month_block": [
+            -0.19882583008514965,
+            0.18837115681090183
+          ]
+        }
+      }
+    }
+  ]
+}

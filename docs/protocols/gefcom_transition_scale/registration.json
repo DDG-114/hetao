@@ -1,0 +1,11 @@
+{
+  "experiment":"One-stage pooled GEFCom residual scale by issued cloud transitions and lead",
+  "historical_eligibility":{"formal_embargo_hours":36,"minimum_training_days":21,"minimum_validation_days_per_calendar_month":10,"maximum_preformal_calendar_blocks":3,"minimum_preformal_calendar_blocks":2},
+  "clock":{"cfs_delay_hours":12,"primary_taf_minutes":60,"sensitivity_taf_minutes":180,"sensitivity_online_meter_minutes":60},
+  "scale":{"daylight_minimum":0.12,"scale_floor":0.22,"signed_residual_cap":0.50,"power_correction_bound":0.075,"solar_elevation_edges":[0.25,0.50,0.72],"forecast_fraction_center":0.72},
+  "weather":{"transmission_regime_edges":[0.42,0.75],"transition_absolute_revision":0.12,"disagreement_absolute":0.20,"solar_noon_utc_hour":2.1,"lead_hour_edges":[7,13,19]},
+  "penalty":{"intercept":16.0,"geometry":24.0,"weather":36.0,"interaction":54.0},
+  "selection":{"required_mean_gain_pp":0.015,"require_strict_majority_of_positive_months":true,"candidate_order":["online","geometry_half","geometry","transition_half","transition"]},
+  "comparators":{"input":"online_bias","external_formal_ablation":"prequential_tail","prequential_tail_pair_audit_sha256":"4a2082e33c2bf4909c1d9de58936d9d1e5b76f49bc3489dba16e8da67189a072","prequential_tail_selection_sha256":"f4d165a7c0c164f3512db9dcfda7977288bbc5d50a4b7f884143d9e148e68313"},
+  "design":"Fit a single weighted ridge solve to signed, sunrise-normalized out-of-time prediction residuals. Compare a geometry/lead-only amplitude and time-bucket design to one containing issued CFS/JMA cloud transition direction, disagreement, level and interactions with normalized output and lead. Complete historical meter only. Prediction-time covariates never include same-target measurements or rows where native inputs postdate the issue. Select only with last supported original pre-formal UTC calendar months and refit once on all legal pre-formal samples. Keep the same selected original model when original delay sensitivity uses 180-min TAF and 60-min meter delay. Compare exact formal paths independently, including the previous frozen prequential-tail forecasts; the latter does not affect current selection."
+}
